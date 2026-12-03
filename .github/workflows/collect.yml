@@ -1,0 +1,38 @@
+name: Collect Roblox observations
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roblox-observations
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Collect observations
+        run: python3 collector.py
+      - name: Commit and push CSV history
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git add -- data/observations/
+          if git diff --cached --quiet; then
+            echo "No new observations."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Collect Roblox observations (run ${GITHUB_RUN_ID})"
+          git push origin "HEAD:refs/heads/${DEFAULT_BRANCH}"
