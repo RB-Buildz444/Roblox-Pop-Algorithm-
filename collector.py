@@ -99,9 +99,15 @@ def fetch_details(universe_ids):
         observed_at = utc_now()
         batch_ids = set(batch)
         for game in games:
-            universe_id = game.get("id")
-            if type(universe_id) is not int or universe_id not in batch_ids or universe_id in observations:
-                raise ValueError("Unexpected or duplicate universe ID in game details response")
+            universe_id = game.get("id") if isinstance(game, dict) else None
+            if isinstance(universe_id, str) and universe_id.isascii() and universe_id.isdecimal():
+                universe_id = int(universe_id)
+            if type(universe_id) is not int or universe_id not in batch_ids:
+                logging.warning("Skipping a game details record outside the requested batch (ID %r)", universe_id)
+                continue
+            if universe_id in observations:
+                logging.warning("Skipping repeated game details for universe %d", universe_id)
+                continue
             genre = game.get("genre_l1") or game.get("genre")
             count = game.get("playing")
             observations[universe_id] = {

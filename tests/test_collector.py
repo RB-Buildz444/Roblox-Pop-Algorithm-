@@ -70,6 +70,14 @@ class CollectorTests(unittest.TestCase):
             collector.collect(self.output, "run-2")
         self.assertEqual(path.read_bytes(), original)
 
+    @patch("collector.get_json")
+    def test_game_details_keep_only_first_valid_record_per_requested_id(self, get_json):
+        get_json.return_value = {"data": [
+            details(99, 3), details("2", 0), details(2, 400), None, details(1, 16)
+        ]}
+        rows = collector.fetch_details({1, 2, 3})
+        self.assertEqual({uid: row["player_count"] for uid, row in rows.items()}, {1: 16, 2: 0})
+
     @patch("collector.time.sleep")
     @patch("collector.urlopen")
     def test_rate_limit_honors_retry_after(self, urlopen, sleep):
