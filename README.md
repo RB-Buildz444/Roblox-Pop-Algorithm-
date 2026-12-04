@@ -7,7 +7,7 @@ This collector takes snapshots of Roblox experiences so their popularity and met
 ## Run from your phone
 
 1. Once the workflow is on the repository's default branch, open the repository in your phone's browser and go to **Actions → Collect Roblox observations**. If the mobile view hides the controls, request the desktop site.
-2. Tap **Run workflow**, select the default branch, and tap **Run workflow** again. You need write access. The workflow also starts at 00:17, 06:17, 12:17, and 18:17 UTC, subject to GitHub scheduling delays.
+2. Tap **Run workflow**, select the default branch, and tap **Run workflow** again. You need write access. The workflow is scheduled every three hours at 17 minutes past the hour, starting at 00:17 UTC. GitHub may delay scheduled runs.
 3. Open the run to see its status, counts, and any errors. After it succeeds, look on the default branch under [data/observations](data/observations) for `YYYY-MM-DD.csv`. The filename uses the UTC date when collection started. The run log gives the exact file.
 
 The workflow uses a standard GitHub-hosted Ubuntu runner, which is free for public repositories, and the built-in `GITHUB_TOKEN`. Repository settings and branch rules must permit that token to push to the default branch. If a push fails, check the run log and re-run the failed job after resolving the cause. The collector uses the same run ID on retries. GitHub may disable schedules for a public repository after 60 days without activity.
