@@ -28,3 +28,27 @@ python3 -m unittest discover -s tests -v
 ```
 
 Local runs default to one snapshot per six-hour UTC interval. Use `--run-id my-snapshot` for a separate snapshot and reuse that ID on retry. Use `--output-dir /tmp/roblox-test` to keep local testing outside repository history. Requests are paced and retried with backoff. A failed collection exits with an error and leaves existing CSV data intact.
+
+## Category research
+
+The collector retains earlier games after they leave a chart. It now samples other available
+game charts and up to six rotating public creator catalogs per run, including eligible games
+with zero concurrent players. Within each genre it selects up to two candidates per player
+band (0, 1–9, 10–99, etc.), separately for games created in the last 30 days. Creator catalogs
+are sampled, not a complete feed of new Roblox releases. Creation date may precede public launch.
+
+The daily CSV also records chart positions on the current run, visits, favorites, votes, ages
+(via creation timestamps), subgenre, server size, creator, icon and thumbnail URLs, and features advertised
+in a game's name or description. Missing optional data is blank. The changes_observed column
+identifies first-observed differences from an earlier snapshot and is saved alongside the
+timestamp and concurrent player count. An icon URL change may reflect the delivery service.
+An update timestamp alone does not identify a new gameplay feature. Free text stays available
+for independent review. Old CSV headers remain readable.
+
+Open [the weekly reports](data/observations/reports) for category comparisons. The current
+UTC week's file refreshes each run, and earlier weeks remain available. Comparisons use the
+closest snapshot seven days earlier within 90 minutes. The bot compares a game advertising
+a feature with a similar-size, similar-age game in the same genre without that advertised tag.
+A prototype suggestion needs at least three tagged games and two distinct comparison games.
+Reports show examples, exceptions and counts. They also revisit observed changes seven days
+later. Until enough observations accumulate, a category reports insufficient evidence.

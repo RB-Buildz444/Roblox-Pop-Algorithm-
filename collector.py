@@ -11,6 +11,8 @@ import sys
 import tempfile
 import time
 import uuid
+
+import research
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -28,10 +30,11 @@ SELECTION_FIELDS = (
     "selection_group", "selection_chart", "selection_rank", "selected_at_utc",
     "selection_genre", "selection_player_count",
 )
-FIELDS = (
+LEGACY_FIELDS = (
     "run_id", "observed_at_utc", "universe_id", "name", "description",
     "genre", "player_count", *SELECTION_FIELDS,
 )
+FIELDS = (*LEGACY_FIELDS, *research.NEW_FIELDS)
 
 
 def retry_delay(error, attempt):
@@ -102,6 +105,7 @@ def fetch_details(universe_ids):
             genre = game.get("genre_l1") or game.get("genre")
             count = game.get("playing")
             observations[universe_id] = {
+                **research.metadata(game),
                 "observed_at_utc": observed_at,
                 "name": game.get("name"),
                 "description": game.get("description"),
@@ -156,12 +160,12 @@ def utc_now():
 def read_rows(path):
     with path.open(encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
-        if tuple(reader.fieldnames or ()) != FIELDS:
+        if tuple(reader.fieldnames or ()) not in (LEGACY_FIELDS, FIELDS):
             raise ValueError(f"Unexpected CSV header in {path}")
         for row in reader:
             if None in row or any(value is None for value in row.values()):
                 raise ValueError(f"Malformed CSV row in {path}")
-            yield row
+            yield {**dict.fromkeys(research.NEW_FIELDS, ""), **row}
 
 
 def write_rows(path, rows):
@@ -190,13 +194,22 @@ def collect(output_dir, run_id):
     with (output_dir / ".collector.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         tracked = {}
+        previous = {}
         files = sorted(output_dir.glob("????-??-??.csv"), reverse=True)
         for index, path in enumerate(files):
             for row in read_rows(path):
                 if row["run_id"] == run_id:
                     logging.info("Run %s is already in %s", run_id, path)
+                    # Rebuild the report after an interrupted write, using the latest saved data.
+                    last = max(r["observed_at_utc"] for r in read_rows(files[0]))
+                    research.weekly_report(output_dir, research.moment(last), read_rows)
                     return []
                 # Each successful run includes the complete tracked cohort.
+                uid = int(row["universe_id"])
+                if index <= 1 and row["name"]:
+                    prior = previous.get(uid)
+                    if prior is None or row["observed_at_utc"] >= prior["observed_at_utc"]:
+                        previous[uid] = row
                 if index == 0:
                     tracked.setdefault(int(row["universe_id"]), {
                         field: row[field] for field in SELECTION_FIELDS
@@ -215,10 +228,32 @@ def collect(output_dir, run_id):
             comparisons = ranked_games(charts[COMPARISON_CHART])
         if not comparisons:
             logging.warning("No eligible Up-and-Coming games; using lower ranks of Top Playing Now")
-        details = fetch_details(tracked.keys() | top.keys() | comparisons.keys())
+        # Other game charts add genre-specific and less visible discovery sources.
+        chart_ranks = {TOP_CHART: top, COMPARISON_CHART: comparisons}
+        for name, chart in charts.items():
+            if (name and name not in chart_ranks and isinstance(chart.get("games"), list)
+                    and all(isinstance(g, dict) and type(g.get("universeId")) is int
+                            and g["universeId"] > 0 for g in chart["games"])):
+                chart_ranks[name] = ranked_games(chart)
+        sources = {}
+        positions = {}
+        for name, ranks in chart_ranks.items():
+            for uid, rank in ranks.items():
+                sources.setdefault(uid, (name, rank))
+                positions.setdefault(uid, {})[name] = rank
+        details = fetch_details(tracked.keys() | sources.keys())
         if not details:
             raise ValueError("Roblox returned no game details")
         select_games(tracked, top, comparisons, details)
+
+        creators = research.creator_games(details, run_id, get_json)
+        extra_ids = creators.keys() - details.keys()
+        if extra_ids:
+            details.update(fetch_details(extra_ids))
+        for uid, source in creators.items():
+            sources.setdefault(uid, (source, None))
+        research.broaden(tracked, details, sources, research.moment(started_at))
+        research.enrich(tracked, details, get_json)
 
         missing = tracked.keys() - details.keys()
         if missing:
@@ -227,11 +262,14 @@ def collect(output_dir, run_id):
             {
                 "run_id": run_id, "universe_id": universe_id,
                 "observed_at_utc": utc_now(), **details.get(universe_id, {}), **selection,
+                "chart_positions": json.dumps(positions.get(universe_id, {}), sort_keys=True),
+                "changes_observed": research.observed_changes(previous.get(universe_id), details.get(universe_id)),
             }
             for universe_id, selection in sorted(tracked.items())
         ]
         path = output_dir / f"{started_at[:10]}.csv"
         write_rows(path, rows)
+        research.weekly_report(output_dir, research.moment(utc_now()), read_rows)
         logging.info("Saved %d observations (%d with game details) in %s", len(rows), len(rows) - len(missing), path)
         return rows
 

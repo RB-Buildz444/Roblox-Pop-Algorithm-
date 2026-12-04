@@ -26,8 +26,14 @@ class CollectorTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.output = Path(directory.name)
 
+    def enter_enrichment_patch(self):
+        mocked = patch("research.enrich")
+        mocked.start()
+        self.addCleanup(mocked.stop)
+
     @patch("collector.get_json")
     def test_selection_tracking_and_retry(self, get_json):
+        self.enter_enrichment_patch()
         get_json.side_effect = [
             {"sorts": [chart(collector.TOP_CHART, 1), chart(collector.COMPARISON_CHART, 2, 3, 4, 5)]},
             {"data": [details(1, 100), details(2, 0), details(3, None), details(4, 20, "Sports"), details(5, 101)]},
@@ -43,7 +49,8 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(get_json.call_count, 4)
         with path.open(newline="", encoding="utf-8") as handle:
             rows = {(row["run_id"], row["universe_id"]): row for row in csv.DictReader(handle)}
-        self.assertEqual(set(rows), {("run-1", "1"), ("run-1", "2"), ("run-2", "1"), ("run-2", "2"), ("run-2", "6")})
+        self.assertEqual({uid for run, uid in rows if run == "run-1"}, {"1", "2", "4", "5"})
+        self.assertEqual({uid for run, uid in rows if run == "run-2"}, {"1", "2", "4", "5", "6"})
         self.assertEqual(rows["run-1", "2"]["player_count"], "0")
         self.assertEqual(rows["run-2", "2"]["player_count"], "")
         self.assertEqual(rows["run-2", "2"]["selection_player_count"], "0")
@@ -54,6 +61,7 @@ class CollectorTests(unittest.TestCase):
     @patch("collector.get_json")
     def test_failed_collection_keeps_previous_csv(self, get_json):
         payload = {"sorts": [chart(collector.TOP_CHART, 1)]}
+        self.enter_enrichment_patch()
         get_json.side_effect = [payload, {"data": [details(1, 100)]}, payload, {"unexpected": []}]
         collector.collect(self.output, "run-1")
         path, = self.output.glob("*.csv")
