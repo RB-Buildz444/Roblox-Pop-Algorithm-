@@ -52,3 +52,24 @@ a feature with a similar-size, similar-age game in the same genre without that a
 A prototype suggestion needs at least three tagged games and two distinct comparison games.
 Reports show examples, exceptions and counts. They also revisit observed changes seven days
 later. Until enough observations accumulate, a category reports insufficient evidence.
+
+## Daily learning
+
+[Open the learning report](data/observations/reports/learning.md). On every collection the bot
+checks for a new daily sample. It uses the first run starting from 18:30 through 19:59 UTC
+and predicts whether each observed game's concurrent count will rise by the following day's
+sample. A skipped day or a missing count stays unscored. The ordinary three-hour snapshots
+continue independently.
+
+The learner uses the past fraction of increases in the game's genre and starting size band.
+It refines that estimate for each advertised feature and averages those estimates. Each rate
+uses ten prior observations' worth of smoothing toward the broader group's rate. It saves
+predictions before seeing outcomes. The next sample scores both the feature model and its
+genre-and-size baseline, then updates their counts. Historical snapshots replay in date order
+on first use. Lower average squared probability error (Brier score) is better. Day-to-day
+counts describe the sampled audience and cannot identify individual returning players.
+
+The report also highlights smaller games with consecutive daily gains, includes description
+excerpts for advertised actions, rewards and goals, and looks for flat or declining games
+sharing a tag and a similar age and starting size. The [daily state](data/observations/reports/learning-state.json)
+contains the latest per-game probabilities, excerpts, and cumulative training and scoring totals.

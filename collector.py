@@ -12,6 +12,7 @@ import tempfile
 import time
 import uuid
 
+import learning
 import research
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -195,6 +196,15 @@ def write_rows(path, rows):
             temporary.unlink(missing_ok=True)
 
 
+def update_reports(directory, now):
+    research.weekly_report(directory, now, read_rows)
+    try:
+        learning.refresh(directory, read_rows)
+    except (OSError, ValueError, KeyError, TypeError, csv.Error):
+        # A learning failure must not prevent GitHub Actions from saving raw data.
+        logging.exception("Daily learning report could not refresh; will retry next run")
+
+
 def collect(output_dir, run_id):
     output_dir.mkdir(parents=True, exist_ok=True)
     with (output_dir / ".collector.lock").open("a") as lock:
@@ -208,7 +218,7 @@ def collect(output_dir, run_id):
                     logging.info("Run %s is already in %s", run_id, path)
                     # Rebuild the report after an interrupted write, using the latest saved data.
                     last = max(r["observed_at_utc"] for r in read_rows(files[0]))
-                    research.weekly_report(output_dir, research.moment(last), read_rows)
+                    update_reports(output_dir, research.moment(last))
                     return []
                 # Each successful run includes the complete tracked cohort.
                 uid = int(row["universe_id"])
@@ -275,7 +285,7 @@ def collect(output_dir, run_id):
         ]
         path = output_dir / f"{started_at[:10]}.csv"
         write_rows(path, rows)
-        research.weekly_report(output_dir, research.moment(utc_now()), read_rows)
+        update_reports(output_dir, research.moment(utc_now()))
         logging.info("Saved %d observations (%d with game details) in %s", len(rows), len(rows) - len(missing), path)
         return rows
 
