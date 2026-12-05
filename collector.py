@@ -12,6 +12,7 @@ import tempfile
 import time
 import uuid
 
+import builder_research
 import learning
 import research
 from datetime import datetime, timezone
@@ -203,6 +204,10 @@ def update_reports(directory, now):
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         # A learning failure must not prevent GitHub Actions from saving raw data.
         logging.exception("Daily learning report could not refresh; will retry next run")
+    try:
+        builder_research.report(directory, now, read_rows)
+    except (OSError, ValueError, KeyError, TypeError, csv.Error):
+        logging.exception("Builder research report could not refresh; will retry next run")
 
 
 def collect(output_dir, run_id):

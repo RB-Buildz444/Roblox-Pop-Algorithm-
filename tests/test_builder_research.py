@@ -1,0 +1,48 @@
+import json
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import builder_research
+
+
+class BuilderResearchTests(unittest.TestCase):
+    def test_sustained_growth_peers_and_source_excerpts(self):
+        start = datetime(2026, 12, 1, 15, tzinfo=timezone.utc)
+        snapshots = {}
+        for day in range(5):
+            date = start + timedelta(days=day)
+            rows = snapshots.setdefault(date.date().isoformat(), [])
+            for slot in range(3):
+                when = date + timedelta(minutes=30 * slot)
+                for uid, counts in (
+                    (1, [150, 155, 160] if day >= 3 else [100] * 3),
+                    (2, [98, 96, 94]),
+                    (3, [100, 100, 400] if day >= 3 else [100] * 3),
+                    (4, [150, 155, 160] if day == 4 else [100] * 3),
+                ):
+                    rows.append({
+                        "universe_id": str(uid), "name": f"Game {uid}",
+                        "description": "Start by catching fish. Sell fish for coins. Spend coins to unlock new tanks.",
+                        "genre": "Simulation", "subgenre": "Tycoon",
+                        "observed_at_utc": when.isoformat(),
+                        "created_utc": "2026-11-22T00:00:00Z", "player_count": str(counts[slot]),
+                    })
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for day in snapshots:
+                (root / f"{day}.csv").touch()
+            now = start + timedelta(days=4, hours=1)
+            builder_research.report(root, now, lambda path: iter(snapshots[path.stem]))
+            result = json.loads((root / "reports" / "builder-research.json").read_text())
+
+        self.assertEqual(result["games_evaluated"], 4)
+        self.assertEqual(result["status"], "growth_found")
+        [growing] = result["genres"]["Simulation"]
+        self.assertEqual(growing["universe_id"], 1)
+        self.assertEqual(growing["earlier_growth_date_utc"], "2026-12-04")
+        self.assertEqual([p["universe_id"] for p in growing["flat_or_declining_comparisons"]], [2])
+        self.assertEqual(growing["listing_evidence"]["earn"], "Sell fish for coins.")
+        self.assertEqual(growing["listing_evidence"]["unlock"], "Spend coins to unlock new tanks.")
