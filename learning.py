@@ -7,7 +7,7 @@ from pathlib import Path
 
 from research import age_band, feature_tags, moment, player_band
 
-# Use the first complete run starting in this UTC window. This avoids giving games
+# Use the first eligible run starting in this UTC window. This avoids giving games
 # sampled more often extra weight. Missing days never become zero-player days.
 WINDOW = ("18:30", "20:00")
 ACTION = r"\b(catch|cast|feed|raise|fish|grow|build|decorate|explore|race|solve|fight|trade|collect|craft|survive|compete|defend|drive|jump)\b"
@@ -32,7 +32,9 @@ def evidence(description):
 def daily_sample(rows, day):
     runs = defaultdict(list)
     for row in rows:
-        runs[row["run_id"]].append(row)
+        run_id = row["run_id"]
+        if not run_id.startswith("github-half-hour-"):
+            runs[run_id].append(row)
     eligible = []
     for run_id, group in runs.items():
         start = min(row["observed_at_utc"] for row in group)

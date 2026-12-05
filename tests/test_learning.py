@@ -14,9 +14,9 @@ class LearningTests(unittest.TestCase):
         start = moment("2026-12-01T19:10:00Z")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            def add(offset, counts, minutes=0):
+            def add(offset, counts, minutes=0, run_id=None):
                 now = start + timedelta(days=offset, minutes=minutes)
-                rows = [{"run_id": now.isoformat(), "universe_id": uid, "name": f"Game {uid}",
+                rows = [{"run_id": run_id or now.isoformat(), "universe_id": uid, "name": f"Game {uid}",
                          "genre": "Sim", "description": "Collect eggs to unlock a habitat.",
                          "player_count": count, "created_utc": "2025-01-01T00:00:00Z",
                          "observed_at_utc": now.isoformat()} for uid, count in enumerate(counts)]
@@ -25,6 +25,7 @@ class LearningTests(unittest.TestCase):
                 learning.refresh(root, collector.read_rows)
                 return json.loads((root / "reports/learning-state.json").read_text())
 
+            add(0, [900], minutes=-20, run_id="github-half-hour-123")
             add(0, [10, 15, 20])
             add(0, [300, 400, 500], minutes=15)
             state = refresh()

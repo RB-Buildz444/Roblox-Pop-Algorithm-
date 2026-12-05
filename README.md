@@ -7,7 +7,7 @@ This collector takes snapshots of Roblox experiences so their popularity and met
 ## Run from your phone
 
 1. Once the workflow is on the repository's default branch, open the repository in your phone's browser and go to **Actions → Collect Roblox observations**. If the mobile view hides the controls, request the desktop site.
-2. Tap **Run workflow**, select the default branch, and tap **Run workflow** again. You need write access. The workflow is scheduled every three hours at 17 minutes past the hour, starting at 00:17 UTC. GitHub may delay scheduled runs.
+2. Tap **Run workflow**, select the default branch, and tap **Run workflow** again. You need write access. The workflow is scheduled at 17 and 47 minutes past every hour. GitHub may delay scheduled runs.
 3. Open the run to see its status, counts, and any errors. After it succeeds, look on the default branch under [data/observations](data/observations) for `YYYY-MM-DD.csv`. The filename uses the UTC date when collection started. The run log gives the exact file.
 
 The workflow uses a standard GitHub-hosted Ubuntu runner, which is free for public repositories, and the built-in `GITHUB_TOKEN`. Repository settings and branch rules must permit that token to push to the default branch. If a push fails, check the run log and re-run the failed job after resolving the cause. The collector uses the same run ID on retries. GitHub may disable schedules for a public repository after 60 days without activity.
@@ -57,9 +57,10 @@ later. Until enough observations accumulate, a category reports insufficient evi
 
 [Open the learning report](data/observations/reports/learning.md). On every collection the bot
 checks for a new daily sample. It uses the first run starting from 18:30 through 19:59 UTC
+from the original three-hour schedule or a manual or local run.
 and predicts whether each observed game's concurrent count will rise by the following day's
-sample. A skipped day or a missing count stays unscored. The ordinary three-hour snapshots
-continue independently.
+sample. A skipped day or a missing count stays unscored. The additional half-hour snapshots
+are available in the observation history and category reports.
 
 The learner uses the past fraction of increases in the game's genre and starting size band.
 It refines that estimate for each advertised feature and averages those estimates. Each rate
