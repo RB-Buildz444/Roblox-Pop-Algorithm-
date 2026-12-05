@@ -1,11 +1,11 @@
 # What the collector is learning
 
-Daily sample for 2026-12-04 UTC · 173 games with player counts.
+Daily sample for 2026-12-05 UTC · 287 games with player counts.
 
 Forecast question: will this game have more concurrent players in tomorrow’s comparable snapshot?
 
-Next-day forecasts checked: 39 game-days.
-Average squared probability error (lower is better): 0.2500 with advertised features, 0.2500 using only genre and starting player band.
+Next-day forecasts checked: 211 game-days.
+Average squared probability error (lower is better): 0.2177 with advertised features, 0.2185 using only genre and starting player band.
 
 ## Smaller games gaining players
 
