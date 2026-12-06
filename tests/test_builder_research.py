@@ -9,13 +9,18 @@ import builder_research
 
 class BuilderResearchTests(unittest.TestCase):
     def test_sustained_growth_peers_and_source_excerpts(self):
+        for minutes in (30, 180):
+            with self.subTest(cadence_minutes=minutes):
+                self.check_sustained_growth(timedelta(minutes=minutes))
+
+    def check_sustained_growth(self, cadence):
         start = datetime(2026, 12, 1, 15, tzinfo=timezone.utc)
         snapshots = {}
         for day in range(5):
             date = start + timedelta(days=day)
             rows = snapshots.setdefault(date.date().isoformat(), [])
             for slot in range(3):
-                when = date + timedelta(minutes=30 * slot)
+                when = date + cadence * slot
                 for uid, counts in (
                     (1, [150, 155, 160] if day >= 3 else [100] * 3),
                     (2, [98, 96, 94]),
@@ -34,7 +39,7 @@ class BuilderResearchTests(unittest.TestCase):
             root = Path(directory)
             for day in snapshots:
                 (root / f"{day}.csv").touch()
-            now = start + timedelta(days=4, hours=1)
+            now = start + timedelta(days=4) + 2 * cadence
             builder_research.report(root, now, lambda path: iter(snapshots[path.stem]))
             result = json.loads((root / "reports" / "builder-research.json").read_text())
 

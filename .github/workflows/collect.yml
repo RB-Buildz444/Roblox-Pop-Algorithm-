@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 */3 * * *'
-    - cron: '17 1-23/3,2-23/3 * * *'
-    - cron: '47 * * * *'
 
 permissions:
   contents: write
@@ -24,10 +22,8 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
       - name: Collect observations
-        env:
-          RUN_PREFIX: ${{ github.event_name == 'schedule' && github.event.schedule != '17 */3 * * *' && 'github-half-hour' || 'github' }}
-        run: python3 collector.py --run-id "${RUN_PREFIX}-${GITHUB_RUN_ID}"
-      - name: Commit and push CSV history
+        run: python3 collector.py --run-id "github-${GITHUB_RUN_ID}"
+      - name: Commit and push observations and checkpoints
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |

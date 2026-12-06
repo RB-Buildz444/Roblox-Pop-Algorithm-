@@ -13,7 +13,7 @@ from research import age_band, moment
 
 DAY = timedelta(days=1)
 MATCH_TOLERANCE = timedelta(minutes=45)
-MAX_GAP = timedelta(minutes=90)
+MAX_GAP = timedelta(hours=4)  # Three-hour snapshots plus scheduling delay.
 MIN_GAP = timedelta(minutes=15)
 MIN_SPAN = timedelta(minutes=50)
 BASELINE_DAYS = 7
