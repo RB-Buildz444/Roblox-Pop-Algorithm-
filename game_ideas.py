@@ -135,6 +135,7 @@ def publish(directory, now, read_rows):
             uid = row["universe_id"]
             if not uid.isdecimal() or not row["player_count"].isdecimal() or not row["name"].strip():
                 continue
+            uid = str(int(uid))
             when = moment(row["observed_at_utc"])
             if cutoff <= when <= now and (uid not in latest or when >= latest[uid][0]):
                 latest[uid] = (when, row)
@@ -146,6 +147,7 @@ def publish(directory, now, read_rows):
             grouped[genre].append(row)
 
     genres = {}
+    reserves = {}
     for genre, rows in sorted(grouped.items()):
         sample = sorted(rows, key=lambda row: (-int(row["player_count"]), int(row["universe_id"])))[:5]
         signals = defaultdict(list)
@@ -156,7 +158,7 @@ def publish(directory, now, read_rows):
                 if pattern.search(observed):
                     signals[key].append(int(row["universe_id"]))
         allowed = GENRE_ACTIONS.get(genre.casefold(), PATTERNS.keys())
-        ranked = sorted(signals.keys() & allowed, key=lambda key: (-len(signals[key]), key))[:5]
+        ranked = sorted(signals.keys() & allowed, key=lambda key: (-len(signals[key]), key))
         if not ranked:
             continue
         ideas = [brief(key, PATTERNS[key][1:], signals[key]) for key in ranked]
@@ -166,9 +168,17 @@ def publish(directory, now, read_rows):
                 sources = sorted(set(signals[primary]) | set(signals[secondary]))
                 combined.append(brief(f"{primary}-{secondary}", design, sources))
         combined.sort(key=lambda idea: (-len(idea["source_universe_ids"]), idea["id"]))
-        genres[genre] = (ideas[:4] + combined + ideas[4:])[:5]
+        candidates = (ideas[:4] + combined + ideas[4:])[:7]
+        for candidate in candidates:
+            candidate["evidence"] = {
+                str(uid): latest[str(uid)][0].isoformat(timespec="seconds")
+                for uid in candidate["source_universe_ids"]
+            }
+        genres[genre] = candidates[:5]
+        if candidates[5:]:
+            reserves[genre] = candidates[5:]
 
     folder = directory / "reports"
     folder.mkdir(exist_ok=True)
     replace_text(folder / "game-ideas.json",
-                 json.dumps({"schema_version": 2, "genres": genres}, ensure_ascii=False, indent=2) + "\n")
+                 json.dumps({"schema_version": 3, "genres": genres, "reserves": reserves}, ensure_ascii=False, indent=2) + "\n")
