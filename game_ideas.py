@@ -5,7 +5,7 @@ import re
 from collections import defaultdict
 from datetime import timedelta
 
-from game_designs import DESIGNS, RELEASE_LOCATIONS
+from game_designs import DESIGNS, RELEASE_LOCATIONS, playtest_checks
 from learning import replace_text
 from research import moment
 
@@ -120,7 +120,9 @@ COMBINATIONS = {
 
 def brief(identity, design, sources):
     title, action, focus = design
-    release = DESIGNS[identity] | {"locations": RELEASE_LOCATIONS[identity]}
+    locations = RELEASE_LOCATIONS[identity]
+    release = DESIGNS[identity] | {"locations": locations,
+                                  "playtest_checks": playtest_checks(identity, locations)}
     return {"id": identity, "title": title, "player_action": action,
             "design_focus": focus, "source_universe_ids": sources, "design": release}
 
