@@ -5,6 +5,7 @@ import re
 from collections import defaultdict
 from datetime import timedelta
 
+from game_designs import DESIGNS, RELEASE_LOCATIONS
 from learning import replace_text
 from research import moment
 
@@ -119,8 +120,9 @@ COMBINATIONS = {
 
 def brief(identity, design, sources):
     title, action, focus = design
+    release = DESIGNS[identity] | {"locations": RELEASE_LOCATIONS[identity]}
     return {"id": identity, "title": title, "player_action": action,
-            "design_focus": focus, "source_universe_ids": sources}
+            "design_focus": focus, "source_universe_ids": sources, "design": release}
 
 
 def publish(directory, now, read_rows):
@@ -158,13 +160,15 @@ def publish(directory, now, read_rows):
         if not ranked:
             continue
         ideas = [brief(key, PATTERNS[key][1:], signals[key]) for key in ranked]
+        combined = []
         for (primary, secondary), design in COMBINATIONS.items():
             if primary in ranked and secondary in signals:
                 sources = sorted(set(signals[primary]) | set(signals[secondary]))
-                ideas.append(brief(f"{primary}-{secondary}", design, sources))
-        genres[genre] = ideas
+                combined.append(brief(f"{primary}-{secondary}", design, sources))
+        combined.sort(key=lambda idea: (-len(idea["source_universe_ids"]), idea["id"]))
+        genres[genre] = (ideas[:4] + combined + ideas[4:])[:5]
 
     folder = directory / "reports"
     folder.mkdir(exist_ok=True)
     replace_text(folder / "game-ideas.json",
-                 json.dumps({"schema_version": 1, "genres": genres}, ensure_ascii=False, indent=2) + "\n")
+                 json.dumps({"schema_version": 2, "genres": genres}, ensure_ascii=False, indent=2) + "\n")
