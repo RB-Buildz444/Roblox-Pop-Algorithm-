@@ -4,7 +4,8 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from game_ideas import publish
+from game_ideas import COMBINATIONS, PATTERNS, publish
+from game_designs import DESIGNS, RELEASE_LOCATIONS
 
 
 class GameIdeaTests(unittest.TestCase):
@@ -33,3 +34,32 @@ class GameIdeaTests(unittest.TestCase):
         self.assertEqual(pool["Puzzle"][0]["id"], "puzzles")
         self.assertEqual([idea["id"] for idea in pool["FPS"]], ["aiming"])
         self.assertNotIn("Game 11", json.dumps(pool))
+
+    def test_release_designs_match_ideas_and_stay_within_genre_budget(self):
+        now = datetime(2026, 12, 6, 16, tzinfo=timezone.utc)
+        descriptions = {
+            "Roleplay & Avatar Sim": "Roleplay and dress up in a shared team game. Feed birds and explore.",
+            "Party & Casual": "Short memory rounds and mini-games.",
+            "Mixed": "Feed birds, run rounds, collect, build, explore and solve puzzles.",
+        }
+        rows = [{"universe_id": str(index), "player_count": "10", "name": "Example",
+                 "genre": genre, "description": description, "observed_at_utc": now.isoformat()}
+                for index, (genre, description) in enumerate(descriptions.items(), start=1)]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "2026-12-06.csv").touch()
+            publish(root, now, lambda _: iter(rows))
+            payload = json.loads((root / "reports" / "game-ideas.json").read_text())
+        self.assertEqual(payload["schema_version"], 2)
+        self.assertEqual(set(DESIGNS), set(RELEASE_LOCATIONS))
+        self.assertEqual(set(DESIGNS), set(PATTERNS) | {"-".join(pair) for pair in COMBINATIONS})
+        self.assertEqual(len(payload["genres"]["Mixed"]), 5)
+        roleplay = next(idea["design"] for idea in payload["genres"]["Roleplay & Avatar Sim"]
+                        if idea["id"] == "creating")
+        rounds = next(idea["design"] for idea in payload["genres"]["Party & Casual"]
+                      if idea["id"] == "rounds")
+        self.assertEqual(roleplay["kind"], "open_ended")
+        self.assertEqual(rounds["kind"], "rounds")
+        self.assertIn("join as an editor", roleplay["playtest"])
+        self.assertIn("second round", rounds["playtest"])
+        self.assertNotEqual(roleplay["locations"], rounds["locations"])
