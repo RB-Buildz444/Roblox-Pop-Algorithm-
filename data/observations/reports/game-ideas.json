@@ -1,0 +1,1208 @@
+{
+  "schema_version": 3,
+  "genres": {
+    "Action": [
+      {
+        "id": "combat",
+        "title": "Bell Foundry",
+        "player_action": "Deflect telegraphed pulses back into resonating targets with a timed shield.",
+        "design_focus": "Give every pulse a distinct windup and a clear hit response.",
+        "source_universe_ids": [
+          3508322461,
+          10773149360,
+          7219654364,
+          3808081382,
+          10764627709
+        ],
+        "design": {
+          "kind": "rounds",
+          "opening": "Practice one shield deflection against a slow sparring target.",
+          "systems": "A shield press has a readable timing window. Server-owned targets react differently to direct versus banked pulses.",
+          "release_content": "Practice lane plus two arenas, one with cover and one with crossing lanes. Implement countdown, timed pulse waves, score and reset.",
+          "return_hook": "Improve timing and score on both arena layouts.",
+          "playtest": "Deflect a pulse, miss one, finish both arenas and verify score and target state reset for another round.",
+          "locations": [
+            "Practice Lane",
+            "Cover Arena",
+            "Crossing Arena"
+          ]
+        },
+        "evidence": {
+          "3508322461": "2026-12-06T18:09:05+00:00",
+          "10773149360": "2026-12-06T18:09:19+00:00",
+          "7219654364": "2026-12-06T18:09:09+00:00",
+          "3808081382": "2026-12-06T18:09:05+00:00",
+          "10764627709": "2026-12-06T18:09:16+00:00"
+        }
+      },
+      {
+        "id": "survival",
+        "title": "Thaw Station",
+        "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
+        "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
+        "source_universe_ids": [
+          3508322461,
+          10764627709
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
+          "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
+          "release_content": "A short loading yard, a windy depot and an interior with two batteries on different routes. Each has shelter and clear warmth feedback.",
+          "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
+          "playtest": "Reach the last shelter, run out of warmth on one route and verify a retry is possible without losing earlier progress.",
+          "locations": [
+            "Loading Yard",
+            "Windy Depot",
+            "Battery Hall"
+          ]
+        },
+        "evidence": {
+          "3508322461": "2026-12-06T18:09:05+00:00",
+          "10764627709": "2026-12-06T18:09:16+00:00"
+        }
+      }
+    ],
+    "Adventure": [
+      {
+        "id": "exploring",
+        "title": "Echo Orchard",
+        "player_action": "Follow direction and pitch changes from a handbell to find hidden trees.",
+        "design_focus": "Pair sound with a visible ripple so every player can follow the clues.",
+        "source_universe_ids": [
+          7018190066,
+          9885372266,
+          9796898051,
+          10777507700
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
+          "systems": "Direction and range change the bell signal. Found trees reveal landmarks on a journal map; optional clues have both audio and visual cues.",
+          "release_content": "A central orchard, a hollow grove and a stony ridge. Give each region two discoveries and a shortcut home.",
+          "return_hook": "Return for the missed trees and open shortcuts to try different routes.",
+          "playtest": "Find a discovery in each region with sound muted, open a shortcut and verify the journal after rejoining.",
+          "locations": [
+            "Central Orchard",
+            "Hollow Grove",
+            "Stony Ridge"
+          ]
+        },
+        "evidence": {
+          "7018190066": "2026-12-06T18:09:09+00:00",
+          "9885372266": "2026-12-06T18:09:12+00:00",
+          "9796898051": "2026-12-06T18:09:12+00:00",
+          "10777507700": "2026-12-06T18:09:23+00:00"
+        }
+      },
+      {
+        "id": "collecting",
+        "title": "Pocket Weather",
+        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
+        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
+        "source_universe_ids": [
+          7018190066,
+          10777507700
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
+          "return_hook": "Watch for different weather and fill missing display slots.",
+          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
+          "locations": [
+            "Launch Dock",
+            "Narrow Ridge",
+            "Drift Basin"
+          ]
+        },
+        "evidence": {
+          "7018190066": "2026-12-06T18:09:09+00:00",
+          "10777507700": "2026-12-06T18:09:23+00:00"
+        }
+      },
+      {
+        "id": "survival",
+        "title": "Thaw Station",
+        "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
+        "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
+        "source_universe_ids": [
+          9885372266
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
+          "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
+          "release_content": "A short loading yard, a windy depot and an interior with two batteries on different routes. Each has shelter and clear warmth feedback.",
+          "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
+          "playtest": "Reach the last shelter, run out of warmth on one route and verify a retry is possible without losing earlier progress.",
+          "locations": [
+            "Loading Yard",
+            "Windy Depot",
+            "Battery Hall"
+          ]
+        },
+        "evidence": {
+          "9885372266": "2026-12-06T18:09:12+00:00"
+        }
+      },
+      {
+        "id": "exploring-survival",
+        "title": "Whiteout Beacons",
+        "player_action": "Follow pulse beacons through fog and warm up at shelters before seeking the next beacon.",
+        "design_focus": "Show signal direction and remaining warmth without requiring sound.",
+        "source_universe_ids": [
+          7018190066,
+          9796898051,
+          9885372266,
+          10777507700
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
+          "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
+          "release_content": "Three linked sectors: depot yard, fog lane and ridge. Each has two beacons and a rest point, with a shortcut between the last two shelters.",
+          "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
+          "playtest": "Reach each sector with sound muted, run out of warmth once and verify restart from the last shelter.",
+          "locations": [
+            "Depot Yard",
+            "Fog Lane",
+            "Beacon Ridge"
+          ]
+        },
+        "evidence": {
+          "7018190066": "2026-12-06T18:09:09+00:00",
+          "9796898051": "2026-12-06T18:09:12+00:00",
+          "9885372266": "2026-12-06T18:09:12+00:00",
+          "10777507700": "2026-12-06T18:09:23+00:00"
+        }
+      }
+    ],
+    "Entertainment": [
+      {
+        "id": "building",
+        "title": "Rainpipe Rooftops",
+        "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
+        "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
+        "source_universe_ids": [
+          10763724737
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
+          "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
+          "release_content": "Three rooftops: one straight courtyard, one branching greenhouse and one roof with two competing planters. Add free rearrangement after completion.",
+          "return_hook": "Return to improve water distribution and find unused solutions.",
+          "playtest": "Build a working route on each roof, remove a piece and verify the preview and actual water flow agree.",
+          "locations": [
+            "Straight Courtyard",
+            "Branching Greenhouse",
+            "Two Planter Roof"
+          ]
+        },
+        "evidence": {
+          "10763724737": "2026-12-06T18:09:16+00:00"
+        }
+      },
+      {
+        "id": "creating",
+        "title": "Window Parade",
+        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
+        "design_focus": "Show the finished window from the street and make edits instantly visible.",
+        "source_universe_ids": [
+          4723764956
+        ],
+        "design": {
+          "kind": "open_ended",
+          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
+          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
+          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
+          "return_hook": "Return to make a different display or visit creations from players who are online.",
+          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
+          "locations": [
+            "Plaza",
+            "West Storefront",
+            "East Storefront",
+            "Prop Workshop"
+          ]
+        },
+        "evidence": {
+          "4723764956": "2026-12-06T18:09:05+00:00"
+        }
+      }
+    ],
+    "FPS": [
+      {
+        "id": "aiming",
+        "title": "Ricochet Relay",
+        "player_action": "Bounce foam shots around a training yard to light moving targets.",
+        "design_focus": "Draw the first bounce preview and make the hit obvious with light and sound.",
+        "source_universe_ids": [
+          1457889951
+        ],
+        "design": {
+          "kind": "rounds",
+          "opening": "At a practice wall, line up one bank shot using a short first-bounce guide.",
+          "systems": "Shots have a fixed bounce limit. The server tracks targets hit; the preview helps players learn wall angles.",
+          "release_content": "Practice bay plus a tight corner yard and an open yard with moving targets. Each yard has a complete round and results screen.",
+          "return_hook": "Replay for better accuracy and find alternate bounce routes.",
+          "playtest": "Hit a target on both yards, let the timer expire and verify targets, timer and score reset before the next round.",
+          "locations": [
+            "Practice Bay",
+            "Corner Yard",
+            "Moving Target Yard"
+          ]
+        },
+        "evidence": {
+          "1457889951": "2026-12-06T18:09:02+00:00"
+        }
+      }
+    ],
+    "Obby & Platformer": [
+      {
+        "id": "obstacles",
+        "title": "Printworks Run",
+        "player_action": "Cross an old printworks where rolling stamps briefly make safe platforms.",
+        "design_focus": "Show the next stamp's footprint early and respawn close to missed jumps.",
+        "source_universe_ids": [
+          703124385,
+          3310460039,
+          10774795801,
+          10776969215,
+          10774761774
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Show a stamp cycle safely at spawn, then let players cross one stamped gap without a timer.",
+          "systems": "Marks telegraph temporary platforms. Stage checkpoints preserve progress on a miss. Later sections combine timing and route choice.",
+          "release_content": "Three courses: proofing floor, rolling press and drying rafters. Use wide slow platforms, staggered crossings and two route options respectively.",
+          "return_hook": "Replay completed stages for cleaner routes and personal times.",
+          "playtest": "Complete all three courses on touch or desktop. Miss a jump mid-course and verify respawn at the latest checkpoint.",
+          "locations": [
+            "Proofing Floor",
+            "Rolling Press",
+            "Drying Rafters"
+          ]
+        },
+        "evidence": {
+          "703124385": "2026-12-06T18:09:02+00:00",
+          "3310460039": "2026-12-06T18:09:05+00:00",
+          "10774795801": "2026-12-06T18:09:19+00:00",
+          "10776969215": "2026-12-06T18:09:23+00:00",
+          "10774761774": "2026-12-06T18:09:19+00:00"
+        }
+      },
+      {
+        "id": "racing",
+        "title": "Slipstream Post",
+        "player_action": "Race a wind cart past roadside sails that give a burst when passed close.",
+        "design_focus": "Make speed gains visible and keep each turn readable at full speed.",
+        "source_universe_ids": [
+          10774795801,
+          10776969215
+        ],
+        "design": {
+          "kind": "rounds",
+          "opening": "Let a player practice steering and catch one tailwind before joining a timed heat.",
+          "systems": "Steering angle changes boost and cornering. Checkpoints enforce route order, and the timer compares completed runs.",
+          "release_content": "Practice yard plus two circuits with different corner layouts and sail placement. Include countdown, lap tracking, finish board and reset.",
+          "return_hook": "Replay each course for a personal best and compare safe versus fast lines.",
+          "playtest": "Run both circuits, skip a checkpoint to verify the lap is rejected, then finish and verify the next heat starts cleanly.",
+          "locations": [
+            "Practice Yard",
+            "Sail Circuit",
+            "Corner Circuit"
+          ]
+        },
+        "evidence": {
+          "10774795801": "2026-12-06T18:09:19+00:00",
+          "10776969215": "2026-12-06T18:09:23+00:00"
+        }
+      },
+      {
+        "id": "survival",
+        "title": "Thaw Station",
+        "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
+        "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
+        "source_universe_ids": [
+          3310460039
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
+          "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
+          "release_content": "A short loading yard, a windy depot and an interior with two batteries on different routes. Each has shelter and clear warmth feedback.",
+          "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
+          "playtest": "Reach the last shelter, run out of warmth on one route and verify a retry is possible without losing earlier progress.",
+          "locations": [
+            "Loading Yard",
+            "Windy Depot",
+            "Battery Hall"
+          ]
+        },
+        "evidence": {
+          "3310460039": "2026-12-06T18:09:05+00:00"
+        }
+      },
+      {
+        "id": "obstacles-racing",
+        "title": "Printworks Sprint",
+        "player_action": "Choose a short stamped route or a safer long route through a timed obstacle course.",
+        "design_focus": "Show the upcoming stamp footprints and give immediate split times at checkpoints.",
+        "source_universe_ids": [
+          703124385,
+          3310460039,
+          10774761774,
+          10774795801,
+          10776969215
+        ],
+        "design": {
+          "kind": "rounds",
+          "opening": "Teach the rolling-stamp jump, then show both the safe route and shortcut before the heat begins.",
+          "systems": "Stamps create temporary platforms. Ordered checkpoints and split times keep both routes comparable while retaining distinct risk.",
+          "release_content": "Practice press, a branching floor course and a raised conveyor course. Include timed heats, checkpoint respawn and a replay board.",
+          "return_hook": "Compare route times and see how the shortcut changes a personal best.",
+          "playtest": "Finish via both routes, miss a jump and verify checkpoint recovery, then restart a timed heat with a clean timer.",
+          "locations": [
+            "Practice Press",
+            "Branching Floor",
+            "Raised Conveyor"
+          ]
+        },
+        "evidence": {
+          "703124385": "2026-12-06T18:09:02+00:00",
+          "3310460039": "2026-12-06T18:09:05+00:00",
+          "10774761774": "2026-12-06T18:09:19+00:00",
+          "10774795801": "2026-12-06T18:09:19+00:00",
+          "10776969215": "2026-12-06T18:09:23+00:00"
+        }
+      }
+    ],
+    "Party & Casual": [
+      {
+        "id": "rounds",
+        "title": "Crate Call",
+        "player_action": "Play a quick memory round by opening crates in the order their colored lanterns flashed.",
+        "design_focus": "Use shapes as well as colors, reveal misses quickly and restart with one action.",
+        "source_universe_ids": [
+          2936053166,
+          10772740216,
+          10774657974
+        ],
+        "design": {
+          "kind": "rounds",
+          "opening": "Show a sample lantern flash at spawn and let players join a practice or scored round.",
+          "systems": "The server runs countdown, reveal, input, results and reset. Color and shape identify each signal; a miss highlights the expected signal.",
+          "release_content": "Practice board plus two crate layouts: a ring with short sequences and a warehouse with longer sequences and a distractor. Include synchronized round status.",
+          "return_hook": "Retry to improve accuracy and keep playing as sequences and layouts change.",
+          "playtest": "With two players, join a round, submit a correct and incorrect sequence, confirm shared results, then start a clean second round.",
+          "locations": [
+            "Practice Board",
+            "Crate Ring",
+            "Warehouse"
+          ]
+        },
+        "evidence": {
+          "2936053166": "2026-12-06T18:09:05+00:00",
+          "10772740216": "2026-12-06T18:09:16+00:00",
+          "10774657974": "2026-12-06T18:09:19+00:00"
+        }
+      },
+      {
+        "id": "creating",
+        "title": "Window Parade",
+        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
+        "design_focus": "Show the finished window from the street and make edits instantly visible.",
+        "source_universe_ids": [
+          7628118889,
+          10772740216
+        ],
+        "design": {
+          "kind": "open_ended",
+          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
+          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
+          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
+          "return_hook": "Return to make a different display or visit creations from players who are online.",
+          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
+          "locations": [
+            "Plaza",
+            "West Storefront",
+            "East Storefront",
+            "Prop Workshop"
+          ]
+        },
+        "evidence": {
+          "7628118889": "2026-12-06T18:09:09+00:00",
+          "10772740216": "2026-12-06T18:09:16+00:00"
+        }
+      }
+    ],
+    "Puzzle": [
+      {
+        "id": "puzzles",
+        "title": "Shadow Postcards",
+        "player_action": "Turn three shutters until their combined shadows match the postcard on the wall.",
+        "design_focus": "Show each shadow move in real time and display the target next to the result.",
+        "source_universe_ids": [
+          10770449429,
+          9948575164,
+          10502793346
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Teach one shutter using a single shape, then show a postcard that needs two shutters.",
+          "systems": "Each shutter moves the shadow in real time. Players can undo or reset, and solved rooms remain available for replay.",
+          "release_content": "Three galleries with two puzzles each. Introduce position, then overlap, then combine both with a moving light.",
+          "return_hook": "Try the optional alternate postcard in each gallery after the main route.",
+          "playtest": "Solve one puzzle in each gallery without coaching, reset an unsolved room and verify the next gallery opens only on a correct match.",
+          "locations": [
+            "Shutter Gallery",
+            "Overlap Gallery",
+            "Moving Light Gallery"
+          ]
+        },
+        "evidence": {
+          "10770449429": "2026-12-06T18:09:16+00:00",
+          "9948575164": "2026-12-06T18:09:12+00:00",
+          "10502793346": "2026-12-06T18:09:12+00:00"
+        }
+      }
+    ],
+    "RPG": [
+      {
+        "id": "progression",
+        "title": "Tide Workshop",
+        "player_action": "Shape scraps into tools that each change how you reach parts in a tidal workshop.",
+        "design_focus": "Show exactly what each tool does through a quick test beside the workbench.",
+        "source_universe_ids": [
+          994732206,
+          10774764208,
+          4658598196,
+          8172250815,
+          10779494095
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Find a washed-up part and make a first tool at the bench. Try it in a safe test area.",
+          "systems": "Tide windows expose different parts. Tools open different paths, and the workbench previews what each recipe unlocks.",
+          "release_content": "A workbench, low-tide flats and a flooded pier. Include three tools with distinct traversal effects and a basic inventory.",
+          "return_hook": "Return at a different tide and use the tools to reach previously skipped parts.",
+          "playtest": "Craft and use each tool, verify the tide changes an available route and rejoin to see saved tools.",
+          "locations": [
+            "Workbench",
+            "Low Tide Flats",
+            "Flooded Pier"
+          ]
+        },
+        "evidence": {
+          "994732206": "2026-12-06T18:09:02+00:00",
+          "10774764208": "2026-12-06T18:09:19+00:00",
+          "4658598196": "2026-12-06T18:09:05+00:00",
+          "8172250815": "2026-12-06T18:09:09+00:00",
+          "10779494095": "2026-12-04T19:27:09+00:00"
+        }
+      },
+      {
+        "id": "combat",
+        "title": "Bell Foundry",
+        "player_action": "Deflect telegraphed pulses back into resonating targets with a timed shield.",
+        "design_focus": "Give every pulse a distinct windup and a clear hit response.",
+        "source_universe_ids": [
+          994732206,
+          10774764208
+        ],
+        "design": {
+          "kind": "rounds",
+          "opening": "Practice one shield deflection against a slow sparring target.",
+          "systems": "A shield press has a readable timing window. Server-owned targets react differently to direct versus banked pulses.",
+          "release_content": "Practice lane plus two arenas, one with cover and one with crossing lanes. Implement countdown, timed pulse waves, score and reset.",
+          "return_hook": "Improve timing and score on both arena layouts.",
+          "playtest": "Deflect a pulse, miss one, finish both arenas and verify score and target state reset for another round.",
+          "locations": [
+            "Practice Lane",
+            "Cover Arena",
+            "Crossing Arena"
+          ]
+        },
+        "evidence": {
+          "994732206": "2026-12-06T18:09:02+00:00",
+          "10774764208": "2026-12-06T18:09:19+00:00"
+        }
+      },
+      {
+        "id": "collecting",
+        "title": "Pocket Weather",
+        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
+        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
+        "source_universe_ids": [
+          10774764208
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
+          "return_hook": "Watch for different weather and fill missing display slots.",
+          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
+          "locations": [
+            "Launch Dock",
+            "Narrow Ridge",
+            "Drift Basin"
+          ]
+        },
+        "evidence": {
+          "10774764208": "2026-12-06T18:09:19+00:00"
+        }
+      },
+      {
+        "id": "exploring",
+        "title": "Echo Orchard",
+        "player_action": "Follow direction and pitch changes from a handbell to find hidden trees.",
+        "design_focus": "Pair sound with a visible ripple so every player can follow the clues.",
+        "source_universe_ids": [
+          8172250815
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
+          "systems": "Direction and range change the bell signal. Found trees reveal landmarks on a journal map; optional clues have both audio and visual cues.",
+          "release_content": "A central orchard, a hollow grove and a stony ridge. Give each region two discoveries and a shortcut home.",
+          "return_hook": "Return for the missed trees and open shortcuts to try different routes.",
+          "playtest": "Find a discovery in each region with sound muted, open a shortcut and verify the journal after rejoining.",
+          "locations": [
+            "Central Orchard",
+            "Hollow Grove",
+            "Stony Ridge"
+          ]
+        },
+        "evidence": {
+          "8172250815": "2026-12-06T18:09:09+00:00"
+        }
+      },
+      {
+        "id": "collecting-building",
+        "title": "Cloudcatcher Roofs",
+        "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
+        "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
+        "source_universe_ids": [
+          10774764208
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
+          "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
+          "release_content": "A nursery, a diagonal roof and a split roof with planters that need different coverage. Include reversible placement and a display of grown plants.",
+          "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
+          "playtest": "Catch two puff types and water each roof. Move a frame and confirm its preview matches which planter grows.",
+          "locations": [
+            "Nursery",
+            "Diagonal Roof",
+            "Split Roof"
+          ]
+        },
+        "evidence": {
+          "10774764208": "2026-12-06T18:09:19+00:00"
+        }
+      }
+    ],
+    "Roleplay & Avatar Sim": [
+      {
+        "id": "creating",
+        "title": "Window Parade",
+        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
+        "design_focus": "Show the finished window from the street and make edits instantly visible.",
+        "source_universe_ids": [
+          383310974,
+          1686885941,
+          3240075297,
+          5203828273,
+          1831550657
+        ],
+        "design": {
+          "kind": "open_ended",
+          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
+          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
+          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
+          "return_hook": "Return to make a different display or visit creations from players who are online.",
+          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
+          "locations": [
+            "Plaza",
+            "West Storefront",
+            "East Storefront",
+            "Prop Workshop"
+          ]
+        },
+        "evidence": {
+          "383310974": "2026-12-06T18:09:02+00:00",
+          "1686885941": "2026-12-06T18:09:02+00:00",
+          "3240075297": "2026-12-06T18:09:05+00:00",
+          "5203828273": "2026-12-06T18:09:09+00:00",
+          "1831550657": "2026-12-06T18:09:02+00:00"
+        }
+      },
+      {
+        "id": "exploring",
+        "title": "Echo Orchard",
+        "player_action": "Follow direction and pitch changes from a handbell to find hidden trees.",
+        "design_focus": "Pair sound with a visible ripple so every player can follow the clues.",
+        "source_universe_ids": [
+          1686885941,
+          3240075297,
+          5203828273,
+          1831550657
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
+          "systems": "Direction and range change the bell signal. Found trees reveal landmarks on a journal map; optional clues have both audio and visual cues.",
+          "release_content": "A central orchard, a hollow grove and a stony ridge. Give each region two discoveries and a shortcut home.",
+          "return_hook": "Return for the missed trees and open shortcuts to try different routes.",
+          "playtest": "Find a discovery in each region with sound muted, open a shortcut and verify the journal after rejoining.",
+          "locations": [
+            "Central Orchard",
+            "Hollow Grove",
+            "Stony Ridge"
+          ]
+        },
+        "evidence": {
+          "1686885941": "2026-12-06T18:09:02+00:00",
+          "3240075297": "2026-12-06T18:09:05+00:00",
+          "5203828273": "2026-12-06T18:09:09+00:00",
+          "1831550657": "2026-12-06T18:09:02+00:00"
+        }
+      },
+      {
+        "id": "feeding",
+        "title": "Lantern Beaks",
+        "player_action": "Toss glowing berries through windy gaps to feed cliff birds.",
+        "design_focus": "Give throws a readable arc. Let each bird's reaction show whether the throw landed.",
+        "source_universe_ids": [
+          383310974
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "From the roost, try a berry toss at a still perch, then adjust for a visible gust.",
+          "systems": "Aim and preview a short arc. Gust indicators explain misses. Birds remember which berries they accepted.",
+          "release_content": "A practice roost, a ledge with crosswind, and a cliff bridge with moving perches. Give each a distinct bird reaction.",
+          "return_hook": "Revisit ledges in different wind conditions to finish the bird journal.",
+          "playtest": "Land a toss at the practice roost, miss in the wind, adjust and feed a different bird. Confirm the journal survives rejoining.",
+          "locations": [
+            "Practice Roost",
+            "Crosswind Ledge",
+            "Cliff Bridge"
+          ]
+        },
+        "evidence": {
+          "383310974": "2026-12-06T18:09:02+00:00"
+        }
+      },
+      {
+        "id": "exploring-survival",
+        "title": "Whiteout Beacons",
+        "player_action": "Follow pulse beacons through fog and warm up at shelters before seeking the next beacon.",
+        "design_focus": "Show signal direction and remaining warmth without requiring sound.",
+        "source_universe_ids": [
+          1686885941,
+          1831550657,
+          3240075297,
+          5203828273
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
+          "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
+          "release_content": "Three linked sectors: depot yard, fog lane and ridge. Each has two beacons and a rest point, with a shortcut between the last two shelters.",
+          "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
+          "playtest": "Reach each sector with sound muted, run out of warmth once and verify restart from the last shelter.",
+          "locations": [
+            "Depot Yard",
+            "Fog Lane",
+            "Beacon Ridge"
+          ]
+        },
+        "evidence": {
+          "1686885941": "2026-12-06T18:09:02+00:00",
+          "1831550657": "2026-12-06T18:09:02+00:00",
+          "3240075297": "2026-12-06T18:09:05+00:00",
+          "5203828273": "2026-12-06T18:09:09+00:00"
+        }
+      }
+    ],
+    "Shooter": [
+      {
+        "id": "aiming",
+        "title": "Ricochet Relay",
+        "player_action": "Bounce foam shots around a training yard to light moving targets.",
+        "design_focus": "Draw the first bounce preview and make the hit obvious with light and sound.",
+        "source_universe_ids": [
+          6035872082,
+          5995470825,
+          9294074907,
+          10776916779
+        ],
+        "design": {
+          "kind": "rounds",
+          "opening": "At a practice wall, line up one bank shot using a short first-bounce guide.",
+          "systems": "Shots have a fixed bounce limit. The server tracks targets hit; the preview helps players learn wall angles.",
+          "release_content": "Practice bay plus a tight corner yard and an open yard with moving targets. Each yard has a complete round and results screen.",
+          "return_hook": "Replay for better accuracy and find alternate bounce routes.",
+          "playtest": "Hit a target on both yards, let the timer expire and verify targets, timer and score reset before the next round.",
+          "locations": [
+            "Practice Bay",
+            "Corner Yard",
+            "Moving Target Yard"
+          ]
+        },
+        "evidence": {
+          "6035872082": "2026-12-06T18:09:09+00:00",
+          "5995470825": "2026-12-06T18:09:09+00:00",
+          "9294074907": "2026-12-06T18:09:12+00:00",
+          "10776916779": "2026-12-06T18:09:23+00:00"
+        }
+      }
+    ],
+    "Shopping": [
+      {
+        "id": "creating",
+        "title": "Window Parade",
+        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
+        "design_focus": "Show the finished window from the street and make edits instantly visible.",
+        "source_universe_ids": [
+          2711375305,
+          7554119808,
+          8965805202
+        ],
+        "design": {
+          "kind": "open_ended",
+          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
+          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
+          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
+          "return_hook": "Return to make a different display or visit creations from players who are online.",
+          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
+          "locations": [
+            "Plaza",
+            "West Storefront",
+            "East Storefront",
+            "Prop Workshop"
+          ]
+        },
+        "evidence": {
+          "2711375305": "2026-12-06T18:09:05+00:00",
+          "7554119808": "2026-12-06T18:09:09+00:00",
+          "8965805202": "2026-12-06T18:09:12+00:00"
+        }
+      }
+    ],
+    "Simulation": [
+      {
+        "id": "building",
+        "title": "Rainpipe Rooftops",
+        "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
+        "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
+        "source_universe_ids": [
+          10563114921,
+          10776692342,
+          10773618503,
+          7709344486
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
+          "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
+          "release_content": "Three rooftops: one straight courtyard, one branching greenhouse and one roof with two competing planters. Add free rearrangement after completion.",
+          "return_hook": "Return to improve water distribution and find unused solutions.",
+          "playtest": "Build a working route on each roof, remove a piece and verify the preview and actual water flow agree.",
+          "locations": [
+            "Straight Courtyard",
+            "Branching Greenhouse",
+            "Two Planter Roof"
+          ]
+        },
+        "evidence": {
+          "10563114921": "2026-12-06T18:09:12+00:00",
+          "10776692342": "2026-12-06T18:09:23+00:00",
+          "10773618503": "2026-12-06T18:09:19+00:00",
+          "7709344486": "2026-12-06T18:09:09+00:00"
+        }
+      },
+      {
+        "id": "collecting",
+        "title": "Pocket Weather",
+        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
+        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
+        "source_universe_ids": [
+          10563114921,
+          3317771874
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
+          "return_hook": "Watch for different weather and fill missing display slots.",
+          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
+          "locations": [
+            "Launch Dock",
+            "Narrow Ridge",
+            "Drift Basin"
+          ]
+        },
+        "evidence": {
+          "10563114921": "2026-12-06T18:09:12+00:00",
+          "3317771874": "2026-12-06T18:09:05+00:00"
+        }
+      },
+      {
+        "id": "creating",
+        "title": "Window Parade",
+        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
+        "design_focus": "Show the finished window from the street and make edits instantly visible.",
+        "source_universe_ids": [
+          3317771874,
+          10773618503
+        ],
+        "design": {
+          "kind": "open_ended",
+          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
+          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
+          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
+          "return_hook": "Return to make a different display or visit creations from players who are online.",
+          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
+          "locations": [
+            "Plaza",
+            "West Storefront",
+            "East Storefront",
+            "Prop Workshop"
+          ]
+        },
+        "evidence": {
+          "3317771874": "2026-12-06T18:09:05+00:00",
+          "10773618503": "2026-12-06T18:09:19+00:00"
+        }
+      },
+      {
+        "id": "progression",
+        "title": "Tide Workshop",
+        "player_action": "Shape scraps into tools that each change how you reach parts in a tidal workshop.",
+        "design_focus": "Show exactly what each tool does through a quick test beside the workbench.",
+        "source_universe_ids": [
+          10563114921
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Find a washed-up part and make a first tool at the bench. Try it in a safe test area.",
+          "systems": "Tide windows expose different parts. Tools open different paths, and the workbench previews what each recipe unlocks.",
+          "release_content": "A workbench, low-tide flats and a flooded pier. Include three tools with distinct traversal effects and a basic inventory.",
+          "return_hook": "Return at a different tide and use the tools to reach previously skipped parts.",
+          "playtest": "Craft and use each tool, verify the tide changes an available route and rejoin to see saved tools.",
+          "locations": [
+            "Workbench",
+            "Low Tide Flats",
+            "Flooded Pier"
+          ]
+        },
+        "evidence": {
+          "10563114921": "2026-12-06T18:09:12+00:00"
+        }
+      },
+      {
+        "id": "collecting-building",
+        "title": "Cloudcatcher Roofs",
+        "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
+        "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
+        "source_universe_ids": [
+          3317771874,
+          7709344486,
+          10563114921,
+          10773618503,
+          10776692342
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
+          "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
+          "release_content": "A nursery, a diagonal roof and a split roof with planters that need different coverage. Include reversible placement and a display of grown plants.",
+          "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
+          "playtest": "Catch two puff types and water each roof. Move a frame and confirm its preview matches which planter grows.",
+          "locations": [
+            "Nursery",
+            "Diagonal Roof",
+            "Split Roof"
+          ]
+        },
+        "evidence": {
+          "3317771874": "2026-12-06T18:09:05+00:00",
+          "7709344486": "2026-12-06T18:09:09+00:00",
+          "10563114921": "2026-12-06T18:09:12+00:00",
+          "10773618503": "2026-12-06T18:09:19+00:00",
+          "10776692342": "2026-12-06T18:09:23+00:00"
+        }
+      }
+    ],
+    "Social": [
+      {
+        "id": "cooperation",
+        "title": "Signal Picnic",
+        "player_action": "Take turns showing and copying a short lantern pattern across a picnic field.",
+        "design_focus": "Make each player's turn and successful signals obvious from across the field.",
+        "source_universe_ids": [
+          7430918530
+        ],
+        "design": {
+          "kind": "open_ended",
+          "opening": "Spawn where the signal stations are visible. Try a lantern alone or invite another player to copy a pattern.",
+          "systems": "Players can host or join a signal board and swap roles whenever they want. A board displays patterns and turns to both players; clearing it frees the station.",
+          "release_content": "A gathering field, a sheltered signal booth and a long-distance station with larger shapes. Allow roaming, spectating and starting a new board freely.",
+          "return_hook": "Make custom signals and try copying patterns created by other players.",
+          "playtest": "Two players host and join, exchange patterns at two stations, swap roles and leave a station available for its next users.",
+          "locations": [
+            "Gathering Field",
+            "Signal Booth",
+            "Distance Station"
+          ]
+        },
+        "evidence": {
+          "7430918530": "2026-12-06T18:09:09+00:00"
+        }
+      },
+      {
+        "id": "creating",
+        "title": "Window Parade",
+        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
+        "design_focus": "Show the finished window from the street and make edits instantly visible.",
+        "source_universe_ids": [
+          7430918530
+        ],
+        "design": {
+          "kind": "open_ended",
+          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
+          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
+          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
+          "return_hook": "Return to make a different display or visit creations from players who are online.",
+          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
+          "locations": [
+            "Plaza",
+            "West Storefront",
+            "East Storefront",
+            "Prop Workshop"
+          ]
+        },
+        "evidence": {
+          "7430918530": "2026-12-06T18:09:09+00:00"
+        }
+      }
+    ],
+    "Sports & Racing": [
+      {
+        "id": "sports",
+        "title": "Kiteball Court",
+        "player_action": "Bounce a floating ball off angled walls into a moving hoop.",
+        "design_focus": "Use the ball's trail and an immediate score sound to make bank shots readable.",
+        "source_universe_ids": [
+          6931042565,
+          10770730129,
+          7529591378,
+          10155360168,
+          10767012496
+        ],
+        "design": {
+          "kind": "rounds",
+          "opening": "Let players practice a single bank shot before joining a short match.",
+          "systems": "Bounce angles and hoop movement determine scoring. The server owns possession, score and match clock.",
+          "release_content": "A practice court, a compact court and a wide court. Give the two match courts distinct wall angles and reset ball and scoreboard between matches.",
+          "return_hook": "Play either court and learn harder bank shots against other players.",
+          "playtest": "With two players, score on each court, reach the time limit and verify both players see the same result and can rematch.",
+          "locations": [
+            "Practice Court",
+            "Compact Court",
+            "Wide Court"
+          ]
+        },
+        "evidence": {
+          "6931042565": "2026-12-06T18:09:09+00:00",
+          "10770730129": "2026-12-06T18:09:16+00:00",
+          "7529591378": "2026-12-06T18:09:09+00:00",
+          "10155360168": "2026-12-06T18:09:12+00:00",
+          "10767012496": "2026-12-06T18:09:16+00:00"
+        }
+      }
+    ],
+    "Strategy": [
+      {
+        "id": "defending",
+        "title": "Canal Signal Crew",
+        "player_action": "Place and rotate signal flags before each crossing to guide rafts away from hazards.",
+        "design_focus": "Preview the route and show exactly which flags changed it.",
+        "source_universe_ids": [
+          4778845442,
+          7660436108,
+          3183403065,
+          1176784616,
+          10762636904
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Rotate one flag to move a practice raft away from a rock.",
+          "systems": "Flags redirect rafts at marked junctions. A preview shows the path, and the result highlights which junction caused a missed crossing.",
+          "release_content": "A training canal, a fork with two raft classes and an evening crossing with staggered departures. Allow retries from each canal entrance.",
+          "return_hook": "Replay finished crossings with fewer flags or safer routes.",
+          "playtest": "Complete each crossing, deliberately misroute a raft and verify the highlighted junction lets the player fix it.",
+          "locations": [
+            "Training Canal",
+            "Forked Canal",
+            "Evening Crossing"
+          ]
+        },
+        "evidence": {
+          "4778845442": "2026-12-06T18:09:05+00:00",
+          "7660436108": "2026-12-06T18:09:09+00:00",
+          "3183403065": "2026-12-06T18:09:05+00:00",
+          "1176784616": "2026-12-06T18:09:02+00:00",
+          "10762636904": "2026-12-06T18:09:16+00:00"
+        }
+      },
+      {
+        "id": "puzzles",
+        "title": "Shadow Postcards",
+        "player_action": "Turn three shutters until their combined shadows match the postcard on the wall.",
+        "design_focus": "Show each shadow move in real time and display the target next to the result.",
+        "source_universe_ids": [
+          4778845442,
+          10762636904
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Teach one shutter using a single shape, then show a postcard that needs two shutters.",
+          "systems": "Each shutter moves the shadow in real time. Players can undo or reset, and solved rooms remain available for replay.",
+          "release_content": "Three galleries with two puzzles each. Introduce position, then overlap, then combine both with a moving light.",
+          "return_hook": "Try the optional alternate postcard in each gallery after the main route.",
+          "playtest": "Solve one puzzle in each gallery without coaching, reset an unsolved room and verify the next gallery opens only on a correct match.",
+          "locations": [
+            "Shutter Gallery",
+            "Overlap Gallery",
+            "Moving Light Gallery"
+          ]
+        },
+        "evidence": {
+          "4778845442": "2026-12-06T18:09:05+00:00",
+          "10762636904": "2026-12-06T18:09:16+00:00"
+        }
+      },
+      {
+        "id": "building",
+        "title": "Rainpipe Rooftops",
+        "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
+        "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
+        "source_universe_ids": [
+          7660436108
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
+          "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
+          "release_content": "Three rooftops: one straight courtyard, one branching greenhouse and one roof with two competing planters. Add free rearrangement after completion.",
+          "return_hook": "Return to improve water distribution and find unused solutions.",
+          "playtest": "Build a working route on each roof, remove a piece and verify the preview and actual water flow agree.",
+          "locations": [
+            "Straight Courtyard",
+            "Branching Greenhouse",
+            "Two Planter Roof"
+          ]
+        },
+        "evidence": {
+          "7660436108": "2026-12-06T18:09:09+00:00"
+        }
+      },
+      {
+        "id": "puzzles-rounds",
+        "title": "Postcard Relay",
+        "player_action": "Rotate shutters to match a shadow in three short rounds with different starting angles.",
+        "design_focus": "Show the target beside the moving shadow and make restarts immediate.",
+        "source_universe_ids": [
+          3183403065,
+          4778845442,
+          10762636904
+        ],
+        "design": {
+          "kind": "rounds",
+          "opening": "Match a sample shadow before joining the first scored shutter round.",
+          "systems": "Each round changes the starting angles and target. Server timing ties submitted silhouettes to the current round and provides clear mismatch feedback.",
+          "release_content": "Practice gallery plus easy, moving-light and overlap rounds. Include countdown, accessible targets, results and reset after all three rounds.",
+          "return_hook": "Replay to improve solve time across different starting arrangements.",
+          "playtest": "Solve all three rounds, allow one to time out in a second match and verify the next match resets shutters and score.",
+          "locations": [
+            "Practice Gallery",
+            "Easy Gallery",
+            "Moving Light Gallery",
+            "Overlap Gallery"
+          ]
+        },
+        "evidence": {
+          "3183403065": "2026-12-06T18:09:05+00:00",
+          "4778845442": "2026-12-06T18:09:05+00:00",
+          "10762636904": "2026-12-06T18:09:16+00:00"
+        }
+      },
+      {
+        "id": "building-cooperation",
+        "title": "Two Rooftops",
+        "player_action": "Trade turns placing gutter pieces so one shared rain stream waters both rooftop gardens.",
+        "design_focus": "Preview flow across both roofs and clearly indicate whose turn it is.",
+        "source_universe_ids": [
+          1176784616,
+          7660436108
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Show both players how to place one gutter and preview a stream on the smaller practice roof.",
+          "systems": "Both players can edit designated ends of a shared route. The server owns placement and both see the predicted flow and plant responses.",
+          "release_content": "Practice roof, side-by-side houses and staggered terraces. Provide a solo practice route and two-player courses that require both ends.",
+          "return_hook": "Try alternate partner routes that water both gardens with fewer pieces.",
+          "playtest": "Two players complete each shared course, undo a piece and verify both previews update. Confirm solo practice remains usable.",
+          "locations": [
+            "Practice Roof",
+            "Side by Side Houses",
+            "Staggered Terraces"
+          ]
+        },
+        "evidence": {
+          "1176784616": "2026-12-06T18:09:02+00:00",
+          "7660436108": "2026-12-06T18:09:09+00:00"
+        }
+      }
+    ],
+    "Survival": [
+      {
+        "id": "survival",
+        "title": "Thaw Station",
+        "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
+        "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
+        "source_universe_ids": [
+          66654135,
+          5569032992,
+          10777305926
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
+          "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
+          "release_content": "A short loading yard, a windy depot and an interior with two batteries on different routes. Each has shelter and clear warmth feedback.",
+          "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
+          "playtest": "Reach the last shelter, run out of warmth on one route and verify a retry is possible without losing earlier progress.",
+          "locations": [
+            "Loading Yard",
+            "Windy Depot",
+            "Battery Hall"
+          ]
+        },
+        "evidence": {
+          "66654135": "2026-12-06T18:09:02+00:00",
+          "5569032992": "2026-12-06T18:09:09+00:00",
+          "10777305926": "2026-12-06T18:09:23+00:00"
+        }
+      }
+    ]
+  },
+  "reserves": {}
+}
