@@ -9,8 +9,8 @@
         "design_focus": "Give every pulse a distinct windup and a clear hit response.",
         "source_universe_ids": [
           3508322461,
-          10773149360,
           7219654364,
+          10773149360,
           3808081382,
           10764627709
         ],
@@ -25,14 +25,44 @@
             "Practice Lane",
             "Cover Arena",
             "Crossing Arena"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Block one practice pulse with the shield, then press too early on the next pulse.",
+              "expected": "The well-timed shield deflects the pulse and the early press visibly misses."
+            },
+            {
+              "id": "core-loop",
+              "action": "Finish a round in both arenas and replay.",
+              "expected": "The next round starts with reset targets and score."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Lane",
+              "action": "Travel from spawn to Practice Lane and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Cover Arena",
+              "action": "Travel from spawn to Cover Arena and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Crossing Arena",
+              "action": "Travel from spawn to Crossing Arena and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "3508322461": "2026-12-06T19:13:49+00:00",
-          "10773149360": "2026-12-06T19:14:02+00:00",
-          "7219654364": "2026-12-06T19:13:52+00:00",
-          "3808081382": "2026-12-06T19:13:49+00:00",
-          "10764627709": "2026-12-06T19:13:58+00:00"
+          "3508322461": "2026-12-06T22:03:51+00:00",
+          "7219654364": "2026-12-06T22:03:54+00:00",
+          "10773149360": "2026-12-06T22:04:04+00:00",
+          "3808081382": "2026-12-06T22:03:51+00:00",
+          "10764627709": "2026-12-06T22:04:01+00:00"
         }
       },
       {
@@ -55,11 +85,41 @@
             "Loading Yard",
             "Windy Depot",
             "Battery Hall"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Take the lamp outside, then return to a nearby shelter.",
+              "expected": "The warmth indicator falls outside and rises in shelter."
+            },
+            {
+              "id": "core-loop",
+              "action": "Reach a later shelter and let the lamp go cold on the next route.",
+              "expected": "The player can restart from that shelter with earlier progress intact."
+            },
+            {
+              "id": "location-1",
+              "location": "Loading Yard",
+              "action": "Travel from spawn to Loading Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Windy Depot",
+              "action": "Travel from spawn to Windy Depot and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Battery Hall",
+              "action": "Travel from spawn to Battery Hall and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "3508322461": "2026-12-06T19:13:49+00:00",
-          "10764627709": "2026-12-06T19:13:58+00:00"
+          "3508322461": "2026-12-06T22:03:51+00:00",
+          "10764627709": "2026-12-06T22:04:01+00:00"
         }
       }
     ],
@@ -86,13 +146,43 @@
             "Central Orchard",
             "Hollow Grove",
             "Stony Ridge"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
+              "expected": "The tree is discoverable and appears on the journal map."
+            },
+            {
+              "id": "core-loop",
+              "action": "Find a tree in each region, open a shortcut and rejoin.",
+              "expected": "The shortcut opens and the journal still shows the discoveries."
+            },
+            {
+              "id": "location-1",
+              "location": "Central Orchard",
+              "action": "Travel from spawn to Central Orchard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Hollow Grove",
+              "action": "Travel from spawn to Hollow Grove and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Stony Ridge",
+              "action": "Travel from spawn to Stony Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-06T19:13:52+00:00",
-          "9885372266": "2026-12-06T19:13:55+00:00",
-          "9796898051": "2026-12-06T19:13:55+00:00",
-          "10777507700": "2026-12-06T19:14:05+00:00"
+          "7018190066": "2026-12-06T22:03:54+00:00",
+          "9885372266": "2026-12-06T22:03:57+00:00",
+          "9796898051": "2026-12-06T22:03:57+00:00",
+          "10777507700": "2026-12-06T22:04:07+00:00"
         }
       },
       {
@@ -115,11 +205,41 @@
             "Launch Dock",
             "Narrow Ridge",
             "Drift Basin"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Catch a slow puff and bottle it at the dock.",
+              "expected": "The matching bottle appears in the display."
+            },
+            {
+              "id": "core-loop",
+              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+              "expected": "The spill can be recovered from and both bottle types remain on display."
+            },
+            {
+              "id": "location-1",
+              "location": "Launch Dock",
+              "action": "Travel from spawn to Launch Dock and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Narrow Ridge",
+              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Drift Basin",
+              "action": "Travel from spawn to Drift Basin and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-06T19:13:52+00:00",
-          "10777507700": "2026-12-06T19:14:05+00:00"
+          "7018190066": "2026-12-06T22:03:54+00:00",
+          "10777507700": "2026-12-06T22:04:07+00:00"
         }
       },
       {
@@ -141,10 +261,40 @@
             "Loading Yard",
             "Windy Depot",
             "Battery Hall"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Take the lamp outside, then return to a nearby shelter.",
+              "expected": "The warmth indicator falls outside and rises in shelter."
+            },
+            {
+              "id": "core-loop",
+              "action": "Reach a later shelter and let the lamp go cold on the next route.",
+              "expected": "The player can restart from that shelter with earlier progress intact."
+            },
+            {
+              "id": "location-1",
+              "location": "Loading Yard",
+              "action": "Travel from spawn to Loading Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Windy Depot",
+              "action": "Travel from spawn to Windy Depot and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Battery Hall",
+              "action": "Travel from spawn to Battery Hall and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "9885372266": "2026-12-06T19:13:55+00:00"
+          "9885372266": "2026-12-06T22:03:57+00:00"
         }
       },
       {
@@ -169,13 +319,43 @@
             "Depot Yard",
             "Fog Lane",
             "Beacon Ridge"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Mute sound and use a beacon to reach the next shelter.",
+              "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+            },
+            {
+              "id": "core-loop",
+              "action": "Visit all sectors and deliberately run out of warmth.",
+              "expected": "The player restarts at the last shelter and can retry the crossing."
+            },
+            {
+              "id": "location-1",
+              "location": "Depot Yard",
+              "action": "Travel from spawn to Depot Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Fog Lane",
+              "action": "Travel from spawn to Fog Lane and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Beacon Ridge",
+              "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-06T19:13:52+00:00",
-          "9796898051": "2026-12-06T19:13:55+00:00",
-          "9885372266": "2026-12-06T19:13:55+00:00",
-          "10777507700": "2026-12-06T19:14:05+00:00"
+          "7018190066": "2026-12-06T22:03:54+00:00",
+          "9796898051": "2026-12-06T22:03:57+00:00",
+          "9885372266": "2026-12-06T22:03:57+00:00",
+          "10777507700": "2026-12-06T22:04:07+00:00"
         }
       }
     ],
@@ -199,10 +379,40 @@
             "Straight Courtyard",
             "Branching Greenhouse",
             "Two Planter Roof"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Place a straight gutter and run the first shower.",
+              "expected": "The preview and the water flow both show water reaching the planter."
+            },
+            {
+              "id": "core-loop",
+              "action": "Build a route on each roof and remove a gutter.",
+              "expected": "Both the flow preview and the shower reflect the changed route."
+            },
+            {
+              "id": "location-1",
+              "location": "Straight Courtyard",
+              "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Branching Greenhouse",
+              "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Two Planter Roof",
+              "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "10763724737": "2026-12-06T19:13:58+00:00"
+          "10763724737": "2026-12-06T22:04:01+00:00"
         }
       },
       {
@@ -225,10 +435,46 @@
             "West Storefront",
             "East Storefront",
             "Prop Workshop"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Walk into an open workshop and preview a prop.",
+              "expected": "The prop preview is visible from a freely accessible workspace."
+            },
+            {
+              "id": "core-loop",
+              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
+              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
+            },
+            {
+              "id": "location-1",
+              "location": "Plaza",
+              "action": "Travel from spawn to Plaza and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "West Storefront",
+              "action": "Travel from spawn to West Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "East Storefront",
+              "action": "Travel from spawn to East Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-4",
+              "location": "Prop Workshop",
+              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "4723764956": "2026-12-06T19:13:49+00:00"
+          "4723764956": "2026-12-06T22:03:51+00:00"
         }
       }
     ],
@@ -252,10 +498,40 @@
             "Practice Bay",
             "Corner Yard",
             "Moving Target Yard"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Use the first-bounce guide to hit a practice target.",
+              "expected": "The preview matches the bounce and the target reacts."
+            },
+            {
+              "id": "core-loop",
+              "action": "Hit a target in both yards, let the timer expire and start another round.",
+              "expected": "Both hits count and the new round resets targets, timer and score."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Bay",
+              "action": "Travel from spawn to Practice Bay and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Corner Yard",
+              "action": "Travel from spawn to Corner Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Moving Target Yard",
+              "action": "Travel from spawn to Moving Target Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "1457889951": "2026-12-06T19:13:46+00:00"
+          "1457889951": "2026-12-06T22:03:48+00:00"
         }
       }
     ],
@@ -269,8 +545,8 @@
           703124385,
           3310460039,
           10774795801,
-          10776969215,
-          10774761774
+          10261324687,
+          10776969215
         ],
         "design": {
           "kind": "progression",
@@ -283,14 +559,44 @@
             "Proofing Floor",
             "Rolling Press",
             "Drying Rafters"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Cross the untimed stamped gap.",
+              "expected": "The stamp marks show when the platform will be safe to cross."
+            },
+            {
+              "id": "core-loop",
+              "action": "Reach a checkpoint and miss a jump.",
+              "expected": "The player respawns at the latest checkpoint and can keep going."
+            },
+            {
+              "id": "location-1",
+              "location": "Proofing Floor",
+              "action": "Travel from spawn to Proofing Floor and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Rolling Press",
+              "action": "Travel from spawn to Rolling Press and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Drying Rafters",
+              "action": "Travel from spawn to Drying Rafters and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "703124385": "2026-12-06T19:13:46+00:00",
-          "3310460039": "2026-12-06T19:13:49+00:00",
-          "10774795801": "2026-12-06T19:14:02+00:00",
-          "10776969215": "2026-12-06T19:14:05+00:00",
-          "10774761774": "2026-12-06T19:14:02+00:00"
+          "703124385": "2026-12-06T22:03:48+00:00",
+          "3310460039": "2026-12-06T22:03:51+00:00",
+          "10774795801": "2026-12-06T22:04:04+00:00",
+          "10261324687": "2026-12-06T22:03:57+00:00",
+          "10776969215": "2026-12-06T22:04:07+00:00"
         }
       },
       {
@@ -313,11 +619,41 @@
             "Practice Yard",
             "Sail Circuit",
             "Corner Circuit"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Steer into a tailwind in practice.",
+              "expected": "The sail reacts and the vehicle gains speed."
+            },
+            {
+              "id": "core-loop",
+              "action": "Skip a checkpoint, then drive a valid lap and start another heat.",
+              "expected": "The skipped lap is rejected, the valid lap counts, and the next heat starts with a clean timer."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Yard",
+              "action": "Travel from spawn to Practice Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Sail Circuit",
+              "action": "Travel from spawn to Sail Circuit and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Corner Circuit",
+              "action": "Travel from spawn to Corner Circuit and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "10774795801": "2026-12-06T19:14:02+00:00",
-          "10776969215": "2026-12-06T19:14:05+00:00"
+          "10774795801": "2026-12-06T22:04:04+00:00",
+          "10776969215": "2026-12-06T22:04:07+00:00"
         }
       },
       {
@@ -326,7 +662,8 @@
         "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
         "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
         "source_universe_ids": [
-          3310460039
+          3310460039,
+          10261324687
         ],
         "design": {
           "kind": "progression",
@@ -339,10 +676,41 @@
             "Loading Yard",
             "Windy Depot",
             "Battery Hall"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Take the lamp outside, then return to a nearby shelter.",
+              "expected": "The warmth indicator falls outside and rises in shelter."
+            },
+            {
+              "id": "core-loop",
+              "action": "Reach a later shelter and let the lamp go cold on the next route.",
+              "expected": "The player can restart from that shelter with earlier progress intact."
+            },
+            {
+              "id": "location-1",
+              "location": "Loading Yard",
+              "action": "Travel from spawn to Loading Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Windy Depot",
+              "action": "Travel from spawn to Windy Depot and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Battery Hall",
+              "action": "Travel from spawn to Battery Hall and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "3310460039": "2026-12-06T19:13:49+00:00"
+          "3310460039": "2026-12-06T22:03:51+00:00",
+          "10261324687": "2026-12-06T22:03:57+00:00"
         }
       },
       {
@@ -353,7 +721,7 @@
         "source_universe_ids": [
           703124385,
           3310460039,
-          10774761774,
+          10261324687,
           10774795801,
           10776969215
         ],
@@ -368,14 +736,44 @@
             "Practice Press",
             "Branching Floor",
             "Raised Conveyor"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Practice the stamp jump and look at the heat routes.",
+              "expected": "The platform timing and both the safe and shortcut routes are readable."
+            },
+            {
+              "id": "core-loop",
+              "action": "Finish via both routes, miss a jump and restart a heat.",
+              "expected": "Routes record their split times, a miss resumes at the checkpoint, and the restart clears the timer."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Press",
+              "action": "Travel from spawn to Practice Press and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Branching Floor",
+              "action": "Travel from spawn to Branching Floor and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Raised Conveyor",
+              "action": "Travel from spawn to Raised Conveyor and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "703124385": "2026-12-06T19:13:46+00:00",
-          "3310460039": "2026-12-06T19:13:49+00:00",
-          "10774761774": "2026-12-06T19:14:02+00:00",
-          "10774795801": "2026-12-06T19:14:02+00:00",
-          "10776969215": "2026-12-06T19:14:05+00:00"
+          "703124385": "2026-12-06T22:03:48+00:00",
+          "3310460039": "2026-12-06T22:03:51+00:00",
+          "10261324687": "2026-12-06T22:03:57+00:00",
+          "10774795801": "2026-12-06T22:04:04+00:00",
+          "10776969215": "2026-12-06T22:04:07+00:00"
         }
       }
     ],
@@ -401,12 +799,42 @@
             "Practice Board",
             "Crate Ring",
             "Warehouse"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Join a practice round and copy a lantern pattern.",
+              "expected": "The board recognizes the sequence using colors and shapes."
+            },
+            {
+              "id": "core-loop",
+              "action": "With two players, submit correct and incorrect sequences, then start the next round.",
+              "expected": "Both see the same results, the missed signal is highlighted, and the second round starts cleanly."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Board",
+              "action": "Travel from spawn to Practice Board and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Crate Ring",
+              "action": "Travel from spawn to Crate Ring and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Warehouse",
+              "action": "Travel from spawn to Warehouse and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "10772740216": "2026-12-06T19:13:58+00:00",
-          "2936053166": "2026-12-06T19:13:49+00:00",
-          "10774657974": "2026-12-06T19:14:02+00:00"
+          "10772740216": "2026-12-06T22:04:01+00:00",
+          "2936053166": "2026-12-06T22:03:51+00:00",
+          "10774657974": "2026-12-06T22:04:04+00:00"
         }
       },
       {
@@ -430,11 +858,47 @@
             "West Storefront",
             "East Storefront",
             "Prop Workshop"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Walk into an open workshop and preview a prop.",
+              "expected": "The prop preview is visible from a freely accessible workspace."
+            },
+            {
+              "id": "core-loop",
+              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
+              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
+            },
+            {
+              "id": "location-1",
+              "location": "Plaza",
+              "action": "Travel from spawn to Plaza and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "West Storefront",
+              "action": "Travel from spawn to West Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "East Storefront",
+              "action": "Travel from spawn to East Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-4",
+              "location": "Prop Workshop",
+              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "7628118889": "2026-12-06T19:13:52+00:00",
-          "10772740216": "2026-12-06T19:13:58+00:00"
+          "7628118889": "2026-12-06T22:03:54+00:00",
+          "10772740216": "2026-12-06T22:04:01+00:00"
         }
       }
     ],
@@ -460,12 +924,42 @@
             "Shutter Gallery",
             "Overlap Gallery",
             "Moving Light Gallery"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Move the first shutter until the shadow matches the postcard.",
+              "expected": "The matched shadow is acknowledged and the next puzzle opens."
+            },
+            {
+              "id": "core-loop",
+              "action": "Reset an unsolved room, then solve a puzzle in each gallery.",
+              "expected": "Reset restores the starting position and the next gallery unlocks only on a correct match."
+            },
+            {
+              "id": "location-1",
+              "location": "Shutter Gallery",
+              "action": "Travel from spawn to Shutter Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Overlap Gallery",
+              "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Moving Light Gallery",
+              "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "10770449429": "2026-12-06T19:13:58+00:00",
-          "9948575164": "2026-12-06T19:13:55+00:00",
-          "10502793346": "2026-12-06T19:13:55+00:00"
+          "10770449429": "2026-12-06T22:04:01+00:00",
+          "9948575164": "2026-12-06T22:03:57+00:00",
+          "10502793346": "2026-12-06T22:03:57+00:00"
         }
       }
     ],
@@ -478,8 +972,8 @@
         "source_universe_ids": [
           994732206,
           10774764208,
-          8172250815,
           4658598196,
+          8172250815,
           10779494095
         ],
         "design": {
@@ -493,13 +987,43 @@
             "Workbench",
             "Low Tide Flats",
             "Flooded Pier"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Find a washed-up part, craft the first tool and try it.",
+              "expected": "The tool appears in the inventory and opens its previewed path."
+            },
+            {
+              "id": "core-loop",
+              "action": "Use each tool, observe a tide change, and rejoin.",
+              "expected": "The tide changes the accessible route and the crafted tools remain in the inventory."
+            },
+            {
+              "id": "location-1",
+              "location": "Workbench",
+              "action": "Travel from spawn to Workbench and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Low Tide Flats",
+              "action": "Travel from spawn to Low Tide Flats and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Flooded Pier",
+              "action": "Travel from spawn to Flooded Pier and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "994732206": "2026-12-06T19:13:46+00:00",
-          "10774764208": "2026-12-06T19:14:02+00:00",
-          "8172250815": "2026-12-06T19:13:52+00:00",
-          "4658598196": "2026-12-06T19:13:49+00:00",
+          "994732206": "2026-12-06T22:03:48+00:00",
+          "10774764208": "2026-12-06T22:04:04+00:00",
+          "4658598196": "2026-12-06T22:03:51+00:00",
+          "8172250815": "2026-12-06T22:03:54+00:00",
           "10779494095": "2026-12-04T19:27:09+00:00"
         }
       },
@@ -523,11 +1047,41 @@
             "Practice Lane",
             "Cover Arena",
             "Crossing Arena"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Block one practice pulse with the shield, then press too early on the next pulse.",
+              "expected": "The well-timed shield deflects the pulse and the early press visibly misses."
+            },
+            {
+              "id": "core-loop",
+              "action": "Finish a round in both arenas and replay.",
+              "expected": "The next round starts with reset targets and score."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Lane",
+              "action": "Travel from spawn to Practice Lane and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Cover Arena",
+              "action": "Travel from spawn to Cover Arena and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Crossing Arena",
+              "action": "Travel from spawn to Crossing Arena and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "994732206": "2026-12-06T19:13:46+00:00",
-          "10774764208": "2026-12-06T19:14:02+00:00"
+          "994732206": "2026-12-06T22:03:48+00:00",
+          "10774764208": "2026-12-06T22:04:04+00:00"
         }
       },
       {
@@ -549,10 +1103,40 @@
             "Launch Dock",
             "Narrow Ridge",
             "Drift Basin"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Catch a slow puff and bottle it at the dock.",
+              "expected": "The matching bottle appears in the display."
+            },
+            {
+              "id": "core-loop",
+              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+              "expected": "The spill can be recovered from and both bottle types remain on display."
+            },
+            {
+              "id": "location-1",
+              "location": "Launch Dock",
+              "action": "Travel from spawn to Launch Dock and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Narrow Ridge",
+              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Drift Basin",
+              "action": "Travel from spawn to Drift Basin and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "10774764208": "2026-12-06T19:14:02+00:00"
+          "10774764208": "2026-12-06T22:04:04+00:00"
         }
       },
       {
@@ -574,10 +1158,40 @@
             "Central Orchard",
             "Hollow Grove",
             "Stony Ridge"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
+              "expected": "The tree is discoverable and appears on the journal map."
+            },
+            {
+              "id": "core-loop",
+              "action": "Find a tree in each region, open a shortcut and rejoin.",
+              "expected": "The shortcut opens and the journal still shows the discoveries."
+            },
+            {
+              "id": "location-1",
+              "location": "Central Orchard",
+              "action": "Travel from spawn to Central Orchard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Hollow Grove",
+              "action": "Travel from spawn to Hollow Grove and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Stony Ridge",
+              "action": "Travel from spawn to Stony Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "8172250815": "2026-12-06T19:13:52+00:00"
+          "8172250815": "2026-12-06T22:03:54+00:00"
         }
       },
       {
@@ -599,10 +1213,40 @@
             "Nursery",
             "Diagonal Roof",
             "Split Roof"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Scoop a puff and place it over the first planter.",
+              "expected": "The planter's watering progress rises under the rain."
+            },
+            {
+              "id": "core-loop",
+              "action": "Water each roof with two puff types, then move a frame.",
+              "expected": "The preview and the growing planter both reflect the new footprint."
+            },
+            {
+              "id": "location-1",
+              "location": "Nursery",
+              "action": "Travel from spawn to Nursery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Diagonal Roof",
+              "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Split Roof",
+              "action": "Travel from spawn to Split Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "10774764208": "2026-12-06T19:14:02+00:00"
+          "10774764208": "2026-12-06T22:04:04+00:00"
         }
       }
     ],
@@ -631,14 +1275,50 @@
             "West Storefront",
             "East Storefront",
             "Prop Workshop"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Walk into an open workshop and preview a prop.",
+              "expected": "The prop preview is visible from a freely accessible workspace."
+            },
+            {
+              "id": "core-loop",
+              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
+              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
+            },
+            {
+              "id": "location-1",
+              "location": "Plaza",
+              "action": "Travel from spawn to Plaza and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "West Storefront",
+              "action": "Travel from spawn to West Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "East Storefront",
+              "action": "Travel from spawn to East Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-4",
+              "location": "Prop Workshop",
+              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "383310974": "2026-12-06T19:13:46+00:00",
-          "1686885941": "2026-12-06T19:13:46+00:00",
-          "3240075297": "2026-12-06T19:13:49+00:00",
-          "5203828273": "2026-12-06T19:13:52+00:00",
-          "1831550657": "2026-12-06T19:13:46+00:00"
+          "383310974": "2026-12-06T22:03:48+00:00",
+          "1686885941": "2026-12-06T22:03:48+00:00",
+          "3240075297": "2026-12-06T22:03:51+00:00",
+          "5203828273": "2026-12-06T22:03:54+00:00",
+          "1831550657": "2026-12-06T22:03:48+00:00"
         }
       },
       {
@@ -663,13 +1343,43 @@
             "Central Orchard",
             "Hollow Grove",
             "Stony Ridge"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
+              "expected": "The tree is discoverable and appears on the journal map."
+            },
+            {
+              "id": "core-loop",
+              "action": "Find a tree in each region, open a shortcut and rejoin.",
+              "expected": "The shortcut opens and the journal still shows the discoveries."
+            },
+            {
+              "id": "location-1",
+              "location": "Central Orchard",
+              "action": "Travel from spawn to Central Orchard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Hollow Grove",
+              "action": "Travel from spawn to Hollow Grove and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Stony Ridge",
+              "action": "Travel from spawn to Stony Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "1686885941": "2026-12-06T19:13:46+00:00",
-          "3240075297": "2026-12-06T19:13:49+00:00",
-          "5203828273": "2026-12-06T19:13:52+00:00",
-          "1831550657": "2026-12-06T19:13:46+00:00"
+          "1686885941": "2026-12-06T22:03:48+00:00",
+          "3240075297": "2026-12-06T22:03:51+00:00",
+          "5203828273": "2026-12-06T22:03:54+00:00",
+          "1831550657": "2026-12-06T22:03:48+00:00"
         }
       },
       {
@@ -691,10 +1401,40 @@
             "Practice Roost",
             "Crosswind Ledge",
             "Cliff Bridge"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Toss a berry at the still perch.",
+              "expected": "The bird visibly reacts to a successful toss."
+            },
+            {
+              "id": "core-loop",
+              "action": "Feed a different bird in crosswind, then rejoin.",
+              "expected": "The journal still shows both birds and the accepted berries."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Roost",
+              "action": "Travel from spawn to Practice Roost and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Crosswind Ledge",
+              "action": "Travel from spawn to Crosswind Ledge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Cliff Bridge",
+              "action": "Travel from spawn to Cliff Bridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "383310974": "2026-12-06T19:13:46+00:00"
+          "383310974": "2026-12-06T22:03:48+00:00"
         }
       },
       {
@@ -719,13 +1459,43 @@
             "Depot Yard",
             "Fog Lane",
             "Beacon Ridge"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Mute sound and use a beacon to reach the next shelter.",
+              "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+            },
+            {
+              "id": "core-loop",
+              "action": "Visit all sectors and deliberately run out of warmth.",
+              "expected": "The player restarts at the last shelter and can retry the crossing."
+            },
+            {
+              "id": "location-1",
+              "location": "Depot Yard",
+              "action": "Travel from spawn to Depot Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Fog Lane",
+              "action": "Travel from spawn to Fog Lane and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Beacon Ridge",
+              "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "1686885941": "2026-12-06T19:13:46+00:00",
-          "1831550657": "2026-12-06T19:13:46+00:00",
-          "3240075297": "2026-12-06T19:13:49+00:00",
-          "5203828273": "2026-12-06T19:13:52+00:00"
+          "1686885941": "2026-12-06T22:03:48+00:00",
+          "1831550657": "2026-12-06T22:03:48+00:00",
+          "3240075297": "2026-12-06T22:03:51+00:00",
+          "5203828273": "2026-12-06T22:03:54+00:00"
         }
       }
     ],
@@ -752,13 +1522,43 @@
             "Practice Bay",
             "Corner Yard",
             "Moving Target Yard"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Use the first-bounce guide to hit a practice target.",
+              "expected": "The preview matches the bounce and the target reacts."
+            },
+            {
+              "id": "core-loop",
+              "action": "Hit a target in both yards, let the timer expire and start another round.",
+              "expected": "Both hits count and the new round resets targets, timer and score."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Bay",
+              "action": "Travel from spawn to Practice Bay and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Corner Yard",
+              "action": "Travel from spawn to Corner Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Moving Target Yard",
+              "action": "Travel from spawn to Moving Target Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "6035872082": "2026-12-06T19:13:52+00:00",
-          "5995470825": "2026-12-06T19:13:52+00:00",
-          "9294074907": "2026-12-06T19:13:55+00:00",
-          "10776916779": "2026-12-06T19:14:05+00:00"
+          "6035872082": "2026-12-06T22:03:54+00:00",
+          "5995470825": "2026-12-06T22:03:54+00:00",
+          "9294074907": "2026-12-06T22:03:57+00:00",
+          "10776916779": "2026-12-06T22:04:07+00:00"
         }
       }
     ],
@@ -785,12 +1585,48 @@
             "West Storefront",
             "East Storefront",
             "Prop Workshop"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Walk into an open workshop and preview a prop.",
+              "expected": "The prop preview is visible from a freely accessible workspace."
+            },
+            {
+              "id": "core-loop",
+              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
+              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
+            },
+            {
+              "id": "location-1",
+              "location": "Plaza",
+              "action": "Travel from spawn to Plaza and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "West Storefront",
+              "action": "Travel from spawn to West Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "East Storefront",
+              "action": "Travel from spawn to East Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-4",
+              "location": "Prop Workshop",
+              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "2711375305": "2026-12-06T19:13:49+00:00",
-          "7554119808": "2026-12-06T19:13:52+00:00",
-          "8965805202": "2026-12-06T19:13:55+00:00"
+          "2711375305": "2026-12-06T22:03:51+00:00",
+          "7554119808": "2026-12-06T22:03:54+00:00",
+          "8965805202": "2026-12-06T22:03:57+00:00"
         }
       }
     ],
@@ -803,8 +1639,7 @@
         "source_universe_ids": [
           10563114921,
           10776692342,
-          10773618503,
-          7709344486
+          10773618503
         ],
         "design": {
           "kind": "progression",
@@ -817,13 +1652,42 @@
             "Straight Courtyard",
             "Branching Greenhouse",
             "Two Planter Roof"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Place a straight gutter and run the first shower.",
+              "expected": "The preview and the water flow both show water reaching the planter."
+            },
+            {
+              "id": "core-loop",
+              "action": "Build a route on each roof and remove a gutter.",
+              "expected": "Both the flow preview and the shower reflect the changed route."
+            },
+            {
+              "id": "location-1",
+              "location": "Straight Courtyard",
+              "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Branching Greenhouse",
+              "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Two Planter Roof",
+              "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-06T19:13:55+00:00",
-          "10776692342": "2026-12-06T19:14:05+00:00",
-          "10773618503": "2026-12-06T19:14:02+00:00",
-          "7709344486": "2026-12-06T19:13:52+00:00"
+          "10563114921": "2026-12-06T22:03:57+00:00",
+          "10776692342": "2026-12-06T22:04:07+00:00",
+          "10773618503": "2026-12-06T22:04:04+00:00"
         }
       },
       {
@@ -846,11 +1710,41 @@
             "Launch Dock",
             "Narrow Ridge",
             "Drift Basin"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Catch a slow puff and bottle it at the dock.",
+              "expected": "The matching bottle appears in the display."
+            },
+            {
+              "id": "core-loop",
+              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+              "expected": "The spill can be recovered from and both bottle types remain on display."
+            },
+            {
+              "id": "location-1",
+              "location": "Launch Dock",
+              "action": "Travel from spawn to Launch Dock and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Narrow Ridge",
+              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Drift Basin",
+              "action": "Travel from spawn to Drift Basin and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-06T19:13:55+00:00",
-          "3317771874": "2026-12-06T19:13:49+00:00"
+          "10563114921": "2026-12-06T22:03:57+00:00",
+          "3317771874": "2026-12-06T22:03:51+00:00"
         }
       },
       {
@@ -874,11 +1768,47 @@
             "West Storefront",
             "East Storefront",
             "Prop Workshop"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Walk into an open workshop and preview a prop.",
+              "expected": "The prop preview is visible from a freely accessible workspace."
+            },
+            {
+              "id": "core-loop",
+              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
+              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
+            },
+            {
+              "id": "location-1",
+              "location": "Plaza",
+              "action": "Travel from spawn to Plaza and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "West Storefront",
+              "action": "Travel from spawn to West Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "East Storefront",
+              "action": "Travel from spawn to East Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-4",
+              "location": "Prop Workshop",
+              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "3317771874": "2026-12-06T19:13:49+00:00",
-          "10773618503": "2026-12-06T19:14:02+00:00"
+          "3317771874": "2026-12-06T22:03:51+00:00",
+          "10773618503": "2026-12-06T22:04:04+00:00"
         }
       },
       {
@@ -900,10 +1830,40 @@
             "Workbench",
             "Low Tide Flats",
             "Flooded Pier"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Find a washed-up part, craft the first tool and try it.",
+              "expected": "The tool appears in the inventory and opens its previewed path."
+            },
+            {
+              "id": "core-loop",
+              "action": "Use each tool, observe a tide change, and rejoin.",
+              "expected": "The tide changes the accessible route and the crafted tools remain in the inventory."
+            },
+            {
+              "id": "location-1",
+              "location": "Workbench",
+              "action": "Travel from spawn to Workbench and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Low Tide Flats",
+              "action": "Travel from spawn to Low Tide Flats and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Flooded Pier",
+              "action": "Travel from spawn to Flooded Pier and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-06T19:13:55+00:00"
+          "10563114921": "2026-12-06T22:03:57+00:00"
         }
       },
       {
@@ -913,7 +1873,6 @@
         "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
         "source_universe_ids": [
           3317771874,
-          7709344486,
           10563114921,
           10773618503,
           10776692342
@@ -929,14 +1888,43 @@
             "Nursery",
             "Diagonal Roof",
             "Split Roof"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Scoop a puff and place it over the first planter.",
+              "expected": "The planter's watering progress rises under the rain."
+            },
+            {
+              "id": "core-loop",
+              "action": "Water each roof with two puff types, then move a frame.",
+              "expected": "The preview and the growing planter both reflect the new footprint."
+            },
+            {
+              "id": "location-1",
+              "location": "Nursery",
+              "action": "Travel from spawn to Nursery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Diagonal Roof",
+              "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Split Roof",
+              "action": "Travel from spawn to Split Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "3317771874": "2026-12-06T19:13:49+00:00",
-          "7709344486": "2026-12-06T19:13:52+00:00",
-          "10563114921": "2026-12-06T19:13:55+00:00",
-          "10773618503": "2026-12-06T19:14:02+00:00",
-          "10776692342": "2026-12-06T19:14:05+00:00"
+          "3317771874": "2026-12-06T22:03:51+00:00",
+          "10563114921": "2026-12-06T22:03:57+00:00",
+          "10773618503": "2026-12-06T22:04:04+00:00",
+          "10776692342": "2026-12-06T22:04:07+00:00"
         }
       }
     ],
@@ -960,10 +1948,40 @@
             "Gathering Field",
             "Signal Booth",
             "Distance Station"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Walk to a station and try one lantern pattern alone.",
+              "expected": "The station shows the pattern without needing a partner."
+            },
+            {
+              "id": "core-loop",
+              "action": "With two players, swap roles, copy a pattern and leave the station.",
+              "expected": "Both see the turn changes and the station is available to the next players."
+            },
+            {
+              "id": "location-1",
+              "location": "Gathering Field",
+              "action": "Travel from spawn to Gathering Field and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Signal Booth",
+              "action": "Travel from spawn to Signal Booth and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Distance Station",
+              "action": "Travel from spawn to Distance Station and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "7430918530": "2026-12-06T19:13:52+00:00"
+          "7430918530": "2026-12-06T22:03:54+00:00"
         }
       },
       {
@@ -986,10 +2004,46 @@
             "West Storefront",
             "East Storefront",
             "Prop Workshop"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Walk into an open workshop and preview a prop.",
+              "expected": "The prop preview is visible from a freely accessible workspace."
+            },
+            {
+              "id": "core-loop",
+              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
+              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
+            },
+            {
+              "id": "location-1",
+              "location": "Plaza",
+              "action": "Travel from spawn to Plaza and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "West Storefront",
+              "action": "Travel from spawn to West Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "East Storefront",
+              "action": "Travel from spawn to East Storefront and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-4",
+              "location": "Prop Workshop",
+              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "7430918530": "2026-12-06T19:13:52+00:00"
+          "7430918530": "2026-12-06T22:03:54+00:00"
         }
       }
     ],
@@ -1000,9 +2054,9 @@
         "player_action": "Bounce a floating ball off angled walls into a moving hoop.",
         "design_focus": "Use the ball's trail and an immediate score sound to make bank shots readable.",
         "source_universe_ids": [
+          7529591378,
           6931042565,
           10770730129,
-          7529591378,
           10155360168,
           10767012496
         ],
@@ -1017,14 +2071,44 @@
             "Practice Court",
             "Compact Court",
             "Wide Court"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Land a practice bank shot.",
+              "expected": "The ball trail shows the bounce and the player sees and hears the score."
+            },
+            {
+              "id": "core-loop",
+              "action": "With two players, score on each match court, let the timer expire, and start a rematch.",
+              "expected": "Both players see the same scores and result, and the rematch starts with a reset ball and scoreboard."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Court",
+              "action": "Travel from spawn to Practice Court and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Compact Court",
+              "action": "Travel from spawn to Compact Court and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Wide Court",
+              "action": "Travel from spawn to Wide Court and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "6931042565": "2026-12-06T19:13:52+00:00",
-          "10770730129": "2026-12-06T19:13:58+00:00",
-          "7529591378": "2026-12-06T19:13:52+00:00",
-          "10155360168": "2026-12-06T19:13:55+00:00",
-          "10767012496": "2026-12-06T19:13:58+00:00"
+          "7529591378": "2026-12-06T22:03:54+00:00",
+          "6931042565": "2026-12-06T22:03:54+00:00",
+          "10770730129": "2026-12-06T22:04:01+00:00",
+          "10155360168": "2026-12-06T22:03:57+00:00",
+          "10767012496": "2026-12-06T22:04:01+00:00"
         }
       }
     ],
@@ -1035,9 +2119,9 @@
         "player_action": "Place and rotate signal flags before each crossing to guide rafts away from hazards.",
         "design_focus": "Preview the route and show exactly which flags changed it.",
         "source_universe_ids": [
-          4778845442,
           7660436108,
           3183403065,
+          4778845442,
           1176784616,
           10762636904
         ],
@@ -1052,14 +2136,44 @@
             "Training Canal",
             "Forked Canal",
             "Evening Crossing"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Rotate one flag in the training canal.",
+              "expected": "The preview and the raft both turn away from the rock."
+            },
+            {
+              "id": "core-loop",
+              "action": "Deliberately misroute a raft and correct the crossing.",
+              "expected": "The game highlights the responsible junction and the corrected route clears the crossing."
+            },
+            {
+              "id": "location-1",
+              "location": "Training Canal",
+              "action": "Travel from spawn to Training Canal and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Forked Canal",
+              "action": "Travel from spawn to Forked Canal and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Evening Crossing",
+              "action": "Travel from spawn to Evening Crossing and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "4778845442": "2026-12-06T19:13:49+00:00",
-          "7660436108": "2026-12-06T19:13:52+00:00",
-          "3183403065": "2026-12-06T19:13:49+00:00",
-          "1176784616": "2026-12-06T19:13:46+00:00",
-          "10762636904": "2026-12-06T19:13:58+00:00"
+          "7660436108": "2026-12-06T22:03:54+00:00",
+          "3183403065": "2026-12-06T22:03:51+00:00",
+          "4778845442": "2026-12-06T22:03:51+00:00",
+          "1176784616": "2026-12-06T22:03:48+00:00",
+          "10762636904": "2026-12-06T22:04:01+00:00"
         }
       },
       {
@@ -1082,11 +2196,41 @@
             "Shutter Gallery",
             "Overlap Gallery",
             "Moving Light Gallery"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Move the first shutter until the shadow matches the postcard.",
+              "expected": "The matched shadow is acknowledged and the next puzzle opens."
+            },
+            {
+              "id": "core-loop",
+              "action": "Reset an unsolved room, then solve a puzzle in each gallery.",
+              "expected": "Reset restores the starting position and the next gallery unlocks only on a correct match."
+            },
+            {
+              "id": "location-1",
+              "location": "Shutter Gallery",
+              "action": "Travel from spawn to Shutter Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Overlap Gallery",
+              "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Moving Light Gallery",
+              "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "4778845442": "2026-12-06T19:13:49+00:00",
-          "10762636904": "2026-12-06T19:13:58+00:00"
+          "4778845442": "2026-12-06T22:03:51+00:00",
+          "10762636904": "2026-12-06T22:04:01+00:00"
         }
       },
       {
@@ -1108,10 +2252,40 @@
             "Straight Courtyard",
             "Branching Greenhouse",
             "Two Planter Roof"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Place a straight gutter and run the first shower.",
+              "expected": "The preview and the water flow both show water reaching the planter."
+            },
+            {
+              "id": "core-loop",
+              "action": "Build a route on each roof and remove a gutter.",
+              "expected": "Both the flow preview and the shower reflect the changed route."
+            },
+            {
+              "id": "location-1",
+              "location": "Straight Courtyard",
+              "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Branching Greenhouse",
+              "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Two Planter Roof",
+              "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "7660436108": "2026-12-06T19:13:52+00:00"
+          "7660436108": "2026-12-06T22:03:54+00:00"
         }
       },
       {
@@ -1136,12 +2310,48 @@
             "Easy Gallery",
             "Moving Light Gallery",
             "Overlap Gallery"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Match the sample shadow, then join a scored round.",
+              "expected": "The sample confirms success and the round shows its target."
+            },
+            {
+              "id": "core-loop",
+              "action": "Solve all three rounds, let a later round time out, then start a new match.",
+              "expected": "Results record the time-out and the new match starts with reset shutters and score."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Gallery",
+              "action": "Travel from spawn to Practice Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Easy Gallery",
+              "action": "Travel from spawn to Easy Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Moving Light Gallery",
+              "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-4",
+              "location": "Overlap Gallery",
+              "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "3183403065": "2026-12-06T19:13:49+00:00",
-          "4778845442": "2026-12-06T19:13:49+00:00",
-          "10762636904": "2026-12-06T19:13:58+00:00"
+          "3183403065": "2026-12-06T22:03:51+00:00",
+          "4778845442": "2026-12-06T22:03:51+00:00",
+          "10762636904": "2026-12-06T22:04:01+00:00"
         }
       },
       {
@@ -1164,11 +2374,41 @@
             "Practice Roof",
             "Side by Side Houses",
             "Staggered Terraces"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "On the practice roof, place a gutter and preview the stream alone.",
+              "expected": "The solo practice roof previews flow toward the planter."
+            },
+            {
+              "id": "core-loop",
+              "action": "With two players, water both gardens on each shared course, then undo a piece.",
+              "expected": "Both players see each edit and the updated flow preview."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Roof",
+              "action": "Travel from spawn to Practice Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Side by Side Houses",
+              "action": "Travel from spawn to Side by Side Houses and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Staggered Terraces",
+              "action": "Travel from spawn to Staggered Terraces and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "1176784616": "2026-12-06T19:13:46+00:00",
-          "7660436108": "2026-12-06T19:13:52+00:00"
+          "1176784616": "2026-12-06T22:03:48+00:00",
+          "7660436108": "2026-12-06T22:03:54+00:00"
         }
       }
     ],
@@ -1181,6 +2421,7 @@
         "source_universe_ids": [
           66654135,
           5569032992,
+          10777355901,
           10777305926
         ],
         "design": {
@@ -1194,12 +2435,43 @@
             "Loading Yard",
             "Windy Depot",
             "Battery Hall"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Take the lamp outside, then return to a nearby shelter.",
+              "expected": "The warmth indicator falls outside and rises in shelter."
+            },
+            {
+              "id": "core-loop",
+              "action": "Reach a later shelter and let the lamp go cold on the next route.",
+              "expected": "The player can restart from that shelter with earlier progress intact."
+            },
+            {
+              "id": "location-1",
+              "location": "Loading Yard",
+              "action": "Travel from spawn to Loading Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Windy Depot",
+              "action": "Travel from spawn to Windy Depot and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Battery Hall",
+              "action": "Travel from spawn to Battery Hall and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
           ]
         },
         "evidence": {
-          "66654135": "2026-12-06T19:13:46+00:00",
-          "5569032992": "2026-12-06T19:13:52+00:00",
-          "10777305926": "2026-12-06T19:14:05+00:00"
+          "66654135": "2026-12-06T22:03:48+00:00",
+          "5569032992": "2026-12-06T22:03:54+00:00",
+          "10777355901": "2026-12-04T10:24:18+00:00",
+          "10777305926": "2026-12-06T22:04:07+00:00"
         }
       }
     ]
