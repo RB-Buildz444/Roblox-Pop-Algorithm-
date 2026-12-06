@@ -50,10 +50,14 @@ class GameIdeaTests(unittest.TestCase):
             (root / "2026-12-06.csv").touch()
             publish(root, now, lambda _: iter(rows))
             payload = json.loads((root / "reports" / "game-ideas.json").read_text())
-        self.assertEqual(payload["schema_version"], 2)
+        self.assertEqual(payload["schema_version"], 3)
         self.assertEqual(set(DESIGNS), set(RELEASE_LOCATIONS))
         self.assertEqual(set(DESIGNS), set(PATTERNS) | {"-".join(pair) for pair in COMBINATIONS})
         self.assertEqual(len(payload["genres"]["Mixed"]), 5)
+        self.assertEqual(len(payload["reserves"]["Mixed"]), 2)
+        before = payload["genres"]["Mixed"] + payload["reserves"]["Mixed"]
+        self.assertEqual(len({idea["id"] for idea in before}), 7)
+        self.assertTrue(all(idea["evidence"] for idea in before))
         roleplay = next(idea["design"] for idea in payload["genres"]["Roleplay & Avatar Sim"]
                         if idea["id"] == "creating")
         rounds = next(idea["design"] for idea in payload["genres"]["Party & Casual"]
