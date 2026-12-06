@@ -156,3 +156,149 @@ RELEASE_LOCATIONS = {
     "exploring-survival": ("Depot Yard", "Fog Lane", "Beacon Ridge"),
     "puzzles-rounds": ("Practice Gallery", "Easy Gallery", "Moving Light Gallery", "Overlap Gallery"),
 }
+
+
+# The action and observable outcome of the opening and core gameplay checks.
+PLAYTEST_STEPS = {
+    "feeding": (
+        ("Toss a berry at the still perch.", "The bird visibly reacts to a successful toss."),
+        ("Feed a different bird in crosswind, then rejoin.", "The journal still shows both birds and the accepted berries."),
+    ),
+    "collecting": (
+        ("Catch a slow puff and bottle it at the dock.", "The matching bottle appears in the display."),
+        ("Bottle a second weather type after spilling one puff, then rejoin.",
+         "The spill can be recovered from and both bottle types remain on display."),
+    ),
+    "obstacles": (
+        ("Cross the untimed stamped gap.", "The stamp marks show when the platform will be safe to cross."),
+        ("Reach a checkpoint and miss a jump.", "The player respawns at the latest checkpoint and can keep going."),
+    ),
+    "racing": (
+        ("Steer into a tailwind in practice.", "The sail reacts and the vehicle gains speed."),
+        ("Skip a checkpoint, then drive a valid lap and start another heat.",
+         "The skipped lap is rejected, the valid lap counts, and the next heat starts with a clean timer."),
+    ),
+    "sports": (
+        ("Land a practice bank shot.", "The ball trail shows the bounce and the player sees and hears the score."),
+        ("With two players, score on each match court, let the timer expire, and start a rematch.",
+         "Both players see the same scores and result, and the rematch starts with a reset ball and scoreboard."),
+    ),
+    "puzzles": (
+        ("Move the first shutter until the shadow matches the postcard.",
+         "The matched shadow is acknowledged and the next puzzle opens."),
+        ("Reset an unsolved room, then solve a puzzle in each gallery.",
+         "Reset restores the starting position and the next gallery unlocks only on a correct match."),
+    ),
+    "exploring": (
+        ("Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
+         "The tree is discoverable and appears on the journal map."),
+        ("Find a tree in each region, open a shortcut and rejoin.",
+         "The shortcut opens and the journal still shows the discoveries."),
+    ),
+    "building": (
+        ("Place a straight gutter and run the first shower.",
+         "The preview and the water flow both show water reaching the planter."),
+        ("Build a route on each roof and remove a gutter.",
+         "Both the flow preview and the shower reflect the changed route."),
+    ),
+    "combat": (
+        ("Block one practice pulse with the shield, then press too early on the next pulse.",
+         "The well-timed shield deflects the pulse and the early press visibly misses."),
+        ("Finish a round in both arenas and replay.", "The next round starts with reset targets and score."),
+    ),
+    "aiming": (
+        ("Use the first-bounce guide to hit a practice target.", "The preview matches the bounce and the target reacts."),
+        ("Hit a target in both yards, let the timer expire and start another round.",
+         "Both hits count and the new round resets targets, timer and score."),
+    ),
+    "defending": (
+        ("Rotate one flag in the training canal.", "The preview and the raft both turn away from the rock."),
+        ("Deliberately misroute a raft and correct the crossing.",
+         "The game highlights the responsible junction and the corrected route clears the crossing."),
+    ),
+    "survival": (
+        ("Take the lamp outside, then return to a nearby shelter.",
+         "The warmth indicator falls outside and rises in shelter."),
+        ("Reach a later shelter and let the lamp go cold on the next route.",
+         "The player can restart from that shelter with earlier progress intact."),
+    ),
+    "creating": (
+        ("Walk into an open workshop and preview a prop.",
+         "The prop preview is visible from a freely accessible workspace."),
+        ("Host a display, invite a second player to edit a prop, then switch activities.",
+         "Both players see the shared edit and can leave for another activity without a completion requirement."),
+    ),
+    "rounds": (
+        ("Join a practice round and copy a lantern pattern.", "The board recognizes the sequence using colors and shapes."),
+        ("With two players, submit correct and incorrect sequences, then start the next round.",
+         "Both see the same results, the missed signal is highlighted, and the second round starts cleanly."),
+    ),
+    "cooperation": (
+        ("Walk to a station and try one lantern pattern alone.", "The station shows the pattern without needing a partner."),
+        ("With two players, swap roles, copy a pattern and leave the station.",
+         "Both see the turn changes and the station is available to the next players."),
+    ),
+    "progression": (
+        ("Find a washed-up part, craft the first tool and try it.",
+         "The tool appears in the inventory and opens its previewed path."),
+        ("Use each tool, observe a tide change, and rejoin.",
+         "The tide changes the accessible route and the crafted tools remain in the inventory."),
+    ),
+    "feeding-rounds": (
+        ("Land a berry on an active bird, then on an inactive bird.",
+         "Only the active landing scores and the two birds give distinct feedback."),
+        ("Finish a heat in both arenas and enter the next heat.", "The next heat starts with a cleared score."),
+    ),
+    "collecting-building": (
+        ("Scoop a puff and place it over the first planter.", "The planter's watering progress rises under the rain."),
+        ("Water each roof with two puff types, then move a frame.",
+         "The preview and the growing planter both reflect the new footprint."),
+    ),
+    "exploring-puzzles": (
+        ("Mute sound, find a tree and copy the shape clue at the chime stand.",
+         "The clue can be used without sound and the panel accepts the matching input."),
+        ("Enter a wrong sequence, then solve the final panel using clues from all three areas.",
+         "The game shows the mismatch, keeps the clues and accepts the combined sequence."),
+    ),
+    "obstacles-racing": (
+        ("Practice the stamp jump and look at the heat routes.",
+         "The platform timing and both the safe and shortcut routes are readable."),
+        ("Finish via both routes, miss a jump and restart a heat.",
+         "Routes record their split times, a miss resumes at the checkpoint, and the restart clears the timer."),
+    ),
+    "aiming-sports": (
+        ("Bank a foam shot from the practice wall into the stationary hoop.", "The player sees the successful basket."),
+        ("With two players, score on both match courts and start a rematch.",
+         "Both players see the same result and the rematch resets the score."),
+    ),
+    "building-cooperation": (
+        ("On the practice roof, place a gutter and preview the stream alone.",
+         "The solo practice roof previews flow toward the planter."),
+        ("With two players, water both gardens on each shared course, then undo a piece.",
+         "Both players see each edit and the updated flow preview."),
+    ),
+    "exploring-survival": (
+        ("Mute sound and use a beacon to reach the next shelter.",
+         "The beacon gives a visible direction cue and the shelter restores warmth."),
+        ("Visit all sectors and deliberately run out of warmth.",
+         "The player restarts at the last shelter and can retry the crossing."),
+    ),
+    "puzzles-rounds": (
+        ("Match the sample shadow, then join a scored round.",
+         "The sample confirms success and the round shows its target."),
+        ("Solve all three rounds, let a later round time out, then start a new match.",
+         "Results record the time-out and the new match starts with reset shutters and score."),
+    ),
+}
+
+
+def playtest_checks(identity, locations):
+    opening, core_loop = PLAYTEST_STEPS[identity]
+    return [
+        {"id": "opening", "action": opening[0], "expected": opening[1]},
+        {"id": "core-loop", "action": core_loop[0], "expected": core_loop[1]},
+        *({"id": f"location-{index}", "location": location,
+           "action": f"Travel from spawn to {location} and try its featured activity.",
+           "expected": "The location is reachable and its activity responds to the player."}
+          for index, location in enumerate(locations, start=1)),
+    ]

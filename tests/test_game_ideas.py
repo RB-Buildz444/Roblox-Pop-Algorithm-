@@ -4,11 +4,25 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from game_ideas import COMBINATIONS, PATTERNS, publish
+from game_ideas import COMBINATIONS, PATTERNS, brief, publish
 from game_designs import DESIGNS, RELEASE_LOCATIONS
 
 
 class GameIdeaTests(unittest.TestCase):
+    def test_every_idea_has_opening_core_and_launch_location_checks(self):
+        for identity, locations in RELEASE_LOCATIONS.items():
+            with self.subTest(idea=identity):
+                design = brief(identity, ("Title", "Action", "Focus"), [])["design"]
+                checks = design["playtest_checks"]
+                self.assertEqual([check["id"] for check in checks[:2]], ["opening", "core-loop"])
+                self.assertEqual([check["location"] for check in checks[2:]], list(locations))
+                self.assertEqual(len({check["id"] for check in checks}), len(checks))
+                for check in checks:
+                    self.assertTrue(check["action"].strip())
+                    self.assertTrue(check["expected"].strip())
+        sports = brief("sports", ("Kiteball Court", "Action", "Focus"), [])["design"]
+        self.assertIn("reset ball and scoreboard", sports["playtest_checks"][1]["expected"])
+
     def test_top_five_distinct_games_and_combines_observed_mechanics(self):
         now = datetime(2026, 12, 6, 16, tzinfo=timezone.utc)
 
