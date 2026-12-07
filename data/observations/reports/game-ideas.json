@@ -57,10 +57,10 @@
           ]
         },
         "evidence": {
-          "3508322461": "2026-12-07T07:56:50+00:00",
-          "3808081382": "2026-12-07T07:56:50+00:00",
-          "10773149360": "2026-12-07T07:57:04+00:00",
-          "10764627709": "2026-12-07T07:57:00+00:00"
+          "3508322461": "2026-12-07T10:38:43+00:00",
+          "3808081382": "2026-12-07T10:38:43+00:00",
+          "10773149360": "2026-12-07T10:38:57+00:00",
+          "10764627709": "2026-12-07T10:38:54+00:00"
         }
       },
       {
@@ -116,79 +116,21 @@
           ]
         },
         "evidence": {
-          "3508322461": "2026-12-07T07:56:50+00:00",
-          "10764627709": "2026-12-07T07:57:00+00:00"
+          "3508322461": "2026-12-07T10:38:43+00:00",
+          "10764627709": "2026-12-07T10:38:54+00:00"
         }
       }
     ],
     "Adventure": [
-      {
-        "id": "exploring",
-        "title": "Echo Orchard",
-        "player_action": "Follow direction and pitch changes from a handbell to find hidden trees.",
-        "design_focus": "Pair sound with a visible ripple so every player can follow the clues.",
-        "source_universe_ids": [
-          7018190066,
-          9796898051,
-          9885372266
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
-          "systems": "Direction and range change the bell signal. Found trees reveal landmarks on a journal map; optional clues have both audio and visual cues.",
-          "release_content": "A central orchard, a hollow grove and a stony ridge. Give each region two discoveries and a shortcut home.",
-          "return_hook": "Return for the missed trees and open shortcuts to try different routes.",
-          "playtest": "Find a discovery in each region with sound muted, open a shortcut and verify the journal after rejoining.",
-          "locations": [
-            "Central Orchard",
-            "Hollow Grove",
-            "Stony Ridge"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
-              "expected": "The tree is discoverable and appears on the journal map."
-            },
-            {
-              "id": "core-loop",
-              "action": "Find a tree in each region, open a shortcut and rejoin.",
-              "expected": "The shortcut opens and the journal still shows the discoveries."
-            },
-            {
-              "id": "location-1",
-              "location": "Central Orchard",
-              "action": "Travel from spawn to Central Orchard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Hollow Grove",
-              "action": "Travel from spawn to Hollow Grove and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Stony Ridge",
-              "action": "Travel from spawn to Stony Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7018190066": "2026-12-07T07:56:53+00:00",
-          "9796898051": "2026-12-07T07:56:57+00:00",
-          "9885372266": "2026-12-07T07:56:57+00:00"
-        }
-      },
       {
         "id": "collecting",
         "title": "Pocket Weather",
         "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
         "design_focus": "Change the bottle's color and sound as a puff settles inside.",
         "source_universe_ids": [
+          7018190066,
           10774769300,
-          7018190066
+          10777507700
         ],
         "design": {
           "kind": "progression",
@@ -234,122 +176,68 @@
           ]
         },
         "evidence": {
-          "10774769300": "2026-12-07T07:57:04+00:00",
-          "7018190066": "2026-12-07T07:56:53+00:00"
+          "7018190066": "2026-12-07T10:38:47+00:00",
+          "10774769300": "2026-12-07T10:38:57+00:00",
+          "10777507700": "2026-12-07T10:39:00+00:00"
         }
       },
       {
-        "id": "survival",
-        "title": "Thaw Station",
-        "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
-        "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
-        "source_universe_ids": [
-          9885372266
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
-          "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
-          "release_content": "A short loading yard, a windy depot and an interior with two batteries on different routes. Each has shelter and clear warmth feedback.",
-          "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
-          "playtest": "Reach the last shelter, run out of warmth on one route and verify a retry is possible without losing earlier progress.",
-          "locations": [
-            "Loading Yard",
-            "Windy Depot",
-            "Battery Hall"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Take the lamp outside, then return to a nearby shelter.",
-              "expected": "The warmth indicator falls outside and rises in shelter."
-            },
-            {
-              "id": "core-loop",
-              "action": "Reach a later shelter and let the lamp go cold on the next route.",
-              "expected": "The player can restart from that shelter with earlier progress intact."
-            },
-            {
-              "id": "location-1",
-              "location": "Loading Yard",
-              "action": "Travel from spawn to Loading Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Windy Depot",
-              "action": "Travel from spawn to Windy Depot and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Battery Hall",
-              "action": "Travel from spawn to Battery Hall and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "9885372266": "2026-12-07T07:56:57+00:00"
-        }
-      },
-      {
-        "id": "exploring-survival",
-        "title": "Whiteout Beacons",
-        "player_action": "Follow pulse beacons through fog and warm up at shelters before seeking the next beacon.",
-        "design_focus": "Show signal direction and remaining warmth without requiring sound.",
+        "id": "exploring",
+        "title": "Echo Orchard",
+        "player_action": "Follow direction and pitch changes from a handbell to find hidden trees.",
+        "design_focus": "Pair sound with a visible ripple so every player can follow the clues.",
         "source_universe_ids": [
           7018190066,
           9796898051,
-          9885372266
+          10777507700
         ],
         "design": {
           "kind": "progression",
-          "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
-          "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
-          "release_content": "Three linked sectors: depot yard, fog lane and ridge. Each has two beacons and a rest point, with a shortcut between the last two shelters.",
-          "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
-          "playtest": "Reach each sector with sound muted, run out of warmth once and verify restart from the last shelter.",
+          "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
+          "systems": "Direction and range change the bell signal. Found trees reveal landmarks on a journal map; optional clues have both audio and visual cues.",
+          "release_content": "A central orchard, a hollow grove and a stony ridge. Give each region two discoveries and a shortcut home.",
+          "return_hook": "Return for the missed trees and open shortcuts to try different routes.",
+          "playtest": "Find a discovery in each region with sound muted, open a shortcut and verify the journal after rejoining.",
           "locations": [
-            "Depot Yard",
-            "Fog Lane",
-            "Beacon Ridge"
+            "Central Orchard",
+            "Hollow Grove",
+            "Stony Ridge"
           ],
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Mute sound and use a beacon to reach the next shelter.",
-              "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+              "action": "Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
+              "expected": "The tree is discoverable and appears on the journal map."
             },
             {
               "id": "core-loop",
-              "action": "Visit all sectors and deliberately run out of warmth.",
-              "expected": "The player restarts at the last shelter and can retry the crossing."
+              "action": "Find a tree in each region, open a shortcut and rejoin.",
+              "expected": "The shortcut opens and the journal still shows the discoveries."
             },
             {
               "id": "location-1",
-              "location": "Depot Yard",
-              "action": "Travel from spawn to Depot Yard and try its featured activity.",
+              "location": "Central Orchard",
+              "action": "Travel from spawn to Central Orchard and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             },
             {
               "id": "location-2",
-              "location": "Fog Lane",
-              "action": "Travel from spawn to Fog Lane and try its featured activity.",
+              "location": "Hollow Grove",
+              "action": "Travel from spawn to Hollow Grove and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             },
             {
               "id": "location-3",
-              "location": "Beacon Ridge",
-              "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
+              "location": "Stony Ridge",
+              "action": "Travel from spawn to Stony Ridge and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-07T07:56:53+00:00",
-          "9796898051": "2026-12-07T07:56:57+00:00",
-          "9885372266": "2026-12-07T07:56:57+00:00"
+          "7018190066": "2026-12-07T10:38:47+00:00",
+          "9796898051": "2026-12-07T10:38:50+00:00",
+          "10777507700": "2026-12-07T10:39:00+00:00"
         }
       },
       {
@@ -359,7 +247,8 @@
         "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
         "source_universe_ids": [
           7018190066,
-          10774769300
+          10774769300,
+          10777507700
         ],
         "design": {
           "kind": "progression",
@@ -405,8 +294,9 @@
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-07T07:56:53+00:00",
-          "10774769300": "2026-12-07T07:57:04+00:00"
+          "7018190066": "2026-12-07T10:38:47+00:00",
+          "10774769300": "2026-12-07T10:38:57+00:00",
+          "10777507700": "2026-12-07T10:39:00+00:00"
         }
       }
     ],
@@ -463,7 +353,7 @@
           ]
         },
         "evidence": {
-          "10763724737": "2026-12-07T07:57:00+00:00"
+          "10763724737": "2026-12-07T10:38:54+00:00"
         }
       },
       {
@@ -525,7 +415,7 @@
           ]
         },
         "evidence": {
-          "4723764956": "2026-12-07T07:56:50+00:00"
+          "4723764956": "2026-12-07T10:38:43+00:00"
         }
       }
     ],
@@ -582,7 +472,7 @@
           ]
         },
         "evidence": {
-          "1457889951": "2026-12-07T07:56:46+00:00"
+          "1457889951": "2026-12-07T10:38:40+00:00"
         }
       }
     ],
@@ -596,8 +486,7 @@
           703124385,
           3310460039,
           10774795801,
-          10261324687,
-          10774761774
+          10776969215
         ],
         "design": {
           "kind": "progression",
@@ -643,68 +532,10 @@
           ]
         },
         "evidence": {
-          "703124385": "2026-12-07T07:56:46+00:00",
-          "3310460039": "2026-12-07T07:56:50+00:00",
-          "10774795801": "2026-12-07T07:57:04+00:00",
-          "10261324687": "2026-12-07T07:56:57+00:00",
-          "10774761774": "2026-12-07T07:57:04+00:00"
-        }
-      },
-      {
-        "id": "survival",
-        "title": "Thaw Station",
-        "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
-        "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
-        "source_universe_ids": [
-          3310460039,
-          10261324687
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
-          "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
-          "release_content": "A short loading yard, a windy depot and an interior with two batteries on different routes. Each has shelter and clear warmth feedback.",
-          "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
-          "playtest": "Reach the last shelter, run out of warmth on one route and verify a retry is possible without losing earlier progress.",
-          "locations": [
-            "Loading Yard",
-            "Windy Depot",
-            "Battery Hall"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Take the lamp outside, then return to a nearby shelter.",
-              "expected": "The warmth indicator falls outside and rises in shelter."
-            },
-            {
-              "id": "core-loop",
-              "action": "Reach a later shelter and let the lamp go cold on the next route.",
-              "expected": "The player can restart from that shelter with earlier progress intact."
-            },
-            {
-              "id": "location-1",
-              "location": "Loading Yard",
-              "action": "Travel from spawn to Loading Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Windy Depot",
-              "action": "Travel from spawn to Windy Depot and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Battery Hall",
-              "action": "Travel from spawn to Battery Hall and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "3310460039": "2026-12-07T07:56:50+00:00",
-          "10261324687": "2026-12-07T07:56:57+00:00"
+          "703124385": "2026-12-07T10:38:40+00:00",
+          "3310460039": "2026-12-07T10:38:43+00:00",
+          "10774795801": "2026-12-07T10:38:57+00:00",
+          "10776969215": "2026-12-07T10:39:00+00:00"
         }
       },
       {
@@ -713,7 +544,8 @@
         "player_action": "Race a wind cart past roadside sails that give a burst when passed close.",
         "design_focus": "Make speed gains visible and keep each turn readable at full speed.",
         "source_universe_ids": [
-          10774795801
+          10774795801,
+          10776969215
         ],
         "design": {
           "kind": "rounds",
@@ -759,7 +591,63 @@
           ]
         },
         "evidence": {
-          "10774795801": "2026-12-07T07:57:04+00:00"
+          "10774795801": "2026-12-07T10:38:57+00:00",
+          "10776969215": "2026-12-07T10:39:00+00:00"
+        }
+      },
+      {
+        "id": "survival",
+        "title": "Thaw Station",
+        "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
+        "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
+        "source_universe_ids": [
+          3310460039
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
+          "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
+          "release_content": "A short loading yard, a windy depot and an interior with two batteries on different routes. Each has shelter and clear warmth feedback.",
+          "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
+          "playtest": "Reach the last shelter, run out of warmth on one route and verify a retry is possible without losing earlier progress.",
+          "locations": [
+            "Loading Yard",
+            "Windy Depot",
+            "Battery Hall"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Take the lamp outside, then return to a nearby shelter.",
+              "expected": "The warmth indicator falls outside and rises in shelter."
+            },
+            {
+              "id": "core-loop",
+              "action": "Reach a later shelter and let the lamp go cold on the next route.",
+              "expected": "The player can restart from that shelter with earlier progress intact."
+            },
+            {
+              "id": "location-1",
+              "location": "Loading Yard",
+              "action": "Travel from spawn to Loading Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Windy Depot",
+              "action": "Travel from spawn to Windy Depot and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Battery Hall",
+              "action": "Travel from spawn to Battery Hall and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ]
+        },
+        "evidence": {
+          "3310460039": "2026-12-07T10:38:43+00:00"
         }
       },
       {
@@ -770,9 +658,8 @@
         "source_universe_ids": [
           703124385,
           3310460039,
-          10261324687,
-          10774761774,
-          10774795801
+          10774795801,
+          10776969215
         ],
         "design": {
           "kind": "rounds",
@@ -818,11 +705,10 @@
           ]
         },
         "evidence": {
-          "703124385": "2026-12-07T07:56:46+00:00",
-          "3310460039": "2026-12-07T07:56:50+00:00",
-          "10261324687": "2026-12-07T07:56:57+00:00",
-          "10774761774": "2026-12-07T07:57:04+00:00",
-          "10774795801": "2026-12-07T07:57:04+00:00"
+          "703124385": "2026-12-07T10:38:40+00:00",
+          "3310460039": "2026-12-07T10:38:43+00:00",
+          "10774795801": "2026-12-07T10:38:57+00:00",
+          "10776969215": "2026-12-07T10:39:00+00:00"
         }
       }
     ],
@@ -881,9 +767,9 @@
           ]
         },
         "evidence": {
-          "10772740216": "2026-12-07T07:57:04+00:00",
-          "2936053166": "2026-12-07T07:56:50+00:00",
-          "10774657974": "2026-12-07T07:57:04+00:00"
+          "10772740216": "2026-12-07T10:38:57+00:00",
+          "2936053166": "2026-12-07T10:38:43+00:00",
+          "10774657974": "2026-12-07T10:38:57+00:00"
         }
       },
       {
@@ -946,8 +832,8 @@
           ]
         },
         "evidence": {
-          "7628118889": "2026-12-07T07:56:53+00:00",
-          "10772740216": "2026-12-07T07:57:04+00:00"
+          "7628118889": "2026-12-07T10:38:47+00:00",
+          "10772740216": "2026-12-07T10:38:57+00:00"
         }
       }
     ],
@@ -1006,9 +892,9 @@
           ]
         },
         "evidence": {
-          "10770449429": "2026-12-07T07:57:00+00:00",
-          "9948575164": "2026-12-07T07:56:57+00:00",
-          "10502793346": "2026-12-07T07:57:00+00:00"
+          "10770449429": "2026-12-07T10:38:54+00:00",
+          "9948575164": "2026-12-07T10:38:50+00:00",
+          "10502793346": "2026-12-07T10:38:54+00:00"
         }
       }
     ],
@@ -1069,11 +955,11 @@
           ]
         },
         "evidence": {
-          "994732206": "2026-12-07T07:56:46+00:00",
-          "10774764208": "2026-12-07T07:57:04+00:00",
-          "4658598196": "2026-12-07T07:56:50+00:00",
-          "1451439645": "2026-12-07T07:56:46+00:00",
-          "8172250815": "2026-12-07T07:56:57+00:00"
+          "994732206": "2026-12-07T10:38:40+00:00",
+          "10774764208": "2026-12-07T10:38:57+00:00",
+          "4658598196": "2026-12-07T10:38:43+00:00",
+          "1451439645": "2026-12-07T10:38:40+00:00",
+          "8172250815": "2026-12-07T10:38:50+00:00"
         }
       },
       {
@@ -1129,8 +1015,8 @@
           ]
         },
         "evidence": {
-          "994732206": "2026-12-07T07:56:46+00:00",
-          "10774764208": "2026-12-07T07:57:04+00:00"
+          "994732206": "2026-12-07T10:38:40+00:00",
+          "10774764208": "2026-12-07T10:38:57+00:00"
         }
       },
       {
@@ -1185,7 +1071,7 @@
           ]
         },
         "evidence": {
-          "8172250815": "2026-12-07T07:56:57+00:00"
+          "8172250815": "2026-12-07T10:38:50+00:00"
         }
       }
     ],
@@ -1253,11 +1139,11 @@
           ]
         },
         "evidence": {
-          "383310974": "2026-12-07T07:56:46+00:00",
-          "1686885941": "2026-12-07T07:56:46+00:00",
-          "5203828273": "2026-12-07T07:56:53+00:00",
-          "3240075297": "2026-12-07T07:56:50+00:00",
-          "1831550657": "2026-12-07T07:56:46+00:00"
+          "383310974": "2026-12-07T10:38:40+00:00",
+          "1686885941": "2026-12-07T10:38:40+00:00",
+          "5203828273": "2026-12-07T10:38:47+00:00",
+          "3240075297": "2026-12-07T10:38:43+00:00",
+          "1831550657": "2026-12-07T10:38:40+00:00"
         }
       },
       {
@@ -1315,10 +1201,10 @@
           ]
         },
         "evidence": {
-          "1686885941": "2026-12-07T07:56:46+00:00",
-          "5203828273": "2026-12-07T07:56:53+00:00",
-          "3240075297": "2026-12-07T07:56:50+00:00",
-          "1831550657": "2026-12-07T07:56:46+00:00"
+          "1686885941": "2026-12-07T10:38:40+00:00",
+          "5203828273": "2026-12-07T10:38:47+00:00",
+          "3240075297": "2026-12-07T10:38:43+00:00",
+          "1831550657": "2026-12-07T10:38:40+00:00"
         }
       },
       {
@@ -1373,7 +1259,7 @@
           ]
         },
         "evidence": {
-          "383310974": "2026-12-07T07:56:46+00:00"
+          "383310974": "2026-12-07T10:38:40+00:00"
         }
       },
       {
@@ -1431,10 +1317,10 @@
           ]
         },
         "evidence": {
-          "1686885941": "2026-12-07T07:56:46+00:00",
-          "1831550657": "2026-12-07T07:56:46+00:00",
-          "3240075297": "2026-12-07T07:56:50+00:00",
-          "5203828273": "2026-12-07T07:56:53+00:00"
+          "1686885941": "2026-12-07T10:38:40+00:00",
+          "1831550657": "2026-12-07T10:38:40+00:00",
+          "3240075297": "2026-12-07T10:38:43+00:00",
+          "5203828273": "2026-12-07T10:38:47+00:00"
         }
       }
     ],
@@ -1446,8 +1332,8 @@
         "design_focus": "Draw the first bounce preview and make the hit obvious with light and sound.",
         "source_universe_ids": [
           6035872082,
-          5995470825,
           9294074907,
+          5995470825,
           10776916779
         ],
         "design": {
@@ -1494,10 +1380,10 @@
           ]
         },
         "evidence": {
-          "6035872082": "2026-12-07T07:56:53+00:00",
-          "5995470825": "2026-12-07T07:56:53+00:00",
-          "9294074907": "2026-12-07T07:56:57+00:00",
-          "10776916779": "2026-12-07T07:57:07+00:00"
+          "6035872082": "2026-12-07T10:38:47+00:00",
+          "9294074907": "2026-12-07T10:38:50+00:00",
+          "5995470825": "2026-12-07T10:38:47+00:00",
+          "10776916779": "2026-12-07T10:39:00+00:00"
         }
       }
     ],
@@ -1563,9 +1449,9 @@
           ]
         },
         "evidence": {
-          "2711375305": "2026-12-07T07:56:50+00:00",
-          "7554119808": "2026-12-07T07:56:53+00:00",
-          "8965805202": "2026-12-07T07:56:57+00:00"
+          "2711375305": "2026-12-07T10:38:43+00:00",
+          "7554119808": "2026-12-07T10:38:47+00:00",
+          "8965805202": "2026-12-07T10:38:50+00:00"
         }
       }
     ],
@@ -1624,9 +1510,9 @@
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-07T07:57:00+00:00",
-          "3317771874": "2026-12-07T07:56:50+00:00",
-          "6701277882": "2026-12-07T07:56:53+00:00"
+          "10563114921": "2026-12-07T10:38:54+00:00",
+          "3317771874": "2026-12-07T10:38:43+00:00",
+          "6701277882": "2026-12-07T10:38:47+00:00"
         }
       },
       {
@@ -1682,8 +1568,8 @@
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-07T07:57:00+00:00",
-          "10776692342": "2026-12-07T07:57:07+00:00"
+          "10563114921": "2026-12-07T10:38:54+00:00",
+          "10776692342": "2026-12-07T10:39:00+00:00"
         }
       },
       {
@@ -1745,7 +1631,7 @@
           ]
         },
         "evidence": {
-          "3317771874": "2026-12-07T07:56:50+00:00"
+          "3317771874": "2026-12-07T10:38:43+00:00"
         }
       },
       {
@@ -1800,7 +1686,7 @@
           ]
         },
         "evidence": {
-          "6701277882": "2026-12-07T07:56:53+00:00"
+          "6701277882": "2026-12-07T10:38:47+00:00"
         }
       },
       {
@@ -1858,10 +1744,10 @@
           ]
         },
         "evidence": {
-          "3317771874": "2026-12-07T07:56:50+00:00",
-          "6701277882": "2026-12-07T07:56:53+00:00",
-          "10563114921": "2026-12-07T07:57:00+00:00",
-          "10776692342": "2026-12-07T07:57:07+00:00"
+          "3317771874": "2026-12-07T10:38:43+00:00",
+          "6701277882": "2026-12-07T10:38:47+00:00",
+          "10563114921": "2026-12-07T10:38:54+00:00",
+          "10776692342": "2026-12-07T10:39:00+00:00"
         }
       }
     ],
@@ -1918,7 +1804,7 @@
           ]
         },
         "evidence": {
-          "7430918530": "2026-12-07T07:56:53+00:00"
+          "7430918530": "2026-12-07T10:38:47+00:00"
         }
       },
       {
@@ -1980,7 +1866,7 @@
           ]
         },
         "evidence": {
-          "7430918530": "2026-12-07T07:56:53+00:00"
+          "7430918530": "2026-12-07T10:38:47+00:00"
         }
       }
     ],
@@ -1994,8 +1880,8 @@
           6931042565,
           10155360168,
           10770730129,
-          7529591378,
-          10769832216
+          10769832216,
+          6325068386
         ],
         "design": {
           "kind": "rounds",
@@ -2041,11 +1927,11 @@
           ]
         },
         "evidence": {
-          "6931042565": "2026-12-07T07:56:53+00:00",
-          "10155360168": "2026-12-07T07:56:57+00:00",
-          "10770730129": "2026-12-07T07:57:00+00:00",
-          "7529591378": "2026-12-07T07:56:53+00:00",
-          "10769832216": "2026-12-07T07:57:00+00:00"
+          "6931042565": "2026-12-07T10:38:47+00:00",
+          "10155360168": "2026-12-07T10:38:50+00:00",
+          "10770730129": "2026-12-07T10:38:54+00:00",
+          "10769832216": "2026-12-07T10:38:54+00:00",
+          "6325068386": "2026-12-07T10:38:47+00:00"
         }
       }
     ],
@@ -2106,11 +1992,11 @@
           ]
         },
         "evidence": {
-          "7660436108": "2026-12-07T07:56:53+00:00",
-          "3183403065": "2026-12-07T07:56:50+00:00",
-          "4778845442": "2026-12-07T07:56:50+00:00",
-          "10762636904": "2026-12-07T07:57:00+00:00",
-          "1176784616": "2026-12-07T07:56:46+00:00"
+          "7660436108": "2026-12-07T10:38:47+00:00",
+          "3183403065": "2026-12-07T10:38:43+00:00",
+          "4778845442": "2026-12-07T10:38:43+00:00",
+          "10762636904": "2026-12-07T10:38:54+00:00",
+          "1176784616": "2026-12-07T10:38:40+00:00"
         }
       },
       {
@@ -2166,8 +2052,8 @@
           ]
         },
         "evidence": {
-          "4778845442": "2026-12-07T07:56:50+00:00",
-          "10762636904": "2026-12-07T07:57:00+00:00"
+          "4778845442": "2026-12-07T10:38:43+00:00",
+          "10762636904": "2026-12-07T10:38:54+00:00"
         }
       },
       {
@@ -2222,7 +2108,7 @@
           ]
         },
         "evidence": {
-          "7660436108": "2026-12-07T07:56:53+00:00"
+          "7660436108": "2026-12-07T10:38:47+00:00"
         }
       },
       {
@@ -2286,9 +2172,9 @@
           ]
         },
         "evidence": {
-          "3183403065": "2026-12-07T07:56:50+00:00",
-          "4778845442": "2026-12-07T07:56:50+00:00",
-          "10762636904": "2026-12-07T07:57:00+00:00"
+          "3183403065": "2026-12-07T10:38:43+00:00",
+          "4778845442": "2026-12-07T10:38:43+00:00",
+          "10762636904": "2026-12-07T10:38:54+00:00"
         }
       },
       {
@@ -2344,8 +2230,8 @@
           ]
         },
         "evidence": {
-          "1176784616": "2026-12-07T07:56:46+00:00",
-          "7660436108": "2026-12-07T07:56:53+00:00"
+          "1176784616": "2026-12-07T10:38:40+00:00",
+          "7660436108": "2026-12-07T10:38:47+00:00"
         }
       }
     ],
@@ -2358,8 +2244,8 @@
         "source_universe_ids": [
           66654135,
           10777355901,
-          5569032992,
-          3647333358
+          3647333358,
+          5569032992
         ],
         "design": {
           "kind": "progression",
@@ -2405,10 +2291,10 @@
           ]
         },
         "evidence": {
-          "66654135": "2026-12-07T07:56:46+00:00",
+          "66654135": "2026-12-07T10:38:40+00:00",
           "10777355901": "2026-12-04T10:24:18+00:00",
-          "5569032992": "2026-12-07T07:56:53+00:00",
-          "3647333358": "2026-12-07T07:56:50+00:00"
+          "3647333358": "2026-12-07T10:38:43+00:00",
+          "5569032992": "2026-12-07T10:38:47+00:00"
         }
       }
     ]
@@ -2467,7 +2353,7 @@
           ]
         },
         "evidence": {
-          "6701277882": "2026-12-07T07:56:53+00:00"
+          "6701277882": "2026-12-07T10:38:47+00:00"
         }
       },
       {
@@ -2522,7 +2408,7 @@
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-07T07:57:00+00:00"
+          "10563114921": "2026-12-07T10:38:54+00:00"
         }
       }
     ]
