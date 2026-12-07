@@ -9,9 +9,9 @@
         "design_focus": "Give every pulse a distinct windup and a clear hit response.",
         "source_universe_ids": [
           3508322461,
-          3808081382,
-          10773149360,
           7219654364,
+          10773149360,
+          3808081382,
           10764627709
         ],
         "design": {
@@ -58,11 +58,11 @@
           ]
         },
         "evidence": {
-          "3508322461": "2026-12-07T16:26:28+00:00",
-          "3808081382": "2026-12-07T16:26:28+00:00",
-          "10773149360": "2026-12-07T16:26:42+00:00",
-          "7219654364": "2026-12-07T16:26:32+00:00",
-          "10764627709": "2026-12-07T16:26:38+00:00"
+          "3508322461": "2026-12-07T19:44:56+00:00",
+          "7219654364": "2026-12-07T19:45:00+00:00",
+          "10773149360": "2026-12-07T19:45:09+00:00",
+          "3808081382": "2026-12-07T19:44:56+00:00",
+          "10764627709": "2026-12-07T19:45:06+00:00"
         }
       },
       {
@@ -118,8 +118,8 @@
           ]
         },
         "evidence": {
-          "3508322461": "2026-12-07T16:26:28+00:00",
-          "10764627709": "2026-12-07T16:26:38+00:00"
+          "3508322461": "2026-12-07T19:44:56+00:00",
+          "10764627709": "2026-12-07T19:45:06+00:00"
         }
       }
     ],
@@ -132,7 +132,8 @@
         "source_universe_ids": [
           7018190066,
           9796898051,
-          9885372266
+          9885372266,
+          10777507700
         ],
         "design": {
           "kind": "progression",
@@ -178,9 +179,10 @@
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-07T16:26:32+00:00",
-          "9796898051": "2026-12-07T16:26:35+00:00",
-          "9885372266": "2026-12-07T16:26:35+00:00"
+          "7018190066": "2026-12-07T19:45:00+00:00",
+          "9796898051": "2026-12-07T19:45:03+00:00",
+          "9885372266": "2026-12-07T19:45:03+00:00",
+          "10777507700": "2026-12-07T19:45:12+00:00"
         }
       },
       {
@@ -190,7 +192,7 @@
         "design_focus": "Change the bottle's color and sound as a puff settles inside.",
         "source_universe_ids": [
           7018190066,
-          10774769300
+          10777507700
         ],
         "design": {
           "kind": "progression",
@@ -236,8 +238,8 @@
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-07T16:26:32+00:00",
-          "10774769300": "2026-12-07T16:26:42+00:00"
+          "7018190066": "2026-12-07T19:45:00+00:00",
+          "10777507700": "2026-12-07T19:45:12+00:00"
         }
       },
       {
@@ -292,7 +294,7 @@
           ]
         },
         "evidence": {
-          "9885372266": "2026-12-07T16:26:35+00:00"
+          "9885372266": "2026-12-07T19:45:03+00:00"
         }
       },
       {
@@ -303,7 +305,8 @@
         "source_universe_ids": [
           7018190066,
           9796898051,
-          9885372266
+          9885372266,
+          10777507700
         ],
         "design": {
           "kind": "progression",
@@ -349,66 +352,10 @@
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-07T16:26:32+00:00",
-          "9796898051": "2026-12-07T16:26:35+00:00",
-          "9885372266": "2026-12-07T16:26:35+00:00"
-        }
-      },
-      {
-        "id": "collecting-building",
-        "title": "Cloudcatcher Roofs",
-        "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
-        "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
-        "source_universe_ids": [
-          7018190066,
-          10774769300
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
-          "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
-          "release_content": "A nursery, a diagonal roof and a split roof with planters that need different coverage. Include reversible placement and a display of grown plants.",
-          "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
-          "playtest": "Catch two puff types and water each roof. Move a frame and confirm its preview matches which planter grows.",
-          "locations": [
-            "Nursery",
-            "Diagonal Roof",
-            "Split Roof"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Scoop a puff and place it over the first planter.",
-              "expected": "The planter's watering progress rises under the rain."
-            },
-            {
-              "id": "core-loop",
-              "action": "Water each roof with two puff types, then move a frame.",
-              "expected": "The preview and the growing planter both reflect the new footprint."
-            },
-            {
-              "id": "location-1",
-              "location": "Nursery",
-              "action": "Travel from spawn to Nursery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Diagonal Roof",
-              "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Split Roof",
-              "action": "Travel from spawn to Split Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7018190066": "2026-12-07T16:26:32+00:00",
-          "10774769300": "2026-12-07T16:26:42+00:00"
+          "7018190066": "2026-12-07T19:45:00+00:00",
+          "9796898051": "2026-12-07T19:45:03+00:00",
+          "9885372266": "2026-12-07T19:45:03+00:00",
+          "10777507700": "2026-12-07T19:45:12+00:00"
         }
       }
     ],
@@ -465,7 +412,7 @@
           ]
         },
         "evidence": {
-          "10763724737": "2026-12-07T16:26:38+00:00"
+          "10763724737": "2026-12-07T19:45:06+00:00"
         }
       },
       {
@@ -527,7 +474,7 @@
           ]
         },
         "evidence": {
-          "4723764956": "2026-12-07T16:26:28+00:00"
+          "4723764956": "2026-12-07T19:44:56+00:00"
         }
       }
     ],
@@ -584,7 +531,7 @@
           ]
         },
         "evidence": {
-          "1457889951": "2026-12-07T16:26:25+00:00"
+          "1457889951": "2026-12-07T19:44:53+00:00"
         }
       }
     ],
@@ -598,7 +545,8 @@
           703124385,
           3310460039,
           10774795801,
-          10776969215
+          10776969215,
+          10774761774
         ],
         "design": {
           "kind": "progression",
@@ -644,10 +592,11 @@
           ]
         },
         "evidence": {
-          "703124385": "2026-12-07T16:26:25+00:00",
-          "3310460039": "2026-12-07T16:26:28+00:00",
-          "10774795801": "2026-12-07T16:26:42+00:00",
-          "10776969215": "2026-12-07T16:26:45+00:00"
+          "703124385": "2026-12-07T19:44:53+00:00",
+          "3310460039": "2026-12-07T19:44:56+00:00",
+          "10774795801": "2026-12-07T19:45:09+00:00",
+          "10776969215": "2026-12-07T19:45:12+00:00",
+          "10774761774": "2026-12-07T19:45:09+00:00"
         }
       },
       {
@@ -703,8 +652,8 @@
           ]
         },
         "evidence": {
-          "10774795801": "2026-12-07T16:26:42+00:00",
-          "10776969215": "2026-12-07T16:26:45+00:00"
+          "10774795801": "2026-12-07T19:45:09+00:00",
+          "10776969215": "2026-12-07T19:45:12+00:00"
         }
       },
       {
@@ -759,7 +708,7 @@
           ]
         },
         "evidence": {
-          "3310460039": "2026-12-07T16:26:28+00:00"
+          "3310460039": "2026-12-07T19:44:56+00:00"
         }
       },
       {
@@ -770,6 +719,7 @@
         "source_universe_ids": [
           703124385,
           3310460039,
+          10774761774,
           10774795801,
           10776969215
         ],
@@ -817,10 +767,11 @@
           ]
         },
         "evidence": {
-          "703124385": "2026-12-07T16:26:25+00:00",
-          "3310460039": "2026-12-07T16:26:28+00:00",
-          "10774795801": "2026-12-07T16:26:42+00:00",
-          "10776969215": "2026-12-07T16:26:45+00:00"
+          "703124385": "2026-12-07T19:44:53+00:00",
+          "3310460039": "2026-12-07T19:44:56+00:00",
+          "10774761774": "2026-12-07T19:45:09+00:00",
+          "10774795801": "2026-12-07T19:45:09+00:00",
+          "10776969215": "2026-12-07T19:45:12+00:00"
         }
       }
     ],
@@ -879,9 +830,9 @@
           ]
         },
         "evidence": {
-          "2936053166": "2026-12-07T16:26:28+00:00",
-          "10772740216": "2026-12-07T16:26:42+00:00",
-          "10774657974": "2026-12-07T16:26:42+00:00"
+          "2936053166": "2026-12-07T19:44:56+00:00",
+          "10772740216": "2026-12-07T19:45:09+00:00",
+          "10774657974": "2026-12-07T19:45:09+00:00"
         }
       },
       {
@@ -944,8 +895,8 @@
           ]
         },
         "evidence": {
-          "7628118889": "2026-12-07T16:26:32+00:00",
-          "10772740216": "2026-12-07T16:26:42+00:00"
+          "7628118889": "2026-12-07T19:45:00+00:00",
+          "10772740216": "2026-12-07T19:45:09+00:00"
         }
       }
     ],
@@ -1004,9 +955,9 @@
           ]
         },
         "evidence": {
-          "10770449429": "2026-12-07T16:26:38+00:00",
-          "9948575164": "2026-12-07T16:26:35+00:00",
-          "10502793346": "2026-12-07T16:26:38+00:00"
+          "10770449429": "2026-12-07T19:45:06+00:00",
+          "9948575164": "2026-12-07T19:45:03+00:00",
+          "10502793346": "2026-12-07T19:45:06+00:00"
         }
       }
     ],
@@ -1067,11 +1018,11 @@
           ]
         },
         "evidence": {
-          "994732206": "2026-12-07T16:26:25+00:00",
-          "10774764208": "2026-12-07T16:26:42+00:00",
-          "4658598196": "2026-12-07T16:26:28+00:00",
-          "8172250815": "2026-12-07T16:26:35+00:00",
-          "1451439645": "2026-12-07T16:26:25+00:00"
+          "994732206": "2026-12-07T19:44:53+00:00",
+          "10774764208": "2026-12-07T19:45:09+00:00",
+          "4658598196": "2026-12-07T19:44:56+00:00",
+          "8172250815": "2026-12-07T19:45:03+00:00",
+          "1451439645": "2026-12-07T19:44:53+00:00"
         }
       },
       {
@@ -1127,8 +1078,8 @@
           ]
         },
         "evidence": {
-          "994732206": "2026-12-07T16:26:25+00:00",
-          "10774764208": "2026-12-07T16:26:42+00:00"
+          "994732206": "2026-12-07T19:44:53+00:00",
+          "10774764208": "2026-12-07T19:45:09+00:00"
         }
       },
       {
@@ -1183,7 +1134,7 @@
           ]
         },
         "evidence": {
-          "8172250815": "2026-12-07T16:26:35+00:00"
+          "8172250815": "2026-12-07T19:45:03+00:00"
         }
       }
     ],
@@ -1251,11 +1202,11 @@
           ]
         },
         "evidence": {
-          "383310974": "2026-12-07T16:26:25+00:00",
-          "1686885941": "2026-12-07T16:26:25+00:00",
-          "3240075297": "2026-12-07T16:26:28+00:00",
-          "5203828273": "2026-12-07T16:26:32+00:00",
-          "1831550657": "2026-12-07T16:26:25+00:00"
+          "383310974": "2026-12-07T19:44:53+00:00",
+          "1686885941": "2026-12-07T19:44:53+00:00",
+          "3240075297": "2026-12-07T19:44:56+00:00",
+          "5203828273": "2026-12-07T19:45:00+00:00",
+          "1831550657": "2026-12-07T19:44:53+00:00"
         }
       },
       {
@@ -1313,10 +1264,10 @@
           ]
         },
         "evidence": {
-          "1686885941": "2026-12-07T16:26:25+00:00",
-          "3240075297": "2026-12-07T16:26:28+00:00",
-          "5203828273": "2026-12-07T16:26:32+00:00",
-          "1831550657": "2026-12-07T16:26:25+00:00"
+          "1686885941": "2026-12-07T19:44:53+00:00",
+          "3240075297": "2026-12-07T19:44:56+00:00",
+          "5203828273": "2026-12-07T19:45:00+00:00",
+          "1831550657": "2026-12-07T19:44:53+00:00"
         }
       },
       {
@@ -1371,7 +1322,7 @@
           ]
         },
         "evidence": {
-          "383310974": "2026-12-07T16:26:25+00:00"
+          "383310974": "2026-12-07T19:44:53+00:00"
         }
       },
       {
@@ -1429,10 +1380,10 @@
           ]
         },
         "evidence": {
-          "1686885941": "2026-12-07T16:26:25+00:00",
-          "1831550657": "2026-12-07T16:26:25+00:00",
-          "3240075297": "2026-12-07T16:26:28+00:00",
-          "5203828273": "2026-12-07T16:26:32+00:00"
+          "1686885941": "2026-12-07T19:44:53+00:00",
+          "1831550657": "2026-12-07T19:44:53+00:00",
+          "3240075297": "2026-12-07T19:44:56+00:00",
+          "5203828273": "2026-12-07T19:45:00+00:00"
         }
       }
     ],
@@ -1444,8 +1395,8 @@
         "design_focus": "Draw the first bounce preview and make the hit obvious with light and sound.",
         "source_universe_ids": [
           6035872082,
-          9294074907,
           5995470825,
+          9294074907,
           10776916779
         ],
         "design": {
@@ -1492,10 +1443,10 @@
           ]
         },
         "evidence": {
-          "6035872082": "2026-12-07T16:26:32+00:00",
-          "9294074907": "2026-12-07T16:26:35+00:00",
-          "5995470825": "2026-12-07T16:26:32+00:00",
-          "10776916779": "2026-12-07T16:26:45+00:00"
+          "6035872082": "2026-12-07T19:45:00+00:00",
+          "5995470825": "2026-12-07T19:45:00+00:00",
+          "9294074907": "2026-12-07T19:45:03+00:00",
+          "10776916779": "2026-12-07T19:45:12+00:00"
         }
       }
     ],
@@ -1561,9 +1512,9 @@
           ]
         },
         "evidence": {
-          "2711375305": "2026-12-07T16:26:28+00:00",
-          "7554119808": "2026-12-07T16:26:32+00:00",
-          "8965805202": "2026-12-07T16:26:35+00:00"
+          "2711375305": "2026-12-07T19:44:56+00:00",
+          "7554119808": "2026-12-07T19:45:00+00:00",
+          "8965805202": "2026-12-07T19:45:03+00:00"
         }
       }
     ],
@@ -1622,9 +1573,9 @@
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-07T16:26:38+00:00",
-          "10776692342": "2026-12-07T16:26:45+00:00",
-          "7709344486": "2026-12-07T16:26:32+00:00"
+          "10563114921": "2026-12-07T19:45:06+00:00",
+          "10776692342": "2026-12-07T19:45:12+00:00",
+          "7709344486": "2026-12-07T19:45:00+00:00"
         }
       },
       {
@@ -1634,7 +1585,8 @@
         "design_focus": "Change the bottle's color and sound as a puff settles inside.",
         "source_universe_ids": [
           10563114921,
-          3317771874
+          3317771874,
+          6701277882
         ],
         "design": {
           "kind": "progression",
@@ -1680,8 +1632,9 @@
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-07T16:26:38+00:00",
-          "3317771874": "2026-12-07T16:26:28+00:00"
+          "10563114921": "2026-12-07T19:45:06+00:00",
+          "3317771874": "2026-12-07T19:44:56+00:00",
+          "6701277882": "2026-12-07T19:45:00+00:00"
         }
       },
       {
@@ -1743,62 +1696,62 @@
           ]
         },
         "evidence": {
-          "3317771874": "2026-12-07T16:26:28+00:00"
+          "3317771874": "2026-12-07T19:44:56+00:00"
         }
       },
       {
-        "id": "progression",
-        "title": "Tide Workshop",
-        "player_action": "Shape scraps into tools that each change how you reach parts in a tidal workshop.",
-        "design_focus": "Show exactly what each tool does through a quick test beside the workbench.",
+        "id": "feeding",
+        "title": "Lantern Beaks",
+        "player_action": "Toss glowing berries through windy gaps to feed cliff birds.",
+        "design_focus": "Give throws a readable arc. Let each bird's reaction show whether the throw landed.",
         "source_universe_ids": [
-          10563114921
+          6701277882
         ],
         "design": {
           "kind": "progression",
-          "opening": "Find a washed-up part and make a first tool at the bench. Try it in a safe test area.",
-          "systems": "Tide windows expose different parts. Tools open different paths, and the workbench previews what each recipe unlocks.",
-          "release_content": "A workbench, low-tide flats and a flooded pier. Include three tools with distinct traversal effects and a basic inventory.",
-          "return_hook": "Return at a different tide and use the tools to reach previously skipped parts.",
-          "playtest": "Craft and use each tool, verify the tide changes an available route and rejoin to see saved tools.",
+          "opening": "From the roost, try a berry toss at a still perch, then adjust for a visible gust.",
+          "systems": "Aim and preview a short arc. Gust indicators explain misses. Birds remember which berries they accepted.",
+          "release_content": "A practice roost, a ledge with crosswind, and a cliff bridge with moving perches. Give each a distinct bird reaction.",
+          "return_hook": "Revisit ledges in different wind conditions to finish the bird journal.",
+          "playtest": "Land a toss at the practice roost, miss in the wind, adjust and feed a different bird. Confirm the journal survives rejoining.",
           "locations": [
-            "Workbench",
-            "Low Tide Flats",
-            "Flooded Pier"
+            "Practice Roost",
+            "Crosswind Ledge",
+            "Cliff Bridge"
           ],
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Find a washed-up part, craft the first tool and try it.",
-              "expected": "The tool appears in the inventory and opens its previewed path."
+              "action": "Toss a berry at the still perch.",
+              "expected": "The bird visibly reacts to a successful toss."
             },
             {
               "id": "core-loop",
-              "action": "Use each tool, observe a tide change, and rejoin.",
-              "expected": "The tide changes the accessible route and the crafted tools remain in the inventory."
+              "action": "Feed a different bird in crosswind, then rejoin.",
+              "expected": "The journal still shows both birds and the accepted berries."
             },
             {
               "id": "location-1",
-              "location": "Workbench",
-              "action": "Travel from spawn to Workbench and try its featured activity.",
+              "location": "Practice Roost",
+              "action": "Travel from spawn to Practice Roost and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             },
             {
               "id": "location-2",
-              "location": "Low Tide Flats",
-              "action": "Travel from spawn to Low Tide Flats and try its featured activity.",
+              "location": "Crosswind Ledge",
+              "action": "Travel from spawn to Crosswind Ledge and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             },
             {
               "id": "location-3",
-              "location": "Flooded Pier",
-              "action": "Travel from spawn to Flooded Pier and try its featured activity.",
+              "location": "Cliff Bridge",
+              "action": "Travel from spawn to Cliff Bridge and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-07T16:26:38+00:00"
+          "6701277882": "2026-12-07T19:45:00+00:00"
         }
       },
       {
@@ -1808,6 +1761,7 @@
         "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
         "source_universe_ids": [
           3317771874,
+          6701277882,
           7709344486,
           10563114921,
           10776692342
@@ -1856,10 +1810,11 @@
           ]
         },
         "evidence": {
-          "3317771874": "2026-12-07T16:26:28+00:00",
-          "7709344486": "2026-12-07T16:26:32+00:00",
-          "10563114921": "2026-12-07T16:26:38+00:00",
-          "10776692342": "2026-12-07T16:26:45+00:00"
+          "3317771874": "2026-12-07T19:44:56+00:00",
+          "6701277882": "2026-12-07T19:45:00+00:00",
+          "7709344486": "2026-12-07T19:45:00+00:00",
+          "10563114921": "2026-12-07T19:45:06+00:00",
+          "10776692342": "2026-12-07T19:45:12+00:00"
         }
       }
     ],
@@ -1916,7 +1871,7 @@
           ]
         },
         "evidence": {
-          "7430918530": "2026-12-07T16:26:32+00:00"
+          "7430918530": "2026-12-07T19:45:00+00:00"
         }
       },
       {
@@ -1978,7 +1933,7 @@
           ]
         },
         "evidence": {
-          "7430918530": "2026-12-07T16:26:32+00:00"
+          "7430918530": "2026-12-07T19:45:00+00:00"
         }
       }
     ],
@@ -1989,8 +1944,8 @@
         "player_action": "Bounce a floating ball off angled walls into a moving hoop.",
         "design_focus": "Use the ball's trail and an immediate score sound to make bank shots readable.",
         "source_universe_ids": [
-          6931042565,
           10770730129,
+          6931042565,
           10155360168,
           10767012496,
           10769832216
@@ -2039,11 +1994,11 @@
           ]
         },
         "evidence": {
-          "6931042565": "2026-12-07T16:26:32+00:00",
-          "10770730129": "2026-12-07T16:26:38+00:00",
-          "10155360168": "2026-12-07T16:26:35+00:00",
-          "10767012496": "2026-12-07T16:26:38+00:00",
-          "10769832216": "2026-12-07T16:26:38+00:00"
+          "10770730129": "2026-12-07T19:45:06+00:00",
+          "6931042565": "2026-12-07T19:45:00+00:00",
+          "10155360168": "2026-12-07T19:45:03+00:00",
+          "10767012496": "2026-12-07T19:45:06+00:00",
+          "10769832216": "2026-12-07T19:45:06+00:00"
         }
       }
     ],
@@ -2104,11 +2059,11 @@
           ]
         },
         "evidence": {
-          "7660436108": "2026-12-07T16:26:32+00:00",
-          "3183403065": "2026-12-07T16:26:28+00:00",
-          "4778845442": "2026-12-07T16:26:28+00:00",
-          "1176784616": "2026-12-07T16:26:25+00:00",
-          "10762636904": "2026-12-07T16:26:38+00:00"
+          "7660436108": "2026-12-07T19:45:00+00:00",
+          "3183403065": "2026-12-07T19:44:56+00:00",
+          "4778845442": "2026-12-07T19:44:56+00:00",
+          "1176784616": "2026-12-07T19:44:53+00:00",
+          "10762636904": "2026-12-07T19:45:06+00:00"
         }
       },
       {
@@ -2164,8 +2119,8 @@
           ]
         },
         "evidence": {
-          "4778845442": "2026-12-07T16:26:28+00:00",
-          "10762636904": "2026-12-07T16:26:38+00:00"
+          "4778845442": "2026-12-07T19:44:56+00:00",
+          "10762636904": "2026-12-07T19:45:06+00:00"
         }
       },
       {
@@ -2220,7 +2175,7 @@
           ]
         },
         "evidence": {
-          "7660436108": "2026-12-07T16:26:32+00:00"
+          "7660436108": "2026-12-07T19:45:00+00:00"
         }
       },
       {
@@ -2284,9 +2239,9 @@
           ]
         },
         "evidence": {
-          "3183403065": "2026-12-07T16:26:28+00:00",
-          "4778845442": "2026-12-07T16:26:28+00:00",
-          "10762636904": "2026-12-07T16:26:38+00:00"
+          "3183403065": "2026-12-07T19:44:56+00:00",
+          "4778845442": "2026-12-07T19:44:56+00:00",
+          "10762636904": "2026-12-07T19:45:06+00:00"
         }
       },
       {
@@ -2342,8 +2297,8 @@
           ]
         },
         "evidence": {
-          "1176784616": "2026-12-07T16:26:25+00:00",
-          "7660436108": "2026-12-07T16:26:32+00:00"
+          "1176784616": "2026-12-07T19:44:53+00:00",
+          "7660436108": "2026-12-07T19:45:00+00:00"
         }
       }
     ],
@@ -2356,7 +2311,8 @@
         "source_universe_ids": [
           66654135,
           5569032992,
-          10777355901
+          10777355901,
+          10777305926
         ],
         "design": {
           "kind": "progression",
@@ -2402,12 +2358,126 @@
           ]
         },
         "evidence": {
-          "66654135": "2026-12-07T16:26:25+00:00",
-          "5569032992": "2026-12-07T16:26:32+00:00",
-          "10777355901": "2026-12-04T10:24:18+00:00"
+          "66654135": "2026-12-07T19:44:53+00:00",
+          "5569032992": "2026-12-07T19:45:00+00:00",
+          "10777355901": "2026-12-04T10:24:18+00:00",
+          "10777305926": "2026-12-07T19:45:12+00:00"
         }
       }
     ]
   },
-  "reserves": {}
+  "reserves": {
+    "Simulation": [
+      {
+        "id": "feeding-rounds",
+        "title": "Lantern Beak Rush",
+        "player_action": "Toss glowing berries to different cliff birds in short rounds. Only feed birds that flash their lantern.",
+        "design_focus": "Make the active bird unmistakable and show the round score immediately.",
+        "source_universe_ids": [
+          6701277882
+        ],
+        "design": {
+          "kind": "rounds",
+          "opening": "Practice a single berry toss, then join a heat and watch which bird flashes.",
+          "systems": "The server cycles active birds and scores only valid landings. A wind indicator and distinct bird reactions explain each result.",
+          "release_content": "Practice roost, an open-crosswind arena and a bridge arena with moving perches. Include countdown, score, results and round reset.",
+          "return_hook": "Improve accuracy against a changing bird order and wind pattern.",
+          "playtest": "Hit an active and inactive bird, play both arenas, then confirm the next heat clears the previous score.",
+          "locations": [
+            "Practice Roost",
+            "Crosswind Arena",
+            "Bridge Arena"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Land a berry on an active bird, then on an inactive bird.",
+              "expected": "Only the active landing scores and the two birds give distinct feedback."
+            },
+            {
+              "id": "core-loop",
+              "action": "Finish a heat in both arenas and enter the next heat.",
+              "expected": "The next heat starts with a cleared score."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Roost",
+              "action": "Travel from spawn to Practice Roost and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Crosswind Arena",
+              "action": "Travel from spawn to Crosswind Arena and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Bridge Arena",
+              "action": "Travel from spawn to Bridge Arena and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ]
+        },
+        "evidence": {
+          "6701277882": "2026-12-07T19:45:00+00:00"
+        }
+      },
+      {
+        "id": "progression",
+        "title": "Tide Workshop",
+        "player_action": "Shape scraps into tools that each change how you reach parts in a tidal workshop.",
+        "design_focus": "Show exactly what each tool does through a quick test beside the workbench.",
+        "source_universe_ids": [
+          10563114921
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Find a washed-up part and make a first tool at the bench. Try it in a safe test area.",
+          "systems": "Tide windows expose different parts. Tools open different paths, and the workbench previews what each recipe unlocks.",
+          "release_content": "A workbench, low-tide flats and a flooded pier. Include three tools with distinct traversal effects and a basic inventory.",
+          "return_hook": "Return at a different tide and use the tools to reach previously skipped parts.",
+          "playtest": "Craft and use each tool, verify the tide changes an available route and rejoin to see saved tools.",
+          "locations": [
+            "Workbench",
+            "Low Tide Flats",
+            "Flooded Pier"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Find a washed-up part, craft the first tool and try it.",
+              "expected": "The tool appears in the inventory and opens its previewed path."
+            },
+            {
+              "id": "core-loop",
+              "action": "Use each tool, observe a tide change, and rejoin.",
+              "expected": "The tide changes the accessible route and the crafted tools remain in the inventory."
+            },
+            {
+              "id": "location-1",
+              "location": "Workbench",
+              "action": "Travel from spawn to Workbench and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Low Tide Flats",
+              "action": "Travel from spawn to Low Tide Flats and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Flooded Pier",
+              "action": "Travel from spawn to Flooded Pier and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ]
+        },
+        "evidence": {
+          "10563114921": "2026-12-07T19:45:06+00:00"
+        }
+      }
+    ]
+  }
 }
