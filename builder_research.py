@@ -8,11 +8,13 @@ from datetime import timedelta
 from statistics import median
 
 from learning import ACTION, replace_text
-from research import age_band, moment
+from research import age_band, daily_summary, derived_rates, moment, quality_cohort
 
 
 DAY = timedelta(days=1)
-MATCH_TOLERANCE = timedelta(minutes=45)
+# Item 9: widened from 45 to 90 minutes — the old tolerance failed
+# whenever GitHub queueing drifted a run's start time.
+MATCH_TOLERANCE = timedelta(minutes=90)
 MAX_GAP = timedelta(hours=4)  # Three-hour snapshots plus scheduling delay.
 MIN_GAP = timedelta(minutes=15)
 MIN_SPAN = timedelta(minutes=50)
@@ -100,6 +102,8 @@ def comparisons(growing, sample):
 
 def describe(item):
     row = item["row"]
+    # Item 2/9: derived rates and the 24 h / 7 d trend for this game.
+    rates = derived_rates(row, row["_time"])
     return {
         "universe_id": int(row["universe_id"]),
         "name": row["name"],
@@ -110,6 +114,8 @@ def describe(item):
             for point, typical in zip(item["window"], item["normals"])
         ],
         "listing_evidence": listing_evidence(row["description"]),
+        "derived_rates": {key: value for key, value in rates.items() if value is not None},
+        "trend": item.get("trend") or {},
     }
 
 
@@ -147,7 +153,8 @@ def report(directory, now, read_rows):
                 history[row["universe_id"]][when.date()].append(row)
 
     evaluated = []
-    for days in history.values():
+    excluded_abandoned = 0
+    for uid, days in history.items():
         for rows in days.values():
             rows.sort(key=lambda row: row["_time"])
         rows = days.get(now.date() - DAY, [])[-3:] + days.get(now.date(), [])
@@ -158,9 +165,16 @@ def report(directory, now, read_rows):
         if None in normals:
             continue
         row = window[-1]
+        # Item 10: abandoned games are not compared against live ones.
+        if quality_cohort(row, row["_time"]) == "abandoned":
+            excluded_abandoned += 1
+            continue
+        # Item 9: per-game time-series trend from the daily summary.
+        all_rows = [r for day_rows in days.values() for r in day_rows]
         evaluated.append({
             "row": row, "window": window, "normals": normals, "normal": median(normals),
             "age": age_band(row["created_utc"], row["_time"]),
+            "trend": daily_summary(all_rows, row["_time"]),
         })
 
     by_genre = defaultdict(list)
@@ -176,9 +190,23 @@ def report(directory, now, read_rows):
             gain = median(point["_count"] - typical for point, typical in zip(item["window"], item["normals"]))
             by_genre[row["genre"]].append((gain, entry))
 
+    # Item 9: how many evaluated games are up/down over 24 h and 7 d.
+    trend_summary = {"up_24h": 0, "down_24h": 0, "up_7d": 0, "down_7d": 0, "unknown": 0}
+    for item in evaluated:
+        trend = item.get("trend") or {}
+        for key, pct_key in (("up_24h", "change_24h_pct"), ("up_7d", "change_7d_pct")):
+            value = trend.get(pct_key)
+            if value is None:
+                trend_summary["unknown"] += 1
+            elif value > 0:
+                trend_summary[key] += 1
+            else:
+                trend_summary["down_24h" if key == "up_24h" else "down_7d"] += 1
     result = {
         "updated_at_utc": now.isoformat(timespec="seconds"),
         "games_evaluated": len(evaluated),
+        "games_excluded_abandoned": excluded_abandoned,
+        "trend_summary": trend_summary,
         "status": ("growth_found" if by_genre else "no_sustained_growth" if evaluated
                    else "insufficient_comparable_history"),
         "genres": {
