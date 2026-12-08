@@ -11,7 +11,8 @@
           3508322461,
           7219654364,
           10773149360,
-          3808081382
+          3808081382,
+          10764627709
         ],
         "design": {
           "kind": "rounds",
@@ -57,10 +58,11 @@
           ]
         },
         "evidence": {
-          "3508322461": "2026-12-07T22:21:25+00:00",
-          "7219654364": "2026-12-07T22:21:28+00:00",
-          "10773149360": "2026-12-07T22:21:38+00:00",
-          "3808081382": "2026-12-07T22:21:25+00:00"
+          "3508322461": "2026-12-08T01:38:26+00:00",
+          "7219654364": "2026-12-08T01:38:29+00:00",
+          "10773149360": "2026-12-08T01:38:43+00:00",
+          "3808081382": "2026-12-08T01:38:26+00:00",
+          "10764627709": "2026-12-08T01:38:36+00:00"
         }
       },
       {
@@ -69,7 +71,8 @@
         "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
         "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
         "source_universe_ids": [
-          3508322461
+          3508322461,
+          10764627709
         ],
         "design": {
           "kind": "progression",
@@ -115,7 +118,8 @@
           ]
         },
         "evidence": {
-          "3508322461": "2026-12-07T22:21:25+00:00"
+          "3508322461": "2026-12-08T01:38:26+00:00",
+          "10764627709": "2026-12-08T01:38:36+00:00"
         }
       }
     ],
@@ -128,8 +132,7 @@
         "source_universe_ids": [
           7018190066,
           9885372266,
-          9796898051,
-          10777507700
+          9796898051
         ],
         "design": {
           "kind": "progression",
@@ -175,10 +178,9 @@
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-07T22:21:28+00:00",
-          "9885372266": "2026-12-07T22:21:32+00:00",
-          "9796898051": "2026-12-07T22:21:32+00:00",
-          "10777507700": "2026-12-07T22:21:42+00:00"
+          "7018190066": "2026-12-08T01:38:29+00:00",
+          "9885372266": "2026-12-08T01:38:36+00:00",
+          "9796898051": "2026-12-08T01:38:32+00:00"
         }
       },
       {
@@ -188,7 +190,7 @@
         "design_focus": "Change the bottle's color and sound as a puff settles inside.",
         "source_universe_ids": [
           7018190066,
-          10777507700
+          10774769300
         ],
         "design": {
           "kind": "progression",
@@ -234,8 +236,8 @@
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-07T22:21:28+00:00",
-          "10777507700": "2026-12-07T22:21:42+00:00"
+          "7018190066": "2026-12-08T01:38:29+00:00",
+          "10774769300": "2026-12-08T01:38:47+00:00"
         }
       },
       {
@@ -290,7 +292,7 @@
           ]
         },
         "evidence": {
-          "9885372266": "2026-12-07T22:21:32+00:00"
+          "9885372266": "2026-12-08T01:38:36+00:00"
         }
       },
       {
@@ -301,8 +303,7 @@
         "source_universe_ids": [
           7018190066,
           9796898051,
-          9885372266,
-          10777507700
+          9885372266
         ],
         "design": {
           "kind": "progression",
@@ -348,10 +349,66 @@
           ]
         },
         "evidence": {
-          "7018190066": "2026-12-07T22:21:28+00:00",
-          "9796898051": "2026-12-07T22:21:32+00:00",
-          "9885372266": "2026-12-07T22:21:32+00:00",
-          "10777507700": "2026-12-07T22:21:42+00:00"
+          "7018190066": "2026-12-08T01:38:29+00:00",
+          "9796898051": "2026-12-08T01:38:32+00:00",
+          "9885372266": "2026-12-08T01:38:36+00:00"
+        }
+      },
+      {
+        "id": "collecting-building",
+        "title": "Cloudcatcher Roofs",
+        "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
+        "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
+        "source_universe_ids": [
+          7018190066,
+          10774769300
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
+          "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
+          "release_content": "A nursery, a diagonal roof and a split roof with planters that need different coverage. Include reversible placement and a display of grown plants.",
+          "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
+          "playtest": "Catch two puff types and water each roof. Move a frame and confirm its preview matches which planter grows.",
+          "locations": [
+            "Nursery",
+            "Diagonal Roof",
+            "Split Roof"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Scoop a puff and place it over the first planter.",
+              "expected": "The planter's watering progress rises under the rain."
+            },
+            {
+              "id": "core-loop",
+              "action": "Water each roof with two puff types, then move a frame.",
+              "expected": "The preview and the growing planter both reflect the new footprint."
+            },
+            {
+              "id": "location-1",
+              "location": "Nursery",
+              "action": "Travel from spawn to Nursery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Diagonal Roof",
+              "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Split Roof",
+              "action": "Travel from spawn to Split Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ]
+        },
+        "evidence": {
+          "7018190066": "2026-12-08T01:38:29+00:00",
+          "10774769300": "2026-12-08T01:38:47+00:00"
         }
       }
     ],
@@ -408,7 +465,7 @@
           ]
         },
         "evidence": {
-          "10763724737": "2026-12-07T22:21:35+00:00"
+          "10763724737": "2026-12-08T01:38:36+00:00"
         }
       },
       {
@@ -470,7 +527,7 @@
           ]
         },
         "evidence": {
-          "4723764956": "2026-12-07T22:21:25+00:00"
+          "4723764956": "2026-12-08T01:38:26+00:00"
         }
       }
     ],
@@ -527,7 +584,7 @@
           ]
         },
         "evidence": {
-          "1457889951": "2026-12-07T22:21:21+00:00"
+          "1457889951": "2026-12-08T01:38:22+00:00"
         }
       }
     ],
@@ -541,8 +598,8 @@
           703124385,
           3310460039,
           10774795801,
-          10776969215,
-          10261324687
+          10776720353,
+          10776969215
         ],
         "design": {
           "kind": "progression",
@@ -588,11 +645,11 @@
           ]
         },
         "evidence": {
-          "703124385": "2026-12-07T22:21:21+00:00",
-          "3310460039": "2026-12-07T22:21:25+00:00",
-          "10774795801": "2026-12-07T22:21:38+00:00",
-          "10776969215": "2026-12-07T22:21:42+00:00",
-          "10261324687": "2026-12-07T22:21:32+00:00"
+          "703124385": "2026-12-08T01:38:19+00:00",
+          "3310460039": "2026-12-08T01:38:22+00:00",
+          "10774795801": "2026-12-08T01:38:47+00:00",
+          "10776720353": "2026-12-08T01:38:50+00:00",
+          "10776969215": "2026-12-08T01:38:50+00:00"
         }
       },
       {
@@ -648,8 +705,8 @@
           ]
         },
         "evidence": {
-          "10774795801": "2026-12-07T22:21:38+00:00",
-          "10776969215": "2026-12-07T22:21:42+00:00"
+          "10774795801": "2026-12-08T01:38:47+00:00",
+          "10776969215": "2026-12-08T01:38:50+00:00"
         }
       },
       {
@@ -659,7 +716,7 @@
         "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
         "source_universe_ids": [
           3310460039,
-          10261324687
+          10776720353
         ],
         "design": {
           "kind": "progression",
@@ -705,8 +762,8 @@
           ]
         },
         "evidence": {
-          "3310460039": "2026-12-07T22:21:25+00:00",
-          "10261324687": "2026-12-07T22:21:32+00:00"
+          "3310460039": "2026-12-08T01:38:22+00:00",
+          "10776720353": "2026-12-08T01:38:50+00:00"
         }
       },
       {
@@ -717,8 +774,8 @@
         "source_universe_ids": [
           703124385,
           3310460039,
-          10261324687,
           10774795801,
+          10776720353,
           10776969215
         ],
         "design": {
@@ -765,11 +822,11 @@
           ]
         },
         "evidence": {
-          "703124385": "2026-12-07T22:21:21+00:00",
-          "3310460039": "2026-12-07T22:21:25+00:00",
-          "10261324687": "2026-12-07T22:21:32+00:00",
-          "10774795801": "2026-12-07T22:21:38+00:00",
-          "10776969215": "2026-12-07T22:21:42+00:00"
+          "703124385": "2026-12-08T01:38:19+00:00",
+          "3310460039": "2026-12-08T01:38:22+00:00",
+          "10774795801": "2026-12-08T01:38:47+00:00",
+          "10776720353": "2026-12-08T01:38:50+00:00",
+          "10776969215": "2026-12-08T01:38:50+00:00"
         }
       }
     ],
@@ -828,9 +885,9 @@
           ]
         },
         "evidence": {
-          "10772740216": "2026-12-07T22:21:38+00:00",
-          "2936053166": "2026-12-07T22:21:25+00:00",
-          "10774657974": "2026-12-07T22:21:38+00:00"
+          "10772740216": "2026-12-08T01:38:43+00:00",
+          "2936053166": "2026-12-08T01:38:22+00:00",
+          "10774657974": "2026-12-08T01:38:47+00:00"
         }
       },
       {
@@ -893,8 +950,8 @@
           ]
         },
         "evidence": {
-          "7628118889": "2026-12-07T22:21:28+00:00",
-          "10772740216": "2026-12-07T22:21:38+00:00"
+          "7628118889": "2026-12-08T01:38:29+00:00",
+          "10772740216": "2026-12-08T01:38:43+00:00"
         }
       }
     ],
@@ -953,9 +1010,9 @@
           ]
         },
         "evidence": {
-          "10770449429": "2026-12-07T22:21:35+00:00",
-          "9948575164": "2026-12-07T22:21:32+00:00",
-          "10502793346": "2026-12-07T22:21:35+00:00"
+          "10770449429": "2026-12-08T01:38:40+00:00",
+          "9948575164": "2026-12-08T01:38:36+00:00",
+          "10502793346": "2026-12-08T01:38:36+00:00"
         }
       }
     ],
@@ -970,7 +1027,7 @@
           994732206,
           4658598196,
           8172250815,
-          1451439645
+          7671049560
         ],
         "design": {
           "kind": "progression",
@@ -1016,11 +1073,11 @@
           ]
         },
         "evidence": {
-          "10774764208": "2026-12-07T22:21:38+00:00",
-          "994732206": "2026-12-07T22:21:21+00:00",
-          "4658598196": "2026-12-07T22:21:25+00:00",
-          "8172250815": "2026-12-07T22:21:32+00:00",
-          "1451439645": "2026-12-07T22:21:21+00:00"
+          "10774764208": "2026-12-08T01:38:47+00:00",
+          "994732206": "2026-12-08T01:38:19+00:00",
+          "4658598196": "2026-12-08T01:38:26+00:00",
+          "8172250815": "2026-12-08T01:38:32+00:00",
+          "7671049560": "2026-12-08T01:38:32+00:00"
         }
       },
       {
@@ -1030,7 +1087,8 @@
         "design_focus": "Give every pulse a distinct windup and a clear hit response.",
         "source_universe_ids": [
           10774764208,
-          994732206
+          994732206,
+          7671049560
         ],
         "design": {
           "kind": "rounds",
@@ -1076,8 +1134,9 @@
           ]
         },
         "evidence": {
-          "10774764208": "2026-12-07T22:21:38+00:00",
-          "994732206": "2026-12-07T22:21:21+00:00"
+          "10774764208": "2026-12-08T01:38:47+00:00",
+          "994732206": "2026-12-08T01:38:19+00:00",
+          "7671049560": "2026-12-08T01:38:32+00:00"
         }
       },
       {
@@ -1086,7 +1145,8 @@
         "player_action": "Follow direction and pitch changes from a handbell to find hidden trees.",
         "design_focus": "Pair sound with a visible ripple so every player can follow the clues.",
         "source_universe_ids": [
-          8172250815
+          8172250815,
+          7671049560
         ],
         "design": {
           "kind": "progression",
@@ -1132,7 +1192,120 @@
           ]
         },
         "evidence": {
-          "8172250815": "2026-12-07T22:21:32+00:00"
+          "8172250815": "2026-12-08T01:38:32+00:00",
+          "7671049560": "2026-12-08T01:38:32+00:00"
+        }
+      },
+      {
+        "id": "collecting",
+        "title": "Pocket Weather",
+        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
+        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
+        "source_universe_ids": [
+          7671049560
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
+          "return_hook": "Watch for different weather and fill missing display slots.",
+          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
+          "locations": [
+            "Launch Dock",
+            "Narrow Ridge",
+            "Drift Basin"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Catch a slow puff and bottle it at the dock.",
+              "expected": "The matching bottle appears in the display."
+            },
+            {
+              "id": "core-loop",
+              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+              "expected": "The spill can be recovered from and both bottle types remain on display."
+            },
+            {
+              "id": "location-1",
+              "location": "Launch Dock",
+              "action": "Travel from spawn to Launch Dock and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Narrow Ridge",
+              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Drift Basin",
+              "action": "Travel from spawn to Drift Basin and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ]
+        },
+        "evidence": {
+          "7671049560": "2026-12-08T01:38:32+00:00"
+        }
+      },
+      {
+        "id": "collecting-building",
+        "title": "Cloudcatcher Roofs",
+        "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
+        "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
+        "source_universe_ids": [
+          7671049560,
+          10774764208
+        ],
+        "design": {
+          "kind": "progression",
+          "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
+          "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
+          "release_content": "A nursery, a diagonal roof and a split roof with planters that need different coverage. Include reversible placement and a display of grown plants.",
+          "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
+          "playtest": "Catch two puff types and water each roof. Move a frame and confirm its preview matches which planter grows.",
+          "locations": [
+            "Nursery",
+            "Diagonal Roof",
+            "Split Roof"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Scoop a puff and place it over the first planter.",
+              "expected": "The planter's watering progress rises under the rain."
+            },
+            {
+              "id": "core-loop",
+              "action": "Water each roof with two puff types, then move a frame.",
+              "expected": "The preview and the growing planter both reflect the new footprint."
+            },
+            {
+              "id": "location-1",
+              "location": "Nursery",
+              "action": "Travel from spawn to Nursery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Diagonal Roof",
+              "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Split Roof",
+              "action": "Travel from spawn to Split Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ]
+        },
+        "evidence": {
+          "7671049560": "2026-12-08T01:38:32+00:00",
+          "10774764208": "2026-12-08T01:38:47+00:00"
         }
       }
     ],
@@ -1200,11 +1373,11 @@
           ]
         },
         "evidence": {
-          "383310974": "2026-12-07T22:21:21+00:00",
-          "1686885941": "2026-12-07T22:21:21+00:00",
-          "3240075297": "2026-12-07T22:21:25+00:00",
-          "5203828273": "2026-12-07T22:21:28+00:00",
-          "1831550657": "2026-12-07T22:21:21+00:00"
+          "383310974": "2026-12-08T01:38:19+00:00",
+          "1686885941": "2026-12-08T01:38:22+00:00",
+          "3240075297": "2026-12-08T01:38:22+00:00",
+          "5203828273": "2026-12-08T01:38:26+00:00",
+          "1831550657": "2026-12-08T01:38:22+00:00"
         }
       },
       {
@@ -1262,10 +1435,10 @@
           ]
         },
         "evidence": {
-          "1686885941": "2026-12-07T22:21:21+00:00",
-          "3240075297": "2026-12-07T22:21:25+00:00",
-          "5203828273": "2026-12-07T22:21:28+00:00",
-          "1831550657": "2026-12-07T22:21:21+00:00"
+          "1686885941": "2026-12-08T01:38:22+00:00",
+          "3240075297": "2026-12-08T01:38:22+00:00",
+          "5203828273": "2026-12-08T01:38:26+00:00",
+          "1831550657": "2026-12-08T01:38:22+00:00"
         }
       },
       {
@@ -1320,7 +1493,7 @@
           ]
         },
         "evidence": {
-          "383310974": "2026-12-07T22:21:21+00:00"
+          "383310974": "2026-12-08T01:38:19+00:00"
         }
       },
       {
@@ -1378,10 +1551,10 @@
           ]
         },
         "evidence": {
-          "1686885941": "2026-12-07T22:21:21+00:00",
-          "1831550657": "2026-12-07T22:21:21+00:00",
-          "3240075297": "2026-12-07T22:21:25+00:00",
-          "5203828273": "2026-12-07T22:21:28+00:00"
+          "1686885941": "2026-12-08T01:38:22+00:00",
+          "1831550657": "2026-12-08T01:38:22+00:00",
+          "3240075297": "2026-12-08T01:38:22+00:00",
+          "5203828273": "2026-12-08T01:38:26+00:00"
         }
       }
     ],
@@ -1394,8 +1567,8 @@
         "source_universe_ids": [
           6035872082,
           5995470825,
-          10776916779,
-          9294074907
+          9294074907,
+          10776916779
         ],
         "design": {
           "kind": "rounds",
@@ -1441,10 +1614,10 @@
           ]
         },
         "evidence": {
-          "6035872082": "2026-12-07T22:21:28+00:00",
-          "5995470825": "2026-12-07T22:21:28+00:00",
-          "10776916779": "2026-12-07T22:21:42+00:00",
-          "9294074907": "2026-12-07T22:21:32+00:00"
+          "6035872082": "2026-12-08T01:38:29+00:00",
+          "5995470825": "2026-12-08T01:38:29+00:00",
+          "9294074907": "2026-12-08T01:38:32+00:00",
+          "10776916779": "2026-12-08T01:38:50+00:00"
         }
       }
     ],
@@ -1510,9 +1683,9 @@
           ]
         },
         "evidence": {
-          "2711375305": "2026-12-07T22:21:25+00:00",
-          "7554119808": "2026-12-07T22:21:28+00:00",
-          "8965805202": "2026-12-07T22:21:32+00:00"
+          "2711375305": "2026-12-08T01:38:22+00:00",
+          "7554119808": "2026-12-08T01:38:29+00:00",
+          "8965805202": "2026-12-08T01:38:32+00:00"
         }
       }
     ],
@@ -1571,9 +1744,9 @@
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-07T22:21:35+00:00",
-          "3317771874": "2026-12-07T22:21:25+00:00",
-          "6701277882": "2026-12-07T22:21:28+00:00"
+          "10563114921": "2026-12-08T01:38:36+00:00",
+          "3317771874": "2026-12-08T01:38:22+00:00",
+          "6701277882": "2026-12-08T01:38:29+00:00"
         }
       },
       {
@@ -1629,8 +1802,8 @@
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-07T22:21:35+00:00",
-          "10776692342": "2026-12-07T22:21:42+00:00"
+          "10563114921": "2026-12-08T01:38:36+00:00",
+          "10776692342": "2026-12-08T01:38:50+00:00"
         }
       },
       {
@@ -1692,7 +1865,7 @@
           ]
         },
         "evidence": {
-          "3317771874": "2026-12-07T22:21:25+00:00"
+          "3317771874": "2026-12-08T01:38:22+00:00"
         }
       },
       {
@@ -1747,7 +1920,7 @@
           ]
         },
         "evidence": {
-          "6701277882": "2026-12-07T22:21:28+00:00"
+          "6701277882": "2026-12-08T01:38:29+00:00"
         }
       },
       {
@@ -1805,10 +1978,10 @@
           ]
         },
         "evidence": {
-          "3317771874": "2026-12-07T22:21:25+00:00",
-          "6701277882": "2026-12-07T22:21:28+00:00",
-          "10563114921": "2026-12-07T22:21:35+00:00",
-          "10776692342": "2026-12-07T22:21:42+00:00"
+          "3317771874": "2026-12-08T01:38:22+00:00",
+          "6701277882": "2026-12-08T01:38:29+00:00",
+          "10563114921": "2026-12-08T01:38:36+00:00",
+          "10776692342": "2026-12-08T01:38:50+00:00"
         }
       }
     ],
@@ -1865,7 +2038,7 @@
           ]
         },
         "evidence": {
-          "7430918530": "2026-12-07T22:21:28+00:00"
+          "7430918530": "2026-12-08T01:38:29+00:00"
         }
       },
       {
@@ -1927,7 +2100,7 @@
           ]
         },
         "evidence": {
-          "7430918530": "2026-12-07T22:21:28+00:00"
+          "7430918530": "2026-12-08T01:38:29+00:00"
         }
       }
     ],
@@ -1939,8 +2112,8 @@
         "design_focus": "Use the ball's trail and an immediate score sound to make bank shots readable.",
         "source_universe_ids": [
           6931042565,
-          10770730129,
           7529591378,
+          10770730129,
           10155360168,
           10767012496
         ],
@@ -1988,11 +2161,11 @@
           ]
         },
         "evidence": {
-          "6931042565": "2026-12-07T22:21:28+00:00",
-          "10770730129": "2026-12-07T22:21:35+00:00",
-          "7529591378": "2026-12-07T22:21:28+00:00",
-          "10155360168": "2026-12-07T22:21:32+00:00",
-          "10767012496": "2026-12-07T22:21:35+00:00"
+          "6931042565": "2026-12-08T01:38:29+00:00",
+          "7529591378": "2026-12-08T01:38:29+00:00",
+          "10770730129": "2026-12-08T01:38:40+00:00",
+          "10155360168": "2026-12-08T01:38:36+00:00",
+          "10767012496": "2026-12-08T01:38:40+00:00"
         }
       }
     ],
@@ -2053,11 +2226,11 @@
           ]
         },
         "evidence": {
-          "7660436108": "2026-12-07T22:21:28+00:00",
-          "3183403065": "2026-12-07T22:21:25+00:00",
-          "4778845442": "2026-12-07T22:21:25+00:00",
-          "1176784616": "2026-12-07T22:21:21+00:00",
-          "10762636904": "2026-12-07T22:21:35+00:00"
+          "7660436108": "2026-12-08T01:38:29+00:00",
+          "3183403065": "2026-12-08T01:38:22+00:00",
+          "4778845442": "2026-12-08T01:38:26+00:00",
+          "1176784616": "2026-12-08T01:38:19+00:00",
+          "10762636904": "2026-12-08T01:38:36+00:00"
         }
       },
       {
@@ -2113,8 +2286,8 @@
           ]
         },
         "evidence": {
-          "4778845442": "2026-12-07T22:21:25+00:00",
-          "10762636904": "2026-12-07T22:21:35+00:00"
+          "4778845442": "2026-12-08T01:38:26+00:00",
+          "10762636904": "2026-12-08T01:38:36+00:00"
         }
       },
       {
@@ -2169,7 +2342,7 @@
           ]
         },
         "evidence": {
-          "7660436108": "2026-12-07T22:21:28+00:00"
+          "7660436108": "2026-12-08T01:38:29+00:00"
         }
       },
       {
@@ -2233,9 +2406,9 @@
           ]
         },
         "evidence": {
-          "3183403065": "2026-12-07T22:21:25+00:00",
-          "4778845442": "2026-12-07T22:21:25+00:00",
-          "10762636904": "2026-12-07T22:21:35+00:00"
+          "3183403065": "2026-12-08T01:38:22+00:00",
+          "4778845442": "2026-12-08T01:38:26+00:00",
+          "10762636904": "2026-12-08T01:38:36+00:00"
         }
       },
       {
@@ -2291,8 +2464,8 @@
           ]
         },
         "evidence": {
-          "1176784616": "2026-12-07T22:21:21+00:00",
-          "7660436108": "2026-12-07T22:21:28+00:00"
+          "1176784616": "2026-12-08T01:38:19+00:00",
+          "7660436108": "2026-12-08T01:38:29+00:00"
         }
       }
     ],
@@ -2352,10 +2525,10 @@
           ]
         },
         "evidence": {
-          "66654135": "2026-12-07T22:21:21+00:00",
-          "5569032992": "2026-12-07T22:21:28+00:00",
+          "66654135": "2026-12-08T01:38:19+00:00",
+          "5569032992": "2026-12-08T01:38:26+00:00",
           "10777355901": "2026-12-04T10:24:18+00:00",
-          "10777305926": "2026-12-07T22:21:42+00:00"
+          "10777305926": "2026-12-08T01:38:50+00:00"
         }
       }
     ]
@@ -2414,7 +2587,7 @@
           ]
         },
         "evidence": {
-          "6701277882": "2026-12-07T22:21:28+00:00"
+          "6701277882": "2026-12-08T01:38:29+00:00"
         }
       },
       {
@@ -2469,7 +2642,7 @@
           ]
         },
         "evidence": {
-          "10563114921": "2026-12-07T22:21:35+00:00"
+          "10563114921": "2026-12-08T01:38:36+00:00"
         }
       }
     ]
