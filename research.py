@@ -1,13 +1,38 @@
-"""Public Roblox research sampling and weekly comparisons (standard library only)."""
+"""Public Roblox research sampling and weekly comparisons (standard library only).
+
+All Roblox calls here are public, keyless JSON GETs (plus one POST to the
+official omni-search API for keyword discovery). Anything Roblox has
+withdrawn behind authentication (notably social links, since Sep 2026) is
+treated as optional: a failure only logs a warning and leaves the field
+blank. Nothing here scrapes HTML, downloads place files, or uses cookies.
+"""
 import hashlib
 import json
 import logging
 import re
+import struct
+import zlib
 from bisect import bisect_left
 from collections import defaultdict
 from datetime import datetime, timedelta
 from statistics import median
 from urllib.error import URLError
+from urllib.request import urlopen as _urlopen
+
+# CSV schema version. Rows written by this code carry schema_version "2";
+# readers accept version "1" files (the pre-change header) and fill any
+# missing new columns with "".
+SCHEMA_VERSION = 2
+BADGES_URL = "https://badges.roblox.com/v1/universes/{id}/badges"
+GAMEPASSES_URL = "https://apis.roblox.com/game-passes/v1/universes/{id}/game-passes"
+SOCIAL_LINKS_URL = "https://games.roblox.com/v1/games/{id}/social-links"
+MEDIA_URL = "https://games.roblox.com/v1/games/{id}/media"
+OMNI_SEARCH_URL = "https://apis.roblox.com/search-api/omni-search"
+# Weekly sampled enrichment is capped so it cannot 429 the whole run.
+ENRICHMENT_SAMPLE_LIMIT = 25
+BADGE_PAGE_LIMIT = 100
+BADGE_TOTAL_LIMIT = 300
+THUMBNAIL_MAX_BYTES = 2_000_000
 
 FEATURES = {
     "co-op": r"\b(?:co-?op|cooperative|team up)\b",
@@ -24,6 +49,21 @@ NEW_FIELDS = (
     "created_utc", "updated_utc", "subgenre", "visits", "favorites", "upvotes", "downvotes",
     "creator_type", "creator_id", "max_players", "advertised_features", "icon_url",
     "thumbnail_urls", "chart_positions", "changes_observed",
+    # Item 1: fields the /v1/games API already returns but were discarded.
+    "root_place_id", "price", "creator_name", "creator_verified",
+    # Item 2: derived rates, computed from already-stored fields.
+    "like_ratio", "visits_per_day", "favorites_per_day", "days_since_update",
+    # Items 5-7: weekly sampled enrichment (badges, gamepasses, social/media).
+    "badge_count", "top_badges", "gamepass_count", "gamepass_min_price",
+    "gamepass_max_price", "gamepass_names", "social_links", "has_video",
+    # Item 8: creator size.
+    "creator_member_count", "creator_age_days",
+    # Item 10: quality cohort ("new" / "established" / "low_rated" / "abandoned").
+    "quality_cohort",
+    # Item 14: stdlib-only thumbnail analysis (see analyze_thumbnails).
+    "thumbnail_colors", "thumbnail_brightness", "thumbnail_dominant_color",
+    # Item 13: schema version carried on every row.
+    "schema_version",
 )
 
 
@@ -44,7 +84,95 @@ def metadata(game):
         "favorites": game.get("favoritedCount"), "max_players": game.get("maxPlayers"),
         "creator_type": creator.get("type"), "creator_id": creator.get("id"),
         "advertised_features": feature_tags(game.get("name"), game.get("description")),
+        # Item 1: keep what /v1/games already returns. root_place_id is the
+        # key to the servers/media endpoints; price and creator identity are
+        # free quality/trust signals.
+        "root_place_id": game.get("rootPlaceId"),
+        "price": game.get("price"),
+        "creator_name": creator.get("name"),
+        "creator_verified": creator.get("hasVerifiedBadge"),
     }
+
+
+def _to_int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _to_float(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def derived_rates(game, now=None):
+    """Item 2: rates computed from already-stored fields; no new endpoint.
+
+    Returns floats/ints or None when the inputs are missing or the
+    denominator is zero. ``now`` defaults to the game's updated time's
+    date context — callers should pass the observation time.
+    """
+    now = now or datetime.now()
+    up, down = _to_int(game.get("upvotes")), _to_int(game.get("downvotes"))
+    like_ratio = None
+    if up is not None and down is not None and up + down > 0:
+        like_ratio = round(up / (up + down), 4)
+    age_days = None
+    created = game.get("created_utc")
+    if created:
+        try:
+            age_days = max(0, (now - moment(created)).days)
+        except (TypeError, ValueError):
+            age_days = None
+    visits, favorites = _to_int(game.get("visits")), _to_int(game.get("favorites"))
+    visits_per_day = favorites_per_day = None
+    if age_days is not None and age_days > 0:
+        if visits is not None:
+            visits_per_day = round(visits / age_days, 2)
+        if favorites is not None:
+            favorites_per_day = round(favorites / age_days, 2)
+    days_since_update = None
+    updated = game.get("updated_utc")
+    if updated:
+        try:
+            days_since_update = max(0, (now - moment(updated)).days)
+        except (TypeError, ValueError):
+            days_since_update = None
+    return {
+        "like_ratio": like_ratio, "visits_per_day": visits_per_day,
+        "favorites_per_day": favorites_per_day, "days_since_update": days_since_update,
+    }
+
+
+def quality_cohort(game, now=None):
+    """Item 10: which cohort a game belongs in.
+
+    "abandoned" — 0 players and no update in over a year (kept out of
+    learning; "new" — created within 30 days (0-player games live here,
+    not mixed into the established cohort); "low_rated" — like-ratio
+    below 0.5; otherwise "established". Missing data never yields
+    "abandoned": a game is only abandoned on positive evidence.
+    """
+    now = now or datetime.now()
+    rates = derived_rates(game, now)
+    count = _to_int(game.get("player_count"))
+    created = game.get("created_utc")
+    age_days = None
+    if created:
+        try:
+            age_days = (now - moment(created)).days
+        except (TypeError, ValueError):
+            age_days = None
+    if count == 0 and rates["days_since_update"] is not None and rates["days_since_update"] > 365:
+        return "abandoned"
+    if age_days is not None and age_days <= 30:
+        return "new"
+    if rates["like_ratio"] is not None and rates["like_ratio"] < 0.5:
+        return "low_rated"
+    return "established"
 
 
 def optional_rows(get, url, **params):
@@ -66,10 +194,117 @@ def creator_games(details, run_id, get):
     sources = {}
     for kind, uid in ordered[:6]:
         route = f"groups/{uid}/gamesV2" if kind == "Group" else f"users/{uid}/games"
-        for row in optional_rows(get, "https://games.roblox.com/v2/" + route,
-                                 accessFilter="Public", sortOrder="Desc", limit=50):
-            if type(row.get("id")) is int and row["id"] > 0:
-                sources.setdefault(row["id"], f"{kind.lower()}-catalog/{uid}")
+        # Item 12: follow the cursor instead of taking only the first 50
+        # games; cap at 200 per creator (4 pages) so a huge portfolio
+        # cannot stall the run.
+        cursor, seen = "", 0
+        while seen < 200:
+            params = {"accessFilter": "Public", "sortOrder": "Desc", "limit": 50}
+            if cursor:
+                params["cursor"] = cursor
+            try:
+                payload = get("https://games.roblox.com/v2/" + route, **params)
+            except Exception as err:  # noqa: BLE001 - optional source, never fatal
+                logging.warning("Optional creator catalog %s unavailable: %s", route, err)
+                break
+            rows = payload.get("data") if isinstance(payload, dict) else None
+            if not isinstance(rows, list):
+                break
+            for row in rows:
+                if type(row.get("id")) is int and row["id"] > 0:
+                    sources.setdefault(row["id"], f"{kind.lower()}-catalog/{uid}")
+            seen += len(rows)
+            cursor = payload.get("nextPageCursor") or ""
+            if not cursor or not rows:
+                break
+    return sources
+
+
+def enrich_creators(details, get):
+    """Item 8: creator size for the sampled creators (optional, non-fatal).
+
+    Group creators get memberCount; user creators get account age in days
+    (from ``created``) plus their verified flag. Only the first 6 distinct
+    creators are queried, matching the creator_games sampling.
+    """
+    creators = {}
+    for game in details.values():
+        kind, uid = game.get("creator_type"), game.get("creator_id")
+        if kind in {"Group", "User"} and uid:
+            creators.setdefault((kind, uid), game)
+    for (kind, uid), _game in list(sorted(creators.items()))[:6]:
+        url = (f"https://groups.roblox.com/v1/groups/{uid}" if kind == "Group"
+               else f"https://users.roblox.com/v1/users/{uid}")
+        # These endpoints return a single object, not a "data" list.
+        try:
+            info = get(url)
+        except Exception as err:  # noqa: BLE001 - optional source, never fatal
+            logging.warning("Optional creator info %s unavailable: %s", url, err)
+            continue
+        if not isinstance(info, dict):
+            continue
+        for game in details.values():
+            if game.get("creator_type") == kind and game.get("creator_id") == uid:
+                if kind == "Group":
+                    game["creator_member_count"] = info.get("memberCount")
+                else:
+                    created = info.get("created")
+                    if created:
+                        try:
+                            game["creator_age_days"] = (datetime.now() - moment(created)).days
+                        except (TypeError, ValueError):
+                            pass
+                    if info.get("hasVerifiedBadge") is not None:
+                        game["creator_verified"] = info.get("hasVerifiedBadge")
+
+
+def _collect_universe_ids(payload):
+    """Recursively collect integer universeId/id values from a JSON payload."""
+    found = []
+    if isinstance(payload, dict):
+        for key, value in payload.items():
+            if key in {"universeId", "universe_id"} and type(value) is int and value > 0:
+                found.append(value)
+            else:
+                found.extend(_collect_universe_ids(value))
+    elif isinstance(payload, list):
+        for value in payload:
+            found.extend(_collect_universe_ids(value))
+    return found
+
+
+def _post_json(url, payload):
+    """POST a JSON body with the standard library; used only by omni-search."""
+    import urllib.request
+    request = urllib.request.Request(
+        url, data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json", "Accept": "application/json",
+                 "User-Agent": "RobloxPopularityResearch/1.0"}, method="POST")
+    with _urlopen(request, timeout=25) as response:
+        return json.load(response)
+
+
+def keyword_search(keywords, post=_post_json, limit=10):
+    """Item 12: a second, keyword discovery source for under-served genres.
+
+    Uses the official omni-search API that powers roblox.com/search
+    (``apis.roblox.com/search-api/omni-search``). The old
+    ``games.roblox.com/v1/games/list`` keyword endpoint was retired, so
+    do not use it. One POST per keyword, sampled and optional: any failure
+    only logs a warning and returns what was found so far. Universe ids
+    are extracted recursively, so the result is robust to the exact
+    response shape.
+    Returns {universe_id: "keyword/<keyword>"}.
+    """
+    sources = {}
+    for keyword in keywords:
+        try:
+            payload = post(OMNI_SEARCH_URL, {"searchQuery": keyword, "searchType": "Games"})
+        except Exception as err:  # noqa: BLE001 - optional source, never fatal
+            logging.warning("Optional keyword search %r unavailable: %s", keyword, err)
+            continue
+        for uid in _collect_universe_ids(payload)[:limit]:
+            sources.setdefault(uid, f"keyword/{keyword}")
     return sources
 
 
@@ -129,6 +364,284 @@ def enrich(tracked, details, get):
                         [t["imageUrl"] for t in thumbnails], separators=(",", ":"))
 
 
+def top_sample_ids(details, limit=ENRICHMENT_SAMPLE_LIMIT):
+    """Top ``limit`` games by player count — the sampled enrichment cohort."""
+    ranked = sorted(details.items(),
+                    key=lambda item: (-(item[1].get("player_count") or 0), item[0]))
+    return [uid for uid, _game in ranked[:limit]]
+
+
+def enrich_badges(details, get, sample_ids=None):
+    """Item 5: badges, weekly and sampled (optional, non-fatal).
+
+    Badge names are a direct readout of a game's progression/goals
+    ("Reach Level 50"). Follows the cursor up to BADGE_TOTAL_LIMIT
+    badges per game. Stores badge_count and top_badges (top 5 by
+    awardedCount, as a JSON list of names).
+    """
+    for uid in sample_ids or top_sample_ids(details):
+        game = details.get(uid)
+        if game is None:
+            continue
+        badges, cursor = [], ""
+        try:
+            while len(badges) < BADGE_TOTAL_LIMIT:
+                params = {"limit": BADGE_PAGE_LIMIT}
+                if cursor:
+                    params["cursor"] = cursor
+                payload = get(BADGES_URL.format(id=uid), **params)
+                rows = payload.get("data") if isinstance(payload, dict) else None
+                if not isinstance(rows, list):
+                    break
+                badges.extend(rows)
+                cursor = payload.get("nextPageCursor") or ""
+                if not cursor or not rows:
+                    break
+        except Exception as err:  # noqa: BLE001 - optional source, never fatal
+            logging.warning("Optional badges for universe %s unavailable: %s", uid, err)
+            continue
+        game["badge_count"] = len(badges)
+        ranked = sorted(badges, key=lambda b: -(b.get("awardedCount") or 0))[:5]
+        game["top_badges"] = json.dumps(
+            [b.get("name") for b in ranked if b.get("name")], separators=(",", ":"))
+
+
+def enrich_gamepasses(details, get, sample_ids=None):
+    """Item 6: gamepasses / monetisation, weekly and sampled.
+
+    Uses the current endpoint
+    ``apis.roblox.com/game-passes/v1/universes/{id}/game-passes`` — the
+    old ``games.roblox.com/v1/games/{id}/game-passes`` endpoint was
+    deprecated 31 Aug 2025 and must not be used. Stores gamepass_count,
+    cheapest/most-expensive Robux price, and pass names (JSON list).
+    """
+    for uid in sample_ids or top_sample_ids(details):
+        game = details.get(uid)
+        if game is None:
+            continue
+        passes, token = [], ""
+        try:
+            while len(passes) < 200:
+                params = {"passView": "Full"}
+                if token:
+                    params["pageToken"] = token
+                payload = get(GAMEPASSES_URL.format(id=uid), **params)
+                rows = payload.get("data") if isinstance(payload, dict) else None
+                if not isinstance(rows, list):
+                    break
+                passes.extend(rows)
+                token = payload.get("nextPageToken") or ""
+                if not token or not rows:
+                    break
+        except Exception as err:  # noqa: BLE001 - optional source, never fatal
+            logging.warning("Optional gamepasses for universe %s unavailable: %s", uid, err)
+            continue
+        prices = [p.get("price") for p in passes
+                  if isinstance(p.get("price"), (int, float)) and p["price"] >= 0]
+        game["gamepass_count"] = len(passes)
+        game["gamepass_min_price"] = min(prices) if prices else None
+        game["gamepass_max_price"] = max(prices) if prices else None
+        game["gamepass_names"] = json.dumps(
+            [p.get("name") for p in passes if p.get("name")][:20], separators=(",", ":"))
+
+
+def enrich_social_media(details, get, sample_ids=None):
+    """Item 7: social links + game media, weekly and sampled.
+
+    Note: Roblox withdrew the social-links endpoint behind
+    authentication in Sep 2026, so it may now return 401 for keyless
+    callers. That is expected and non-fatal: the field is simply left
+    blank. ``has_video`` comes from the media endpoint, which remains
+    public.
+    """
+    for uid in sample_ids or top_sample_ids(details):
+        game = details.get(uid)
+        if game is None:
+            continue
+        try:
+            rows = optional_rows(get, SOCIAL_LINKS_URL.format(id=uid))
+            if rows:
+                game["social_links"] = json.dumps(
+                    {row.get("title") or row.get("type") or "link": row.get("url")
+                     for row in rows if row.get("url")}, separators=(",", ":"))
+        except Exception as err:  # noqa: BLE001 - optional source, never fatal
+            logging.warning("Optional social links for universe %s unavailable: %s", uid, err)
+        try:
+            rows = optional_rows(get, MEDIA_URL.format(id=uid))
+            game["has_video"] = any(
+                (row.get("assetType") or {}).get("name") == "Video" or row.get("videoHash")
+                for row in rows)
+        except Exception as err:  # noqa: BLE001 - optional source, never fatal
+            logging.warning("Optional media for universe %s unavailable: %s", uid, err)
+
+
+def _png_pixels(data):
+    """Stdlib-only PNG pixel sampler. Returns (width, height, [rgb, ...]).
+
+    Handles colour types 0 (greyscale), 2 (RGB), 3 (palette) and 6
+    (RGBA), 8-bit depth only, with PNG unfiltering. Returns None for
+    unsupported PNGs and for JPEGs (dimensions are parsed separately).
+    Pillow is deliberately not required: the GitHub Actions runner
+    runs plain ``python3 collector.py`` with no pip install step.
+    """
+    if len(data) < 8 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    pos, width = 8, None
+    height, bit_depth, color_type = 0, 0, 0
+    palette, idat = None, b""
+    while pos + 8 <= len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        chunk = data[pos + 4:pos + 8]
+        body = data[pos + 8:pos + 8 + length]
+        if chunk == b"IHDR":
+            width, height, bit_depth, color_type = struct.unpack(">IIBB", body[:10])
+            if bit_depth != 8 or color_type not in (0, 2, 3, 6):
+                return None
+        elif chunk == b"PLTE":
+            palette = [tuple(body[i:i + 3]) for i in range(0, len(body) - 2, 3)]
+        elif chunk == b"IDAT":
+            idat += body
+        elif chunk == b"IEND":
+            break
+        pos += 12 + length
+    if not width or not height or not idat:
+        return None
+    channels = {0: 1, 2: 3, 3: 1, 6: 4}[color_type]
+    stride = width * channels
+    try:
+        raw = zlib.decompress(idat)
+    except zlib.error:
+        return None
+    pixels, prev = [], bytearray(stride)
+    offset = 0
+    for _y in range(height):
+        if offset + 1 + stride > len(raw):
+            return None
+        filter_type, line = raw[offset], bytearray(raw[offset + 1:offset + 1 + stride])
+        offset += 1 + stride
+        for i, value in enumerate(line):
+            left = line[i - channels] if i >= channels else 0
+            up, up_left = prev[i], prev[i - channels] if i >= channels else 0
+            if filter_type == 1:
+                line[i] = (value + left) & 0xFF
+            elif filter_type == 2:
+                line[i] = (value + up) & 0xFF
+            elif filter_type == 3:
+                line[i] = (value + (left + up) // 2) & 0xFF
+            elif filter_type == 4:
+                pred = left + up - up_left
+                pa, pb, pc = abs(pred - left), abs(pred - up), abs(pred - up_left)
+                line[i] = (value + (left if pa <= pb and pa <= pc else up if pb <= pc else up_left)) & 0xFF
+        prev = line
+        for x in range(width):
+            px = line[x * channels:(x + 1) * channels]
+            if color_type == 0:
+                pixels.append((px[0], px[0], px[0]))
+            elif color_type == 2:
+                pixels.append(tuple(px[:3]))
+            elif color_type == 3:
+                pixels.append(tuple(palette[px[0]]) if palette and px[0] < len(palette) else (0, 0, 0))
+            else:
+                pixels.append(tuple(px[:3]))
+    return width, height, pixels
+
+
+def _jpeg_dimensions(data):
+    """Parse width/height from a JPEG SOF marker; returns None if not a JPEG."""
+    if len(data) < 4 or data[:2] != b"\xff\xd8":
+        return None
+    pos = 2
+    while pos + 9 <= len(data):
+        if data[pos] != 0xFF:
+            pos += 1
+            continue
+        marker = data[pos + 1]
+        if marker in (0xC0, 0xC1, 0xC2):
+            height, width = struct.unpack(">HH", data[pos + 5:pos + 9])
+            return width, height
+        if pos + 4 > len(data):
+            return None
+        length = struct.unpack(">H", data[pos + 2:pos + 4])[0]
+        pos += 2 + length
+    return None
+
+
+def analyze_image_bytes(data):
+    """Item 14: analyse one downloaded thumbnail with the stdlib only.
+
+    Returns {"width", "height", "format", "dominant_color", "colors",
+    "brightness"}. PNGs get full pixel sampling (dominant colours +
+    brightness). JPEGs get dimensions only — stdlib JPEG decoding is
+    not practical, and that limit is stated here rather than faked.
+    Text/character detection is not attempted: it needs an OCR/vision
+    model, not pixel statistics.
+    """
+    if not data:
+        return None
+    png = _png_pixels(data)
+    if png is not None:
+        width, height, pixels = png
+        sampled = pixels[::max(1, len(pixels) // 2000)]
+        buckets = defaultdict(int)
+        total_luma = 0
+        for r, g, b in sampled:
+            buckets[(r // 32, g // 32, b // 32)] += 1
+            total_luma += 0.299 * r + 0.587 * g + 0.114 * b
+        top = sorted(buckets.items(), key=lambda item: -item[1])[:3]
+        colors = [f"#{(r * 32 + 16):02x}{(g * 32 + 16):02x}{(b * 32 + 16):02x}"
+                  for (r, g, b), _ in top]
+        return {"width": width, "height": height, "format": "png",
+                "dominant_color": colors[0] if colors else None, "colors": colors,
+                "brightness": round(total_luma / max(1, len(sampled)))}
+    dims = _jpeg_dimensions(data)
+    if dims is not None:
+        return {"width": dims[0], "height": dims[1], "format": "jpeg",
+                "dominant_color": None, "colors": [], "brightness": None}
+    return None
+
+
+def analyze_thumbnails(details, download=None, sample_ids=None):
+    """Item 14: analyse the already-stored icon/thumbnail URLs.
+
+    Downloads at most the icon + 3 thumbnails per sampled game (top 25
+    by player count), capped at 2 MB per image, and stores the top
+    dominant colours, mean brightness and dominant colour. Optional and
+    non-fatal: a failed download leaves the fields blank. ``download``
+    is an injectable ``url -> bytes`` callable (tests pass a fake).
+    """
+    download = download or (lambda url: _urlopen(url, timeout=10).read(THUMBNAIL_MAX_BYTES + 1))
+    for uid in sample_ids or top_sample_ids(details):
+        game = details.get(uid)
+        if game is None:
+            continue
+        urls = []
+        if game.get("icon_url"):
+            urls.append(game["icon_url"])
+        try:
+            urls.extend(json.loads(game.get("thumbnail_urls") or "[]"))
+        except (TypeError, ValueError):
+            pass
+        colors, brightnesses = [], []
+        for url in urls[:4]:
+            try:
+                data = download(url)
+            except Exception as err:  # noqa: BLE001 - optional, never fatal
+                logging.warning("Thumbnail download %s unavailable: %s", url, err)
+                continue
+            if len(data) > THUMBNAIL_MAX_BYTES:
+                continue
+            result = analyze_image_bytes(data)
+            if result and result["colors"]:
+                colors.extend(result["colors"])
+            if result and result["brightness"] is not None:
+                brightnesses.append(result["brightness"])
+        if colors:
+            game["thumbnail_colors"] = json.dumps(colors[:3], separators=(",", ":"))
+            game["thumbnail_dominant_color"] = colors[0]
+        if brightnesses:
+            game["thumbnail_brightness"] = round(sum(brightnesses) / len(brightnesses))
+
+
 def observed_changes(previous, game):
     if not previous or not game:
         return ""
@@ -144,11 +657,66 @@ def observed_changes(previous, game):
     return "|".join(changes)
 
 
-def nearest(rows, target):
+def nearest(rows, target, tolerance=timedelta(minutes=90)):
+    """Closest row to ``target`` within ``tolerance`` (default 90 minutes).
+
+    Item 9: callers that match across days pass a wider tolerance, or
+    use nearest_on_day below, which matches on calendar day instead of
+    clock time — the old 90-minute window failed whenever GitHub
+    queueing drifted a run's start time.
+    """
+    if not rows:
+        return None
     index = bisect_left(rows, target, key=lambda r: r["_time"])
     row = min(rows[max(index - 1, 0):index + 1], key=lambda r: abs(r["_time"] - target))
-    if abs(row["_time"] - target) <= timedelta(minutes=90):
+    if abs(row["_time"] - target) <= tolerance:
         return row
+    return None
+
+
+def nearest_on_day(rows, target):
+    """Item 9: the row on ``target``'s calendar date closest to its time.
+
+    Returns None when the game has no snapshot that day. Matching on
+    calendar day is robust to the run-time drift that broke the old
+    clock-time matching.
+    """
+    same_day = [row for row in rows if row["_time"].date() == target.date()]
+    if not same_day:
+        return None
+    return min(same_day, key=lambda row: abs(row["_time"] - target))
+
+
+def daily_summary(rows, now):
+    """Item 9: a derived time-series summary for one universe.
+
+    ``rows`` are that universe's rows (with _time/_count set), ``now``
+    is the reference time. Returns playing now, 24 h ago, 7 d ago, and
+    the % changes, plus visits/day. Missing points are None rather
+    than zero — a missing snapshot is not a zero-player day.
+    """
+    if not rows:
+        return {"playing_now": None, "playing_24h_ago": None, "playing_7d_ago": None,
+                "change_24h_pct": None, "change_7d_pct": None, "visits_per_day": None}
+    rows = sorted(rows, key=lambda row: row["_time"])
+    latest = rows[-1]
+    day_ago = nearest_on_day(rows, now - timedelta(days=1))
+    week_ago = nearest_on_day(rows, now - timedelta(days=7))
+
+    def pct(later, earlier):
+        if later is None or earlier is None or earlier == 0:
+            return None
+        return round(100 * (later - earlier) / earlier, 1)
+
+    rates = derived_rates(latest, now)
+    return {
+        "playing_now": latest["_count"],
+        "playing_24h_ago": day_ago["_count"] if day_ago else None,
+        "playing_7d_ago": week_ago["_count"] if week_ago else None,
+        "change_24h_pct": pct(latest["_count"], day_ago["_count"] if day_ago else None),
+        "change_7d_pct": pct(latest["_count"], week_ago["_count"] if week_ago else None),
+        "visits_per_day": rates["visits_per_day"],
+    }
 
 
 def label(row):
@@ -225,30 +793,54 @@ def weekly_report(directory, now, read_rows):
     categories = defaultdict(list)
     current_counts = defaultdict(list)
     followups = defaultdict(list)
+    # Item 4: per-chart movement (top-revisited is the retention chart).
+    chart_counts = defaultdict(int)
+    quality_counts = defaultdict(int)
     for rows in history.values():
         rows.sort(key=lambda r: r["_time"])
     for rows in history.values():
-        end = nearest(rows, now)
+        # Item 9: the "current" snapshot is the latest one within a day,
+        # not a row within 90 minutes of ``now`` — a report run an hour
+        # late used to see zero games.
+        end = rows[-1] if rows and now - rows[-1]["_time"] <= timedelta(days=1) else None
         if not end:
             continue
         genre = end["genre"] or "Unknown genre"
-        base = nearest(rows, end["_time"] - timedelta(days=7))
+        # Item 9: match the base on calendar day, not clock time, so
+        # drifted run times no longer break week-over-week matching.
+        base = nearest_on_day(rows, end["_time"] - timedelta(days=7))
         current_counts[genre].append(end["_count"])
         categories[genre]
+        quality_counts[quality_cohort(end, now)] += 1
+        try:
+            for chart in json.loads(end.get("chart_positions") or "{}"):
+                chart_counts[chart] += 1
+        except (TypeError, ValueError):
+            pass
         if base:
             categories[genre].append((base, end))
         for row in rows:
             changes = row.get("changes_observed")
             if changes and now - timedelta(days=14) <= row["_time"] <= now - timedelta(days=7):
-                later = nearest(rows, row["_time"] + timedelta(days=7))
+                later = nearest_on_day(rows, row["_time"] + timedelta(days=7))
                 if later:
                     followups[genre].append(f"- {label(row)} · {row['observed_at_utc']} · {changes} · "
                                             f"{row['_count']:,} → {later['_count']:,} concurrent players"
                                             + peer_context(history, row, later))
     lines = ["# Weekly Roblox research", "", f"Updated {now.isoformat(timespec='minutes')}.",
-             "Counts are snapshots. Week-over-week comparisons match UTC times within 90 minutes. "
+             "Counts are snapshots. Week-over-week comparisons match by calendar day, "
+             "not clock time, so drifted run times no longer break matching. "
              "Design suggestions use advertised features, starting player-count bands and game age. "
              "Discovery is a sample. An association does not establish cause.", ""]
+    total = sum(len(counts) for counts in current_counts.values())
+    lines.extend(["## Coverage", "",
+                  f"Games observed: {total}. Quality cohorts — " +
+                  ", ".join(f"{cohort}: {quality_counts[cohort]}"
+                            for cohort in ("established", "new", "low_rated", "abandoned")
+                            if quality_counts[cohort]) + ".",
+                  "Games per discovery chart: " +
+                  (", ".join(f"{chart}: {chart_counts[chart]}" for chart in sorted(chart_counts))
+                   or "none recorded") + ".", ""])
     for genre, games in sorted(categories.items()):
         counts = current_counts[genre]
         lines.extend([f"## {genre}", "", f"Games observed: {len(counts)}. Concurrent player counts "
