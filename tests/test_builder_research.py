@@ -51,3 +51,36 @@ class BuilderResearchTests(unittest.TestCase):
         self.assertEqual([p["universe_id"] for p in growing["flat_or_declining_comparisons"]], [2])
         self.assertEqual(growing["listing_evidence"]["earn"], "Sell fish for coins.")
         self.assertEqual(growing["listing_evidence"]["unlock"], "Spend coins to unlock new tanks.")
+        self.assertIn("trend_summary", result)
+        self.assertIn("games_excluded_abandoned", result)
+        self.assertIn("trend", growing)
+
+    def test_abandoned_games_are_excluded(self):
+        # 8 days at 100 players, then the last snapshot drops to 0 and
+        # the game has not been updated since 2020: it has a baseline,
+        # so it reaches the quality filter and is excluded there.
+        start = datetime(2026, 12, 1, 15, tzinfo=timezone.utc)
+        snapshots = {}
+        for day in range(8):
+            date = start + timedelta(days=day)
+            rows = snapshots.setdefault(date.date().isoformat(), [])
+            for slot in range(3):
+                when = date + timedelta(minutes=180) * slot
+                count = 0 if day == 7 and slot == 2 else 100
+                rows.append({
+                    "universe_id": "9", "name": "Dead Game",
+                    "description": "Start by catching fish.",
+                    "genre": "Simulation", "subgenre": "Tycoon",
+                    "observed_at_utc": when.isoformat(),
+                    "created_utc": "2020-01-01T00:00:00Z",
+                    "updated_utc": "2020-01-01T00:00:00Z", "player_count": str(count),
+                })
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for day in snapshots:
+                (root / f"{day}.csv").touch()
+            now = start + timedelta(days=7) + timedelta(minutes=360)
+            builder_research.report(root, now, lambda path: iter(snapshots[path.stem]))
+            result = json.loads((root / "reports" / "builder-research.json").read_text())
+        self.assertEqual(result["games_excluded_abandoned"], 1)
+        self.assertEqual(result["games_evaluated"], 0)
