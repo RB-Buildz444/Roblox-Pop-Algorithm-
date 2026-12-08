@@ -5,11 +5,15 @@ from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
-from research import age_band, feature_tags, moment, player_band
+from research import age_band, derived_rates, feature_tags, moment, player_band, quality_cohort
 
 # Use the first eligible run starting in this UTC window. This avoids giving games
 # sampled more often extra weight. Missing days never become zero-player days.
-WINDOW = ("18:30", "20:00")
+# Item 3: the cron fires at minute :17 every 3 hours (17, 20, 23, 02, 05, 08,
+# 11, 14 UTC), so the window must contain a :17 slot. 17:00-20:00 contains
+# the 17:17 slot; the old 18:30-20:00 window contained none, so a daily
+# sample only existed by accident.
+WINDOW = ("17:00", "20:00")
 ACTION = r"\b(catch|cast|feed|raise|fish|grow|build|decorate|explore|race|solve|fight|trade|collect|craft|survive|compete|defend|drive|jump)\b"
 REWARD = r"\b(earn|unlock|gain|obtain|win|rewarded with|rewards? include)\b"
 GOAL = r"\b(to unlock|to upgrade|to access|to reach|to buy|to become|to open|in order to)\b"
@@ -30,30 +34,49 @@ def evidence(description):
 
 
 def daily_sample(rows, day):
+    """One comparable snapshot per day.
+
+    Item 3: the old code excluded runs whose id started
+    ``github-half-hour-``. That exclusion is removed: half-hourly runs
+    were real snapshots, and on 2026-12-05 they were most of the day's
+    data. All runs are now eligible; the window does the sampling.
+    Item 10: abandoned games (0 players, no update in over a year) are
+    excluded from the learning sample and counted separately, and
+    0-player games are kept in the "new" cohort (see quality_cohort)
+    rather than mixed into the established cohort.
+    Returns (sample, excluded_counts) so callers can report filtered
+    vs unfiltered counts. ``sample`` keeps the old shape plus
+    "cohort" and "like_ratio" per game.
+    """
     runs = defaultdict(list)
     for row in rows:
-        run_id = row["run_id"]
-        if not run_id.startswith("github-half-hour-"):
-            runs[run_id].append(row)
+        runs[row["run_id"]].append(row)
     eligible = []
     for run_id, group in runs.items():
         start = min(row["observed_at_utc"] for row in group)
         if start[:10] == day and WINDOW[0] <= start[11:16] < WINDOW[1]:
             eligible.append((start, run_id))
     if not eligible:
-        return {}
-    sample = {}
+        return {}, {}
+    sample, excluded = {}, defaultdict(int)
     for row in runs[min(eligible)[1]]:
         if row["player_count"] == "" or not row["name"]:
             continue
-        band = age_band(row.get("created_utc"), moment(row["observed_at_utc"]))
+        when = moment(row["observed_at_utc"])
+        cohort = quality_cohort(row, when)
+        if cohort == "abandoned":
+            excluded["abandoned"] += 1
+            continue
+        band = age_band(row.get("created_utc"), when)
         tags = feature_tags(row["name"], row["description"])
         count = int(row["player_count"])
         sample[row["universe_id"]] = dict(
             name=row["name"], genre=row["genre"] or "Unknown", count=count,
             size=player_band(count), age=band, tags=tags.split("|") if tags else [],
-            seen=row["observed_at_utc"], **evidence(row["description"]))
-    return sample
+            seen=row["observed_at_utc"], cohort=cohort,
+            like_ratio=derived_rates(row, when)["like_ratio"],
+            **evidence(row["description"]))
+    return sample, dict(excluded)
 
 
 def key(*parts):
@@ -87,7 +110,9 @@ def advance(state, day, sample):
         if not old:
             continue
         elapsed = moment(game["seen"]) - moment(old["seen"])
-        if abs(elapsed - timedelta(days=1)) > timedelta(minutes=90):
+        # Item 9: widened from 90 to 120 minutes so drifted run times
+        # do not silently drop a day's pair.
+        if abs(elapsed - timedelta(days=1)) > timedelta(minutes=120):
             continue
         delta = game["count"] - old["count"]
         game["delta"] = delta
@@ -116,7 +141,14 @@ def report(state):
     scores = state["scores"]
     sample = state["pending"]
     lines = ["# What the collector is learning", "",
-             f"Daily sample for {state['day']} UTC · {len(sample)} games with player counts.", "",
+             f"Daily sample for {state['day']} UTC · {len(sample)} games with player counts.", ""]
+    excluded = state.get("excluded") or {}
+    if excluded:
+        lines.append("Quality filter (item 10): excluded from the learning sample — " +
+                     ", ".join(f"{count} {cohort}" for cohort, count in sorted(excluded.items())) +
+                     ". 0-player games stay in the separate \"new\" cohort, not the established one.")
+        lines.append("")
+    lines += [
              "Forecast question: will this game have more concurrent players in tomorrow’s comparable snapshot?", "",
              f"Next-day forecasts checked: {scores['count']:,} game-days."]
     if scores["count"]:
@@ -170,9 +202,10 @@ def refresh(directory, read_rows):
     for file in sorted(directory.glob("????-??-??.csv")):
         if file.stem <= state["day"]:
             continue
-        sample = daily_sample(read_rows(file), file.stem)
+        sample, excluded = daily_sample(read_rows(file), file.stem)
         if sample:
             advance(state, file.stem, sample)
+            state["excluded"] = excluded
             replace_text(path, json.dumps(state, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
     if state["day"]:
         replace_text(folder / "learning.md", report(state))
