@@ -7,7 +7,7 @@ from datetime import timedelta
 
 from game_designs import DESIGNS, RELEASE_LOCATIONS, playtest_checks
 from learning import replace_text
-from research import moment
+from research import moment, quality_cohort
 
 
 # Each entry maps a listing signal to a new mechanic and concrete player feedback.
@@ -144,6 +144,10 @@ def publish(directory, now, read_rows):
 
     grouped = defaultdict(list)
     for _, row in latest.values():
+        # Item 10: abandoned games (0 players, no update in over a year)
+        # must not become the source of a new game brief.
+        if quality_cohort(row, now) == "abandoned":
+            continue
         genre = row["genre"].strip() or row.get("selection_genre", "").strip()
         if genre.casefold() not in {"", "unknown", "all", "na", "n/a", "none"}:
             grouped[genre].append(row)
