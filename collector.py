@@ -27,6 +27,12 @@ EXPLORE = "https://apis.roblox.com/explore-api/v1/get-sorts"
 GAMES = "https://games.roblox.com/v1/games"
 TOP_CHART = "top-playing-now"
 COMPARISON_CHART = "up-and-coming"
+RETENTION_CHART = "top-revisited"
+# Keyword discovery (item 12) is opt-in via this env var: the omni-search
+# POST is a separate network path from the mocked get_json used in tests,
+# so it is only enabled in the scheduled workflow (see collect.yml).
+KEYWORD_SEARCH_ENV = "COLLECTOR_KEYWORD_SEARCH"
+KEYWORD_GENRES = ("military", "fps", "social", "entertainment")
 TOP_LIMIT = 25
 COMPARISONS_PER_GENRE = 2
 SELECTION_FIELDS = (
@@ -146,7 +152,7 @@ def fetch_details(universe_ids, saved_batch=None):
     return observations
 
 
-def select_games(tracked, top, comparisons, details):
+def select_games(tracked, top, comparisons, details, retention=None):
     def add(universe_id, group, chart, rank):
         game = details.get(universe_id, {})
         tracked.setdefault(universe_id, dict(zip(SELECTION_FIELDS, (
@@ -165,6 +171,8 @@ def select_games(tracked, top, comparisons, details):
 
     # Prefer the Up-and-Coming chart, then the lower positions of Top Playing Now.
     candidates = {universe_id: (COMPARISON_CHART, rank) for universe_id, rank in comparisons.items()}
+    for universe_id, rank in (retention or {}).items():
+        candidates.setdefault(universe_id, (RETENTION_CHART, rank))
     for universe_id, rank in top.items():
         candidates.setdefault(universe_id, (TOP_CHART, rank))
     picked = {}
@@ -176,10 +184,13 @@ def select_games(tracked, top, comparisons, details):
         if genre not in minimum_top_counts or count is None or count >= minimum_top_counts[genre]:
             continue
         existing = tracked.get(universe_id)
-        if existing and existing["selection_group"] != "comparison":
+        if existing and existing["selection_group"] not in {"comparison", "retention"}:
             continue
         if picked.get(genre, 0) < COMPARISONS_PER_GENRE:
-            add(universe_id, "comparison", chart, rank)
+            # Item 4: games arriving via the top-revisited chart are a
+            # retention cohort, distinct from up-and-coming comparisons.
+            group = "retention" if chart == RETENTION_CHART else "comparison"
+            add(universe_id, group, chart, rank)
             picked[genre] = picked.get(genre, 0) + 1
     logging.info("Same-genre comparison coverage this run: %s", picked)
 
@@ -189,14 +200,22 @@ def utc_now():
 
 
 def read_rows(path):
+    """Read a daily CSV, tolerating older headers (item 13).
+
+    Files written before the schema-2 columns existed have a header
+    that is a subset of FIELDS; missing columns are filled with "".
+    Any header that is not a subset of FIELDS, or that lacks the legacy
+    columns, is still rejected as malformed.
+    """
     with path.open(encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
-        if tuple(reader.fieldnames or ()) not in (LEGACY_FIELDS, FIELDS):
+        fieldnames = tuple(reader.fieldnames or ())
+        if not set(LEGACY_FIELDS) <= set(fieldnames) or not set(fieldnames) <= set(FIELDS):
             raise ValueError(f"Unexpected CSV header in {path}")
         for row in reader:
             if None in row or any(value is None for value in row.values()):
                 raise ValueError(f"Malformed CSV row in {path}")
-            yield {**dict.fromkeys(research.NEW_FIELDS, ""), **row}
+            yield {**dict.fromkeys(FIELDS, ""), **row}
 
 
 def write_rows(path, rows):
@@ -277,6 +296,12 @@ def discovery_charts():
     comparisons = {}
     if COMPARISON_CHART in charts:
         comparisons = ranked_games(charts[COMPARISON_CHART])
+    # Item 4: promote the top-revisited chart (a retention signal) as a
+    # second comparison pool. Up-and-coming ranks win where a game is in
+    # both charts; top-revisited-only games enter as "retention" picks.
+    retention = {}
+    if RETENTION_CHART in charts:
+        retention = ranked_games(charts[RETENTION_CHART])
     if not comparisons:
         logging.warning("No eligible Up-and-Coming games; using lower ranks of Top Playing Now")
     # Other game charts add genre-specific and less visible discovery sources.
@@ -292,7 +317,7 @@ def discovery_charts():
         for uid, rank in ranks.items():
             sources.setdefault(uid, (name, rank))
             positions.setdefault(uid, {})[name] = rank
-    return top, comparisons, sources, positions
+    return top, comparisons, sources, positions, retention
 
 
 def checkpoint_details(ids, pending, save):
@@ -347,18 +372,31 @@ def collect_snapshot(directory, run_id, tracked, previous):
             if "charts" not in pending:
                 pending["charts"] = discovery_charts()
                 save()
-            top, comparisons, sources, positions = (
+            top, comparisons, sources, positions, retention = (
                 {int(uid): value for uid, value in mapping.items()} for mapping in pending["charts"]
             )
         else:
             sources = {}
             positions = {}
+            retention = {}
 
         details = checkpoint_details(tracked.keys() | sources.keys(), pending, save)
         if not details:
             raise ValueError("Roblox returned no game details")
         if discover:
-            select_games(tracked, top, comparisons, details)
+            select_games(tracked, top, comparisons, details, retention)
+            # Item 12: keyword discovery for genres the charts under-serve.
+            # Opt-in via COLLECTOR_KEYWORD_SEARCH (set in collect.yml);
+            # it is a separate POST path, so it stays off in unit tests.
+            if os.environ.get(KEYWORD_SEARCH_ENV):
+                try:
+                    for uid, source in research.keyword_search(KEYWORD_GENRES).items():
+                        sources.setdefault(uid, (source, None))
+                    # Fetch details for the keyword-discovered games so
+                    # broaden() can actually select from them this run.
+                    details.update(checkpoint_details(set(sources) - set(details), pending, save))
+                except Exception as err:  # noqa: BLE001 - optional source
+                    logging.warning("Optional keyword discovery unavailable: %s", err)
         if research_due:
             try:
                 if "creator_sources" not in pending:
@@ -393,6 +431,15 @@ def collect_snapshot(directory, run_id, tracked, previous):
             if enrichment_ids:
                 research.enrich({uid: tracked[uid] for uid in enrichment_ids}, details, get_json)
             if research_due:
+                # Items 5-8, 14: weekly sampled enrichment. Every call is
+                # optional — a failure only logs a warning inside the
+                # helper and leaves the fields blank.
+                sample = research.top_sample_ids(details)
+                research.enrich_badges(details, get_json, sample)
+                research.enrich_gamepasses(details, get_json, sample)
+                research.enrich_social_media(details, get_json, sample)
+                research.enrich_creators(details, get_json)
+                research.analyze_thumbnails(details, sample_ids=sample)
                 state["last_research_week"] = research_week
         except RateLimited as error:
             record_cooldown(state, error)
@@ -401,16 +448,24 @@ def collect_snapshot(directory, run_id, tracked, previous):
     missing = tracked.keys() - details.keys()
     if missing:
         logging.warning("Roblox omitted details for %d tracked games: %s", len(missing), sorted(missing))
-    rows = [
-        {
+    rows = []
+    for universe_id, selection in sorted(tracked.items()):
+        game = {**previous.get(universe_id, {}), **details.get(universe_id, {})}
+        # Item 2/10/13: derived rates, quality cohort and schema version.
+        rates = research.derived_rates(game, research.moment(started_at))
+        row = {
             "run_id": pending["run_id"], "universe_id": universe_id,
             "observed_at_utc": started_at, **details.get(universe_id, {}), **selection,
             "chart_positions": (json.dumps(positions.get(universe_id, {}), sort_keys=True) if discover
                                 else previous.get(universe_id, {}).get("chart_positions") or "{}"),
             "changes_observed": research.observed_changes(previous.get(universe_id), details.get(universe_id)),
+            "schema_version": research.SCHEMA_VERSION,
+            "quality_cohort": research.quality_cohort(game, research.moment(started_at)),
         }
-        for universe_id, selection in sorted(tracked.items())
-    ]
+        for field, value in rates.items():
+            if value is not None:
+                row[field] = value
+        rows.append(row)
     path = directory / f"{day.isoformat()}.csv"
     write_rows(path, rows)
     if discover:
@@ -420,8 +475,34 @@ def collect_snapshot(directory, run_id, tracked, previous):
         del state["resume_after"]
     save()
     update_reports(directory, research.moment(utc_now()))
+    archive_old_files(directory, day)
     logging.info("Saved %d observations (%d with game details) in %s", len(rows), len(rows) - len(missing), path)
     return rows
+
+
+def archive_old_files(directory, reference_date, keep_days=30):
+    """Item 13: move daily CSVs older than ``keep_days`` to ``archive/``.
+
+    Never deletes data and never touches recent files: only files whose
+    date is strictly older than ``reference_date - keep_days`` move.
+    Returns the list of moved paths.
+    """
+    cutoff = reference_date - timedelta(days=keep_days)
+    moved = []
+    folder = directory / "archive"
+    for path in sorted(directory.glob("????-??-??.csv")):
+        try:
+            file_date = datetime.strptime(path.stem, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if file_date < cutoff:
+            folder.mkdir(exist_ok=True)
+            target = folder / path.name
+            path.replace(target)
+            moved.append(target)
+    if moved:
+        logging.info("Archived %d observation files older than %s", len(moved), cutoff)
+    return moved
 
 
 def record_cooldown(state, error):
