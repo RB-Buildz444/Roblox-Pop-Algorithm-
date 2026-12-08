@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from game_ideas import COMBINATIONS, PATTERNS, brief, publish
-from game_designs import DESIGNS, RELEASE_LOCATIONS
+from game_designs import BUILDABILITY, DESIGNS, RELEASE_LOCATIONS, WORLD_LIMITS, WORLD_SHAPES
 
 
 class GameIdeaTests(unittest.TestCase):
@@ -64,20 +64,90 @@ class GameIdeaTests(unittest.TestCase):
             (root / "2026-12-06.csv").touch()
             publish(root, now, lambda _: iter(rows))
             payload = json.loads((root / "reports" / "game-ideas.json").read_text())
-        self.assertEqual(payload["schema_version"], 3)
+        self.assertEqual(payload["schema_version"], 4)
         self.assertEqual(set(DESIGNS), set(RELEASE_LOCATIONS))
         self.assertEqual(set(DESIGNS), set(PATTERNS) | {"-".join(pair) for pair in COMBINATIONS})
+        # Dedupe: exploring/feeding/rounds also match other genres, so
+        # their home is "Mixed" (most sources, then alphabetical) and
+        # "Party & Casual" keeps no idea of its own.
         self.assertEqual(len(payload["genres"]["Mixed"]), 5)
-        self.assertEqual(len(payload["reserves"]["Mixed"]), 2)
+        self.assertEqual(len(payload["reserves"]["Mixed"]), 5)
         before = payload["genres"]["Mixed"] + payload["reserves"]["Mixed"]
-        self.assertEqual(len({idea["id"] for idea in before}), 7)
+        self.assertEqual(len({idea["id"] for idea in before}), 10)
         self.assertTrue(all(idea["evidence"] for idea in before))
+        self.assertNotIn("Party & Casual", payload["genres"])
+        all_ids = [idea["id"] for ideas in
+                   list(payload["genres"].values()) + list(payload["reserves"].values())
+                   for idea in ideas]
+        self.assertEqual(len(all_ids), len(set(all_ids)))
         roleplay = next(idea["design"] for idea in payload["genres"]["Roleplay & Avatar Sim"]
                         if idea["id"] == "creating")
-        rounds = next(idea["design"] for idea in payload["genres"]["Party & Casual"]
-                      if idea["id"] == "rounds")
+        rounds = next(idea["design"] for idea in before if idea["id"] == "rounds")
         self.assertEqual(roleplay["kind"], "open_ended")
         self.assertEqual(rounds["kind"], "rounds")
         self.assertIn("join as an editor", roleplay["playtest"])
         self.assertIn("second round", rounds["playtest"])
         self.assertNotEqual(roleplay["locations"], rounds["locations"])
+
+    def test_world_shapes_and_buildability_cover_every_design(self):
+        self.assertEqual(set(WORLD_SHAPES), set(DESIGNS))
+        self.assertEqual(set(BUILDABILITY), set(DESIGNS))
+        for identity, shape in WORLD_SHAPES.items():
+            with self.subTest(idea=identity):
+                self.assertTrue(shape["shape"])
+                for key in ("size_x", "size_z"):
+                    self.assertGreater(shape[key], 0)
+                    self.assertLessEqual(shape[key], WORLD_LIMITS["max_size_x"])
+                    self.assertEqual(shape[key] % 4, 0)
+                self.assertGreater(shape["max_height_studs"], 0)
+                self.assertLessEqual(shape["max_height_studs"], WORLD_LIMITS["max_height_studs"])
+                self.assertEqual(shape["max_height_studs"] % 4, 0)
+        for identity, tag in BUILDABILITY.items():
+            with self.subTest(idea=identity):
+                self.assertIn(tag["builds_with"], {"world_builder", "game_builder", "shared"})
+                self.assertTrue(tag["note"].strip())
+
+    def test_briefs_ranked_by_live_like_ratio_and_split_for_both_builders(self):
+        now = datetime(2026, 12, 6, 16, tzinfo=timezone.utc)
+
+        def row(uid, players, description, genre, up, down):
+            return {"universe_id": str(uid), "player_count": str(players), "name": f"Game {uid}",
+                    "genre": genre, "description": description, "observed_at_utc": now.isoformat(),
+                    "upvotes": str(up), "downvotes": str(down)}
+
+        rows = [
+            row(11, 100, "Aim at targets", "FPS", 90, 10),
+            row(22, 95, "Fight in combat", "FPS", 10, 90),
+            row(33, 80, "Feed birds", "Simulation", 50, 50),
+            row(44, 75, "Feed birds", "Roleplay & Avatar Sim", 50, 50),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "2026-12-06.csv").touch()
+            publish(root, now, lambda _: iter(rows))
+            payload = json.loads((root / "reports" / "game-ideas.json").read_text())
+        fps = payload["genres"]["FPS"]
+        self.assertEqual([idea["id"] for idea in fps], ["aiming", "combat"])
+        self.assertEqual(fps[0]["rank_score"], 0.9)
+        self.assertEqual(fps[0]["source_health"]["avg_like_ratio"], 0.9)
+        self.assertEqual(fps[1]["rank_score"], 0.1)
+        # "feeding" matches two genres but lives in one home only.
+        feeding = [idea for ideas in payload["genres"].values() for idea in ideas
+                   if idea["id"] == "feeding"]
+        self.assertEqual(len(feeding), 1)
+        for ideas in list(payload["genres"].values()) + list(payload["reserves"].values()):
+            for idea in ideas:
+                with self.subTest(idea=idea["id"]):
+                    self.assertIn(idea["buildability"],
+                                  {"world_builder", "game_builder", "shared"})
+                    self.assertTrue(idea["build_note"].strip())
+                    self.assertIn("rank_score", idea)
+                    design = idea["design"]
+                    self.assertEqual(design["world_shape"], WORLD_SHAPES[idea["id"]])
+                    self.assertIn("systems", design["mechanics"])
+                    self.assertIn("opening", design["mechanics"])
+                    self.assertEqual(design["mechanics"]["playtest_checks"],
+                                     design["playtest_checks"][:2])
+                    self.assertEqual(design["terrain"]["locations"], design["locations"])
+                    self.assertEqual(design["terrain"]["playtest_checks"],
+                                     design["playtest_checks"][2:])

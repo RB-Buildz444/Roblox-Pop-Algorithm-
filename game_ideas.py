@@ -5,9 +5,9 @@ import re
 from collections import defaultdict
 from datetime import timedelta
 
-from game_designs import DESIGNS, RELEASE_LOCATIONS, playtest_checks
+from game_designs import BUILDABILITY, DESIGNS, RELEASE_LOCATIONS, WORLD_SHAPES, playtest_checks
 from learning import replace_text
-from research import moment, quality_cohort
+from research import derived_rates, moment, quality_cohort
 
 
 # Each entry maps a listing signal to a new mechanic and concrete player feedback.
@@ -118,13 +118,47 @@ COMBINATIONS = {
 }
 
 
-def brief(identity, design, sources):
+def _source_health(uids, latest, now):
+    """Live performance of a brief's source games from already-stored
+    fields: mean like-ratio and mean visits/day. A brief with no usable
+    rates scores a neutral 0.5, so thin evidence never outranks proven
+    games on missing data alone."""
+    rates = [derived_rates(latest[str(uid)][1], now) for uid in uids if str(uid) in latest]
+    likes = [rate["like_ratio"] for rate in rates if rate["like_ratio"] is not None]
+    per_day = [rate["visits_per_day"] for rate in rates if rate["visits_per_day"] is not None]
+    avg_like = round(sum(likes) / len(likes), 4) if likes else None
+    avg_per_day = round(sum(per_day) / len(per_day), 2) if per_day else None
+    return {"rank_score": avg_like if avg_like is not None else 0.5,
+            "source_health": {"avg_like_ratio": avg_like, "avg_visits_per_day": avg_per_day,
+                              "sources_with_rates": len(rates)}}
+
+
+def brief(identity, design, sources, health=None):
     title, action, focus = design
     locations = RELEASE_LOCATIONS[identity]
     release = DESIGNS[identity] | {"locations": locations,
                                   "playtest_checks": playtest_checks(identity, locations)}
-    return {"id": identity, "title": title, "player_action": action,
-            "design_focus": focus, "source_universe_ids": sources, "design": release}
+    shape = WORLD_SHAPES[identity]
+    checks = release["playtest_checks"]
+    # Split the design in two: mechanics go to the game builder, terrain
+    # (shape + locations) goes to the world builder, so neither builder
+    # has to guess the other's half. Top-level fields stay for readers
+    # written against the older shape.
+    release["world_shape"] = shape
+    release["mechanics"] = {"kind": release["kind"], "opening": release["opening"],
+                            "systems": release["systems"], "return_hook": release["return_hook"],
+                            "playtest_checks": checks[:2]}
+    release["terrain"] = {"world_shape": shape, "locations": locations,
+                          "playtest_checks": checks[2:]}
+    result = {"id": identity, "title": title, "player_action": action,
+              "design_focus": focus, "source_universe_ids": sources,
+              "buildability": BUILDABILITY[identity]["builds_with"],
+              "build_note": BUILDABILITY[identity]["note"],
+              "design": release}
+    if health is not None:
+        result["rank_score"] = health["rank_score"]
+        result["source_health"] = health["source_health"]
+    return result
 
 
 def publish(directory, now, read_rows):
@@ -152,8 +186,7 @@ def publish(directory, now, read_rows):
         if genre.casefold() not in {"", "unknown", "all", "na", "n/a", "none"}:
             grouped[genre].append(row)
 
-    genres = {}
-    reserves = {}
+    all_candidates = []
     for genre, rows in sorted(grouped.items()):
         sample = sorted(rows, key=lambda row: (-int(row["player_count"]), int(row["universe_id"])))[:5]
         signals = defaultdict(list)
@@ -167,24 +200,49 @@ def publish(directory, now, read_rows):
         ranked = sorted(signals.keys() & allowed, key=lambda key: (-len(signals[key]), key))
         if not ranked:
             continue
-        ideas = [brief(key, PATTERNS[key][1:], signals[key]) for key in ranked]
+        ideas = [brief(key, PATTERNS[key][1:], signals[key],
+                       _source_health(signals[key], latest, now)) for key in ranked]
         combined = []
         for (primary, secondary), design in COMBINATIONS.items():
             if primary in ranked and secondary in signals:
                 sources = sorted(set(signals[primary]) | set(signals[secondary]))
-                combined.append(brief(f"{primary}-{secondary}", design, sources))
-        combined.sort(key=lambda idea: (-len(idea["source_universe_ids"]), idea["id"]))
-        candidates = (ideas[:4] + combined + ideas[4:])[:7]
+                combined.append(brief(f"{primary}-{secondary}", design, sources,
+                                      _source_health(sources, latest, now)))
+        # Rank by live performance: like-ratio first, then visits/day,
+        # then source count, then id for a stable order.
+        candidates = ideas + combined
+        candidates.sort(key=lambda idea: (-idea["rank_score"],
+                                          -(idea["source_health"]["avg_visits_per_day"] or -1),
+                                          -len(idea["source_universe_ids"]), idea["id"]))
         for candidate in candidates:
             candidate["evidence"] = {
                 str(uid): latest[str(uid)][0].isoformat(timespec="seconds")
                 for uid in candidate["source_universe_ids"]
             }
-        genres[genre] = candidates[:5]
-        if candidates[5:]:
-            reserves[genre] = candidates[5:]
+            all_candidates.append((genre, candidate))
+
+    # Deduplicate: one idea lives in one home genre — the genre where
+    # it has the most sources, then the best rank, then alphabetically
+    # (genres are visited in sorted order, so the first claim wins a
+    # tie). Without this, 42 entries were only 21 distinct ideas.
+    home = {}
+    for genre, candidate in all_candidates:
+        key = candidate["id"]
+        claim = (len(candidate["source_universe_ids"]), candidate["rank_score"])
+        if key not in home or claim > home[key][0]:
+            home[key] = (claim, genre)
+    genres = {}
+    reserves = {}
+    for genre, candidate in all_candidates:
+        if home[candidate["id"]][1] != genre:
+            continue
+        genres.setdefault(genre, []).append(candidate)
+    for genre, bucket in list(genres.items()):
+        if bucket[5:]:
+            reserves[genre] = bucket[5:]
+        genres[genre] = bucket[:5]
 
     folder = directory / "reports"
     folder.mkdir(exist_ok=True)
     replace_text(folder / "game-ideas.json",
-                 json.dumps({"schema_version": 3, "genres": genres, "reserves": reserves}, ensure_ascii=False, indent=2) + "\n")
+                 json.dumps({"schema_version": 4, "genres": genres, "reserves": reserves}, ensure_ascii=False, indent=2) + "\n")

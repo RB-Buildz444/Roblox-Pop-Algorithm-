@@ -13,12 +13,13 @@ class BuilderBridgeTests(unittest.TestCase):
         self.root = Path(directory.name)
         self.ideas = self.root / "game-ideas.json"
         self.ideas.write_text(json.dumps({
-            "schema_version": 3,
+            "schema_version": 4,
             "genres": {"Simulation": [{
                 "id": "collecting", "title": "Pocket Weather",
                 "player_action": "Bottle weather puffs.",
                 "design_focus": "Show the bottle filling.",
                 "source_universe_ids": [1, 2],
+                "buildability": "game_builder",
                 "design": {"locations": ["dock"], "playtest_checks": ["Bottle a puff."]},
             }]},
             "reserves": {},
@@ -61,6 +62,36 @@ class BuilderBridgeTests(unittest.TestCase):
         brief, status = builder_bridge.pick_brief_by_genre(self.ideas, "Simulation", stale_days=14)
         self.assertEqual(status, "fallback-stale")
         self.assertTrue(brief["stale"])
+
+    def test_split_brief_hands_each_builder_its_half(self):
+        brief, _ = builder_bridge.pick_brief_by_genre(self.ideas, "Simulation")
+        mechanics, terrain = builder_bridge.split_brief(brief)
+        # The fixture brief predates the split, so the halves are rebuilt
+        # from its flat design fields.
+        self.assertEqual(terrain["locations"], ["dock"])
+        self.assertIn("world_shape", terrain)
+        self.assertEqual(mechanics["playtest_checks"], ["Bottle a puff."])
+        self.assertEqual(terrain["playtest_checks"], [])
+        split = {
+            "design": {
+                "kind": "rounds", "opening": "Practice once.", "systems": "Timing wins.",
+                "return_hook": "Beat your best.",
+                "locations": ["arena"],
+                "playtest_checks": [{"id": "opening"}, {"id": "core-loop"}, {"id": "location-1"}],
+                "world_shape": {"shape": "arena", "size_x": 128, "size_z": 128,
+                                "max_height_studs": 16, "terrain": "Flat arena."},
+                "mechanics": {"kind": "rounds", "playtest_checks": [{"id": "opening"}]},
+                "terrain": {"world_shape": {"shape": "arena"}, "locations": ["arena"],
+                            "playtest_checks": [{"id": "location-1"}]},
+            }
+        }
+        mechanics, terrain = builder_bridge.split_brief(split)
+        self.assertEqual(mechanics["playtest_checks"], [{"id": "opening"}])
+        self.assertEqual(terrain["locations"], ["arena"])
+        fallback, _ = builder_bridge.pick_brief_by_genre(self.root / "nope.json", "Simulation")
+        mechanics, terrain = builder_bridge.split_brief(fallback)
+        self.assertEqual(terrain["world_shape"]["shape"], "town")
+        self.assertEqual(terrain["world_shape"]["size_x"], 640)
 
     def test_world_builder_hints_and_missing_file(self):
         result = builder_bridge.world_builder_hints(self.research)

@@ -1,11 +1,18 @@
 """Bridge from the Collector's reports into the game-builder / world-builder.
 
 Contract (documented in README.md, section "Downstream contract"):
-- ``game-ideas.json`` (schema_version 3): ``{"genres": {genre: [brief, ...]},
+- ``game-ideas.json`` (schema_version 4): ``{"genres": {genre: [brief, ...]},
   "reserves": {...}}``. Each brief has ``id``, ``title``, ``player_action``,
-  ``design_focus``, ``source_universe_ids`` and ``design`` (with
-  ``locations`` and ``playtest_checks``). The game-builder takes a brief
-  for a genre and builds that game.
+  ``design_focus``, ``source_universe_ids``, ``rank_score``,
+  ``source_health``, ``buildability`` (``world_builder`` / ``game_builder`` /
+  ``shared``) and ``design``. The design carries ``world_shape`` (shape,
+  size_x, size_z, max_height_studs — all inside Roblox limits), plus a
+  split: ``design["mechanics"]`` for the game builder and
+  ``design["terrain"]`` for the world builder. Each idea appears in one
+  home genre only, and briefs are ranked by their sources' live
+  performance (like-ratio, then visits/day). The game-builder takes a
+  brief for a genre and builds that game; ``split_brief`` hands each
+  builder its half.
 - ``builder-research.json``: ``{"genres": {genre: [entry, ...]}, "status",
   "games_evaluated", "trend_summary"}``. Each entry has ``universe_id``,
   ``name``, ``subgenre``, ``recent_counts``, ``listing_evidence``,
@@ -26,8 +33,11 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-GAME_IDEAS_SCHEMA_VERSION = 3
+GAME_IDEAS_SCHEMA_VERSION = 4
 DEFAULT_STALE_DAYS = 14
+
+_FALLBACK_SHAPE = {"shape": "town", "size_x": 640, "size_z": 640, "max_height_studs": 64,
+                   "terrain": "A small coastal town with a harbour, market square and lighthouse hill."}
 
 FALLBACK_BRIEF = {
     "id": "fallback-coastal-town",
@@ -35,9 +45,22 @@ FALLBACK_BRIEF = {
     "player_action": "Explore a small coastal town, help its residents, and unlock new districts.",
     "design_focus": "Make the first district readable from spawn and every errand visible from the street.",
     "source_universe_ids": [],
+    "rank_score": 0.5,
+    "source_health": {"avg_like_ratio": None, "avg_visits_per_day": None, "sources_with_rates": 0},
+    "buildability": "shared",
+    "build_note": "Town and districts are terrain; errands and reactions are mechanics.",
     "design": {"kind": "progression", "locations": ["harbour", "market square", "lighthouse hill"],
                "playtest_checks": ["Walk from spawn to each location without getting lost.",
-                                   "Finish one errand and see the town react."]},
+                                   "Finish one errand and see the town react."],
+               "world_shape": _FALLBACK_SHAPE,
+               "mechanics": {"kind": "progression",
+                             "opening": "Explore the town and finish one errand.",
+                             "systems": "Errands are visible from the street; the town reacts when one is finished.",
+                             "return_hook": "Unlock new districts.",
+                             "playtest_checks": []},
+               "terrain": {"world_shape": _FALLBACK_SHAPE,
+                           "locations": ["harbour", "market square", "lighthouse hill"],
+                           "playtest_checks": []}},
     "fallback": True,
 }
 
@@ -85,6 +108,30 @@ def pick_brief_by_genre(ideas_path, genre, stale_days=DEFAULT_STALE_DAYS):
         brief["stale"] = True
         return brief, "fallback-stale"
     return brief, "ok"
+
+
+def split_brief(brief):
+    """Split a brief into its two builder halves.
+
+    Returns (mechanics, terrain): mechanics is what the game builder
+    builds (kind, opening, systems, return hook, core playtest checks),
+    terrain is what the world builder builds (world shape, locations,
+    location playtest checks). Briefs written before schema 4 have no
+    split, so the halves are rebuilt from the flat design fields.
+    """
+    design = (brief or {}).get("design") or {}
+    mechanics = design.get("mechanics")
+    terrain = design.get("terrain")
+    if isinstance(mechanics, dict) and isinstance(terrain, dict):
+        return mechanics, terrain
+    checks = design.get("playtest_checks") or []
+    shape = design.get("world_shape") or _FALLBACK_SHAPE
+    mechanics = {"kind": design.get("kind"), "opening": design.get("opening"),
+                 "systems": design.get("systems"), "return_hook": design.get("return_hook"),
+                 "playtest_checks": checks[:2]}
+    terrain = {"world_shape": shape, "locations": design.get("locations") or [],
+               "playtest_checks": checks[2:]}
+    return mechanics, terrain
 
 
 def world_builder_hints(builder_research_path):

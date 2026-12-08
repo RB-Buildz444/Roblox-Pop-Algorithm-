@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "genres": {
     "Action": [
       {
@@ -13,6 +13,8 @@
           10773149360,
           10764627709
         ],
+        "buildability": "game_builder",
+        "build_note": "Shield timing, pulse waves and scoring are mechanics; the arenas are flat terrain.",
         "design": {
           "kind": "rounds",
           "opening": "Practice one shield deflection against a slow sparring target.",
@@ -54,535 +56,78 @@
               "action": "Travel from spawn to Crossing Arena and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 192,
+            "size_z": 192,
+            "max_height_studs": 16,
+            "terrain": "A flat practice lane plus two flat arenas, one with cover and one with crossing lanes."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Practice one shield deflection against a slow sparring target.",
+            "systems": "A shield press has a readable timing window. Server-owned targets react differently to direct versus banked pulses.",
+            "return_hook": "Improve timing and score on both arena layouts.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Block one practice pulse with the shield, then press too early on the next pulse.",
+                "expected": "The well-timed shield deflects the pulse and the early press visibly misses."
+              },
+              {
+                "id": "core-loop",
+                "action": "Finish a round in both arenas and replay.",
+                "expected": "The next round starts with reset targets and score."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 192,
+              "size_z": 192,
+              "max_height_studs": 16,
+              "terrain": "A flat practice lane plus two flat arenas, one with cover and one with crossing lanes."
+            },
+            "locations": [
+              "Practice Lane",
+              "Cover Arena",
+              "Crossing Arena"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Lane",
+                "action": "Travel from spawn to Practice Lane and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Cover Arena",
+                "action": "Travel from spawn to Cover Arena and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Crossing Arena",
+                "action": "Travel from spawn to Crossing Arena and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.872,
+        "source_health": {
+          "avg_like_ratio": 0.872,
+          "avg_visits_per_day": 5659547.13,
+          "sources_with_rates": 4
         },
         "evidence": {
           "3508322461": "2026-12-08T13:37:49+00:00",
           "3808081382": "2026-12-08T13:37:49+00:00",
           "10773149360": "2026-12-08T13:38:02+00:00",
           "10764627709": "2026-12-08T13:37:59+00:00"
-        }
-      },
-      {
-        "id": "survival",
-        "title": "Thaw Station",
-        "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
-        "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
-        "source_universe_ids": [
-          3508322461,
-          10764627709
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
-          "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
-          "release_content": "A short loading yard, a windy depot and an interior with two batteries on different routes. Each has shelter and clear warmth feedback.",
-          "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
-          "playtest": "Reach the last shelter, run out of warmth on one route and verify a retry is possible without losing earlier progress.",
-          "locations": [
-            "Loading Yard",
-            "Windy Depot",
-            "Battery Hall"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Take the lamp outside, then return to a nearby shelter.",
-              "expected": "The warmth indicator falls outside and rises in shelter."
-            },
-            {
-              "id": "core-loop",
-              "action": "Reach a later shelter and let the lamp go cold on the next route.",
-              "expected": "The player can restart from that shelter with earlier progress intact."
-            },
-            {
-              "id": "location-1",
-              "location": "Loading Yard",
-              "action": "Travel from spawn to Loading Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Windy Depot",
-              "action": "Travel from spawn to Windy Depot and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Battery Hall",
-              "action": "Travel from spawn to Battery Hall and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "3508322461": "2026-12-08T13:37:49+00:00",
-          "10764627709": "2026-12-08T13:37:59+00:00"
-        }
-      }
-    ],
-    "Adventure": [
-      {
-        "id": "exploring",
-        "title": "Echo Orchard",
-        "player_action": "Follow direction and pitch changes from a handbell to find hidden trees.",
-        "design_focus": "Pair sound with a visible ripple so every player can follow the clues.",
-        "source_universe_ids": [
-          7018190066,
-          9796898051,
-          9885372266
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
-          "systems": "Direction and range change the bell signal. Found trees reveal landmarks on a journal map; optional clues have both audio and visual cues.",
-          "release_content": "A central orchard, a hollow grove and a stony ridge. Give each region two discoveries and a shortcut home.",
-          "return_hook": "Return for the missed trees and open shortcuts to try different routes.",
-          "playtest": "Find a discovery in each region with sound muted, open a shortcut and verify the journal after rejoining.",
-          "locations": [
-            "Central Orchard",
-            "Hollow Grove",
-            "Stony Ridge"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
-              "expected": "The tree is discoverable and appears on the journal map."
-            },
-            {
-              "id": "core-loop",
-              "action": "Find a tree in each region, open a shortcut and rejoin.",
-              "expected": "The shortcut opens and the journal still shows the discoveries."
-            },
-            {
-              "id": "location-1",
-              "location": "Central Orchard",
-              "action": "Travel from spawn to Central Orchard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Hollow Grove",
-              "action": "Travel from spawn to Hollow Grove and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Stony Ridge",
-              "action": "Travel from spawn to Stony Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7018190066": "2026-12-08T13:37:53+00:00",
-          "9796898051": "2026-12-08T13:37:56+00:00",
-          "9885372266": "2026-12-08T13:37:56+00:00"
-        }
-      },
-      {
-        "id": "collecting",
-        "title": "Pocket Weather",
-        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
-        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
-        "source_universe_ids": [
-          10774769300,
-          7018190066
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
-          "return_hook": "Watch for different weather and fill missing display slots.",
-          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
-          "locations": [
-            "Launch Dock",
-            "Narrow Ridge",
-            "Drift Basin"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Catch a slow puff and bottle it at the dock.",
-              "expected": "The matching bottle appears in the display."
-            },
-            {
-              "id": "core-loop",
-              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-              "expected": "The spill can be recovered from and both bottle types remain on display."
-            },
-            {
-              "id": "location-1",
-              "location": "Launch Dock",
-              "action": "Travel from spawn to Launch Dock and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Narrow Ridge",
-              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Drift Basin",
-              "action": "Travel from spawn to Drift Basin and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "10774769300": "2026-12-08T13:38:02+00:00",
-          "7018190066": "2026-12-08T13:37:53+00:00"
-        }
-      },
-      {
-        "id": "survival",
-        "title": "Thaw Station",
-        "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
-        "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
-        "source_universe_ids": [
-          9885372266
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
-          "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
-          "release_content": "A short loading yard, a windy depot and an interior with two batteries on different routes. Each has shelter and clear warmth feedback.",
-          "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
-          "playtest": "Reach the last shelter, run out of warmth on one route and verify a retry is possible without losing earlier progress.",
-          "locations": [
-            "Loading Yard",
-            "Windy Depot",
-            "Battery Hall"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Take the lamp outside, then return to a nearby shelter.",
-              "expected": "The warmth indicator falls outside and rises in shelter."
-            },
-            {
-              "id": "core-loop",
-              "action": "Reach a later shelter and let the lamp go cold on the next route.",
-              "expected": "The player can restart from that shelter with earlier progress intact."
-            },
-            {
-              "id": "location-1",
-              "location": "Loading Yard",
-              "action": "Travel from spawn to Loading Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Windy Depot",
-              "action": "Travel from spawn to Windy Depot and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Battery Hall",
-              "action": "Travel from spawn to Battery Hall and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "9885372266": "2026-12-08T13:37:56+00:00"
-        }
-      },
-      {
-        "id": "exploring-survival",
-        "title": "Whiteout Beacons",
-        "player_action": "Follow pulse beacons through fog and warm up at shelters before seeking the next beacon.",
-        "design_focus": "Show signal direction and remaining warmth without requiring sound.",
-        "source_universe_ids": [
-          7018190066,
-          9796898051,
-          9885372266
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
-          "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
-          "release_content": "Three linked sectors: depot yard, fog lane and ridge. Each has two beacons and a rest point, with a shortcut between the last two shelters.",
-          "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
-          "playtest": "Reach each sector with sound muted, run out of warmth once and verify restart from the last shelter.",
-          "locations": [
-            "Depot Yard",
-            "Fog Lane",
-            "Beacon Ridge"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Mute sound and use a beacon to reach the next shelter.",
-              "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
-            },
-            {
-              "id": "core-loop",
-              "action": "Visit all sectors and deliberately run out of warmth.",
-              "expected": "The player restarts at the last shelter and can retry the crossing."
-            },
-            {
-              "id": "location-1",
-              "location": "Depot Yard",
-              "action": "Travel from spawn to Depot Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Fog Lane",
-              "action": "Travel from spawn to Fog Lane and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Beacon Ridge",
-              "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7018190066": "2026-12-08T13:37:53+00:00",
-          "9796898051": "2026-12-08T13:37:56+00:00",
-          "9885372266": "2026-12-08T13:37:56+00:00"
-        }
-      },
-      {
-        "id": "collecting-building",
-        "title": "Cloudcatcher Roofs",
-        "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
-        "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
-        "source_universe_ids": [
-          7018190066,
-          10774769300
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
-          "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
-          "release_content": "A nursery, a diagonal roof and a split roof with planters that need different coverage. Include reversible placement and a display of grown plants.",
-          "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
-          "playtest": "Catch two puff types and water each roof. Move a frame and confirm its preview matches which planter grows.",
-          "locations": [
-            "Nursery",
-            "Diagonal Roof",
-            "Split Roof"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Scoop a puff and place it over the first planter.",
-              "expected": "The planter's watering progress rises under the rain."
-            },
-            {
-              "id": "core-loop",
-              "action": "Water each roof with two puff types, then move a frame.",
-              "expected": "The preview and the growing planter both reflect the new footprint."
-            },
-            {
-              "id": "location-1",
-              "location": "Nursery",
-              "action": "Travel from spawn to Nursery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Diagonal Roof",
-              "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Split Roof",
-              "action": "Travel from spawn to Split Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7018190066": "2026-12-08T13:37:53+00:00",
-          "10774769300": "2026-12-08T13:38:02+00:00"
-        }
-      }
-    ],
-    "Entertainment": [
-      {
-        "id": "building",
-        "title": "Rainpipe Rooftops",
-        "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
-        "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
-        "source_universe_ids": [
-          10763724737
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
-          "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
-          "release_content": "Three rooftops: one straight courtyard, one branching greenhouse and one roof with two competing planters. Add free rearrangement after completion.",
-          "return_hook": "Return to improve water distribution and find unused solutions.",
-          "playtest": "Build a working route on each roof, remove a piece and verify the preview and actual water flow agree.",
-          "locations": [
-            "Straight Courtyard",
-            "Branching Greenhouse",
-            "Two Planter Roof"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Place a straight gutter and run the first shower.",
-              "expected": "The preview and the water flow both show water reaching the planter."
-            },
-            {
-              "id": "core-loop",
-              "action": "Build a route on each roof and remove a gutter.",
-              "expected": "Both the flow preview and the shower reflect the changed route."
-            },
-            {
-              "id": "location-1",
-              "location": "Straight Courtyard",
-              "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Branching Greenhouse",
-              "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Two Planter Roof",
-              "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "10763724737": "2026-12-08T13:37:59+00:00"
-        }
-      },
-      {
-        "id": "creating",
-        "title": "Window Parade",
-        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
-        "design_focus": "Show the finished window from the street and make edits instantly visible.",
-        "source_universe_ids": [
-          4723764956
-        ],
-        "design": {
-          "kind": "open_ended",
-          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
-          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
-          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
-          "return_hook": "Return to make a different display or visit creations from players who are online.",
-          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
-          "locations": [
-            "Plaza",
-            "West Storefront",
-            "East Storefront",
-            "Prop Workshop"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Walk into an open workshop and preview a prop.",
-              "expected": "The prop preview is visible from a freely accessible workspace."
-            },
-            {
-              "id": "core-loop",
-              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
-              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
-            },
-            {
-              "id": "location-1",
-              "location": "Plaza",
-              "action": "Travel from spawn to Plaza and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "West Storefront",
-              "action": "Travel from spawn to West Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "East Storefront",
-              "action": "Travel from spawn to East Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-4",
-              "location": "Prop Workshop",
-              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "4723764956": "2026-12-08T13:37:49+00:00"
-        }
-      }
-    ],
-    "FPS": [
-      {
-        "id": "aiming",
-        "title": "Ricochet Relay",
-        "player_action": "Bounce foam shots around a training yard to light moving targets.",
-        "design_focus": "Draw the first bounce preview and make the hit obvious with light and sound.",
-        "source_universe_ids": [
-          1457889951
-        ],
-        "design": {
-          "kind": "rounds",
-          "opening": "At a practice wall, line up one bank shot using a short first-bounce guide.",
-          "systems": "Shots have a fixed bounce limit. The server tracks targets hit; the preview helps players learn wall angles.",
-          "release_content": "Practice bay plus a tight corner yard and an open yard with moving targets. Each yard has a complete round and results screen.",
-          "return_hook": "Replay for better accuracy and find alternate bounce routes.",
-          "playtest": "Hit a target on both yards, let the timer expire and verify targets, timer and score reset before the next round.",
-          "locations": [
-            "Practice Bay",
-            "Corner Yard",
-            "Moving Target Yard"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Use the first-bounce guide to hit a practice target.",
-              "expected": "The preview matches the bounce and the target reacts."
-            },
-            {
-              "id": "core-loop",
-              "action": "Hit a target in both yards, let the timer expire and start another round.",
-              "expected": "Both hits count and the new round resets targets, timer and score."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Bay",
-              "action": "Travel from spawn to Practice Bay and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Corner Yard",
-              "action": "Travel from spawn to Corner Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Moving Target Yard",
-              "action": "Travel from spawn to Moving Target Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "1457889951": "2026-12-08T13:37:46+00:00"
         }
       }
     ],
@@ -599,6 +144,8 @@
           10774795801,
           10776969215
         ],
+        "buildability": "world_builder",
+        "build_note": "The stamped course is the game; timing and split times are light game-builder mechanics.",
         "design": {
           "kind": "progression",
           "opening": "Show a stamp cycle safely at spawn, then let players cross one stamped gap without a timer.",
@@ -640,7 +187,72 @@
               "action": "Travel from spawn to Drying Rafters and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "linear_course",
+            "size_x": 480,
+            "size_z": 64,
+            "max_height_studs": 48,
+            "terrain": "A straight stamped course in three stages, wide enough for two route options."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Show a stamp cycle safely at spawn, then let players cross one stamped gap without a timer.",
+            "systems": "Marks telegraph temporary platforms. Stage checkpoints preserve progress on a miss. Later sections combine timing and route choice.",
+            "return_hook": "Replay completed stages for cleaner routes and personal times.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Cross the untimed stamped gap.",
+                "expected": "The stamp marks show when the platform will be safe to cross."
+              },
+              {
+                "id": "core-loop",
+                "action": "Reach a checkpoint and miss a jump.",
+                "expected": "The player respawns at the latest checkpoint and can keep going."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "linear_course",
+              "size_x": 480,
+              "size_z": 64,
+              "max_height_studs": 48,
+              "terrain": "A straight stamped course in three stages, wide enough for two route options."
+            },
+            "locations": [
+              "Proofing Floor",
+              "Rolling Press",
+              "Drying Rafters"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Proofing Floor",
+                "action": "Travel from spawn to Proofing Floor and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Rolling Press",
+                "action": "Travel from spawn to Rolling Press and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Drying Rafters",
+                "action": "Travel from spawn to Drying Rafters and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.7204,
+        "source_health": {
+          "avg_like_ratio": 0.7204,
+          "avg_visits_per_day": 2593971.59,
+          "sources_with_rates": 5
         },
         "evidence": {
           "703124385": "2026-12-08T13:37:46+00:00",
@@ -648,120 +260,6 @@
           "10776720353": "2026-12-08T13:38:05+00:00",
           "10774795801": "2026-12-08T13:38:02+00:00",
           "10776969215": "2026-12-08T13:38:05+00:00"
-        }
-      },
-      {
-        "id": "racing",
-        "title": "Slipstream Post",
-        "player_action": "Race a wind cart past roadside sails that give a burst when passed close.",
-        "design_focus": "Make speed gains visible and keep each turn readable at full speed.",
-        "source_universe_ids": [
-          10774795801,
-          10776969215
-        ],
-        "design": {
-          "kind": "rounds",
-          "opening": "Let a player practice steering and catch one tailwind before joining a timed heat.",
-          "systems": "Steering angle changes boost and cornering. Checkpoints enforce route order, and the timer compares completed runs.",
-          "release_content": "Practice yard plus two circuits with different corner layouts and sail placement. Include countdown, lap tracking, finish board and reset.",
-          "return_hook": "Replay each course for a personal best and compare safe versus fast lines.",
-          "playtest": "Run both circuits, skip a checkpoint to verify the lap is rejected, then finish and verify the next heat starts cleanly.",
-          "locations": [
-            "Practice Yard",
-            "Sail Circuit",
-            "Corner Circuit"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Steer into a tailwind in practice.",
-              "expected": "The sail reacts and the vehicle gains speed."
-            },
-            {
-              "id": "core-loop",
-              "action": "Skip a checkpoint, then drive a valid lap and start another heat.",
-              "expected": "The skipped lap is rejected, the valid lap counts, and the next heat starts with a clean timer."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Yard",
-              "action": "Travel from spawn to Practice Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Sail Circuit",
-              "action": "Travel from spawn to Sail Circuit and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Corner Circuit",
-              "action": "Travel from spawn to Corner Circuit and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "10774795801": "2026-12-08T13:38:02+00:00",
-          "10776969215": "2026-12-08T13:38:05+00:00"
-        }
-      },
-      {
-        "id": "survival",
-        "title": "Thaw Station",
-        "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
-        "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
-        "source_universe_ids": [
-          3310460039,
-          10776720353
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
-          "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
-          "release_content": "A short loading yard, a windy depot and an interior with two batteries on different routes. Each has shelter and clear warmth feedback.",
-          "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
-          "playtest": "Reach the last shelter, run out of warmth on one route and verify a retry is possible without losing earlier progress.",
-          "locations": [
-            "Loading Yard",
-            "Windy Depot",
-            "Battery Hall"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Take the lamp outside, then return to a nearby shelter.",
-              "expected": "The warmth indicator falls outside and rises in shelter."
-            },
-            {
-              "id": "core-loop",
-              "action": "Reach a later shelter and let the lamp go cold on the next route.",
-              "expected": "The player can restart from that shelter with earlier progress intact."
-            },
-            {
-              "id": "location-1",
-              "location": "Loading Yard",
-              "action": "Travel from spawn to Loading Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Windy Depot",
-              "action": "Travel from spawn to Windy Depot and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Battery Hall",
-              "action": "Travel from spawn to Battery Hall and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "3310460039": "2026-12-08T13:37:49+00:00",
-          "10776720353": "2026-12-08T13:38:05+00:00"
         }
       },
       {
@@ -776,6 +274,8 @@
           10776720353,
           10776969215
         ],
+        "buildability": "world_builder",
+        "build_note": "The branching course is the game; heats, checkpoints and split times are light mechanics.",
         "design": {
           "kind": "rounds",
           "opening": "Teach the rolling-stamp jump, then show both the safe route and shortcut before the heat begins.",
@@ -817,13 +317,202 @@
               "action": "Travel from spawn to Raised Conveyor and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "linear_course",
+            "size_x": 480,
+            "size_z": 64,
+            "max_height_studs": 48,
+            "terrain": "A practice press plus a branching floor course and a raised conveyor course."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Teach the rolling-stamp jump, then show both the safe route and shortcut before the heat begins.",
+            "systems": "Stamps create temporary platforms. Ordered checkpoints and split times keep both routes comparable while retaining distinct risk.",
+            "return_hook": "Compare route times and see how the shortcut changes a personal best.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Practice the stamp jump and look at the heat routes.",
+                "expected": "The platform timing and both the safe and shortcut routes are readable."
+              },
+              {
+                "id": "core-loop",
+                "action": "Finish via both routes, miss a jump and restart a heat.",
+                "expected": "Routes record their split times, a miss resumes at the checkpoint, and the restart clears the timer."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "linear_course",
+              "size_x": 480,
+              "size_z": 64,
+              "max_height_studs": 48,
+              "terrain": "A practice press plus a branching floor course and a raised conveyor course."
+            },
+            "locations": [
+              "Practice Press",
+              "Branching Floor",
+              "Raised Conveyor"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Press",
+                "action": "Travel from spawn to Practice Press and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Branching Floor",
+                "action": "Travel from spawn to Branching Floor and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Raised Conveyor",
+                "action": "Travel from spawn to Raised Conveyor and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.7204,
+        "source_health": {
+          "avg_like_ratio": 0.7204,
+          "avg_visits_per_day": 2593971.59,
+          "sources_with_rates": 5
         },
         "evidence": {
           "703124385": "2026-12-08T13:37:46+00:00",
           "3310460039": "2026-12-08T13:37:49+00:00",
           "10774795801": "2026-12-08T13:38:02+00:00",
           "10776720353": "2026-12-08T13:38:05+00:00",
+          "10776969215": "2026-12-08T13:38:05+00:00"
+        }
+      },
+      {
+        "id": "racing",
+        "title": "Slipstream Post",
+        "player_action": "Race a wind cart past roadside sails that give a burst when passed close.",
+        "design_focus": "Make speed gains visible and keep each turn readable at full speed.",
+        "source_universe_ids": [
+          10774795801,
+          10776969215
+        ],
+        "buildability": "shared",
+        "build_note": "Circuits and sail placement are terrain; steering, boost and lap timing are mechanics.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Let a player practice steering and catch one tailwind before joining a timed heat.",
+          "systems": "Steering angle changes boost and cornering. Checkpoints enforce route order, and the timer compares completed runs.",
+          "release_content": "Practice yard plus two circuits with different corner layouts and sail placement. Include countdown, lap tracking, finish board and reset.",
+          "return_hook": "Replay each course for a personal best and compare safe versus fast lines.",
+          "playtest": "Run both circuits, skip a checkpoint to verify the lap is rejected, then finish and verify the next heat starts cleanly.",
+          "locations": [
+            "Practice Yard",
+            "Sail Circuit",
+            "Corner Circuit"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Steer into a tailwind in practice.",
+              "expected": "The sail reacts and the vehicle gains speed."
+            },
+            {
+              "id": "core-loop",
+              "action": "Skip a checkpoint, then drive a valid lap and start another heat.",
+              "expected": "The skipped lap is rejected, the valid lap counts, and the next heat starts with a clean timer."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Yard",
+              "action": "Travel from spawn to Practice Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Sail Circuit",
+              "action": "Travel from spawn to Sail Circuit and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Corner Circuit",
+              "action": "Travel from spawn to Corner Circuit and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "circuit",
+            "size_x": 512,
+            "size_z": 128,
+            "max_height_studs": 32,
+            "terrain": "A practice yard plus two loop circuits with distinct corners and sail placement."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Let a player practice steering and catch one tailwind before joining a timed heat.",
+            "systems": "Steering angle changes boost and cornering. Checkpoints enforce route order, and the timer compares completed runs.",
+            "return_hook": "Replay each course for a personal best and compare safe versus fast lines.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Steer into a tailwind in practice.",
+                "expected": "The sail reacts and the vehicle gains speed."
+              },
+              {
+                "id": "core-loop",
+                "action": "Skip a checkpoint, then drive a valid lap and start another heat.",
+                "expected": "The skipped lap is rejected, the valid lap counts, and the next heat starts with a clean timer."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "circuit",
+              "size_x": 512,
+              "size_z": 128,
+              "max_height_studs": 32,
+              "terrain": "A practice yard plus two loop circuits with distinct corners and sail placement."
+            },
+            "locations": [
+              "Practice Yard",
+              "Sail Circuit",
+              "Corner Circuit"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Yard",
+                "action": "Travel from spawn to Practice Yard and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Sail Circuit",
+                "action": "Travel from spawn to Sail Circuit and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Corner Circuit",
+                "action": "Travel from spawn to Corner Circuit and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.6865,
+        "source_health": {
+          "avg_like_ratio": 0.6865,
+          "avg_visits_per_day": 302851.92,
+          "sources_with_rates": 2
+        },
+        "evidence": {
+          "10774795801": "2026-12-08T13:38:02+00:00",
           "10776969215": "2026-12-08T13:38:05+00:00"
         }
       }
@@ -840,6 +529,8 @@
           10777508357,
           10774657974
         ],
+        "buildability": "game_builder",
+        "build_note": "Countdown, reveal, input and results are server-run; the boards are flat terrain.",
         "design": {
           "kind": "rounds",
           "opening": "Show a sample lantern flash at spawn and let players join a practice or scored round.",
@@ -881,77 +572,78 @@
               "action": "Travel from spawn to Warehouse and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 128,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "A flat practice board plus a crate ring and a warehouse floor."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Show a sample lantern flash at spawn and let players join a practice or scored round.",
+            "systems": "The server runs countdown, reveal, input, results and reset. Color and shape identify each signal; a miss highlights the expected signal.",
+            "return_hook": "Retry to improve accuracy and keep playing as sequences and layouts change.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Join a practice round and copy a lantern pattern.",
+                "expected": "The board recognizes the sequence using colors and shapes."
+              },
+              {
+                "id": "core-loop",
+                "action": "With two players, submit correct and incorrect sequences, then start the next round.",
+                "expected": "Both see the same results, the missed signal is highlighted, and the second round starts cleanly."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 128,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "A flat practice board plus a crate ring and a warehouse floor."
+            },
+            "locations": [
+              "Practice Board",
+              "Crate Ring",
+              "Warehouse"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Board",
+                "action": "Travel from spawn to Practice Board and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Crate Ring",
+                "action": "Travel from spawn to Crate Ring and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Warehouse",
+                "action": "Travel from spawn to Warehouse and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.7934,
+        "source_health": {
+          "avg_like_ratio": 0.7934,
+          "avg_visits_per_day": 581868.09,
+          "sources_with_rates": 4
         },
         "evidence": {
           "10772740216": "2026-12-08T13:38:02+00:00",
           "2936053166": "2026-12-08T13:37:49+00:00",
           "10777508357": "2026-12-08T13:38:05+00:00",
           "10774657974": "2026-12-08T13:38:02+00:00"
-        }
-      },
-      {
-        "id": "creating",
-        "title": "Window Parade",
-        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
-        "design_focus": "Show the finished window from the street and make edits instantly visible.",
-        "source_universe_ids": [
-          7628118889,
-          10772740216
-        ],
-        "design": {
-          "kind": "open_ended",
-          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
-          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
-          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
-          "return_hook": "Return to make a different display or visit creations from players who are online.",
-          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
-          "locations": [
-            "Plaza",
-            "West Storefront",
-            "East Storefront",
-            "Prop Workshop"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Walk into an open workshop and preview a prop.",
-              "expected": "The prop preview is visible from a freely accessible workspace."
-            },
-            {
-              "id": "core-loop",
-              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
-              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
-            },
-            {
-              "id": "location-1",
-              "location": "Plaza",
-              "action": "Travel from spawn to Plaza and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "West Storefront",
-              "action": "Travel from spawn to West Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "East Storefront",
-              "action": "Travel from spawn to East Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-4",
-              "location": "Prop Workshop",
-              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7628118889": "2026-12-08T13:37:53+00:00",
-          "10772740216": "2026-12-08T13:38:02+00:00"
         }
       }
     ],
@@ -966,6 +658,8 @@
           9948575164,
           10502793346
         ],
+        "buildability": "game_builder",
+        "build_note": "Shutters, shadows and unlocks are mechanics; the galleries are small indoor terrain.",
         "design": {
           "kind": "progression",
           "opening": "Teach one shutter using a single shape, then show a postcard that needs two shutters.",
@@ -1007,7 +701,72 @@
               "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "galleries",
+            "size_x": 256,
+            "size_z": 256,
+            "max_height_studs": 32,
+            "terrain": "Three small indoor galleries, each holding two shutter puzzles."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Teach one shutter using a single shape, then show a postcard that needs two shutters.",
+            "systems": "Each shutter moves the shadow in real time. Players can undo or reset, and solved rooms remain available for replay.",
+            "return_hook": "Try the optional alternate postcard in each gallery after the main route.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Move the first shutter until the shadow matches the postcard.",
+                "expected": "The matched shadow is acknowledged and the next puzzle opens."
+              },
+              {
+                "id": "core-loop",
+                "action": "Reset an unsolved room, then solve a puzzle in each gallery.",
+                "expected": "Reset restores the starting position and the next gallery unlocks only on a correct match."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "galleries",
+              "size_x": 256,
+              "size_z": 256,
+              "max_height_studs": 32,
+              "terrain": "Three small indoor galleries, each holding two shutter puzzles."
+            },
+            "locations": [
+              "Shutter Gallery",
+              "Overlap Gallery",
+              "Moving Light Gallery"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Shutter Gallery",
+                "action": "Travel from spawn to Shutter Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Overlap Gallery",
+                "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Moving Light Gallery",
+                "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8118,
+        "source_health": {
+          "avg_like_ratio": 0.8118,
+          "avg_visits_per_day": 180866.33,
+          "sources_with_rates": 3
         },
         "evidence": {
           "10770449429": "2026-12-08T13:37:59+00:00",
@@ -1029,6 +788,8 @@
           1451439645,
           7671049560
         ],
+        "buildability": "game_builder",
+        "build_note": "Tools, inventory and tide windows are mechanics; the island is terrain.",
         "design": {
           "kind": "progression",
           "opening": "Find a washed-up part and make a first tool at the bench. Try it in a safe test area.",
@@ -1070,7 +831,72 @@
               "action": "Travel from spawn to Flooded Pier and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "island",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A tidal island with a workbench, low-tide flats and a flooded pier."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Find a washed-up part and make a first tool at the bench. Try it in a safe test area.",
+            "systems": "Tide windows expose different parts. Tools open different paths, and the workbench previews what each recipe unlocks.",
+            "return_hook": "Return at a different tide and use the tools to reach previously skipped parts.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Find a washed-up part, craft the first tool and try it.",
+                "expected": "The tool appears in the inventory and opens its previewed path."
+              },
+              {
+                "id": "core-loop",
+                "action": "Use each tool, observe a tide change, and rejoin.",
+                "expected": "The tide changes the accessible route and the crafted tools remain in the inventory."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "island",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A tidal island with a workbench, low-tide flats and a flooded pier."
+            },
+            "locations": [
+              "Workbench",
+              "Low Tide Flats",
+              "Flooded Pier"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Workbench",
+                "action": "Travel from spawn to Workbench and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Low Tide Flats",
+                "action": "Travel from spawn to Low Tide Flats and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Flooded Pier",
+                "action": "Travel from spawn to Flooded Pier and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.9441,
+        "source_health": {
+          "avg_like_ratio": 0.9441,
+          "avg_visits_per_day": 5566576.13,
+          "sources_with_rates": 5
         },
         "evidence": {
           "10774764208": "2026-12-08T13:38:02+00:00",
@@ -1079,306 +905,10 @@
           "1451439645": "2026-12-08T13:37:46+00:00",
           "7671049560": "2026-12-08T13:37:53+00:00"
         }
-      },
-      {
-        "id": "combat",
-        "title": "Bell Foundry",
-        "player_action": "Deflect telegraphed pulses back into resonating targets with a timed shield.",
-        "design_focus": "Give every pulse a distinct windup and a clear hit response.",
-        "source_universe_ids": [
-          10774764208,
-          994732206,
-          7671049560
-        ],
-        "design": {
-          "kind": "rounds",
-          "opening": "Practice one shield deflection against a slow sparring target.",
-          "systems": "A shield press has a readable timing window. Server-owned targets react differently to direct versus banked pulses.",
-          "release_content": "Practice lane plus two arenas, one with cover and one with crossing lanes. Implement countdown, timed pulse waves, score and reset.",
-          "return_hook": "Improve timing and score on both arena layouts.",
-          "playtest": "Deflect a pulse, miss one, finish both arenas and verify score and target state reset for another round.",
-          "locations": [
-            "Practice Lane",
-            "Cover Arena",
-            "Crossing Arena"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Block one practice pulse with the shield, then press too early on the next pulse.",
-              "expected": "The well-timed shield deflects the pulse and the early press visibly misses."
-            },
-            {
-              "id": "core-loop",
-              "action": "Finish a round in both arenas and replay.",
-              "expected": "The next round starts with reset targets and score."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Lane",
-              "action": "Travel from spawn to Practice Lane and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Cover Arena",
-              "action": "Travel from spawn to Cover Arena and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Crossing Arena",
-              "action": "Travel from spawn to Crossing Arena and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "10774764208": "2026-12-08T13:38:02+00:00",
-          "994732206": "2026-12-08T13:37:46+00:00",
-          "7671049560": "2026-12-08T13:37:53+00:00"
-        }
-      },
-      {
-        "id": "collecting",
-        "title": "Pocket Weather",
-        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
-        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
-        "source_universe_ids": [
-          7671049560
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
-          "return_hook": "Watch for different weather and fill missing display slots.",
-          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
-          "locations": [
-            "Launch Dock",
-            "Narrow Ridge",
-            "Drift Basin"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Catch a slow puff and bottle it at the dock.",
-              "expected": "The matching bottle appears in the display."
-            },
-            {
-              "id": "core-loop",
-              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-              "expected": "The spill can be recovered from and both bottle types remain on display."
-            },
-            {
-              "id": "location-1",
-              "location": "Launch Dock",
-              "action": "Travel from spawn to Launch Dock and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Narrow Ridge",
-              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Drift Basin",
-              "action": "Travel from spawn to Drift Basin and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7671049560": "2026-12-08T13:37:53+00:00"
-        }
-      },
-      {
-        "id": "exploring",
-        "title": "Echo Orchard",
-        "player_action": "Follow direction and pitch changes from a handbell to find hidden trees.",
-        "design_focus": "Pair sound with a visible ripple so every player can follow the clues.",
-        "source_universe_ids": [
-          7671049560
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
-          "systems": "Direction and range change the bell signal. Found trees reveal landmarks on a journal map; optional clues have both audio and visual cues.",
-          "release_content": "A central orchard, a hollow grove and a stony ridge. Give each region two discoveries and a shortcut home.",
-          "return_hook": "Return for the missed trees and open shortcuts to try different routes.",
-          "playtest": "Find a discovery in each region with sound muted, open a shortcut and verify the journal after rejoining.",
-          "locations": [
-            "Central Orchard",
-            "Hollow Grove",
-            "Stony Ridge"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
-              "expected": "The tree is discoverable and appears on the journal map."
-            },
-            {
-              "id": "core-loop",
-              "action": "Find a tree in each region, open a shortcut and rejoin.",
-              "expected": "The shortcut opens and the journal still shows the discoveries."
-            },
-            {
-              "id": "location-1",
-              "location": "Central Orchard",
-              "action": "Travel from spawn to Central Orchard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Hollow Grove",
-              "action": "Travel from spawn to Hollow Grove and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Stony Ridge",
-              "action": "Travel from spawn to Stony Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7671049560": "2026-12-08T13:37:53+00:00"
-        }
-      },
-      {
-        "id": "collecting-building",
-        "title": "Cloudcatcher Roofs",
-        "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
-        "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
-        "source_universe_ids": [
-          7671049560,
-          10774764208
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
-          "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
-          "release_content": "A nursery, a diagonal roof and a split roof with planters that need different coverage. Include reversible placement and a display of grown plants.",
-          "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
-          "playtest": "Catch two puff types and water each roof. Move a frame and confirm its preview matches which planter grows.",
-          "locations": [
-            "Nursery",
-            "Diagonal Roof",
-            "Split Roof"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Scoop a puff and place it over the first planter.",
-              "expected": "The planter's watering progress rises under the rain."
-            },
-            {
-              "id": "core-loop",
-              "action": "Water each roof with two puff types, then move a frame.",
-              "expected": "The preview and the growing planter both reflect the new footprint."
-            },
-            {
-              "id": "location-1",
-              "location": "Nursery",
-              "action": "Travel from spawn to Nursery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Diagonal Roof",
-              "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Split Roof",
-              "action": "Travel from spawn to Split Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7671049560": "2026-12-08T13:37:53+00:00",
-          "10774764208": "2026-12-08T13:38:02+00:00"
-        }
       }
     ],
     "Roleplay & Avatar Sim": [
       {
-        "id": "creating",
-        "title": "Window Parade",
-        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
-        "design_focus": "Show the finished window from the street and make edits instantly visible.",
-        "source_universe_ids": [
-          383310974,
-          1686885941,
-          5203828273,
-          3240075297,
-          1831550657
-        ],
-        "design": {
-          "kind": "open_ended",
-          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
-          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
-          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
-          "return_hook": "Return to make a different display or visit creations from players who are online.",
-          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
-          "locations": [
-            "Plaza",
-            "West Storefront",
-            "East Storefront",
-            "Prop Workshop"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Walk into an open workshop and preview a prop.",
-              "expected": "The prop preview is visible from a freely accessible workspace."
-            },
-            {
-              "id": "core-loop",
-              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
-              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
-            },
-            {
-              "id": "location-1",
-              "location": "Plaza",
-              "action": "Travel from spawn to Plaza and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "West Storefront",
-              "action": "Travel from spawn to West Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "East Storefront",
-              "action": "Travel from spawn to East Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-4",
-              "location": "Prop Workshop",
-              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "383310974": "2026-12-08T13:37:46+00:00",
-          "1686885941": "2026-12-08T13:37:46+00:00",
-          "5203828273": "2026-12-08T13:37:53+00:00",
-          "3240075297": "2026-12-08T13:37:49+00:00",
-          "1831550657": "2026-12-08T13:37:46+00:00"
-        }
-      },
-      {
         "id": "exploring",
         "title": "Echo Orchard",
         "player_action": "Follow direction and pitch changes from a handbell to find hidden trees.",
@@ -1389,6 +919,8 @@
           3240075297,
           1831550657
         ],
+        "buildability": "world_builder",
+        "build_note": "Regions, discoveries and shortcuts are the world; the bell signal is light mechanics.",
         "design": {
           "kind": "progression",
           "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
@@ -1430,68 +962,78 @@
               "action": "Travel from spawn to Stony Ridge and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "open_world",
+            "size_x": 512,
+            "size_z": 512,
+            "max_height_studs": 64,
+            "terrain": "An orchard, a hollow grove and a stony ridge, linked by shortcuts home."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
+            "systems": "Direction and range change the bell signal. Found trees reveal landmarks on a journal map; optional clues have both audio and visual cues.",
+            "return_hook": "Return for the missed trees and open shortcuts to try different routes.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
+                "expected": "The tree is discoverable and appears on the journal map."
+              },
+              {
+                "id": "core-loop",
+                "action": "Find a tree in each region, open a shortcut and rejoin.",
+                "expected": "The shortcut opens and the journal still shows the discoveries."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "open_world",
+              "size_x": 512,
+              "size_z": 512,
+              "max_height_studs": 64,
+              "terrain": "An orchard, a hollow grove and a stony ridge, linked by shortcuts home."
+            },
+            "locations": [
+              "Central Orchard",
+              "Hollow Grove",
+              "Stony Ridge"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Central Orchard",
+                "action": "Travel from spawn to Central Orchard and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Hollow Grove",
+                "action": "Travel from spawn to Hollow Grove and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Stony Ridge",
+                "action": "Travel from spawn to Stony Ridge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8869,
+        "source_health": {
+          "avg_like_ratio": 0.8869,
+          "avg_visits_per_day": 13318339.67,
+          "sources_with_rates": 4
         },
         "evidence": {
           "1686885941": "2026-12-08T13:37:46+00:00",
           "5203828273": "2026-12-08T13:37:53+00:00",
           "3240075297": "2026-12-08T13:37:49+00:00",
           "1831550657": "2026-12-08T13:37:46+00:00"
-        }
-      },
-      {
-        "id": "feeding",
-        "title": "Lantern Beaks",
-        "player_action": "Toss glowing berries through windy gaps to feed cliff birds.",
-        "design_focus": "Give throws a readable arc. Let each bird's reaction show whether the throw landed.",
-        "source_universe_ids": [
-          383310974
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "From the roost, try a berry toss at a still perch, then adjust for a visible gust.",
-          "systems": "Aim and preview a short arc. Gust indicators explain misses. Birds remember which berries they accepted.",
-          "release_content": "A practice roost, a ledge with crosswind, and a cliff bridge with moving perches. Give each a distinct bird reaction.",
-          "return_hook": "Revisit ledges in different wind conditions to finish the bird journal.",
-          "playtest": "Land a toss at the practice roost, miss in the wind, adjust and feed a different bird. Confirm the journal survives rejoining.",
-          "locations": [
-            "Practice Roost",
-            "Crosswind Ledge",
-            "Cliff Bridge"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Toss a berry at the still perch.",
-              "expected": "The bird visibly reacts to a successful toss."
-            },
-            {
-              "id": "core-loop",
-              "action": "Feed a different bird in crosswind, then rejoin.",
-              "expected": "The journal still shows both birds and the accepted berries."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Roost",
-              "action": "Travel from spawn to Practice Roost and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Crosswind Ledge",
-              "action": "Travel from spawn to Crosswind Ledge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Cliff Bridge",
-              "action": "Travel from spawn to Cliff Bridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "383310974": "2026-12-08T13:37:46+00:00"
         }
       },
       {
@@ -1505,6 +1047,8 @@
           3240075297,
           5203828273
         ],
+        "buildability": "shared",
+        "build_note": "Sectors and shelters are terrain; beacons, warmth and checkpoints are mechanics.",
         "design": {
           "kind": "progression",
           "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
@@ -1546,7 +1090,72 @@
               "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "depot",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
+            "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
+            "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Mute sound and use a beacon to reach the next shelter.",
+                "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+              },
+              {
+                "id": "core-loop",
+                "action": "Visit all sectors and deliberately run out of warmth.",
+                "expected": "The player restarts at the last shelter and can retry the crossing."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "depot",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
+            },
+            "locations": [
+              "Depot Yard",
+              "Fog Lane",
+              "Beacon Ridge"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Depot Yard",
+                "action": "Travel from spawn to Depot Yard and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Fog Lane",
+                "action": "Travel from spawn to Fog Lane and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Beacon Ridge",
+                "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8869,
+        "source_health": {
+          "avg_like_ratio": 0.8869,
+          "avg_visits_per_day": 13318339.67,
+          "sources_with_rates": 4
         },
         "evidence": {
           "1686885941": "2026-12-08T13:37:46+00:00",
@@ -1554,82 +1163,21 @@
           "3240075297": "2026-12-08T13:37:49+00:00",
           "5203828273": "2026-12-08T13:37:53+00:00"
         }
-      }
-    ],
-    "Shooter": [
-      {
-        "id": "aiming",
-        "title": "Ricochet Relay",
-        "player_action": "Bounce foam shots around a training yard to light moving targets.",
-        "design_focus": "Draw the first bounce preview and make the hit obvious with light and sound.",
-        "source_universe_ids": [
-          6035872082,
-          9294074907,
-          5995470825,
-          10776916779
-        ],
-        "design": {
-          "kind": "rounds",
-          "opening": "At a practice wall, line up one bank shot using a short first-bounce guide.",
-          "systems": "Shots have a fixed bounce limit. The server tracks targets hit; the preview helps players learn wall angles.",
-          "release_content": "Practice bay plus a tight corner yard and an open yard with moving targets. Each yard has a complete round and results screen.",
-          "return_hook": "Replay for better accuracy and find alternate bounce routes.",
-          "playtest": "Hit a target on both yards, let the timer expire and verify targets, timer and score reset before the next round.",
-          "locations": [
-            "Practice Bay",
-            "Corner Yard",
-            "Moving Target Yard"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Use the first-bounce guide to hit a practice target.",
-              "expected": "The preview matches the bounce and the target reacts."
-            },
-            {
-              "id": "core-loop",
-              "action": "Hit a target in both yards, let the timer expire and start another round.",
-              "expected": "Both hits count and the new round resets targets, timer and score."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Bay",
-              "action": "Travel from spawn to Practice Bay and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Corner Yard",
-              "action": "Travel from spawn to Corner Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Moving Target Yard",
-              "action": "Travel from spawn to Moving Target Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "6035872082": "2026-12-08T13:37:53+00:00",
-          "9294074907": "2026-12-08T13:37:56+00:00",
-          "5995470825": "2026-12-08T13:37:53+00:00",
-          "10776916779": "2026-12-08T13:38:05+00:00"
-        }
-      }
-    ],
-    "Shopping": [
+      },
       {
         "id": "creating",
         "title": "Window Parade",
         "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
         "design_focus": "Show the finished window from the street and make edits instantly visible.",
         "source_universe_ids": [
-          2711375305,
-          7554119808,
-          8965805202
+          383310974,
+          1686885941,
+          5203828273,
+          3240075297,
+          1831550657
         ],
+        "buildability": "game_builder",
+        "build_note": "Editing, roles and replication are mechanics; the shop street is terrain.",
         "design": {
           "kind": "open_ended",
           "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
@@ -1678,192 +1226,86 @@
               "action": "Travel from spawn to Prop Workshop and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
-        },
-        "evidence": {
-          "2711375305": "2026-12-08T13:37:49+00:00",
-          "7554119808": "2026-12-08T13:37:53+00:00",
-          "8965805202": "2026-12-08T13:37:56+00:00"
-        }
-      }
-    ],
-    "Simulation": [
-      {
-        "id": "collecting",
-        "title": "Pocket Weather",
-        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
-        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
-        "source_universe_ids": [
-          10563114921,
-          3317771874,
-          6701277882
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
-          "return_hook": "Watch for different weather and fill missing display slots.",
-          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
-          "locations": [
-            "Launch Dock",
-            "Narrow Ridge",
-            "Drift Basin"
           ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Catch a slow puff and bottle it at the dock.",
-              "expected": "The matching bottle appears in the display."
+          "world_shape": {
+            "shape": "street",
+            "size_x": 512,
+            "size_z": 512,
+            "max_height_studs": 48,
+            "terrain": "A shop street with a plaza, two storefronts and a prop workshop."
+          },
+          "mechanics": {
+            "kind": "open_ended",
+            "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
+            "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
+            "return_hook": "Return to make a different display or visit creations from players who are online.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Walk into an open workshop and preview a prop.",
+                "expected": "The prop preview is visible from a freely accessible workspace."
+              },
+              {
+                "id": "core-loop",
+                "action": "Host a display, invite a second player to edit a prop, then switch activities.",
+                "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "street",
+              "size_x": 512,
+              "size_z": 512,
+              "max_height_studs": 48,
+              "terrain": "A shop street with a plaza, two storefronts and a prop workshop."
             },
-            {
-              "id": "core-loop",
-              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-              "expected": "The spill can be recovered from and both bottle types remain on display."
-            },
-            {
-              "id": "location-1",
-              "location": "Launch Dock",
-              "action": "Travel from spawn to Launch Dock and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Narrow Ridge",
-              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Drift Basin",
-              "action": "Travel from spawn to Drift Basin and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
+            "locations": [
+              "Plaza",
+              "West Storefront",
+              "East Storefront",
+              "Prop Workshop"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Plaza",
+                "action": "Travel from spawn to Plaza and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "West Storefront",
+                "action": "Travel from spawn to West Storefront and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "East Storefront",
+                "action": "Travel from spawn to East Storefront and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-4",
+                "location": "Prop Workshop",
+                "action": "Travel from spawn to Prop Workshop and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8824,
+        "source_health": {
+          "avg_like_ratio": 0.8824,
+          "avg_visits_per_day": 13317010.88,
+          "sources_with_rates": 5
         },
         "evidence": {
-          "10563114921": "2026-12-08T13:37:59+00:00",
-          "3317771874": "2026-12-08T13:37:49+00:00",
-          "6701277882": "2026-12-08T13:37:53+00:00"
-        }
-      },
-      {
-        "id": "building",
-        "title": "Rainpipe Rooftops",
-        "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
-        "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
-        "source_universe_ids": [
-          10563114921,
-          10776692342
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
-          "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
-          "release_content": "Three rooftops: one straight courtyard, one branching greenhouse and one roof with two competing planters. Add free rearrangement after completion.",
-          "return_hook": "Return to improve water distribution and find unused solutions.",
-          "playtest": "Build a working route on each roof, remove a piece and verify the preview and actual water flow agree.",
-          "locations": [
-            "Straight Courtyard",
-            "Branching Greenhouse",
-            "Two Planter Roof"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Place a straight gutter and run the first shower.",
-              "expected": "The preview and the water flow both show water reaching the planter."
-            },
-            {
-              "id": "core-loop",
-              "action": "Build a route on each roof and remove a gutter.",
-              "expected": "Both the flow preview and the shower reflect the changed route."
-            },
-            {
-              "id": "location-1",
-              "location": "Straight Courtyard",
-              "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Branching Greenhouse",
-              "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Two Planter Roof",
-              "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "10563114921": "2026-12-08T13:37:59+00:00",
-          "10776692342": "2026-12-08T13:38:05+00:00"
-        }
-      },
-      {
-        "id": "creating",
-        "title": "Window Parade",
-        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
-        "design_focus": "Show the finished window from the street and make edits instantly visible.",
-        "source_universe_ids": [
-          3317771874
-        ],
-        "design": {
-          "kind": "open_ended",
-          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
-          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
-          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
-          "return_hook": "Return to make a different display or visit creations from players who are online.",
-          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
-          "locations": [
-            "Plaza",
-            "West Storefront",
-            "East Storefront",
-            "Prop Workshop"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Walk into an open workshop and preview a prop.",
-              "expected": "The prop preview is visible from a freely accessible workspace."
-            },
-            {
-              "id": "core-loop",
-              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
-              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
-            },
-            {
-              "id": "location-1",
-              "location": "Plaza",
-              "action": "Travel from spawn to Plaza and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "West Storefront",
-              "action": "Travel from spawn to West Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "East Storefront",
-              "action": "Travel from spawn to East Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-4",
-              "location": "Prop Workshop",
-              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "3317771874": "2026-12-08T13:37:49+00:00"
+          "383310974": "2026-12-08T13:37:46+00:00",
+          "1686885941": "2026-12-08T13:37:46+00:00",
+          "5203828273": "2026-12-08T13:37:53+00:00",
+          "3240075297": "2026-12-08T13:37:49+00:00",
+          "1831550657": "2026-12-08T13:37:46+00:00"
         }
       },
       {
@@ -1872,8 +1314,10 @@
         "player_action": "Toss glowing berries through windy gaps to feed cliff birds.",
         "design_focus": "Give throws a readable arc. Let each bird's reaction show whether the throw landed.",
         "source_universe_ids": [
-          6701277882
+          383310974
         ],
+        "buildability": "game_builder",
+        "build_note": "Bird reactions, wind and the journal are server mechanics; the cliffs are terrain.",
         "design": {
           "kind": "progression",
           "opening": "From the roost, try a berry toss at a still perch, then adjust for a visible gust.",
@@ -1915,387 +1359,220 @@
               "action": "Travel from spawn to Cliff Bridge and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
-        },
-        "evidence": {
-          "6701277882": "2026-12-08T13:37:53+00:00"
-        }
-      },
-      {
-        "id": "collecting-building",
-        "title": "Cloudcatcher Roofs",
-        "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
-        "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
-        "source_universe_ids": [
-          3317771874,
-          6701277882,
-          10563114921,
-          10776692342
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
-          "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
-          "release_content": "A nursery, a diagonal roof and a split roof with planters that need different coverage. Include reversible placement and a display of grown plants.",
-          "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
-          "playtest": "Catch two puff types and water each roof. Move a frame and confirm its preview matches which planter grows.",
-          "locations": [
-            "Nursery",
-            "Diagonal Roof",
-            "Split Roof"
           ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Scoop a puff and place it over the first planter.",
-              "expected": "The planter's watering progress rises under the rain."
+          "world_shape": {
+            "shape": "cliff_ridge",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 64,
+            "terrain": "Cliff ledges and a bridge over a drop, with a calm practice roost."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "From the roost, try a berry toss at a still perch, then adjust for a visible gust.",
+            "systems": "Aim and preview a short arc. Gust indicators explain misses. Birds remember which berries they accepted.",
+            "return_hook": "Revisit ledges in different wind conditions to finish the bird journal.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Toss a berry at the still perch.",
+                "expected": "The bird visibly reacts to a successful toss."
+              },
+              {
+                "id": "core-loop",
+                "action": "Feed a different bird in crosswind, then rejoin.",
+                "expected": "The journal still shows both birds and the accepted berries."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "cliff_ridge",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 64,
+              "terrain": "Cliff ledges and a bridge over a drop, with a calm practice roost."
             },
-            {
-              "id": "core-loop",
-              "action": "Water each roof with two puff types, then move a frame.",
-              "expected": "The preview and the growing planter both reflect the new footprint."
-            },
-            {
-              "id": "location-1",
-              "location": "Nursery",
-              "action": "Travel from spawn to Nursery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Diagonal Roof",
-              "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Split Roof",
-              "action": "Travel from spawn to Split Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
+            "locations": [
+              "Practice Roost",
+              "Crosswind Ledge",
+              "Cliff Bridge"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Roost",
+                "action": "Travel from spawn to Practice Roost and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Crosswind Ledge",
+                "action": "Travel from spawn to Crosswind Ledge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Cliff Bridge",
+                "action": "Travel from spawn to Cliff Bridge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8645,
+        "source_health": {
+          "avg_like_ratio": 0.8645,
+          "avg_visits_per_day": 13311695.73,
+          "sources_with_rates": 1
         },
         "evidence": {
-          "3317771874": "2026-12-08T13:37:49+00:00",
-          "6701277882": "2026-12-08T13:37:53+00:00",
-          "10563114921": "2026-12-08T13:37:59+00:00",
-          "10776692342": "2026-12-08T13:38:05+00:00"
+          "383310974": "2026-12-08T13:37:46+00:00"
         }
       }
     ],
-    "Social": [
+    "Shooter": [
       {
-        "id": "cooperation",
-        "title": "Signal Picnic",
-        "player_action": "Take turns showing and copying a short lantern pattern across a picnic field.",
-        "design_focus": "Make each player's turn and successful signals obvious from across the field.",
+        "id": "aiming",
+        "title": "Ricochet Relay",
+        "player_action": "Bounce foam shots around a training yard to light moving targets.",
+        "design_focus": "Draw the first bounce preview and make the hit obvious with light and sound.",
         "source_universe_ids": [
-          7430918530
+          6035872082,
+          9294074907,
+          5995470825,
+          10776916779
         ],
-        "design": {
-          "kind": "open_ended",
-          "opening": "Spawn where the signal stations are visible. Try a lantern alone or invite another player to copy a pattern.",
-          "systems": "Players can host or join a signal board and swap roles whenever they want. A board displays patterns and turns to both players; clearing it frees the station.",
-          "release_content": "A gathering field, a sheltered signal booth and a long-distance station with larger shapes. Allow roaming, spectating and starting a new board freely.",
-          "return_hook": "Make custom signals and try copying patterns created by other players.",
-          "playtest": "Two players host and join, exchange patterns at two stations, swap roles and leave a station available for its next users.",
-          "locations": [
-            "Gathering Field",
-            "Signal Booth",
-            "Distance Station"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Walk to a station and try one lantern pattern alone.",
-              "expected": "The station shows the pattern without needing a partner."
-            },
-            {
-              "id": "core-loop",
-              "action": "With two players, swap roles, copy a pattern and leave the station.",
-              "expected": "Both see the turn changes and the station is available to the next players."
-            },
-            {
-              "id": "location-1",
-              "location": "Gathering Field",
-              "action": "Travel from spawn to Gathering Field and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Signal Booth",
-              "action": "Travel from spawn to Signal Booth and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Distance Station",
-              "action": "Travel from spawn to Distance Station and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7430918530": "2026-12-08T13:37:53+00:00"
-        }
-      },
-      {
-        "id": "creating",
-        "title": "Window Parade",
-        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
-        "design_focus": "Show the finished window from the street and make edits instantly visible.",
-        "source_universe_ids": [
-          7430918530
-        ],
-        "design": {
-          "kind": "open_ended",
-          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
-          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
-          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
-          "return_hook": "Return to make a different display or visit creations from players who are online.",
-          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
-          "locations": [
-            "Plaza",
-            "West Storefront",
-            "East Storefront",
-            "Prop Workshop"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Walk into an open workshop and preview a prop.",
-              "expected": "The prop preview is visible from a freely accessible workspace."
-            },
-            {
-              "id": "core-loop",
-              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
-              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
-            },
-            {
-              "id": "location-1",
-              "location": "Plaza",
-              "action": "Travel from spawn to Plaza and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "West Storefront",
-              "action": "Travel from spawn to West Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "East Storefront",
-              "action": "Travel from spawn to East Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-4",
-              "location": "Prop Workshop",
-              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7430918530": "2026-12-08T13:37:53+00:00"
-        }
-      }
-    ],
-    "Sports & Racing": [
-      {
-        "id": "sports",
-        "title": "Kiteball Court",
-        "player_action": "Bounce a floating ball off angled walls into a moving hoop.",
-        "design_focus": "Use the ball's trail and an immediate score sound to make bank shots readable.",
-        "source_universe_ids": [
-          6931042565,
-          10770730129,
-          10155360168,
-          10769832216,
-          6325068386
-        ],
+        "buildability": "game_builder",
+        "build_note": "Bounce rules, targets and scoring are mechanics; the yards are flat terrain.",
         "design": {
           "kind": "rounds",
-          "opening": "Let players practice a single bank shot before joining a short match.",
-          "systems": "Bounce angles and hoop movement determine scoring. The server owns possession, score and match clock.",
-          "release_content": "A practice court, a compact court and a wide court. Give the two match courts distinct wall angles and reset ball and scoreboard between matches.",
-          "return_hook": "Play either court and learn harder bank shots against other players.",
-          "playtest": "With two players, score on each court, reach the time limit and verify both players see the same result and can rematch.",
+          "opening": "At a practice wall, line up one bank shot using a short first-bounce guide.",
+          "systems": "Shots have a fixed bounce limit. The server tracks targets hit; the preview helps players learn wall angles.",
+          "release_content": "Practice bay plus a tight corner yard and an open yard with moving targets. Each yard has a complete round and results screen.",
+          "return_hook": "Replay for better accuracy and find alternate bounce routes.",
+          "playtest": "Hit a target on both yards, let the timer expire and verify targets, timer and score reset before the next round.",
           "locations": [
-            "Practice Court",
-            "Compact Court",
-            "Wide Court"
+            "Practice Bay",
+            "Corner Yard",
+            "Moving Target Yard"
           ],
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Land a practice bank shot.",
-              "expected": "The ball trail shows the bounce and the player sees and hears the score."
+              "action": "Use the first-bounce guide to hit a practice target.",
+              "expected": "The preview matches the bounce and the target reacts."
             },
             {
               "id": "core-loop",
-              "action": "With two players, score on each match court, let the timer expire, and start a rematch.",
-              "expected": "Both players see the same scores and result, and the rematch starts with a reset ball and scoreboard."
+              "action": "Hit a target in both yards, let the timer expire and start another round.",
+              "expected": "Both hits count and the new round resets targets, timer and score."
             },
             {
               "id": "location-1",
-              "location": "Practice Court",
-              "action": "Travel from spawn to Practice Court and try its featured activity.",
+              "location": "Practice Bay",
+              "action": "Travel from spawn to Practice Bay and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             },
             {
               "id": "location-2",
-              "location": "Compact Court",
-              "action": "Travel from spawn to Compact Court and try its featured activity.",
+              "location": "Corner Yard",
+              "action": "Travel from spawn to Corner Yard and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             },
             {
               "id": "location-3",
-              "location": "Wide Court",
-              "action": "Travel from spawn to Wide Court and try its featured activity.",
+              "location": "Moving Target Yard",
+              "action": "Travel from spawn to Moving Target Yard and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 192,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "A flat practice bay plus a tight corner yard and an open yard."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "At a practice wall, line up one bank shot using a short first-bounce guide.",
+            "systems": "Shots have a fixed bounce limit. The server tracks targets hit; the preview helps players learn wall angles.",
+            "return_hook": "Replay for better accuracy and find alternate bounce routes.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Use the first-bounce guide to hit a practice target.",
+                "expected": "The preview matches the bounce and the target reacts."
+              },
+              {
+                "id": "core-loop",
+                "action": "Hit a target in both yards, let the timer expire and start another round.",
+                "expected": "Both hits count and the new round resets targets, timer and score."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 192,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "A flat practice bay plus a tight corner yard and an open yard."
+            },
+            "locations": [
+              "Practice Bay",
+              "Corner Yard",
+              "Moving Target Yard"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Bay",
+                "action": "Travel from spawn to Practice Bay and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Corner Yard",
+                "action": "Travel from spawn to Corner Yard and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Moving Target Yard",
+                "action": "Travel from spawn to Moving Target Yard and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8871,
+        "source_health": {
+          "avg_like_ratio": 0.8871,
+          "avg_visits_per_day": 6262100.49,
+          "sources_with_rates": 4
         },
         "evidence": {
-          "6931042565": "2026-12-08T13:37:53+00:00",
-          "10770730129": "2026-12-08T13:37:59+00:00",
-          "10155360168": "2026-12-08T13:37:56+00:00",
-          "10769832216": "2026-12-08T13:37:59+00:00",
-          "6325068386": "2026-12-08T13:37:53+00:00"
+          "6035872082": "2026-12-08T13:37:53+00:00",
+          "9294074907": "2026-12-08T13:37:56+00:00",
+          "5995470825": "2026-12-08T13:37:53+00:00",
+          "10776916779": "2026-12-08T13:38:05+00:00"
         }
       }
     ],
-    "Strategy": [
-      {
-        "id": "defending",
-        "title": "Canal Signal Crew",
-        "player_action": "Place and rotate signal flags before each crossing to guide rafts away from hazards.",
-        "design_focus": "Preview the route and show exactly which flags changed it.",
-        "source_universe_ids": [
-          7660436108,
-          4778845442,
-          3183403065,
-          1176784616,
-          10762636904
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Rotate one flag to move a practice raft away from a rock.",
-          "systems": "Flags redirect rafts at marked junctions. A preview shows the path, and the result highlights which junction caused a missed crossing.",
-          "release_content": "A training canal, a fork with two raft classes and an evening crossing with staggered departures. Allow retries from each canal entrance.",
-          "return_hook": "Replay finished crossings with fewer flags or safer routes.",
-          "playtest": "Complete each crossing, deliberately misroute a raft and verify the highlighted junction lets the player fix it.",
-          "locations": [
-            "Training Canal",
-            "Forked Canal",
-            "Evening Crossing"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Rotate one flag in the training canal.",
-              "expected": "The preview and the raft both turn away from the rock."
-            },
-            {
-              "id": "core-loop",
-              "action": "Deliberately misroute a raft and correct the crossing.",
-              "expected": "The game highlights the responsible junction and the corrected route clears the crossing."
-            },
-            {
-              "id": "location-1",
-              "location": "Training Canal",
-              "action": "Travel from spawn to Training Canal and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Forked Canal",
-              "action": "Travel from spawn to Forked Canal and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Evening Crossing",
-              "action": "Travel from spawn to Evening Crossing and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "7660436108": "2026-12-08T13:37:53+00:00",
-          "4778845442": "2026-12-08T13:37:49+00:00",
-          "3183403065": "2026-12-08T13:37:49+00:00",
-          "1176784616": "2026-12-08T13:37:46+00:00",
-          "10762636904": "2026-12-08T13:37:59+00:00"
-        }
-      },
-      {
-        "id": "puzzles",
-        "title": "Shadow Postcards",
-        "player_action": "Turn three shutters until their combined shadows match the postcard on the wall.",
-        "design_focus": "Show each shadow move in real time and display the target next to the result.",
-        "source_universe_ids": [
-          4778845442,
-          10762636904
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Teach one shutter using a single shape, then show a postcard that needs two shutters.",
-          "systems": "Each shutter moves the shadow in real time. Players can undo or reset, and solved rooms remain available for replay.",
-          "release_content": "Three galleries with two puzzles each. Introduce position, then overlap, then combine both with a moving light.",
-          "return_hook": "Try the optional alternate postcard in each gallery after the main route.",
-          "playtest": "Solve one puzzle in each gallery without coaching, reset an unsolved room and verify the next gallery opens only on a correct match.",
-          "locations": [
-            "Shutter Gallery",
-            "Overlap Gallery",
-            "Moving Light Gallery"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Move the first shutter until the shadow matches the postcard.",
-              "expected": "The matched shadow is acknowledged and the next puzzle opens."
-            },
-            {
-              "id": "core-loop",
-              "action": "Reset an unsolved room, then solve a puzzle in each gallery.",
-              "expected": "Reset restores the starting position and the next gallery unlocks only on a correct match."
-            },
-            {
-              "id": "location-1",
-              "location": "Shutter Gallery",
-              "action": "Travel from spawn to Shutter Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Overlap Gallery",
-              "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Moving Light Gallery",
-              "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "4778845442": "2026-12-08T13:37:49+00:00",
-          "10762636904": "2026-12-08T13:37:59+00:00"
-        }
-      },
+    "Simulation": [
       {
         "id": "building",
         "title": "Rainpipe Rooftops",
         "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
         "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
         "source_universe_ids": [
-          7660436108
+          10563114921,
+          10776692342
         ],
+        "buildability": "shared",
+        "build_note": "Rooftops are terrain; snapping, flow preview and watering are mechanics.",
         "design": {
           "kind": "progression",
           "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
@@ -2337,10 +1614,964 @@
               "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "rooftops",
+            "size_x": 256,
+            "size_z": 256,
+            "max_height_studs": 64,
+            "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
+            "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
+            "return_hook": "Return to improve water distribution and find unused solutions.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Place a straight gutter and run the first shower.",
+                "expected": "The preview and the water flow both show water reaching the planter."
+              },
+              {
+                "id": "core-loop",
+                "action": "Build a route on each roof and remove a gutter.",
+                "expected": "Both the flow preview and the shower reflect the changed route."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "rooftops",
+              "size_x": 256,
+              "size_z": 256,
+              "max_height_studs": 64,
+              "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
+            },
+            "locations": [
+              "Straight Courtyard",
+              "Branching Greenhouse",
+              "Two Planter Roof"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Straight Courtyard",
+                "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Branching Greenhouse",
+                "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Two Planter Roof",
+                "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.9374,
+        "source_health": {
+          "avg_like_ratio": 0.9374,
+          "avg_visits_per_day": 48652728.04,
+          "sources_with_rates": 2
         },
         "evidence": {
+          "10563114921": "2026-12-08T13:37:59+00:00",
+          "10776692342": "2026-12-08T13:38:05+00:00"
+        }
+      },
+      {
+        "id": "collecting-building",
+        "title": "Cloudcatcher Roofs",
+        "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
+        "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
+        "source_universe_ids": [
+          3317771874,
+          6701277882,
+          10563114921,
+          10776692342
+        ],
+        "buildability": "shared",
+        "build_note": "Roofs and frames are terrain; puff rain footprints and plant growth are mechanics.",
+        "design": {
+          "kind": "progression",
+          "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
+          "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
+          "release_content": "A nursery, a diagonal roof and a split roof with planters that need different coverage. Include reversible placement and a display of grown plants.",
+          "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
+          "playtest": "Catch two puff types and water each roof. Move a frame and confirm its preview matches which planter grows.",
+          "locations": [
+            "Nursery",
+            "Diagonal Roof",
+            "Split Roof"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Scoop a puff and place it over the first planter.",
+              "expected": "The planter's watering progress rises under the rain."
+            },
+            {
+              "id": "core-loop",
+              "action": "Water each roof with two puff types, then move a frame.",
+              "expected": "The preview and the growing planter both reflect the new footprint."
+            },
+            {
+              "id": "location-1",
+              "location": "Nursery",
+              "action": "Travel from spawn to Nursery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Diagonal Roof",
+              "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Split Roof",
+              "action": "Travel from spawn to Split Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "rooftops",
+            "size_x": 256,
+            "size_z": 256,
+            "max_height_studs": 64,
+            "terrain": "A nursery plus a diagonal roof and a split roof with planters."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
+            "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
+            "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Scoop a puff and place it over the first planter.",
+                "expected": "The planter's watering progress rises under the rain."
+              },
+              {
+                "id": "core-loop",
+                "action": "Water each roof with two puff types, then move a frame.",
+                "expected": "The preview and the growing planter both reflect the new footprint."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "rooftops",
+              "size_x": 256,
+              "size_z": 256,
+              "max_height_studs": 64,
+              "terrain": "A nursery plus a diagonal roof and a split roof with planters."
+            },
+            "locations": [
+              "Nursery",
+              "Diagonal Roof",
+              "Split Roof"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Nursery",
+                "action": "Travel from spawn to Nursery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Diagonal Roof",
+                "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Split Roof",
+                "action": "Travel from spawn to Split Roof and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.9126,
+        "source_health": {
+          "avg_like_ratio": 0.9126,
+          "avg_visits_per_day": 26277143.89,
+          "sources_with_rates": 4
+        },
+        "evidence": {
+          "3317771874": "2026-12-08T13:37:49+00:00",
+          "6701277882": "2026-12-08T13:37:53+00:00",
+          "10563114921": "2026-12-08T13:37:59+00:00",
+          "10776692342": "2026-12-08T13:38:05+00:00"
+        }
+      },
+      {
+        "id": "collecting",
+        "title": "Pocket Weather",
+        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
+        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
+        "source_universe_ids": [
+          10563114921,
+          3317771874,
+          6701277882
+        ],
+        "buildability": "game_builder",
+        "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
+        "design": {
+          "kind": "progression",
+          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
+          "return_hook": "Watch for different weather and fill missing display slots.",
+          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
+          "locations": [
+            "Launch Dock",
+            "Narrow Ridge",
+            "Drift Basin"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Catch a slow puff and bottle it at the dock.",
+              "expected": "The matching bottle appears in the display."
+            },
+            {
+              "id": "core-loop",
+              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+              "expected": "The spill can be recovered from and both bottle types remain on display."
+            },
+            {
+              "id": "location-1",
+              "location": "Launch Dock",
+              "action": "Travel from spawn to Launch Dock and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Narrow Ridge",
+              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Drift Basin",
+              "action": "Travel from spawn to Drift Basin and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "drift_basin",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+            "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+            "return_hook": "Watch for different weather and fill missing display slots.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Catch a slow puff and bottle it at the dock.",
+                "expected": "The matching bottle appears in the display."
+              },
+              {
+                "id": "core-loop",
+                "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+                "expected": "The spill can be recovered from and both bottle types remain on display."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "drift_basin",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+            },
+            "locations": [
+              "Launch Dock",
+              "Narrow Ridge",
+              "Drift Basin"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Launch Dock",
+                "action": "Travel from spawn to Launch Dock and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Narrow Ridge",
+                "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Drift Basin",
+                "action": "Travel from spawn to Drift Basin and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8958,
+        "source_health": {
+          "avg_like_ratio": 0.8958,
+          "avg_visits_per_day": 33984245.6,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "10563114921": "2026-12-08T13:37:59+00:00",
+          "3317771874": "2026-12-08T13:37:49+00:00",
+          "6701277882": "2026-12-08T13:37:53+00:00"
+        }
+      },
+      {
+        "id": "feeding-rounds",
+        "title": "Lantern Beak Rush",
+        "player_action": "Toss glowing berries to different cliff birds in short rounds. Only feed birds that flash their lantern.",
+        "design_focus": "Make the active bird unmistakable and show the round score immediately.",
+        "source_universe_ids": [
+          6701277882
+        ],
+        "buildability": "game_builder",
+        "build_note": "Heats, active-bird cycling and scoring are mechanics; the arenas are flat terrain.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Practice a single berry toss, then join a heat and watch which bird flashes.",
+          "systems": "The server cycles active birds and scores only valid landings. A wind indicator and distinct bird reactions explain each result.",
+          "release_content": "Practice roost, an open-crosswind arena and a bridge arena with moving perches. Include countdown, score, results and round reset.",
+          "return_hook": "Improve accuracy against a changing bird order and wind pattern.",
+          "playtest": "Hit an active and inactive bird, play both arenas, then confirm the next heat clears the previous score.",
+          "locations": [
+            "Practice Roost",
+            "Crosswind Arena",
+            "Bridge Arena"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Land a berry on an active bird, then on an inactive bird.",
+              "expected": "Only the active landing scores and the two birds give distinct feedback."
+            },
+            {
+              "id": "core-loop",
+              "action": "Finish a heat in both arenas and enter the next heat.",
+              "expected": "The next heat starts with a cleared score."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Roost",
+              "action": "Travel from spawn to Practice Roost and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Crosswind Arena",
+              "action": "Travel from spawn to Crosswind Arena and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Bridge Arena",
+              "action": "Travel from spawn to Bridge Arena and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 192,
+            "size_z": 192,
+            "max_height_studs": 16,
+            "terrain": "A flat practice roost plus an open-crosswind arena and a bridge arena."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Practice a single berry toss, then join a heat and watch which bird flashes.",
+            "systems": "The server cycles active birds and scores only valid landings. A wind indicator and distinct bird reactions explain each result.",
+            "return_hook": "Improve accuracy against a changing bird order and wind pattern.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Land a berry on an active bird, then on an inactive bird.",
+                "expected": "Only the active landing scores and the two birds give distinct feedback."
+              },
+              {
+                "id": "core-loop",
+                "action": "Finish a heat in both arenas and enter the next heat.",
+                "expected": "The next heat starts with a cleared score."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 192,
+              "size_z": 192,
+              "max_height_studs": 16,
+              "terrain": "A flat practice roost plus an open-crosswind arena and a bridge arena."
+            },
+            "locations": [
+              "Practice Roost",
+              "Crosswind Arena",
+              "Bridge Arena"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Roost",
+                "action": "Travel from spawn to Practice Roost and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Crosswind Arena",
+                "action": "Travel from spawn to Crosswind Arena and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Bridge Arena",
+                "action": "Travel from spawn to Bridge Arena and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8284,
+        "source_health": {
+          "avg_like_ratio": 0.8284,
+          "avg_visits_per_day": 6244041.76,
+          "sources_with_rates": 1
+        },
+        "evidence": {
+          "6701277882": "2026-12-08T13:37:53+00:00"
+        }
+      }
+    ],
+    "Social": [
+      {
+        "id": "cooperation",
+        "title": "Signal Picnic",
+        "player_action": "Take turns showing and copying a short lantern pattern across a picnic field.",
+        "design_focus": "Make each player's turn and successful signals obvious from across the field.",
+        "source_universe_ids": [
+          7430918530
+        ],
+        "buildability": "game_builder",
+        "build_note": "Boards, turns and role swaps are mechanics; the field is open terrain.",
+        "design": {
+          "kind": "open_ended",
+          "opening": "Spawn where the signal stations are visible. Try a lantern alone or invite another player to copy a pattern.",
+          "systems": "Players can host or join a signal board and swap roles whenever they want. A board displays patterns and turns to both players; clearing it frees the station.",
+          "release_content": "A gathering field, a sheltered signal booth and a long-distance station with larger shapes. Allow roaming, spectating and starting a new board freely.",
+          "return_hook": "Make custom signals and try copying patterns created by other players.",
+          "playtest": "Two players host and join, exchange patterns at two stations, swap roles and leave a station available for its next users.",
+          "locations": [
+            "Gathering Field",
+            "Signal Booth",
+            "Distance Station"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Walk to a station and try one lantern pattern alone.",
+              "expected": "The station shows the pattern without needing a partner."
+            },
+            {
+              "id": "core-loop",
+              "action": "With two players, swap roles, copy a pattern and leave the station.",
+              "expected": "Both see the turn changes and the station is available to the next players."
+            },
+            {
+              "id": "location-1",
+              "location": "Gathering Field",
+              "action": "Travel from spawn to Gathering Field and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Signal Booth",
+              "action": "Travel from spawn to Signal Booth and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Distance Station",
+              "action": "Travel from spawn to Distance Station and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "open_field",
+            "size_x": 320,
+            "size_z": 320,
+            "max_height_studs": 32,
+            "terrain": "An open gathering field with a signal booth and a long-distance station."
+          },
+          "mechanics": {
+            "kind": "open_ended",
+            "opening": "Spawn where the signal stations are visible. Try a lantern alone or invite another player to copy a pattern.",
+            "systems": "Players can host or join a signal board and swap roles whenever they want. A board displays patterns and turns to both players; clearing it frees the station.",
+            "return_hook": "Make custom signals and try copying patterns created by other players.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Walk to a station and try one lantern pattern alone.",
+                "expected": "The station shows the pattern without needing a partner."
+              },
+              {
+                "id": "core-loop",
+                "action": "With two players, swap roles, copy a pattern and leave the station.",
+                "expected": "Both see the turn changes and the station is available to the next players."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "open_field",
+              "size_x": 320,
+              "size_z": 320,
+              "max_height_studs": 32,
+              "terrain": "An open gathering field with a signal booth and a long-distance station."
+            },
+            "locations": [
+              "Gathering Field",
+              "Signal Booth",
+              "Distance Station"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Gathering Field",
+                "action": "Travel from spawn to Gathering Field and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Signal Booth",
+                "action": "Travel from spawn to Signal Booth and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Distance Station",
+                "action": "Travel from spawn to Distance Station and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 1.0,
+        "source_health": {
+          "avg_like_ratio": 1.0,
+          "avg_visits_per_day": 0.42,
+          "sources_with_rates": 1
+        },
+        "evidence": {
+          "7430918530": "2026-12-08T13:37:53+00:00"
+        }
+      }
+    ],
+    "Sports & Racing": [
+      {
+        "id": "sports",
+        "title": "Kiteball Court",
+        "player_action": "Bounce a floating ball off angled walls into a moving hoop.",
+        "design_focus": "Use the ball's trail and an immediate score sound to make bank shots readable.",
+        "source_universe_ids": [
+          6931042565,
+          10770730129,
+          10155360168,
+          10769832216,
+          6325068386
+        ],
+        "buildability": "game_builder",
+        "build_note": "Possession, score and the match clock are server-owned; the courts are flat terrain.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Let players practice a single bank shot before joining a short match.",
+          "systems": "Bounce angles and hoop movement determine scoring. The server owns possession, score and match clock.",
+          "release_content": "A practice court, a compact court and a wide court. Give the two match courts distinct wall angles and reset ball and scoreboard between matches.",
+          "return_hook": "Play either court and learn harder bank shots against other players.",
+          "playtest": "With two players, score on each court, reach the time limit and verify both players see the same result and can rematch.",
+          "locations": [
+            "Practice Court",
+            "Compact Court",
+            "Wide Court"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Land a practice bank shot.",
+              "expected": "The ball trail shows the bounce and the player sees and hears the score."
+            },
+            {
+              "id": "core-loop",
+              "action": "With two players, score on each match court, let the timer expire, and start a rematch.",
+              "expected": "Both players see the same scores and result, and the rematch starts with a reset ball and scoreboard."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Court",
+              "action": "Travel from spawn to Practice Court and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Compact Court",
+              "action": "Travel from spawn to Compact Court and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Wide Court",
+              "action": "Travel from spawn to Wide Court and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 128,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "A flat practice court plus two flat match courts with different wall angles."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Let players practice a single bank shot before joining a short match.",
+            "systems": "Bounce angles and hoop movement determine scoring. The server owns possession, score and match clock.",
+            "return_hook": "Play either court and learn harder bank shots against other players.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Land a practice bank shot.",
+                "expected": "The ball trail shows the bounce and the player sees and hears the score."
+              },
+              {
+                "id": "core-loop",
+                "action": "With two players, score on each match court, let the timer expire, and start a rematch.",
+                "expected": "Both players see the same scores and result, and the rematch starts with a reset ball and scoreboard."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 128,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "A flat practice court plus two flat match courts with different wall angles."
+            },
+            "locations": [
+              "Practice Court",
+              "Compact Court",
+              "Wide Court"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Court",
+                "action": "Travel from spawn to Practice Court and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Compact Court",
+                "action": "Travel from spawn to Compact Court and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Wide Court",
+                "action": "Travel from spawn to Wide Court and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8624,
+        "source_health": {
+          "avg_like_ratio": 0.8624,
+          "avg_visits_per_day": 3422036.31,
+          "sources_with_rates": 5
+        },
+        "evidence": {
+          "6931042565": "2026-12-08T13:37:53+00:00",
+          "10770730129": "2026-12-08T13:37:59+00:00",
+          "10155360168": "2026-12-08T13:37:56+00:00",
+          "10769832216": "2026-12-08T13:37:59+00:00",
+          "6325068386": "2026-12-08T13:37:53+00:00"
+        }
+      }
+    ],
+    "Strategy": [
+      {
+        "id": "building-cooperation",
+        "title": "Two Rooftops",
+        "player_action": "Trade turns placing gutter pieces so one shared rain stream waters both rooftop gardens.",
+        "design_focus": "Preview flow across both roofs and clearly indicate whose turn it is.",
+        "source_universe_ids": [
+          1176784616,
+          7660436108
+        ],
+        "buildability": "shared",
+        "build_note": "Roofs and terraces are terrain; shared placement and flow previews are mechanics.",
+        "design": {
+          "kind": "progression",
+          "opening": "Show both players how to place one gutter and preview a stream on the smaller practice roof.",
+          "systems": "Both players can edit designated ends of a shared route. The server owns placement and both see the predicted flow and plant responses.",
+          "release_content": "Practice roof, side-by-side houses and staggered terraces. Provide a solo practice route and two-player courses that require both ends.",
+          "return_hook": "Try alternate partner routes that water both gardens with fewer pieces.",
+          "playtest": "Two players complete each shared course, undo a piece and verify both previews update. Confirm solo practice remains usable.",
+          "locations": [
+            "Practice Roof",
+            "Side by Side Houses",
+            "Staggered Terraces"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "On the practice roof, place a gutter and preview the stream alone.",
+              "expected": "The solo practice roof previews flow toward the planter."
+            },
+            {
+              "id": "core-loop",
+              "action": "With two players, water both gardens on each shared course, then undo a piece.",
+              "expected": "Both players see each edit and the updated flow preview."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Roof",
+              "action": "Travel from spawn to Practice Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Side by Side Houses",
+              "action": "Travel from spawn to Side by Side Houses and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Staggered Terraces",
+              "action": "Travel from spawn to Staggered Terraces and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "rooftops",
+            "size_x": 256,
+            "size_z": 256,
+            "max_height_studs": 64,
+            "terrain": "A practice roof plus side-by-side houses and staggered terraces."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Show both players how to place one gutter and preview a stream on the smaller practice roof.",
+            "systems": "Both players can edit designated ends of a shared route. The server owns placement and both see the predicted flow and plant responses.",
+            "return_hook": "Try alternate partner routes that water both gardens with fewer pieces.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "On the practice roof, place a gutter and preview the stream alone.",
+                "expected": "The solo practice roof previews flow toward the planter."
+              },
+              {
+                "id": "core-loop",
+                "action": "With two players, water both gardens on each shared course, then undo a piece.",
+                "expected": "Both players see each edit and the updated flow preview."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "rooftops",
+              "size_x": 256,
+              "size_z": 256,
+              "max_height_studs": 64,
+              "terrain": "A practice roof plus side-by-side houses and staggered terraces."
+            },
+            "locations": [
+              "Practice Roof",
+              "Side by Side Houses",
+              "Staggered Terraces"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Roof",
+                "action": "Travel from spawn to Practice Roof and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Side by Side Houses",
+                "action": "Travel from spawn to Side by Side Houses and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Staggered Terraces",
+                "action": "Travel from spawn to Staggered Terraces and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.9608,
+        "source_health": {
+          "avg_like_ratio": 0.9608,
+          "avg_visits_per_day": 1098363.4,
+          "sources_with_rates": 2
+        },
+        "evidence": {
+          "1176784616": "2026-12-08T13:37:46+00:00",
           "7660436108": "2026-12-08T13:37:53+00:00"
+        }
+      },
+      {
+        "id": "defending",
+        "title": "Canal Signal Crew",
+        "player_action": "Place and rotate signal flags before each crossing to guide rafts away from hazards.",
+        "design_focus": "Preview the route and show exactly which flags changed it.",
+        "source_universe_ids": [
+          7660436108,
+          4778845442,
+          3183403065,
+          1176784616,
+          10762636904
+        ],
+        "buildability": "game_builder",
+        "build_note": "Raft routing, previews and junction feedback are mechanics; the canal is terrain.",
+        "design": {
+          "kind": "progression",
+          "opening": "Rotate one flag to move a practice raft away from a rock.",
+          "systems": "Flags redirect rafts at marked junctions. A preview shows the path, and the result highlights which junction caused a missed crossing.",
+          "release_content": "A training canal, a fork with two raft classes and an evening crossing with staggered departures. Allow retries from each canal entrance.",
+          "return_hook": "Replay finished crossings with fewer flags or safer routes.",
+          "playtest": "Complete each crossing, deliberately misroute a raft and verify the highlighted junction lets the player fix it.",
+          "locations": [
+            "Training Canal",
+            "Forked Canal",
+            "Evening Crossing"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Rotate one flag in the training canal.",
+              "expected": "The preview and the raft both turn away from the rock."
+            },
+            {
+              "id": "core-loop",
+              "action": "Deliberately misroute a raft and correct the crossing.",
+              "expected": "The game highlights the responsible junction and the corrected route clears the crossing."
+            },
+            {
+              "id": "location-1",
+              "location": "Training Canal",
+              "action": "Travel from spawn to Training Canal and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Forked Canal",
+              "action": "Travel from spawn to Forked Canal and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Evening Crossing",
+              "action": "Travel from spawn to Evening Crossing and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "canal",
+            "size_x": 512,
+            "size_z": 96,
+            "max_height_studs": 32,
+            "terrain": "A straight canal with marked junctions, forks and staggered crossings."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Rotate one flag to move a practice raft away from a rock.",
+            "systems": "Flags redirect rafts at marked junctions. A preview shows the path, and the result highlights which junction caused a missed crossing.",
+            "return_hook": "Replay finished crossings with fewer flags or safer routes.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Rotate one flag in the training canal.",
+                "expected": "The preview and the raft both turn away from the rock."
+              },
+              {
+                "id": "core-loop",
+                "action": "Deliberately misroute a raft and correct the crossing.",
+                "expected": "The game highlights the responsible junction and the corrected route clears the crossing."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "canal",
+              "size_x": 512,
+              "size_z": 96,
+              "max_height_studs": 32,
+              "terrain": "A straight canal with marked junctions, forks and staggered crossings."
+            },
+            "locations": [
+              "Training Canal",
+              "Forked Canal",
+              "Evening Crossing"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Training Canal",
+                "action": "Travel from spawn to Training Canal and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Forked Canal",
+                "action": "Travel from spawn to Forked Canal and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Evening Crossing",
+                "action": "Travel from spawn to Evening Crossing and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.9368,
+        "source_health": {
+          "avg_like_ratio": 0.9368,
+          "avg_visits_per_day": 2111572.25,
+          "sources_with_rates": 5
+        },
+        "evidence": {
+          "7660436108": "2026-12-08T13:37:53+00:00",
+          "4778845442": "2026-12-08T13:37:49+00:00",
+          "3183403065": "2026-12-08T13:37:49+00:00",
+          "1176784616": "2026-12-08T13:37:46+00:00",
+          "10762636904": "2026-12-08T13:37:59+00:00"
         }
       },
       {
@@ -2353,6 +2584,8 @@
           4778845442,
           10762636904
         ],
+        "buildability": "game_builder",
+        "build_note": "Shutter rounds, timing and mismatch feedback are mechanics; the galleries are small terrain.",
         "design": {
           "kind": "rounds",
           "opening": "Match a sample shadow before joining the first scored shutter round.",
@@ -2401,69 +2634,84 @@
               "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "galleries",
+            "size_x": 256,
+            "size_z": 256,
+            "max_height_studs": 32,
+            "terrain": "A practice gallery plus easy, moving-light and overlap round galleries."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Match a sample shadow before joining the first scored shutter round.",
+            "systems": "Each round changes the starting angles and target. Server timing ties submitted silhouettes to the current round and provides clear mismatch feedback.",
+            "return_hook": "Replay to improve solve time across different starting arrangements.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Match the sample shadow, then join a scored round.",
+                "expected": "The sample confirms success and the round shows its target."
+              },
+              {
+                "id": "core-loop",
+                "action": "Solve all three rounds, let a later round time out, then start a new match.",
+                "expected": "Results record the time-out and the new match starts with reset shutters and score."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "galleries",
+              "size_x": 256,
+              "size_z": 256,
+              "max_height_studs": 32,
+              "terrain": "A practice gallery plus easy, moving-light and overlap round galleries."
+            },
+            "locations": [
+              "Practice Gallery",
+              "Easy Gallery",
+              "Moving Light Gallery",
+              "Overlap Gallery"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Gallery",
+                "action": "Travel from spawn to Practice Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Easy Gallery",
+                "action": "Travel from spawn to Easy Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Moving Light Gallery",
+                "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-4",
+                "location": "Overlap Gallery",
+                "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.9208,
+        "source_health": {
+          "avg_like_ratio": 0.9208,
+          "avg_visits_per_day": 2787044.82,
+          "sources_with_rates": 3
         },
         "evidence": {
           "3183403065": "2026-12-08T13:37:49+00:00",
           "4778845442": "2026-12-08T13:37:49+00:00",
           "10762636904": "2026-12-08T13:37:59+00:00"
-        }
-      },
-      {
-        "id": "building-cooperation",
-        "title": "Two Rooftops",
-        "player_action": "Trade turns placing gutter pieces so one shared rain stream waters both rooftop gardens.",
-        "design_focus": "Preview flow across both roofs and clearly indicate whose turn it is.",
-        "source_universe_ids": [
-          1176784616,
-          7660436108
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Show both players how to place one gutter and preview a stream on the smaller practice roof.",
-          "systems": "Both players can edit designated ends of a shared route. The server owns placement and both see the predicted flow and plant responses.",
-          "release_content": "Practice roof, side-by-side houses and staggered terraces. Provide a solo practice route and two-player courses that require both ends.",
-          "return_hook": "Try alternate partner routes that water both gardens with fewer pieces.",
-          "playtest": "Two players complete each shared course, undo a piece and verify both previews update. Confirm solo practice remains usable.",
-          "locations": [
-            "Practice Roof",
-            "Side by Side Houses",
-            "Staggered Terraces"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "On the practice roof, place a gutter and preview the stream alone.",
-              "expected": "The solo practice roof previews flow toward the planter."
-            },
-            {
-              "id": "core-loop",
-              "action": "With two players, water both gardens on each shared course, then undo a piece.",
-              "expected": "Both players see each edit and the updated flow preview."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Roof",
-              "action": "Travel from spawn to Practice Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Side by Side Houses",
-              "action": "Travel from spawn to Side by Side Houses and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Staggered Terraces",
-              "action": "Travel from spawn to Staggered Terraces and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "1176784616": "2026-12-08T13:37:46+00:00",
-          "7660436108": "2026-12-08T13:37:53+00:00"
         }
       }
     ],
@@ -2479,6 +2727,8 @@
           10777355901,
           3647333358
         ],
+        "buildability": "game_builder",
+        "build_note": "Warmth drain, shelters and batteries are mechanics; the depot is terrain.",
         "design": {
           "kind": "progression",
           "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
@@ -2520,7 +2770,72 @@
               "action": "Travel from spawn to Battery Hall and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
-          ]
+          ],
+          "world_shape": {
+            "shape": "depot",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A loading yard, a windy depot and a battery hall, each with shelter."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Pick up a lamp in a warm room, watch it cool outside, then recharge at a nearby shelter.",
+            "systems": "Cold drains the carried lamp. Safe rooms and charged batteries support route decisions; a failed trip returns the player to the last shelter.",
+            "return_hook": "Revisit the depot and try faster or safer paths through the cold.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Take the lamp outside, then return to a nearby shelter.",
+                "expected": "The warmth indicator falls outside and rises in shelter."
+              },
+              {
+                "id": "core-loop",
+                "action": "Reach a later shelter and let the lamp go cold on the next route.",
+                "expected": "The player can restart from that shelter with earlier progress intact."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "depot",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A loading yard, a windy depot and a battery hall, each with shelter."
+            },
+            "locations": [
+              "Loading Yard",
+              "Windy Depot",
+              "Battery Hall"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Loading Yard",
+                "action": "Travel from spawn to Loading Yard and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Windy Depot",
+                "action": "Travel from spawn to Windy Depot and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Battery Hall",
+                "action": "Travel from spawn to Battery Hall and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.913,
+        "source_health": {
+          "avg_like_ratio": 0.913,
+          "avg_visits_per_day": 6859989.36,
+          "sources_with_rates": 4
         },
         "evidence": {
           "66654135": "2026-12-08T13:37:46+00:00",
@@ -2531,118 +2846,5 @@
       }
     ]
   },
-  "reserves": {
-    "Simulation": [
-      {
-        "id": "feeding-rounds",
-        "title": "Lantern Beak Rush",
-        "player_action": "Toss glowing berries to different cliff birds in short rounds. Only feed birds that flash their lantern.",
-        "design_focus": "Make the active bird unmistakable and show the round score immediately.",
-        "source_universe_ids": [
-          6701277882
-        ],
-        "design": {
-          "kind": "rounds",
-          "opening": "Practice a single berry toss, then join a heat and watch which bird flashes.",
-          "systems": "The server cycles active birds and scores only valid landings. A wind indicator and distinct bird reactions explain each result.",
-          "release_content": "Practice roost, an open-crosswind arena and a bridge arena with moving perches. Include countdown, score, results and round reset.",
-          "return_hook": "Improve accuracy against a changing bird order and wind pattern.",
-          "playtest": "Hit an active and inactive bird, play both arenas, then confirm the next heat clears the previous score.",
-          "locations": [
-            "Practice Roost",
-            "Crosswind Arena",
-            "Bridge Arena"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Land a berry on an active bird, then on an inactive bird.",
-              "expected": "Only the active landing scores and the two birds give distinct feedback."
-            },
-            {
-              "id": "core-loop",
-              "action": "Finish a heat in both arenas and enter the next heat.",
-              "expected": "The next heat starts with a cleared score."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Roost",
-              "action": "Travel from spawn to Practice Roost and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Crosswind Arena",
-              "action": "Travel from spawn to Crosswind Arena and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Bridge Arena",
-              "action": "Travel from spawn to Bridge Arena and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "6701277882": "2026-12-08T13:37:53+00:00"
-        }
-      },
-      {
-        "id": "progression",
-        "title": "Tide Workshop",
-        "player_action": "Shape scraps into tools that each change how you reach parts in a tidal workshop.",
-        "design_focus": "Show exactly what each tool does through a quick test beside the workbench.",
-        "source_universe_ids": [
-          10563114921
-        ],
-        "design": {
-          "kind": "progression",
-          "opening": "Find a washed-up part and make a first tool at the bench. Try it in a safe test area.",
-          "systems": "Tide windows expose different parts. Tools open different paths, and the workbench previews what each recipe unlocks.",
-          "release_content": "A workbench, low-tide flats and a flooded pier. Include three tools with distinct traversal effects and a basic inventory.",
-          "return_hook": "Return at a different tide and use the tools to reach previously skipped parts.",
-          "playtest": "Craft and use each tool, verify the tide changes an available route and rejoin to see saved tools.",
-          "locations": [
-            "Workbench",
-            "Low Tide Flats",
-            "Flooded Pier"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Find a washed-up part, craft the first tool and try it.",
-              "expected": "The tool appears in the inventory and opens its previewed path."
-            },
-            {
-              "id": "core-loop",
-              "action": "Use each tool, observe a tide change, and rejoin.",
-              "expected": "The tide changes the accessible route and the crafted tools remain in the inventory."
-            },
-            {
-              "id": "location-1",
-              "location": "Workbench",
-              "action": "Travel from spawn to Workbench and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Low Tide Flats",
-              "action": "Travel from spawn to Low Tide Flats and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Flooded Pier",
-              "action": "Travel from spawn to Flooded Pier and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ]
-        },
-        "evidence": {
-          "10563114921": "2026-12-08T13:37:59+00:00"
-        }
-      }
-    ]
-  }
+  "reserves": {}
 }

@@ -158,6 +158,128 @@ RELEASE_LOCATIONS = {
 }
 
 
+# Roblox limits the world builder must stay inside: terrain at most
+# 1024 x 192 x 1024 studs, every size a multiple of 4, 3,000 parts.
+WORLD_LIMITS = {"max_size_x": 1024, "max_size_z": 1024, "max_height_studs": 192, "max_parts": 3000}
+
+
+# World-shape preset per design: the shape the world builder builds
+# instead of defaulting to a town. Sizes are design choices, not
+# measurements — Roblox publishes no map dimensions for other games.
+# They follow from how a character moves (about 5 studs tall, walks
+# 16 studs/s, jumps about 7 studs): a course's length follows from
+# how long a run should take, gaps stay jumpable, arenas fit the
+# player count. Every preset fits inside WORLD_LIMITS; playtesting
+# is what corrects a preset that feels too long, too cramped or too tall.
+WORLD_SHAPES = {
+    "feeding": {"shape": "cliff_ridge", "size_x": 384, "size_z": 384, "max_height_studs": 64,
+                "terrain": "Cliff ledges and a bridge over a drop, with a calm practice roost."},
+    "collecting": {"shape": "drift_basin", "size_x": 384, "size_z": 384, "max_height_studs": 48,
+                   "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."},
+    "obstacles": {"shape": "linear_course", "size_x": 480, "size_z": 64, "max_height_studs": 48,
+                  "terrain": "A straight stamped course in three stages, wide enough for two route options."},
+    "racing": {"shape": "circuit", "size_x": 512, "size_z": 128, "max_height_studs": 32,
+               "terrain": "A practice yard plus two loop circuits with distinct corners and sail placement."},
+    "sports": {"shape": "arena", "size_x": 128, "size_z": 128, "max_height_studs": 16,
+               "terrain": "A flat practice court plus two flat match courts with different wall angles."},
+    "puzzles": {"shape": "galleries", "size_x": 256, "size_z": 256, "max_height_studs": 32,
+                "terrain": "Three small indoor galleries, each holding two shutter puzzles."},
+    "exploring": {"shape": "open_world", "size_x": 512, "size_z": 512, "max_height_studs": 64,
+                  "terrain": "An orchard, a hollow grove and a stony ridge, linked by shortcuts home."},
+    "building": {"shape": "rooftops", "size_x": 256, "size_z": 256, "max_height_studs": 64,
+                 "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."},
+    "combat": {"shape": "arena", "size_x": 192, "size_z": 192, "max_height_studs": 16,
+               "terrain": "A flat practice lane plus two flat arenas, one with cover and one with crossing lanes."},
+    "aiming": {"shape": "arena", "size_x": 192, "size_z": 128, "max_height_studs": 16,
+               "terrain": "A flat practice bay plus a tight corner yard and an open yard."},
+    "defending": {"shape": "canal", "size_x": 512, "size_z": 96, "max_height_studs": 32,
+                  "terrain": "A straight canal with marked junctions, forks and staggered crossings."},
+    "survival": {"shape": "depot", "size_x": 384, "size_z": 384, "max_height_studs": 48,
+                 "terrain": "A loading yard, a windy depot and a battery hall, each with shelter."},
+    "creating": {"shape": "street", "size_x": 512, "size_z": 512, "max_height_studs": 48,
+                 "terrain": "A shop street with a plaza, two storefronts and a prop workshop."},
+    "rounds": {"shape": "arena", "size_x": 128, "size_z": 128, "max_height_studs": 16,
+               "terrain": "A flat practice board plus a crate ring and a warehouse floor."},
+    "cooperation": {"shape": "open_field", "size_x": 320, "size_z": 320, "max_height_studs": 32,
+                    "terrain": "An open gathering field with a signal booth and a long-distance station."},
+    "progression": {"shape": "island", "size_x": 384, "size_z": 384, "max_height_studs": 48,
+                    "terrain": "A tidal island with a workbench, low-tide flats and a flooded pier."},
+    "feeding-rounds": {"shape": "arena", "size_x": 192, "size_z": 192, "max_height_studs": 16,
+                       "terrain": "A flat practice roost plus an open-crosswind arena and a bridge arena."},
+    "collecting-building": {"shape": "rooftops", "size_x": 256, "size_z": 256, "max_height_studs": 64,
+                            "terrain": "A nursery plus a diagonal roof and a split roof with planters."},
+    "exploring-puzzles": {"shape": "open_world", "size_x": 384, "size_z": 384, "max_height_studs": 48,
+                          "terrain": "An orchard clearing, a grove and a ridge, each with a chime stand."},
+    "obstacles-racing": {"shape": "linear_course", "size_x": 480, "size_z": 64, "max_height_studs": 48,
+                         "terrain": "A practice press plus a branching floor course and a raised conveyor course."},
+    "aiming-sports": {"shape": "arena", "size_x": 192, "size_z": 128, "max_height_studs": 16,
+                      "terrain": "A flat practice bay plus a narrow court and a wide court."},
+    "building-cooperation": {"shape": "rooftops", "size_x": 256, "size_z": 256, "max_height_studs": 64,
+                             "terrain": "A practice roof plus side-by-side houses and staggered terraces."},
+    "exploring-survival": {"shape": "depot", "size_x": 384, "size_z": 384, "max_height_studs": 48,
+                           "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."},
+    "puzzles-rounds": {"shape": "galleries", "size_x": 256, "size_z": 256, "max_height_studs": 32,
+                       "terrain": "A practice gallery plus easy, moving-light and overlap round galleries."},
+}
+
+
+# Who carries the build. "world_builder" when the terrain and parts
+# are the game, "game_builder" when server mechanics are, "shared"
+# when the split is even. The game builder owns the mechanics in
+# every case; this tag says where most of the build work sits, so a
+# brief is never handed to a builder that cannot deliver it alone.
+BUILDABILITY = {
+    "feeding": {"builds_with": "game_builder",
+                "note": "Bird reactions, wind and the journal are server mechanics; the cliffs are terrain."},
+    "collecting": {"builds_with": "game_builder",
+                   "note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain."},
+    "obstacles": {"builds_with": "world_builder",
+                  "note": "The stamped course is the game; timing and split times are light game-builder mechanics."},
+    "racing": {"builds_with": "shared",
+               "note": "Circuits and sail placement are terrain; steering, boost and lap timing are mechanics."},
+    "sports": {"builds_with": "game_builder",
+               "note": "Possession, score and the match clock are server-owned; the courts are flat terrain."},
+    "puzzles": {"builds_with": "game_builder",
+                "note": "Shutters, shadows and unlocks are mechanics; the galleries are small indoor terrain."},
+    "exploring": {"builds_with": "world_builder",
+                  "note": "Regions, discoveries and shortcuts are the world; the bell signal is light mechanics."},
+    "building": {"builds_with": "shared",
+                 "note": "Rooftops are terrain; snapping, flow preview and watering are mechanics."},
+    "combat": {"builds_with": "game_builder",
+               "note": "Shield timing, pulse waves and scoring are mechanics; the arenas are flat terrain."},
+    "aiming": {"builds_with": "game_builder",
+               "note": "Bounce rules, targets and scoring are mechanics; the yards are flat terrain."},
+    "defending": {"builds_with": "game_builder",
+                  "note": "Raft routing, previews and junction feedback are mechanics; the canal is terrain."},
+    "survival": {"builds_with": "game_builder",
+                 "note": "Warmth drain, shelters and batteries are mechanics; the depot is terrain."},
+    "creating": {"builds_with": "game_builder",
+                 "note": "Editing, roles and replication are mechanics; the shop street is terrain."},
+    "rounds": {"builds_with": "game_builder",
+               "note": "Countdown, reveal, input and results are server-run; the boards are flat terrain."},
+    "cooperation": {"builds_with": "game_builder",
+                    "note": "Boards, turns and role swaps are mechanics; the field is open terrain."},
+    "progression": {"builds_with": "game_builder",
+                    "note": "Tools, inventory and tide windows are mechanics; the island is terrain."},
+    "feeding-rounds": {"builds_with": "game_builder",
+                       "note": "Heats, active-bird cycling and scoring are mechanics; the arenas are flat terrain."},
+    "collecting-building": {"builds_with": "shared",
+                            "note": "Roofs and frames are terrain; puff rain footprints and plant growth are mechanics."},
+    "exploring-puzzles": {"builds_with": "shared",
+                          "note": "Orchard, grove and ridge are terrain; bell clues and chime panels are mechanics."},
+    "obstacles-racing": {"builds_with": "world_builder",
+                         "note": "The branching course is the game; heats, checkpoints and split times are light mechanics."},
+    "aiming-sports": {"builds_with": "game_builder",
+                      "note": "Impacts, scoring and the moving hoop are server-owned; the courts are flat terrain."},
+    "building-cooperation": {"builds_with": "shared",
+                             "note": "Roofs and terraces are terrain; shared placement and flow previews are mechanics."},
+    "exploring-survival": {"builds_with": "shared",
+                           "note": "Sectors and shelters are terrain; beacons, warmth and checkpoints are mechanics."},
+    "puzzles-rounds": {"builds_with": "game_builder",
+                       "note": "Shutter rounds, timing and mismatch feedback are mechanics; the galleries are small terrain."},
+}
+
+
 # The action and observable outcome of the opening and core gameplay checks.
 PLAYTEST_STEPS = {
     "feeding": (

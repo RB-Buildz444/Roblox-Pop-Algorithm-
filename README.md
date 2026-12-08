@@ -71,7 +71,7 @@ readable — missing columns default to `""`).
 | `YYYY-Www.md` | `research.weekly_report` | Per-genre player ranges, week-over-week matches (matched by **calendar day**, not clock time), a "Prototype to test" suggestion when ≥3 matched games advertise a feature and grow faster than peers, and 7-day follow-ups on observed changes. |
 | `learning-state.json`, `learning.md` | `learning.refresh` | Next-day "will this game have more players tomorrow?" forecast per game (daily sample = first run starting 17:00–20:00 UTC, the slot the cron actually hits), squared-error scores vs a genre+size baseline, and smaller games (1–999 players) with ≥2 consecutive daily gains. Abandoned games are excluded from the sample and counted in the report. |
 | `builder-research.json` | `builder_research.report` | Games <1,000 typical players that are ≥20% above their 7-day baseline for 3 consecutive snapshots, with listing evidence and flat/declining peers. Includes `trend_summary` (up/down over 24 h and 7 d) and `games_excluded_abandoned`. |
-| `game-ideas.json` (schema v3) | `game_ideas.publish` | Up to 5 original game briefs per genre (title, player action, design focus, source universe ids, full release design + playtest checks), built from the top 5 games per genre by player count. Abandoned games are never brief sources. |
+| `game-ideas.json` (schema v4) | `game_ideas.publish` | Up to 5 original game briefs per genre (title, player action, design focus, source universe ids, rank score + source health, buildability tag, full release design + playtest checks), built from the top 5 games per genre by player count. Each idea appears in one home genre only, briefs are ranked by their sources' live like-ratio then visits/day, and every design carries a `world_shape` preset (shape, size, max height — all inside Roblox limits) plus a mechanics/terrain split. Abandoned games are never brief sources. |
 
 ### Retention
 
@@ -89,7 +89,9 @@ Roblox access and no network:
   no such genre — a generic coastal-town brief is returned) or
   `"fallback-stale"` (file older than 14 days — the newest brief is
   returned, flagged `"stale": True`). The game-builder takes a brief
-  and builds that game.
+  and builds that game. `split_brief(brief)` → `(mechanics, terrain)`:
+  mechanics is the game builder's half, terrain (world shape +
+  locations) is the world builder's half.
 - `world_builder_hints("data/observations/reports/builder-research.json")`
   → `{"status": ..., "hints": [{genre, theme, evidence, trend,
   derived_rates, districts, source_universe_id, source_name}]}`.
