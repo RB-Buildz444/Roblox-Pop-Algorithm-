@@ -1,42 +1,31 @@
 # What the collector is learning
 
-Daily sample for 2026-12-07 UTC · 366 games with player counts.
+Daily sample for 2026-12-08 UTC · 355 games with player counts.
+
+Quality filter (item 10): excluded from the learning sample — 20 abandoned. 0-player games stay in the separate "new" cohort, not the established one.
 
 Forecast question: will this game have more concurrent players in tomorrow’s comparable snapshot?
 
-Next-day forecasts checked: 848 game-days.
-Average squared probability error (lower is better): 0.3064 with advertised features, 0.3082 using only genre and starting player band.
+Next-day forecasts checked: 1,193 game-days.
+Average squared probability error (lower is better): 0.2852 with advertised features, 0.2861 using only genre and starting player band.
 
 ## Smaller games gaining players
 
 Up to three per genre with a starting count of 1–999 and at least two consecutive daily gains. Ranked by latest absolute gain. Quotes are hints from the public description. A game can mention an action and a reward without linking them.
 
 
-### Shooter
-
-- **\[CHAPTER 1\] Strucid** (3876418921): 3 → 4 (+1, +33%); 2 daily gains.
-  - Action wording: Unknown.
-  - Reward wording: Unknown.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-
 ### Simulation
 
-- **⚽ My Soccer Farm** (10619518458): 33 → 53 (+20, +61%); 2 daily gains.
-  - Action wording: ⚽ Buy Players and collect Soccer Balls!.
-  - Reward wording: 🔀 Merge Players to unlock rarer ones!.
-  - Goal wording: 🔀 Merge Players to unlock rarer ones!.
-  - Comparable game: +1 Speed Death RNG (10262021332), 11 → 7.
-- **Throw Food For Patrick** (10778986762): 7 → 10 (+3, +43%); 2 daily gains.
-  - Action wording: Unknown.
-  - Reward wording: Unknown.
+- **Slime for Animals** (10778737952): 3 → 13 (+10, +333%); 2 daily gains.
+  - Action wording: 🟢 Roll your slime to collect animals from different areas.
+  - Reward wording: 💰 Earn money from your hybrids.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
 
 ### Survival
 
-- **Save the Elves** (10778945229): 21 → 47 (+26, +124%); 2 daily gains.
-  - Action wording: 👹 Don't let Krampus catch you….
-  - Reward wording: Unknown.
+- **Revenge of the Slimes 2** (7935744793): 14 → 21 (+7, +50%); 2 daily gains.
+  - Action wording: Build strategic defenses and use powerful attacks to fend off massive hordes of enemies!.
+  - Reward wording: Expand your arsenal and earn new defenses as you level up!.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
