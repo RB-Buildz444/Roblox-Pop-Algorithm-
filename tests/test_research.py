@@ -69,7 +69,144 @@ class ResearchTests(unittest.TestCase):
             self.assertIn("10 → 20 concurrent players", report)
             self.assertIn("matched peers:", report)
 
+    def test_weekly_report_uses_latest_snapshot_within_a_day(self):
+        # Item 9: a report run 3 hours after the last snapshot used to
+        # see zero games (nearest() had a 90-minute tolerance).
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            rows = [{"universe_id": "1", "name": "Game 1", "genre": "RPG",
+                     "description": "Trading", "observed_at_utc": "2026-12-08T09:00:00Z",
+                     "created_utc": "2026-03-01T00:00:00Z", "player_count": 10,
+                     "changes_observed": ""}]
+            collector.write_rows(path / "2026-12-08.csv", rows)
+            research.weekly_report(path, research.moment("2026-12-08T12:00:00Z"), collector.read_rows)
+            report = next((path / "reports").glob("*.md")).read_text()
+            self.assertIn("Games observed: 1", report)
+            self.assertIn("Games per discovery chart: none recorded", report)
+
     def test_advertised_change_from_older_schema(self):
         old = {"name": "Hello", "description": "Build a home"}
         game = {"name": "Hello", "description": "Build a home and trade", "advertised_features": "trading|building"}
         self.assertEqual(research.observed_changes(old, game), "description|advertised +trading")
+
+    def test_metadata_keeps_root_place_price_and_creator(self):
+        game = {"id": 7, "name": "G", "description": "", "genre_l1": "RPG", "playing": 1,
+                "rootPlaceId": 123, "price": 25,
+                "creator": {"type": "User", "id": 9, "name": "Dev", "hasVerifiedBadge": True}}
+        data = research.metadata(game)
+        self.assertEqual(data["root_place_id"], 123)
+        self.assertEqual(data["price"], 25)
+        self.assertEqual(data["creator_name"], "Dev")
+        self.assertIs(data["creator_verified"], True)
+
+    def test_derived_rates_and_quality_cohort(self):
+        now = research.moment("2026-12-08T00:00:00Z")
+        game = {"upvotes": 80, "downvotes": 20, "visits": 1000, "favorites": 100,
+                "created_utc": "2026-12-03T00:00:00Z", "updated_utc": "2026-12-07T00:00:00Z",
+                "player_count": 10}
+        rates = research.derived_rates(game, now)
+        self.assertEqual(rates["like_ratio"], 0.8)
+        self.assertEqual(rates["visits_per_day"], 200.0)
+        self.assertEqual(rates["days_since_update"], 1)
+        self.assertEqual(research.quality_cohort(game, now), "new")
+        # Zero denominators and missing data give None, never an exception.
+        self.assertEqual(research.derived_rates({}, now)["like_ratio"], None)
+        abandoned = {"player_count": 0, "updated_utc": "2020-01-01T00:00:00Z",
+                     "created_utc": "2020-01-01T00:00:00Z"}
+        self.assertEqual(research.quality_cohort(abandoned, now), "abandoned")
+        low = {"player_count": 5, "upvotes": 1, "downvotes": 9,
+               "created_utc": "2020-01-01T00:00:00Z", "updated_utc": "2026-12-07T00:00:00Z"}
+        self.assertEqual(research.quality_cohort(low, now), "low_rated")
+
+    def test_nearest_on_day_and_daily_summary(self):
+        base = research.moment("2026-12-01T18:00:00Z")
+        rows = [{"_time": base + timedelta(days=offset), "_count": count}
+                for offset, count in ((0, 100), (1, 120), (7, 200))]
+        self.assertIs(research.nearest_on_day(rows, base + timedelta(days=7, hours=5)), rows[2])
+        self.assertIsNone(research.nearest_on_day(rows, base + timedelta(days=3)))
+        summary = research.daily_summary(rows, base + timedelta(days=7))
+        self.assertEqual(summary["playing_now"], 200)
+        self.assertEqual(summary["playing_24h_ago"], None)
+        self.assertEqual(summary["change_7d_pct"], 100.0)
+
+    def test_creator_games_follow_cursor(self):
+        calls = []
+
+        def get(url, **params):
+            calls.append(params.get("cursor", ""))
+            page = {"data": [{"id": 10}, {"id": 11}], "nextPageCursor": "abc"} if not params.get("cursor") else {
+                "data": [{"id": 12}], "nextPageCursor": ""}
+            return page
+
+        sources = research.creator_games(
+            {1: {"creator_type": "Group", "creator_id": 5}}, "run-1", get)
+        self.assertEqual(sources, {10: "group-catalog/5", 11: "group-catalog/5", 12: "group-catalog/5"})
+        self.assertEqual(calls, ["", "abc"])
+
+    def test_keyword_search_extracts_universe_ids(self):
+        def post(url, payload):
+            self.assertIn("omni-search", url)
+            self.assertEqual(payload["searchQuery"], "military")
+            return {"searchResults": [{"universeId": 42}, {"universeId": 43}]}
+        self.assertEqual(research.keyword_search(["military"], post=post),
+                         {42: "keyword/military", 43: "keyword/military"})
+        self.assertEqual(research.keyword_search(["x"], post=lambda u, p: (_ for _ in ()).throw(RuntimeError("down"))), {})
+
+    def test_enrich_badges_gamepasses_social_and_creators(self):
+        details = {1: {"player_count": 100, "creator_type": "Group", "creator_id": 5}}
+
+        def get(url, **params):
+            if "badges" in url:
+                return {"data": [{"name": "Win 100 rounds", "awardedCount": 50},
+                                 {"name": "Reach Level 50", "awardedCount": 5}], "nextPageCursor": ""}
+            if "game-passes" in url:
+                return {"data": [{"name": "VIP", "price": 100}, {"name": "2x Speed", "price": 25}],
+                        "nextPageToken": ""}
+            if "social-links" in url:
+                return {"data": [{"title": "Discord", "url": "https://discord.gg/x"}]}
+            if url.endswith("/media"):
+                return {"data": [{"assetType": {"name": "Video"}, "videoHash": "abc"}]}
+            if url.startswith("https://groups.roblox.com"):
+                return {"memberCount": 1234}
+            return {"data": []}
+
+        research.enrich_badges(details, get, [1])
+        self.assertEqual(details[1]["badge_count"], 2)
+        self.assertIn("Win 100 rounds", details[1]["top_badges"])
+        research.enrich_gamepasses(details, get, [1])
+        self.assertEqual(details[1]["gamepass_count"], 2)
+        self.assertEqual(details[1]["gamepass_min_price"], 25)
+        self.assertEqual(details[1]["gamepass_max_price"], 100)
+        research.enrich_social_media(details, get, [1])
+        self.assertIn("Discord", details[1]["social_links"])
+        self.assertIs(details[1]["has_video"], True)
+        research.enrich_creators(details, get)
+        self.assertEqual(details[1]["creator_member_count"], 1234)
+        # A failing optional source leaves the fields blank, not an exception.
+        research.enrich_badges(details, lambda u, **p: (_ for _ in ()).throw(RuntimeError("down")), [1])
+        self.assertEqual(details[1]["badge_count"], 2)
+
+    def test_thumbnail_analysis_png(self):
+        import struct
+        import zlib
+
+        def chunk(kind, body):
+            return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xFFFFFFFF)
+
+        # 2x1 red/green RGB PNG, no filtering.
+        raw = b"\x00\xff\x00\x00\x00\xff\x00"
+        png = (b"\x89PNG\r\n\x1a\n"
+               + chunk(b"IHDR", struct.pack(">IIBBBBB", 2, 1, 8, 2, 0, 0, 0))
+               + chunk(b"IDAT", zlib.compress(raw))
+               + chunk(b"IEND", b""))
+        result = research.analyze_image_bytes(png)
+        self.assertEqual(result["format"], "png")
+        self.assertEqual(result["width"], 2)
+        self.assertIn(result["dominant_color"], ("#f01010", "#10f010"))
+        self.assertGreater(result["brightness"], 0)
+        self.assertIsNone(research.analyze_image_bytes(b"not an image"))
+        self.assertIsNone(research.analyze_image_bytes(b""))
+
+        details = {1: {"player_count": 10, "icon_url": "https://example.invalid/icon.png"}}
+        research.analyze_thumbnails(details, download=lambda url: png, sample_ids=[1])
+        self.assertEqual(details[1]["thumbnail_dominant_color"], result["dominant_color"])
