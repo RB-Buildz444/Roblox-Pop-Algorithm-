@@ -21,6 +21,17 @@ def details(uid, count, genre="RPG"):
     }
 
 
+def core_calls(mock):
+    """Calls to the two core endpoints only (EXPLORE + GAMES).
+
+    The weekly sampled enrichment (badges, gamepasses, social/media,
+    creator info) also uses get_json, so a raw call count would count
+    those too. Core-call counts are the stable contract.
+    """
+    return sum(1 for call in mock.mock_calls
+               if call.args and call.args[0] in (collector.EXPLORE, collector.GAMES))
+
+
 class CollectorTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -35,18 +46,28 @@ class CollectorTests(unittest.TestCase):
     @patch("collector.get_json")
     def test_selection_tracking_and_retry(self, get_json):
         self.enter_enrichment_patch()
-        get_json.side_effect = [
-            {"sorts": [chart(collector.TOP_CHART, 1), chart(collector.COMPARISON_CHART, 2, 3, 4, 5)]},
-            {"data": [details(1, 100), details(2, 0), details(3, None), details(4, 20, "Sports"), details(5, 101)]},
-            {"data": [details(2, None)]},
-        ]
+        games_calls = []
+
+        def get(url, **params):
+            if url == collector.EXPLORE:
+                return {"sorts": [chart(collector.TOP_CHART, 1),
+                                  chart(collector.COMPARISON_CHART, 2, 3, 4, 5)]}
+            if url == collector.GAMES:
+                games_calls.append(params["universeIds"])
+                if len(games_calls) == 1:
+                    return {"data": [details(1, 100), details(2, 0), details(3, None),
+                                     details(4, 20, "Sports"), details(5, 101)]}
+                return {"data": [details(2, None)]}
+            return {"data": []}
+
+        get_json.side_effect = get
         collector.collect(self.output, "run-1")
         collector.collect(self.output, "run-2")
         path, = self.output.glob("*.csv")
         # Re-running under a different UTC date still finds the original run ID.
         with patch("collector.utc_now", return_value="2099-01-01T00:00:00Z"):
             self.assertEqual(collector.collect(self.output, "run-1"), [])
-        self.assertEqual(get_json.call_count, 3)
+        self.assertEqual(core_calls(get_json), 3)
         with path.open(newline="", encoding="utf-8") as handle:
             rows = {(row["run_id"], row["universe_id"]): row for row in csv.DictReader(handle)}
         self.assertEqual({uid for run, uid in rows if run == "run-1"}, {"1", "2", "4", "5"})
@@ -62,13 +83,61 @@ class CollectorTests(unittest.TestCase):
     def test_failed_collection_keeps_previous_csv(self, get_json):
         payload = {"sorts": [chart(collector.TOP_CHART, 1)]}
         self.enter_enrichment_patch()
-        get_json.side_effect = [payload, {"data": [details(1, 100)]}, {"unexpected": []}]
+        games_calls = []
+
+        def get(url, **params):
+            if url == collector.EXPLORE:
+                return payload
+            if url == collector.GAMES:
+                games_calls.append(1)
+                if len(games_calls) == 1:
+                    return {"data": [details(1, 100)]}
+                return {"unexpected": []}
+            return {"data": []}
+
+        get_json.side_effect = get
         collector.collect(self.output, "run-1")
         path, = self.output.glob("*.csv")
         original = path.read_bytes()
         with self.assertRaisesRegex(ValueError, "data"):
             collector.collect(self.output, "run-2")
         self.assertEqual(path.read_bytes(), original)
+
+    def test_retention_chart_games_get_retention_group(self):
+        tracked = {}
+        details = {1: {"genre": "RPG", "player_count": 100, "observed_at_utc": "2026-12-06T00:00:00Z"},
+                   2: {"genre": "RPG", "player_count": 50, "observed_at_utc": "2026-12-06T00:00:00Z"}}
+        collector.select_games(tracked, {1: 1}, {}, details, retention={2: 3})
+        self.assertEqual(tracked[2]["selection_group"], "retention")
+        self.assertEqual(tracked[2]["selection_chart"], "top-revisited")
+
+    def test_schema_version_column_and_legacy_header_still_read(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "2026-12-03.csv"
+            with path.open("w", newline="") as file:
+                writer = csv.DictWriter(file, collector.LEGACY_FIELDS)
+                writer.writeheader()
+                writer.writerow({"universe_id": "100", "name": "Old", "player_count": "0",
+                                 "observed_at_utc": "2026-12-03T10:00:00Z"})
+            row = next(collector.read_rows(path))
+            self.assertEqual(row["schema_version"], "")
+            self.assertEqual(row["root_place_id"], "")
+            collector.write_rows(path, [{"universe_id": "100", "name": "Old", "player_count": "0",
+                                        "observed_at_utc": "2026-12-03T10:00:00Z",
+                                        "schema_version": "2"}])
+            rows = list(collector.read_rows(path))
+            self.assertIn("2", {row["schema_version"] for row in rows})
+
+    def test_archive_old_files_moves_only_old_files(self):
+        from datetime import date
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "2026-11-01.csv").write_text("old")
+            (root / "2026-12-06.csv").write_text("new")
+            moved = collector.archive_old_files(root, date(2026, 12, 6), keep_days=30)
+            self.assertEqual([p.name for p in moved], ["2026-11-01.csv"])
+            self.assertTrue((root / "archive" / "2026-11-01.csv").exists())
+            self.assertTrue((root / "2026-12-06.csv").exists())
 
     @patch("collector.get_json")
     def test_game_details_keep_only_first_valid_record_per_requested_id(self, get_json):
@@ -95,24 +164,35 @@ class CollectorTests(unittest.TestCase):
     @patch("collector.utc_now", return_value="2026-12-06T00:00:00Z")
     def test_rate_limited_snapshot_resumes_without_repeating_finished_batches(self, clock, get_json):
         self.enter_enrichment_patch()
-        get_json.side_effect = [
-            {"sorts": [chart(collector.TOP_CHART, *range(1, 52))]},
-            {"data": [details(uid, uid) for uid in range(1, 51)]},
-            collector.RateLimited(collector.GAMES, 60),
-            {"data": [details(51, 51)]},
-        ]
+        games_calls = []
+
+        def get(url, **params):
+            if url == collector.EXPLORE:
+                return {"sorts": [chart(collector.TOP_CHART, *range(1, 52))]}
+            if url == collector.GAMES:
+                games_calls.append(params["universeIds"])
+                if len(games_calls) == 2:
+                    raise collector.RateLimited(collector.GAMES, 60)
+                ids = [int(value) for value in params["universeIds"].split(",")]
+                return {"data": [details(uid, uid) for uid in ids]}
+            return {"data": []}
+
+        get_json.side_effect = get
         self.assertEqual(collector.collect(self.output, "first"), [])
         self.assertEqual(list(self.output.glob("*.csv")), [])
         state = json.loads((self.output / "collection-state.json").read_text())
         self.assertEqual(len(state["pending"]["fetched"]), 50)
 
         self.assertEqual(collector.collect(self.output, "still-limited"), [])
-        self.assertEqual(get_json.call_count, 3)
+        self.assertEqual(core_calls(get_json), 3)
 
         clock.return_value = "2026-12-06T03:00:00Z"
         rows = collector.collect(self.output, "resume")
-        self.assertEqual(get_json.call_count, 4)
-        get_json.assert_called_with(collector.GAMES, universeIds="51")
+        self.assertEqual(core_calls(get_json), 4)
+        self.assertIn(
+            (collector.GAMES, "51"),
+            [(call.args[0], call.kwargs.get("universeIds")) for call in get_json.mock_calls
+             if call.args and call.args[0] == collector.GAMES])
         self.assertEqual({row["run_id"] for row in rows}, {"first"})
         row = next(row for row in rows if row["universe_id"] == 51)
         self.assertEqual(row["observed_at_utc"], "2026-12-06T03:00:00Z")
@@ -125,13 +205,18 @@ class CollectorTests(unittest.TestCase):
     def test_discovery_refreshes_daily_and_keeps_cached_enrichment(self, clock, get_json):
         with patch("research.enrich") as enrich:
             enrich.side_effect = lambda tracked, games, get: games[1].update(upvotes=300)
-            get_json.side_effect = [
-                {"sorts": [chart(collector.TOP_CHART, 1)]},
-                {"data": [details(1, 20)]},
-                {"data": [details(1, 30)]},
-                {"sorts": [chart(collector.TOP_CHART, 1)]},
-                {"data": [details(1, 40)]},
-            ]
+            games_calls = []
+
+            def get(url, **params):
+                if url == collector.EXPLORE:
+                    return {"sorts": [chart(collector.TOP_CHART, 1)]}
+                if url == collector.GAMES:
+                    games_calls.append(1)
+                    count = [20, 30, 40][len(games_calls) - 1]
+                    return {"data": [details(1, count)]}
+                return {"data": []}
+
+            get_json.side_effect = get
             collector.collect(self.output, "first")
             clock.return_value = "2026-12-06T04:00:00Z"
             rows = collector.collect(self.output, "counts")
