@@ -1,1 +1,119 @@
 # The Collector
+
+Snapshots of Roblox's public charts and game details, every 3 hours, and
+the research that turns those snapshots into game-design evidence.
+
+It answers one question: **which kinds of Roblox games are people actually
+playing, and what do the growing ones promise in their listings?** It does
+not — and cannot — see how a game is built: terrain, parts, map layout and
+scripts are private to each game's creator, and no public API exposes them.
+
+## How it runs
+
+- GitHub Actions, `.github/workflows/collect.yml`: cron `17 */3 * * *`
+  (every 3 hours, minute :17 UTC), 15-minute job timeout. Manual
+  `workflow_dispatch` also works. `python3 collector.py` with no
+  dependencies beyond the standard library.
+- Each run fetches the explore-api charts, the top 25 of Top Playing Now,
+  up to 2 same-genre comparisons per genre, up to 2 per
+  (genre × age × player-count band) stratum on discovery days, plus
+  creator catalogues (max 6 creators/week, first 200 games each, cursor
+  paginated) and — when `COLLECTOR_KEYWORD_SEARCH=1` is set in the
+  environment — keyword discovery via the official omni-search API for
+  the genres the charts under-serve (military, fps, social,
+  entertainment).
+- Rate limits are honoured (`Retry-After` / `x-ratelimit-reset`); a 429
+  records `resume_after` in `data/observations/collection-state.json`
+  and the next run resumes from its checkpoint instead of re-fetching.
+- All Roblox calls are public, keyless JSON APIs. Nothing scrapes HTML,
+  downloads place files, or uses cookies. The social-links endpoint was
+  withdrawn behind authentication in Sep 2026, so it may return 401 —
+  that is expected and non-fatal.
+
+## Data
+
+### Daily CSVs — `data/observations/YYYY-MM-DD.csv`
+
+One row per tracked universe per run. Schema version 2 (column
+`schema_version`; version-1 files without the newer columns are still
+readable — missing columns default to `""`).
+
+| Column | Meaning | Source |
+|---|---|---|
+| `run_id`, `observed_at_utc`, `universe_id` | Bookkeeping | collector |
+| `name`, `description` | Game listing | `/v1/games` |
+| `genre`, `subgenre` | `genre_l1`, `genre_l2` (subgenre empty ~28% of rows) | `/v1/games` |
+| `player_count` | Concurrent players (`playing`) | `/v1/games` |
+| `selection_group`, `selection_chart`, `selection_rank`, `selected_at_utc`, `selection_genre`, `selection_player_count` | Why this game is tracked: `popular`, `comparison`, `retention` (top-revisited chart), `recently-created`, `comparison-band-N` | selection |
+| `created_utc`, `updated_utc` | Game created / last updated | `/v1/games` |
+| `visits`, `favorites` | Cumulative visits / favourites | `/v1/games` |
+| `upvotes`, `downvotes` | Votes (refreshed on discovery runs) | `games/votes` |
+| `creator_type`, `creator_id`, `creator_name`, `creator_verified` | Creator identity; verified badge | `/v1/games` |
+| `creator_member_count`, `creator_age_days` | Group size / user account age, sampled creators only | groups/users API |
+| `max_players` | Max players per server | `/v1/games` |
+| `root_place_id`, `price` | Place id (key to servers/media) / paid-access price | `/v1/games` |
+| `advertised_features` | Regex tags over name+description (co-op, trading, collecting, building, upgrades, boss fights, checkpoints, rounds, limited-time events). Empty ~56% of rows — descriptions are marketing copy, not mechanics | derived |
+| `icon_url`, `thumbnail_urls` | Icon + up to 3 thumbnails | thumbnails API |
+| `thumbnail_colors`, `thumbnail_dominant_color`, `thumbnail_brightness` | Stdlib-only PNG analysis of the stored thumbnails (top 3 dominant colours, mean brightness). JPEGs give dimensions only; no text/character detection is attempted | derived, sampled |
+| `chart_positions` | JSON `{chart: rank}` for every chart the game appears in | explore-api |
+| `changes_observed` | Which of name/description/updated/icon/thumbnails changed vs the previous snapshot, plus advertised-feature gains/losses | derived |
+| `like_ratio`, `visits_per_day`, `favorites_per_day`, `days_since_update` | Derived rates: `up/(up+down)`, visits/favourites per day since creation, days since last update. `None` (blank) when inputs are missing | derived |
+| `badge_count`, `top_badges` | Badge count + top 5 badge names by awarded count (weekly, top 25 sampled) | badges API |
+| `gamepass_count`, `gamepass_min_price`, `gamepass_max_price`, `gamepass_names` | Gamepass count, cheapest/most-expensive Robux price, names (weekly, top 25 sampled) | game-passes API |
+| `social_links`, `has_video` | Social links as JSON `{title: url}`; whether the game has a video in its media (weekly, top 25 sampled) | social-links / media APIs |
+| `quality_cohort` | `established`, `new` (created ≤30 days), `low_rated` (like-ratio < 0.5), or `abandoned` (0 players + no update in >1 year) | derived |
+| `schema_version` | CSV schema version (`2`) | collector |
+
+### Reports — `data/observations/reports/`
+
+| Report | Produced by | Meaning |
+|---|---|---|
+| `YYYY-Www.md` | `research.weekly_report` | Per-genre player ranges, week-over-week matches (matched by **calendar day**, not clock time), a "Prototype to test" suggestion when ≥3 matched games advertise a feature and grow faster than peers, and 7-day follow-ups on observed changes. |
+| `learning-state.json`, `learning.md` | `learning.refresh` | Next-day "will this game have more players tomorrow?" forecast per game (daily sample = first run starting 17:00–20:00 UTC, the slot the cron actually hits), squared-error scores vs a genre+size baseline, and smaller games (1–999 players) with ≥2 consecutive daily gains. Abandoned games are excluded from the sample and counted in the report. |
+| `builder-research.json` | `builder_research.report` | Games <1,000 typical players that are ≥20% above their 7-day baseline for 3 consecutive snapshots, with listing evidence and flat/declining peers. Includes `trend_summary` (up/down over 24 h and 7 d) and `games_excluded_abandoned`. |
+| `game-ideas.json` (schema v3) | `game_ideas.publish` | Up to 5 original game briefs per genre (title, player action, design focus, source universe ids, full release design + playtest checks), built from the top 5 games per genre by player count. Abandoned games are never brief sources. |
+
+### Retention
+
+Daily CSVs older than 30 days are moved to `data/observations/archive/`
+by `collector.archive_old_files` (never deleted). The archive is not
+read by the reports.
+
+## Downstream contract
+
+`builder_bridge.py` is the loader the builders use — importable with no
+Roblox access and no network:
+
+- `pick_brief_by_genre("data/observations/reports/game-ideas.json", "Simulation")`
+  → `(brief, status)`. Status is `"ok"`, `"fallback-missing"` (no file /
+  no such genre — a generic coastal-town brief is returned) or
+  `"fallback-stale"` (file older than 14 days — the newest brief is
+  returned, flagged `"stale": True`). The game-builder takes a brief
+  and builds that game.
+- `world_builder_hints("data/observations/reports/builder-research.json")`
+  → `{"status": ..., "hints": [{genre, theme, evidence, trend,
+  derived_rates, districts, source_universe_id, source_name}]}`.
+  Districts come from each growing game's listing evidence — the
+  closest public signal to "what should this world contain". The
+  world-builder takes the hints for a genre as theme/district input.
+- `rising_games("data/observations/reports/learning-state.json")`
+  → the "what's working now" list: pending games with ≥2 consecutive
+  daily gains, ranked by latest absolute gain.
+
+## What it cannot do
+
+- See terrain, parts, scripts or place structure of other people's
+  games. Open Cloud asset APIs need ownership + an API key, so they
+  work for your own games only. Do not try to download other people's
+  place files.
+- Measure session length, retention or churn. `playing` snapshots +
+  `visits` are the only public proxies, and they are noisy.
+- Learn mechanics from descriptions alone: `advertised_features` is a
+  regex over marketing copy. Badges, gamepasses and listing evidence
+  are stronger signals, and they are what the weekly enrichment adds.
+
+## Tests
+
+`python3 -m unittest discover -s tests` — standard library only, no
+network (all Roblox calls are faked). Every new behaviour in the
+review's fix list has a test; see `tests/`.
