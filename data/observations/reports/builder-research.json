@@ -1,14 +1,220 @@
 {
-  "updated_at_utc": "2026-12-08T22:13:54+00:00",
-  "games_evaluated": 261,
-  "games_excluded_abandoned": 11,
+  "updated_at_utc": "2026-12-09T01:40:25+00:00",
+  "games_evaluated": 289,
+  "games_excluded_abandoned": 14,
   "trend_summary": {
-    "up_24h": 50,
-    "down_24h": 178,
+    "up_24h": 59,
+    "down_24h": 181,
     "up_7d": 0,
     "down_7d": 0,
-    "unknown": 294
+    "unknown": 338
   },
-  "status": "no_sustained_growth",
-  "genres": {}
+  "status": "growth_found",
+  "genres": {
+    "Simulation": [
+      {
+        "universe_id": 10777948861,
+        "name": "Voxel Car Destruction",
+        "subgenre": "Physics Sim",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-08T19:22:35Z",
+            "concurrent_players": 51,
+            "typical_concurrent_players": 29
+          },
+          {
+            "observed_at_utc": "2026-12-08T22:13:54Z",
+            "concurrent_players": 37,
+            "typical_concurrent_players": 20
+          },
+          {
+            "observed_at_utc": "2026-12-09T01:40:18Z",
+            "concurrent_players": 35,
+            "typical_concurrent_players": 22
+          }
+        ],
+        "listing_evidence": {
+          "action": "🚗 Drive supercars, muscle cars, trucks and more"
+        },
+        "derived_rates": {
+          "like_ratio": 0.8281,
+          "visits_per_day": 8261.22,
+          "favorites_per_day": 40.72,
+          "days_since_update": 3
+        },
+        "trend": {
+          "playing_now": 35,
+          "playing_24h_ago": 22,
+          "playing_7d_ago": null,
+          "change_24h_pct": 59.1,
+          "change_7d_pct": null,
+          "visits_per_day": 8261.22
+        },
+        "earlier_growth_date_utc": "2026-12-08",
+        "flat_or_declining_comparisons": []
+      }
+    ],
+    "Survival": [
+      {
+        "universe_id": 10770933929,
+        "name": "🥊Punch to Escape",
+        "subgenre": "Escape",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-08T19:22:28Z",
+            "concurrent_players": 61,
+            "typical_concurrent_players": 47.0
+          },
+          {
+            "observed_at_utc": "2026-12-08T22:13:47Z",
+            "concurrent_players": 73,
+            "typical_concurrent_players": 33.0
+          },
+          {
+            "observed_at_utc": "2026-12-09T01:40:08Z",
+            "concurrent_players": 86,
+            "typical_concurrent_players": 19.0
+          }
+        ],
+        "listing_evidence": {},
+        "derived_rates": {
+          "like_ratio": 0.807,
+          "visits_per_day": 1114.47,
+          "favorites_per_day": 3.71,
+          "days_since_update": 0
+        },
+        "trend": {
+          "playing_now": 86,
+          "playing_24h_ago": 88,
+          "playing_7d_ago": null,
+          "change_24h_pct": -2.3,
+          "change_7d_pct": null,
+          "visits_per_day": 1114.47
+        },
+        "earlier_growth_date_utc": "2026-12-08",
+        "flat_or_declining_comparisons": []
+      },
+      {
+        "universe_id": 10778945229,
+        "name": "Save the Elves",
+        "subgenre": "Escape",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-08T19:22:35Z",
+            "concurrent_players": 38,
+            "typical_concurrent_players": 21
+          },
+          {
+            "observed_at_utc": "2026-12-08T22:13:54Z",
+            "concurrent_players": 35,
+            "typical_concurrent_players": 27
+          },
+          {
+            "observed_at_utc": "2026-12-09T01:40:18Z",
+            "concurrent_players": 48,
+            "typical_concurrent_players": 32
+          }
+        ],
+        "listing_evidence": {
+          "action": "👹 Don't let Krampus catch you…"
+        },
+        "derived_rates": {
+          "like_ratio": 0.7407,
+          "visits_per_day": 1883.23,
+          "favorites_per_day": 16.15,
+          "days_since_update": 2
+        },
+        "trend": {
+          "playing_now": 48,
+          "playing_24h_ago": 44,
+          "playing_7d_ago": null,
+          "change_24h_pct": 9.1,
+          "change_7d_pct": null,
+          "visits_per_day": 1883.23
+        },
+        "earlier_growth_date_utc": "2026-12-08",
+        "flat_or_declining_comparisons": [
+          {
+            "universe_id": 10781448725,
+            "name": "TRUST YOURSELF [SKINWALKER]",
+            "subgenre": "Escape",
+            "recent_counts": [
+              {
+                "observed_at_utc": "2026-12-08T19:22:35Z",
+                "concurrent_players": 19,
+                "typical_concurrent_players": 17
+              },
+              {
+                "observed_at_utc": "2026-12-08T22:13:54Z",
+                "concurrent_players": 15,
+                "typical_concurrent_players": 18
+              },
+              {
+                "observed_at_utc": "2026-12-09T01:40:21Z",
+                "concurrent_players": 11,
+                "typical_concurrent_players": 53
+              }
+            ],
+            "listing_evidence": {},
+            "derived_rates": {
+              "like_ratio": 0.6923,
+              "visits_per_day": 7753.0,
+              "favorites_per_day": 176.0,
+              "days_since_update": 3
+            },
+            "trend": {
+              "playing_now": 11,
+              "playing_24h_ago": 22,
+              "playing_7d_ago": null,
+              "change_24h_pct": -50.0,
+              "change_7d_pct": null,
+              "visits_per_day": 7753.0
+            }
+          },
+          {
+            "universe_id": 10779406873,
+            "name": "Cook Cookies [Anomaly]",
+            "subgenre": null,
+            "recent_counts": [
+              {
+                "observed_at_utc": "2026-12-08T19:22:35Z",
+                "concurrent_players": 3,
+                "typical_concurrent_players": 15
+              },
+              {
+                "observed_at_utc": "2026-12-08T22:13:54Z",
+                "concurrent_players": 6,
+                "typical_concurrent_players": 14
+              },
+              {
+                "observed_at_utc": "2026-12-09T01:40:18Z",
+                "concurrent_players": 2,
+                "typical_concurrent_players": 14
+              }
+            ],
+            "listing_evidence": {
+              "action": "Serve hungry customers to earn cash and grow your bakery with new machines, tools and workers.",
+              "repeat": "Keep shooting until it drops, or it will raid your till and come after you.",
+              "earn": "Serve hungry customers to earn cash and grow your bakery with new machines, tools and workers.",
+              "spend": "Spend your cash on upgrades and survive the night"
+            },
+            "derived_rates": {
+              "like_ratio": 0.5443,
+              "visits_per_day": 4102.0,
+              "favorites_per_day": 51.18,
+              "days_since_update": 0
+            },
+            "trend": {
+              "playing_now": 2,
+              "playing_24h_ago": 4,
+              "playing_7d_ago": null,
+              "change_24h_pct": -50.0,
+              "change_7d_pct": null,
+              "visits_per_day": 4102.0
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
