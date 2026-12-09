@@ -1,13 +1,13 @@
 {
-  "updated_at_utc": "2026-12-09T16:57:42+00:00",
-  "games_evaluated": 205,
-  "games_excluded_abandoned": 7,
+  "updated_at_utc": "2026-12-09T19:26:30+00:00",
+  "games_evaluated": 323,
+  "games_excluded_abandoned": 22,
   "trend_summary": {
-    "up_24h": 82,
-    "down_24h": 100,
+    "up_24h": 104,
+    "down_24h": 163,
     "up_7d": 0,
     "down_7d": 0,
-    "unknown": 228
+    "unknown": 379
   },
   "status": "growth_found",
   "genres": {
@@ -18,11 +18,6 @@
         "subgenre": "Physics Sim",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-09T11:02:36Z",
-            "concurrent_players": 61,
-            "typical_concurrent_players": 16
-          },
-          {
             "observed_at_utc": "2026-12-09T14:02:15Z",
             "concurrent_players": 84,
             "typical_concurrent_players": 22.0
@@ -31,6 +26,11 @@
             "observed_at_utc": "2026-12-09T16:57:39Z",
             "concurrent_players": 89,
             "typical_concurrent_players": 30.0
+          },
+          {
+            "observed_at_utc": "2026-12-09T19:26:27Z",
+            "concurrent_players": 91,
+            "typical_concurrent_players": 33.5
           }
         ],
         "listing_evidence": {
@@ -38,17 +38,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.8281,
-          "visits_per_day": 8029.32,
-          "favorites_per_day": 39.21,
-          "days_since_update": 3
+          "visits_per_day": 8094.42,
+          "favorites_per_day": 39.47,
+          "days_since_update": 0
         },
         "trend": {
-          "playing_now": 89,
-          "playing_24h_ago": 44,
+          "playing_now": 91,
+          "playing_24h_ago": 51,
           "playing_7d_ago": null,
-          "change_24h_pct": 102.3,
+          "change_24h_pct": 78.4,
           "change_7d_pct": null,
-          "visits_per_day": 8029.32
+          "visits_per_day": 8094.42
         },
         "earlier_growth_date_utc": "2026-12-08",
         "flat_or_declining_comparisons": []
@@ -61,11 +61,6 @@
         "subgenre": "Escape",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-09T11:02:36Z",
-            "concurrent_players": 28,
-            "typical_concurrent_players": 16
-          },
-          {
             "observed_at_utc": "2026-12-09T14:02:15Z",
             "concurrent_players": 22,
             "typical_concurrent_players": 15.5
@@ -74,6 +69,11 @@
             "observed_at_utc": "2026-12-09T16:57:39Z",
             "concurrent_players": 44,
             "typical_concurrent_players": 22.0
+          },
+          {
+            "observed_at_utc": "2026-12-09T19:26:27Z",
+            "concurrent_players": 39,
+            "typical_concurrent_players": 29.5
           }
         ],
         "listing_evidence": {
@@ -81,20 +81,63 @@
         },
         "derived_rates": {
           "like_ratio": 0.7407,
-          "visits_per_day": 1984.29,
-          "favorites_per_day": 17.07,
-          "days_since_update": 2
+          "visits_per_day": 2044.0,
+          "favorites_per_day": 17.29,
+          "days_since_update": 3
         },
         "trend": {
-          "playing_now": 44,
-          "playing_24h_ago": 39,
+          "playing_now": 39,
+          "playing_24h_ago": 38,
           "playing_7d_ago": null,
-          "change_24h_pct": 12.8,
+          "change_24h_pct": 2.6,
           "change_7d_pct": null,
-          "visits_per_day": 1984.29
+          "visits_per_day": 2044.0
         },
         "earlier_growth_date_utc": "2026-12-08",
-        "flat_or_declining_comparisons": []
+        "flat_or_declining_comparisons": [
+          {
+            "universe_id": 10779406873,
+            "name": "Cook Cookies [Anomaly]",
+            "subgenre": null,
+            "recent_counts": [
+              {
+                "observed_at_utc": "2026-12-09T14:02:15Z",
+                "concurrent_players": 11,
+                "typical_concurrent_players": 13
+              },
+              {
+                "observed_at_utc": "2026-12-09T16:57:39Z",
+                "concurrent_players": 3,
+                "typical_concurrent_players": 16.0
+              },
+              {
+                "observed_at_utc": "2026-12-09T19:26:27Z",
+                "concurrent_players": 5,
+                "typical_concurrent_players": 16.5
+              }
+            ],
+            "listing_evidence": {
+              "action": "Serve hungry customers to earn cash and grow your bakery with new machines, tools and workers.",
+              "repeat": "Keep shooting until it drops, or it will raid your till and come after you.",
+              "earn": "Serve hungry customers to earn cash and grow your bakery with new machines, tools and workers.",
+              "spend": "Spend your cash on upgrades and survive the night"
+            },
+            "derived_rates": {
+              "like_ratio": 0.5443,
+              "visits_per_day": 4126.45,
+              "favorites_per_day": 51.36,
+              "days_since_update": 0
+            },
+            "trend": {
+              "playing_now": 5,
+              "playing_24h_ago": 3,
+              "playing_7d_ago": null,
+              "change_24h_pct": 66.7,
+              "change_7d_pct": null,
+              "visits_per_day": 4126.45
+            }
+          }
+        ]
       }
     ]
   }
