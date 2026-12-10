@@ -1,13 +1,13 @@
 {
-  "updated_at_utc": "2026-12-10T10:57:50+00:00",
-  "games_evaluated": 342,
-  "games_excluded_abandoned": 20,
+  "updated_at_utc": "2026-12-10T14:10:08+00:00",
+  "games_evaluated": 340,
+  "games_excluded_abandoned": 21,
   "trend_summary": {
-    "up_24h": 116,
-    "down_24h": 168,
-    "up_7d": 15,
-    "down_7d": 25,
-    "unknown": 360
+    "up_24h": 110,
+    "down_24h": 169,
+    "up_7d": 22,
+    "down_7d": 17,
+    "unknown": 362
   },
   "status": "growth_found",
   "genres": {
@@ -18,11 +18,6 @@
         "subgenre": "PvE Shooter",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-10T05:03:25Z",
-            "concurrent_players": 24,
-            "typical_concurrent_players": 16
-          },
-          {
             "observed_at_utc": "2026-12-10T08:24:18Z",
             "concurrent_players": 25,
             "typical_concurrent_players": 3.0
@@ -31,22 +26,27 @@
             "observed_at_utc": "2026-12-10T10:57:46Z",
             "concurrent_players": 34,
             "typical_concurrent_players": 17.0
+          },
+          {
+            "observed_at_utc": "2026-12-10T14:10:04Z",
+            "concurrent_players": 38,
+            "typical_concurrent_players": 17.5
           }
         ],
         "listing_evidence": {},
         "derived_rates": {
           "like_ratio": 0.4348,
-          "visits_per_day": 1925.68,
-          "favorites_per_day": 6.26,
+          "visits_per_day": 1977.42,
+          "favorites_per_day": 6.37,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 34,
-          "playing_24h_ago": 23,
+          "playing_now": 38,
+          "playing_24h_ago": 36,
           "playing_7d_ago": null,
-          "change_24h_pct": 47.8,
+          "change_24h_pct": 5.6,
           "change_7d_pct": null,
-          "visits_per_day": 1925.68
+          "visits_per_day": 1977.42
         },
         "earlier_growth_date_utc": "2026-12-09",
         "flat_or_declining_comparisons": []
@@ -54,56 +54,10 @@
     ],
     "Simulation": [
       {
-        "universe_id": 10777948861,
-        "name": "Voxel Car Destruction",
-        "subgenre": "Physics Sim",
-        "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-10T05:03:25Z",
-            "concurrent_players": 49,
-            "typical_concurrent_players": 16.0
-          },
-          {
-            "observed_at_utc": "2026-12-10T08:24:18Z",
-            "concurrent_players": 60,
-            "typical_concurrent_players": 21.0
-          },
-          {
-            "observed_at_utc": "2026-12-10T10:57:46Z",
-            "concurrent_players": 81,
-            "typical_concurrent_players": 31.0
-          }
-        ],
-        "listing_evidence": {
-          "action": "🚗 Drive supercars, muscle cars, trucks and more"
-        },
-        "derived_rates": {
-          "like_ratio": 0.8281,
-          "visits_per_day": 7936.2,
-          "favorites_per_day": 38.2,
-          "days_since_update": 0
-        },
-        "trend": {
-          "playing_now": 81,
-          "playing_24h_ago": 61,
-          "playing_7d_ago": null,
-          "change_24h_pct": 32.8,
-          "change_7d_pct": null,
-          "visits_per_day": 7936.2
-        },
-        "earlier_growth_date_utc": "2026-12-09",
-        "flat_or_declining_comparisons": []
-      },
-      {
         "universe_id": 10780040818,
         "name": "Illegal Bugs",
         "subgenre": "Vehicle Sim",
         "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-10T05:03:29Z",
-            "concurrent_players": 46,
-            "typical_concurrent_players": 22.5
-          },
           {
             "observed_at_utc": "2026-12-10T08:24:21Z",
             "concurrent_players": 40,
@@ -113,6 +67,11 @@
             "observed_at_utc": "2026-12-10T10:57:50Z",
             "concurrent_players": 87,
             "typical_concurrent_players": 13
+          },
+          {
+            "observed_at_utc": "2026-12-10T14:10:07Z",
+            "concurrent_players": 95,
+            "typical_concurrent_players": 16.5
           }
         ],
         "listing_evidence": {
@@ -120,17 +79,58 @@
         },
         "derived_rates": {
           "like_ratio": 0.8421,
-          "visits_per_day": 6710.11,
-          "favorites_per_day": 24.56,
+          "visits_per_day": 6945.56,
+          "favorites_per_day": 25.0,
           "days_since_update": 3
         },
         "trend": {
-          "playing_now": 87,
-          "playing_24h_ago": 27,
+          "playing_now": 95,
+          "playing_24h_ago": 45,
           "playing_7d_ago": null,
-          "change_24h_pct": 222.2,
+          "change_24h_pct": 111.1,
           "change_7d_pct": null,
-          "visits_per_day": 6710.11
+          "visits_per_day": 6945.56
+        },
+        "earlier_growth_date_utc": "2026-12-09",
+        "flat_or_declining_comparisons": []
+      },
+      {
+        "universe_id": 10777948861,
+        "name": "Voxel Car Destruction",
+        "subgenre": "Physics Sim",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-10T08:24:18Z",
+            "concurrent_players": 60,
+            "typical_concurrent_players": 21.0
+          },
+          {
+            "observed_at_utc": "2026-12-10T10:57:46Z",
+            "concurrent_players": 81,
+            "typical_concurrent_players": 31.0
+          },
+          {
+            "observed_at_utc": "2026-12-10T14:10:04Z",
+            "concurrent_players": 92,
+            "typical_concurrent_players": 25
+          }
+        ],
+        "listing_evidence": {
+          "action": "🚗 Drive supercars, muscle cars, trucks and more"
+        },
+        "derived_rates": {
+          "like_ratio": 0.8281,
+          "visits_per_day": 8009.2,
+          "favorites_per_day": 38.75,
+          "days_since_update": 0
+        },
+        "trend": {
+          "playing_now": 92,
+          "playing_24h_ago": 84,
+          "playing_7d_ago": null,
+          "change_24h_pct": 9.5,
+          "change_7d_pct": null,
+          "visits_per_day": 8009.2
         },
         "earlier_growth_date_utc": "2026-12-09",
         "flat_or_declining_comparisons": []
@@ -141,11 +141,6 @@
         "subgenre": "Tycoon",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-10T05:03:25Z",
-            "concurrent_players": 18,
-            "typical_concurrent_players": 10.0
-          },
-          {
             "observed_at_utc": "2026-12-10T08:24:18Z",
             "concurrent_players": 19,
             "typical_concurrent_players": 5
@@ -154,6 +149,11 @@
             "observed_at_utc": "2026-12-10T10:57:46Z",
             "concurrent_players": 28,
             "typical_concurrent_players": 7
+          },
+          {
+            "observed_at_utc": "2026-12-10T14:10:04Z",
+            "concurrent_players": 32,
+            "typical_concurrent_players": 7.0
           }
         ],
         "listing_evidence": {
@@ -163,17 +163,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.9655,
-          "visits_per_day": 1438.31,
-          "favorites_per_day": 12.88,
+          "visits_per_day": 1482.12,
+          "favorites_per_day": 13.12,
           "days_since_update": 3
         },
         "trend": {
-          "playing_now": 28,
-          "playing_24h_ago": 15,
+          "playing_now": 32,
+          "playing_24h_ago": 14,
           "playing_7d_ago": null,
-          "change_24h_pct": 86.7,
+          "change_24h_pct": 128.6,
           "change_7d_pct": null,
-          "visits_per_day": 1438.31
+          "visits_per_day": 1482.12
         },
         "earlier_growth_date_utc": "2026-12-09",
         "flat_or_declining_comparisons": []
