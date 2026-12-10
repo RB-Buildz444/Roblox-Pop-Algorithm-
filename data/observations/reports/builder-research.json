@@ -1,27 +1,106 @@
 {
-  "updated_at_utc": "2026-12-10T16:54:34+00:00",
-  "games_evaluated": 339,
-  "games_excluded_abandoned": 22,
+  "updated_at_utc": "2026-12-10T19:49:12+00:00",
+  "games_evaluated": 340,
+  "games_excluded_abandoned": 21,
   "trend_summary": {
-    "up_24h": 125,
-    "down_24h": 159,
-    "up_7d": 27,
-    "down_7d": 12,
-    "unknown": 355
+    "up_24h": 106,
+    "down_24h": 178,
+    "up_7d": 21,
+    "down_7d": 18,
+    "unknown": 357
   },
   "status": "growth_found",
   "genres": {
+    "Action": [
+      {
+        "universe_id": 10778698170,
+        "name": "Dodge the Bull 🐂",
+        "subgenre": null,
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-10T14:10:04Z",
+            "concurrent_players": 102,
+            "typical_concurrent_players": 51
+          },
+          {
+            "observed_at_utc": "2026-12-10T16:54:31Z",
+            "concurrent_players": 137,
+            "typical_concurrent_players": 73
+          },
+          {
+            "observed_at_utc": "2026-12-10T19:49:08Z",
+            "concurrent_players": 146,
+            "typical_concurrent_players": 89
+          }
+        ],
+        "listing_evidence": {
+          "earn": "🏆 Win rounds and climb the leaderboard.",
+          "unlock": "⚡ Unlock abilities: Blink, Shield, Flashbang, Time Stop, Decoys and more."
+        },
+        "derived_rates": {
+          "like_ratio": 0.8914,
+          "visits_per_day": 18202.35,
+          "favorites_per_day": 51.41,
+          "days_since_update": 1
+        },
+        "trend": {
+          "playing_now": 146,
+          "playing_24h_ago": 143,
+          "playing_7d_ago": null,
+          "change_24h_pct": 2.1,
+          "change_7d_pct": null,
+          "visits_per_day": 18202.35
+        },
+        "earlier_growth_date_utc": "2026-12-09",
+        "flat_or_declining_comparisons": [
+          {
+            "universe_id": 10776345431,
+            "name": "Skywars PVP [1.8 PVP]",
+            "subgenre": "Battlegrounds & Fighting",
+            "recent_counts": [
+              {
+                "observed_at_utc": "2026-12-10T14:10:01Z",
+                "concurrent_players": 85,
+                "typical_concurrent_players": 88.5
+              },
+              {
+                "observed_at_utc": "2026-12-10T16:54:27Z",
+                "concurrent_players": 76,
+                "typical_concurrent_players": 100.0
+              },
+              {
+                "observed_at_utc": "2026-12-10T19:49:05Z",
+                "concurrent_players": 77,
+                "typical_concurrent_players": 82.0
+              }
+            ],
+            "listing_evidence": {
+              "action": "Build a bridge."
+            },
+            "derived_rates": {
+              "like_ratio": 0.4884,
+              "visits_per_day": 14513.56,
+              "favorites_per_day": 140.0,
+              "days_since_update": 12
+            },
+            "trend": {
+              "playing_now": 77,
+              "playing_24h_ago": 90,
+              "playing_7d_ago": null,
+              "change_24h_pct": -14.4,
+              "change_7d_pct": null,
+              "visits_per_day": 14513.56
+            }
+          }
+        ]
+      }
+    ],
     "Shooter": [
       {
         "universe_id": 10778163796,
         "name": "Drag to Shoot",
         "subgenre": "PvE Shooter",
         "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-10T10:57:46Z",
-            "concurrent_players": 34,
-            "typical_concurrent_players": 17.0
-          },
           {
             "observed_at_utc": "2026-12-10T14:10:04Z",
             "concurrent_players": 38,
@@ -31,22 +110,27 @@
             "observed_at_utc": "2026-12-10T16:54:31Z",
             "concurrent_players": 33,
             "typical_concurrent_players": 15.5
+          },
+          {
+            "observed_at_utc": "2026-12-10T19:49:08Z",
+            "concurrent_players": 30,
+            "typical_concurrent_players": 16.5
           }
         ],
         "listing_evidence": {},
         "derived_rates": {
           "like_ratio": 0.4348,
-          "visits_per_day": 2026.58,
-          "favorites_per_day": 6.47,
+          "visits_per_day": 2075.47,
+          "favorites_per_day": 6.63,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 33,
-          "playing_24h_ago": 13,
+          "playing_now": 30,
+          "playing_24h_ago": 22,
           "playing_7d_ago": null,
-          "change_24h_pct": 153.8,
+          "change_24h_pct": 36.4,
           "change_7d_pct": null,
-          "visits_per_day": 2026.58
+          "visits_per_day": 2075.47
         },
         "earlier_growth_date_utc": "2026-12-09",
         "flat_or_declining_comparisons": []
@@ -54,56 +138,10 @@
     ],
     "Simulation": [
       {
-        "universe_id": 10780040818,
-        "name": "Illegal Bugs",
-        "subgenre": "Vehicle Sim",
-        "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-10T10:57:50Z",
-            "concurrent_players": 87,
-            "typical_concurrent_players": 13
-          },
-          {
-            "observed_at_utc": "2026-12-10T14:10:07Z",
-            "concurrent_players": 95,
-            "typical_concurrent_players": 16.5
-          },
-          {
-            "observed_at_utc": "2026-12-10T16:54:34Z",
-            "concurrent_players": 53,
-            "typical_concurrent_players": 23.0
-          }
-        ],
-        "listing_evidence": {
-          "action": "Race a Mech Spider down the mountain, flip off huge jumps and blast other riders out of the sky."
-        },
-        "derived_rates": {
-          "like_ratio": 0.8421,
-          "visits_per_day": 6437.0,
-          "favorites_per_day": 22.8,
-          "days_since_update": 4
-        },
-        "trend": {
-          "playing_now": 53,
-          "playing_24h_ago": 70,
-          "playing_7d_ago": null,
-          "change_24h_pct": -24.3,
-          "change_7d_pct": null,
-          "visits_per_day": 6437.0
-        },
-        "earlier_growth_date_utc": "2026-12-09",
-        "flat_or_declining_comparisons": []
-      },
-      {
         "universe_id": 10777948861,
         "name": "Voxel Car Destruction",
         "subgenre": "Physics Sim",
         "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-10T10:57:46Z",
-            "concurrent_players": 81,
-            "typical_concurrent_players": 31.0
-          },
           {
             "observed_at_utc": "2026-12-10T14:10:04Z",
             "concurrent_players": 92,
@@ -113,6 +151,11 @@
             "observed_at_utc": "2026-12-10T16:54:31Z",
             "concurrent_players": 151,
             "typical_concurrent_players": 31
+          },
+          {
+            "observed_at_utc": "2026-12-10T19:49:08Z",
+            "concurrent_players": 120,
+            "typical_concurrent_players": 38
           }
         ],
         "listing_evidence": {
@@ -120,103 +163,63 @@
         },
         "derived_rates": {
           "like_ratio": 0.8281,
-          "visits_per_day": 8081.35,
-          "favorites_per_day": 39.15,
-          "days_since_update": 0
+          "visits_per_day": 8183.25,
+          "favorites_per_day": 39.65,
+          "days_since_update": 1
         },
         "trend": {
-          "playing_now": 151,
-          "playing_24h_ago": 89,
+          "playing_now": 120,
+          "playing_24h_ago": 91,
           "playing_7d_ago": null,
-          "change_24h_pct": 69.7,
+          "change_24h_pct": 31.9,
           "change_7d_pct": null,
-          "visits_per_day": 8081.35
+          "visits_per_day": 8183.25
         },
         "earlier_growth_date_utc": "2026-12-09",
         "flat_or_declining_comparisons": []
-      },
+      }
+    ],
+    "Survival": [
       {
-        "universe_id": 10778737952,
-        "name": "Slime for Animals",
-        "subgenre": "Tycoon",
+        "universe_id": 10778945229,
+        "name": "Save the Elves",
+        "subgenre": "Escape",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-10T10:57:46Z",
-            "concurrent_players": 28,
-            "typical_concurrent_players": 7
+            "observed_at_utc": "2026-12-10T14:10:07Z",
+            "concurrent_players": 45,
+            "typical_concurrent_players": 22
           },
           {
-            "observed_at_utc": "2026-12-10T14:10:04Z",
-            "concurrent_players": 32,
-            "typical_concurrent_players": 7.0
+            "observed_at_utc": "2026-12-10T16:54:34Z",
+            "concurrent_players": 48,
+            "typical_concurrent_players": 39
           },
           {
-            "observed_at_utc": "2026-12-10T16:54:31Z",
-            "concurrent_players": 77,
-            "typical_concurrent_players": 10.0
+            "observed_at_utc": "2026-12-10T19:49:12Z",
+            "concurrent_players": 66,
+            "typical_concurrent_players": 38
           }
         ],
         "listing_evidence": {
-          "action": "🟢 Roll your slime to collect animals from different areas",
-          "earn": "💰 Earn money from your hybrids",
-          "spend": "🛒 Buy better slimes and upgrade your pen"
+          "action": "👹 Don't let Krampus catch you…"
         },
         "derived_rates": {
-          "like_ratio": 0.9655,
-          "visits_per_day": 1525.12,
-          "favorites_per_day": 13.25,
-          "days_since_update": 4
+          "like_ratio": 0.7407,
+          "visits_per_day": 2307.6,
+          "favorites_per_day": 21.2,
+          "days_since_update": 0
         },
         "trend": {
-          "playing_now": 77,
-          "playing_24h_ago": 26,
+          "playing_now": 66,
+          "playing_24h_ago": 39,
           "playing_7d_ago": null,
-          "change_24h_pct": 196.2,
+          "change_24h_pct": 69.2,
           "change_7d_pct": null,
-          "visits_per_day": 1525.12
+          "visits_per_day": 2307.6
         },
         "earlier_growth_date_utc": "2026-12-09",
-        "flat_or_declining_comparisons": [
-          {
-            "universe_id": 10778948730,
-            "name": "⛩️ Anime Card Opening",
-            "subgenre": null,
-            "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-10T10:57:50Z",
-                "concurrent_players": 2,
-                "typical_concurrent_players": 3
-              },
-              {
-                "observed_at_utc": "2026-12-10T14:10:07Z",
-                "concurrent_players": 6,
-                "typical_concurrent_players": 8
-              },
-              {
-                "observed_at_utc": "2026-12-10T16:54:34Z",
-                "concurrent_players": 1,
-                "typical_concurrent_players": 9
-              }
-            ],
-            "listing_evidence": {
-              "action": "Open booster packs and build your anime card collection in a cozy room overlooking a Japanese garden."
-            },
-            "derived_rates": {
-              "like_ratio": 0.7826,
-              "visits_per_day": 886.87,
-              "favorites_per_day": 125.33,
-              "days_since_update": 0
-            },
-            "trend": {
-              "playing_now": 1,
-              "playing_24h_ago": 7,
-              "playing_7d_ago": null,
-              "change_24h_pct": -85.7,
-              "change_7d_pct": null,
-              "visits_per_day": 886.87
-            }
-          }
-        ]
+        "flat_or_declining_comparisons": []
       }
     ]
   }
