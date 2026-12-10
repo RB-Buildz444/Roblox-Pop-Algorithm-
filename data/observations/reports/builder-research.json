@@ -1,27 +1,152 @@
 {
-  "updated_at_utc": "2026-12-09T22:29:24+00:00",
-  "games_evaluated": 326,
-  "games_excluded_abandoned": 20,
+  "updated_at_utc": "2026-12-10T02:03:32+00:00",
+  "games_evaluated": 324,
+  "games_excluded_abandoned": 22,
   "trend_summary": {
-    "up_24h": 131,
-    "down_24h": 134,
-    "up_7d": 0,
-    "down_7d": 0,
-    "unknown": 387
+    "up_24h": 120,
+    "down_24h": 150,
+    "up_7d": 23,
+    "down_7d": 17,
+    "unknown": 338
   },
   "status": "growth_found",
   "genres": {
+    "Action": [
+      {
+        "universe_id": 10778698170,
+        "name": "Dodge the Bull 🐂",
+        "subgenre": null,
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-09T19:26:27Z",
+            "concurrent_players": 143,
+            "typical_concurrent_players": 86.0
+          },
+          {
+            "observed_at_utc": "2026-12-09T22:29:21Z",
+            "concurrent_players": 102,
+            "typical_concurrent_players": 65.5
+          },
+          {
+            "observed_at_utc": "2026-12-10T02:03:25Z",
+            "concurrent_players": 117,
+            "typical_concurrent_players": 71.0
+          }
+        ],
+        "listing_evidence": {
+          "earn": "🏆 Win rounds and climb the leaderboard.",
+          "unlock": "⚡ Unlock abilities: Blink, Shield, Flashbang, Time Stop, Decoys and more."
+        },
+        "derived_rates": {
+          "like_ratio": 0.8914,
+          "visits_per_day": 18655.94,
+          "favorites_per_day": 53.06,
+          "days_since_update": 0
+        },
+        "trend": {
+          "playing_now": 117,
+          "playing_24h_ago": 83,
+          "playing_7d_ago": null,
+          "change_24h_pct": 41.0,
+          "change_7d_pct": null,
+          "visits_per_day": 18655.94
+        },
+        "earlier_growth_date_utc": "2026-12-09",
+        "flat_or_declining_comparisons": []
+      }
+    ],
+    "Obby & Platformer": [
+      {
+        "universe_id": 10780146974,
+        "name": "🎅🎁ASMR Christmas Tower",
+        "subgenre": "Tower Obby",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-09T19:26:30Z",
+            "concurrent_players": 149,
+            "typical_concurrent_players": 102.5
+          },
+          {
+            "observed_at_utc": "2026-12-09T22:29:24Z",
+            "concurrent_players": 172,
+            "typical_concurrent_players": 93.5
+          },
+          {
+            "observed_at_utc": "2026-12-10T02:03:28Z",
+            "concurrent_players": 169,
+            "typical_concurrent_players": 126.5
+          }
+        ],
+        "listing_evidence": {
+          "action": "Every step you take makes a satisfying ASMR click as you jump across a festive obby full of candy canes, snow and holiday lights.",
+          "repeat": "🔢 Crack the math door code to keep climbing",
+          "unlock": "🍭 Unlock slap items like the Candy Cane Saber, Ice Mitten, Rainbow Mitten and the legendary GodSlap"
+        },
+        "derived_rates": {
+          "like_ratio": 0.5238,
+          "visits_per_day": 17159.38,
+          "favorites_per_day": 24.75,
+          "days_since_update": 0
+        },
+        "trend": {
+          "playing_now": 169,
+          "playing_24h_ago": 133,
+          "playing_7d_ago": null,
+          "change_24h_pct": 27.1,
+          "change_7d_pct": null,
+          "visits_per_day": 17159.38
+        },
+        "earlier_growth_date_utc": "2026-12-09",
+        "flat_or_declining_comparisons": []
+      }
+    ],
+    "Shooter": [
+      {
+        "universe_id": 10778163796,
+        "name": "Drag to Shoot",
+        "subgenre": "PvE Shooter",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-09T19:26:27Z",
+            "concurrent_players": 22,
+            "typical_concurrent_players": 16
+          },
+          {
+            "observed_at_utc": "2026-12-09T22:29:21Z",
+            "concurrent_players": 39,
+            "typical_concurrent_players": 16
+          },
+          {
+            "observed_at_utc": "2026-12-10T02:03:25Z",
+            "concurrent_players": 33,
+            "typical_concurrent_players": 20
+          }
+        ],
+        "listing_evidence": {},
+        "derived_rates": {
+          "like_ratio": 0.4348,
+          "visits_per_day": 1918.5,
+          "favorites_per_day": 6.28,
+          "days_since_update": 3
+        },
+        "trend": {
+          "playing_now": 33,
+          "playing_24h_ago": 17,
+          "playing_7d_ago": null,
+          "change_24h_pct": 94.1,
+          "change_7d_pct": null,
+          "visits_per_day": 1918.5
+        },
+        "earlier_growth_date_utc": "2026-12-09",
+        "flat_or_declining_comparisons": []
+      }
+    ],
     "Simulation": [
       {
         "universe_id": 10777948861,
         "name": "Voxel Car Destruction",
         "subgenre": "Physics Sim",
         "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-09T16:57:39Z",
-            "concurrent_players": 89,
-            "typical_concurrent_players": 30.0
-          },
           {
             "observed_at_utc": "2026-12-09T19:26:27Z",
             "concurrent_players": 91,
@@ -31,6 +156,11 @@
             "observed_at_utc": "2026-12-09T22:29:21Z",
             "concurrent_players": 92,
             "typical_concurrent_players": 19.5
+          },
+          {
+            "observed_at_utc": "2026-12-10T02:03:25Z",
+            "concurrent_players": 68,
+            "typical_concurrent_players": 23.0
           }
         ],
         "listing_evidence": {
@@ -38,20 +168,144 @@
         },
         "derived_rates": {
           "like_ratio": 0.8281,
-          "visits_per_day": 8156.32,
-          "favorites_per_day": 39.58,
+          "visits_per_day": 8234.26,
+          "favorites_per_day": 39.74,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 92,
-          "playing_24h_ago": 37,
+          "playing_now": 68,
+          "playing_24h_ago": 35,
           "playing_7d_ago": null,
-          "change_24h_pct": 148.6,
+          "change_24h_pct": 94.3,
           "change_7d_pct": null,
-          "visits_per_day": 8156.32
+          "visits_per_day": 8234.26
         },
-        "earlier_growth_date_utc": "2026-12-08",
+        "earlier_growth_date_utc": "2026-12-09",
         "flat_or_declining_comparisons": []
+      },
+      {
+        "universe_id": 10780040818,
+        "name": "Illegal Bugs",
+        "subgenre": "Vehicle Sim",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-09T19:26:27Z",
+            "concurrent_players": 58,
+            "typical_concurrent_players": 10
+          },
+          {
+            "observed_at_utc": "2026-12-09T22:29:21Z",
+            "concurrent_players": 74,
+            "typical_concurrent_players": 25.5
+          },
+          {
+            "observed_at_utc": "2026-12-10T02:03:28Z",
+            "concurrent_players": 79,
+            "typical_concurrent_players": 42.0
+          }
+        ],
+        "listing_evidence": {
+          "action": "Race a Mech Spider down the mountain, flip off huge jumps and blast other riders out of the sky."
+        },
+        "derived_rates": {
+          "like_ratio": 0.8421,
+          "visits_per_day": 6335.67,
+          "favorites_per_day": 23.89,
+          "days_since_update": 3
+        },
+        "trend": {
+          "playing_now": 79,
+          "playing_24h_ago": 61,
+          "playing_7d_ago": null,
+          "change_24h_pct": 29.5,
+          "change_7d_pct": null,
+          "visits_per_day": 6335.67
+        },
+        "earlier_growth_date_utc": "2026-12-09",
+        "flat_or_declining_comparisons": []
+      },
+      {
+        "universe_id": 10778737952,
+        "name": "Slime for Animals",
+        "subgenre": "Tycoon",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-09T19:26:27Z",
+            "concurrent_players": 20,
+            "typical_concurrent_players": 3
+          },
+          {
+            "observed_at_utc": "2026-12-09T22:29:21Z",
+            "concurrent_players": 15,
+            "typical_concurrent_players": 5.0
+          },
+          {
+            "observed_at_utc": "2026-12-10T02:03:25Z",
+            "concurrent_players": 21,
+            "typical_concurrent_players": 15.5
+          }
+        ],
+        "listing_evidence": {
+          "action": "🟢 Roll your slime to collect animals from different areas",
+          "earn": "💰 Earn money from your hybrids",
+          "spend": "🛒 Buy better slimes and upgrade your pen"
+        },
+        "derived_rates": {
+          "like_ratio": 0.9655,
+          "visits_per_day": 1377.62,
+          "favorites_per_day": 12.38,
+          "days_since_update": 3
+        },
+        "trend": {
+          "playing_now": 21,
+          "playing_24h_ago": 19,
+          "playing_7d_ago": null,
+          "change_24h_pct": 10.5,
+          "change_7d_pct": null,
+          "visits_per_day": 1377.62
+        },
+        "earlier_growth_date_utc": "2026-12-09",
+        "flat_or_declining_comparisons": [
+          {
+            "universe_id": 10778948730,
+            "name": "⛩️ Anime Card Opening",
+            "subgenre": null,
+            "recent_counts": [
+              {
+                "observed_at_utc": "2026-12-09T19:26:27Z",
+                "concurrent_players": 8,
+                "typical_concurrent_players": 9.5
+              },
+              {
+                "observed_at_utc": "2026-12-09T22:29:21Z",
+                "concurrent_players": 4,
+                "typical_concurrent_players": 7.5
+              },
+              {
+                "observed_at_utc": "2026-12-10T02:03:25Z",
+                "concurrent_players": 9,
+                "typical_concurrent_players": 11.0
+              }
+            ],
+            "listing_evidence": {
+              "action": "Open booster packs and build your anime card collection in a cozy room overlooking a Japanese garden."
+            },
+            "derived_rates": {
+              "like_ratio": 0.7826,
+              "visits_per_day": 917.43,
+              "favorites_per_day": 128.57,
+              "days_since_update": 2
+            },
+            "trend": {
+              "playing_now": 9,
+              "playing_24h_ago": 5,
+              "playing_7d_ago": null,
+              "change_24h_pct": 80.0,
+              "change_7d_pct": null,
+              "visits_per_day": 917.43
+            }
+          }
+        ]
       }
     ]
   }
