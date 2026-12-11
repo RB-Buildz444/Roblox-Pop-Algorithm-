@@ -210,3 +210,109 @@ class ResearchTests(unittest.TestCase):
         details = {1: {"player_count": 10, "icon_url": "https://example.invalid/icon.png"}}
         research.analyze_thumbnails(details, download=lambda url: png, sample_ids=[1])
         self.assertEqual(details[1]["thumbnail_dominant_color"], result["dominant_color"])
+
+
+def _pair(uid, genre, description, base_count, end_count, base_day, end_day,
+          created="2026-03-01T00:00:00Z"):
+    """One (base, end) pair for category_idea, both rows sharing a genre."""
+    base = {"universe_id": uid, "name": f"Game {uid}", "genre": genre,
+            "description": description, "created_utc": created,
+            "_time": research.moment(f"{base_day}T10:00:00Z"), "_count": base_count}
+    end = dict(base)
+    end["_time"] = research.moment(f"{end_day}T10:00:00Z")
+    end["_count"] = end_count
+    return (base, end)
+
+
+def _trading_pool():
+    """3 trading games (one per combat genre) doubling, plus 2 flat peers."""
+    games = [
+        _pair(1, "Action", "Trading", 10, 20, "2026-12-03", "2026-12-10"),
+        _pair(2, "Shooter", "Trading", 12, 24, "2026-12-03", "2026-12-10"),
+        _pair(3, "FPS", "Trading", 15, 30, "2026-12-03", "2026-12-10"),
+        _pair(101, "Action", "Win prizes", 11, 11, "2026-12-03", "2026-12-10"),
+        _pair(102, "Shooter", "Win prizes", 13, 13, "2026-12-03", "2026-12-10"),
+    ]
+    return games
+
+
+class CrossGenreTests(unittest.TestCase):
+    def test_related_genre_groups_do_not_overlap(self):
+        seen = set()
+        for group in research.RELATED_GENRE_GROUPS:
+            self.assertEqual(len(group), len(set(group)))
+            self.assertFalse(seen & set(group))
+            seen |= set(group)
+        self.assertEqual(research.related_genres("Action"),
+                         frozenset({"Action", "Fighting", "FPS", "Shooter"}))
+        self.assertEqual(research.related_genres("Puzzle"), frozenset({"Puzzle"}))
+
+    def test_cross_genre_pooling_suggests_where_single_genre_would_not(self):
+        games = _trading_pool()
+        action_only = [pair for pair in games if pair[0]["genre"] == "Action"]
+        self.assertIn("No design suggestion yet", research.category_idea(action_only))
+        pooled = research.category_idea(games)
+        self.assertIn("Prototype to test: trading", pooled)
+        self.assertIn("3 distinct games", pooled)
+        self.assertIn("Evidence across Action, FPS, Shooter", pooled)
+        self.assertIn("2026-12-03 to 2026-12-10", pooled)
+
+    def test_previous_week_pairs_are_used_by_weekly_report(self):
+        # Traders double Dec 3 -> Dec 10; their Dec 11 snapshot has no
+        # Dec 4 base, so only the previous week's pair can suggest.
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            for day, multiplier in (("2026-12-03", 1), ("2026-12-10", 2), ("2026-12-11", 2)):
+                rows = []
+                for uid, count in ((1, 10), (2, 12), (3, 15), (101, 11), (102, 13)):
+                    trading = uid <= 3
+                    rows.append({"universe_id": uid, "name": f"Game {uid}", "genre": "RPG",
+                                 "description": "Trading" if trading else "Win prizes",
+                                 "observed_at_utc": f"{day}T10:00:00Z",
+                                 "created_utc": "2026-03-01T00:00:00Z",
+                                 "player_count": count * (multiplier if trading else 1),
+                                 "changes_observed": ""})
+                collector.write_rows(path / f"{day}.csv", rows)
+            research.weekly_report(path, research.moment("2026-12-11T12:00:00Z"),
+                                   collector.read_rows)
+            report = next((path / "reports").glob("*.md")).read_text()
+            self.assertIn("Prototype to test: trading", report)
+            self.assertIn("Evidence across RPG, 2026-12-03 to 2026-12-10", report)
+
+    def test_same_game_repeated_across_weeks_alone_does_not_reach_threshold(self):
+        games = []
+        for end_day, base_day in (("2026-12-10", "2026-12-03"),
+                                  ("2026-12-11", "2026-12-04"),
+                                  ("2026-12-12", "2026-12-05")):
+            games.append(_pair(1, "Action", "Trading", 10, 20, base_day, end_day))
+            games.append(_pair(201, "Action", "Win prizes", 11, 11, base_day, end_day))
+            games.append(_pair(202, "Shooter", "Win prizes", 13, 13, base_day, end_day))
+        self.assertIn("No design suggestion yet", research.category_idea(games))
+
+    def test_peer_age_and_player_band_matching_still_applies(self):
+        games = _trading_pool()
+        # Peers in a different player band (counts in the thousands).
+        wrong_band = [pair for pair in games if pair[0]["universe_id"] <= 3]
+        wrong_band += [_pair(101, "Action", "Win prizes", 1000, 1000,
+                             "2026-12-03", "2026-12-10"),
+                       _pair(102, "Shooter", "Win prizes", 1200, 1200,
+                             "2026-12-03", "2026-12-10")]
+        self.assertIn("No design suggestion yet", research.category_idea(wrong_band))
+        # Peers created recently (age band 0) vs traders (age band 2).
+        wrong_age = [pair for pair in games if pair[0]["universe_id"] <= 3]
+        wrong_age += [_pair(101, "Action", "Win prizes", 11, 11,
+                            "2026-12-03", "2026-12-10", created="2026-12-01T00:00:00Z"),
+                      _pair(102, "Shooter", "Win prizes", 13, 13,
+                            "2026-12-03", "2026-12-10", created="2026-12-01T00:00:00Z")]
+        self.assertIn("No design suggestion yet", research.category_idea(wrong_age))
+
+    def test_ungrouped_genre_is_unchanged(self):
+        solo = [_pair(1, "Puzzle", "Trading", 10, 20, "2026-12-03", "2026-12-10"),
+                _pair(101, "Puzzle", "Win prizes", 11, 11, "2026-12-03", "2026-12-10")]
+        self.assertIn("No design suggestion yet", research.category_idea(solo))
+        three = solo + [_pair(2, "Puzzle", "Trading", 12, 24, "2026-12-03", "2026-12-10"),
+                        _pair(3, "Puzzle", "Trading", 15, 30, "2026-12-03", "2026-12-10"),
+                        _pair(102, "Puzzle", "Win prizes", 13, 13, "2026-12-03", "2026-12-10")]
+        pooled = research.category_idea(three)
+        self.assertIn("Prototype to test: trading", pooled)
+        self.assertIn("Evidence across Puzzle, 2026-12-03 to 2026-12-10", pooled)

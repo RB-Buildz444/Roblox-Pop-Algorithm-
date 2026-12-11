@@ -724,7 +724,47 @@ def label(row):
     return f"{name} (universe {row['universe_id']})"
 
 
-def category_idea(games):
+# Cross-genre design suggestions (2026-12-11): a suggestion pools the
+# related genres in one group, instead of waiting for 3 matched games
+# inside a single small genre. Each genre is in at most one group.
+# Genres not listed here (Military, Puzzle, Shopping, Utility & Other,
+# blank/Unknown) stay solo — pooling them would mix unrelated play.
+RELATED_GENRE_GROUPS = (
+    ("Action", "Fighting", "FPS", "Shooter"),  # combat
+    ("Adventure", "Obby & Platformer", "RPG"),  # exploration / progression
+    ("Entertainment", "Party & Casual", "Roleplay & Avatar Sim", "Social"),  # social / roleplay
+    ("Simulation", "Sports", "Sports & Racing", "Strategy", "Survival"),  # simulation / strategy
+)
+
+
+def related_genres(genre):
+    """The genres pooled with ``genre`` for design suggestions."""
+    for group in RELATED_GENRE_GROUPS:
+        if genre in group:
+            return frozenset(group)
+    return frozenset((genre,))
+
+
+def _window_label(games):
+    """'YYYY-MM-DD to YYYY-MM-DD' over the (base, end) pairs, or None."""
+    bases = [b["_time"].date() for b, _e in games if b.get("_time")]
+    ends = [e["_time"].date() for _b, e in games if e.get("_time")]
+    if not bases or not ends:
+        return None
+    return f"{min(bases).isoformat()} to {max(ends).isoformat()}"
+
+
+def category_idea(games, source_genres=None, window_label=None):
+    """One design suggestion from (base, end) pairs, possibly pooled.
+
+    ``games`` may mix related genres and earlier weeks: a base game is
+    only compared with peers from the same 7-day window (same end
+    calendar day), with the same age band and player-count band, and
+    without the tag. A tag is a candidate only when it has pairs from
+    at least 3 distinct base universes (the same game repeated across
+    weeks cannot reach the threshold alone), at least 2 distinct peer
+    universes, and a positive median growth difference.
+    """
     comparisons = defaultdict(list)
     for base, end in games:
         tags = set(feature_tags(base["name"], base["description"]).split("|")) - {""}
@@ -732,7 +772,12 @@ def category_idea(games):
         band = age_band(created, base["_time"])
         if band is None or not base["_count"]:
             continue
-        peers = [(b, e) for b, e in games if b is not base and b["_count"] > 0
+        peers = [(b, e) for b, e in games
+                 if b.get("universe_id") != base.get("universe_id") and b["_count"] > 0
+                 and (not base.get("_time") or not b.get("_time")
+                      or b["_time"].date() == base["_time"].date())
+                 and (not end.get("_time") or not e.get("_time")
+                      or e["_time"].date() == end["_time"].date())
                  and age_band(b.get("created_utc"), b["_time"]) == band
                  and player_band(b["_count"]) == player_band(base["_count"])]
         for tag in tags:
@@ -744,18 +789,27 @@ def category_idea(games):
                 comparisons[tag].append((diff, base, b))
     candidates = []
     for tag, pairs in comparisons.items():
+        distinct_bases = {p[1].get("universe_id") for p in pairs}
+        distinct_peers = {p[2].get("universe_id") for p in pairs}
         typical = median(p[0] for p in pairs)
-        if len(pairs) >= 3 and len({p[2]["universe_id"] for p in pairs}) >= 2 and typical > 0:
+        if len(pairs) >= 3 and len(distinct_bases) >= 3 and len(distinct_peers) >= 2 and typical > 0:
             candidates.append((typical, tag, pairs))
     if not candidates:
         return "No design suggestion yet. More matched games or a positive comparison are needed."
     typical, tag, pairs = max(candidates, key=lambda c: (c[0], len(c[2]), c[1]))
     example = min(pairs, key=lambda p: abs(p[0] - typical))
     exceptions = [label(p[1]) for p in pairs if p[0] <= 0]
-    return (f"Prototype to test: {tag}. Across {len(pairs)} games advertising it, median weekly "
+    distinct_games = len({p[1].get("universe_id") for p in pairs})
+    text = (f"Prototype to test: {tag}. Across {distinct_games} distinct games advertising it, median weekly "
             f"growth exceeded matched peers by {typical:.1f} percentage points. Example: "
             f"{label(example[1])} vs. {label(example[2])}. "
             f"Exceptions ({len(exceptions)}): {', '.join(exceptions[:3]) or 'none observed'}.")
+    genres = sorted(source_genres) if source_genres else sorted(
+        {e.get("genre") or b.get("genre") for b, e in games if e.get("genre") or b.get("genre")})
+    window = window_label if window_label is not None else _window_label(games)
+    if genres and window:
+        text += f" Evidence across {', '.join(genres)}, {window}."
+    return text
 
 
 def peer_context(history, row, later):
@@ -806,9 +860,6 @@ def weekly_report(directory, now, read_rows):
         if not end:
             continue
         genre = end["genre"] or "Unknown genre"
-        # Item 9: match the base on calendar day, not clock time, so
-        # drifted run times no longer break week-over-week matching.
-        base = nearest_on_day(rows, end["_time"] - timedelta(days=7))
         current_counts[genre].append(end["_count"])
         categories[genre]
         quality_counts[quality_cohort(end, now)] += 1
@@ -817,8 +868,19 @@ def weekly_report(directory, now, read_rows):
                 chart_counts[chart] += 1
         except (TypeError, ValueError):
             pass
-        if base:
-            categories[genre].append((base, end))
+        # Previous information: one (base, end) pair per end calendar
+        # day, not just the latest end — every snapshot day in the
+        # window that has a 7-day-earlier match. The last row of a day
+        # is that day's end; base matches on calendar day, not clock
+        # time, so drifted run times no longer break matching.
+        by_day = {}
+        for row in rows:
+            by_day[row["_time"].date()] = row
+        for end_row in by_day.values():
+            base = nearest_on_day(rows, end_row["_time"] - timedelta(days=7))
+            if base:
+                pair_genre = end_row["genre"] or "Unknown genre"
+                categories[pair_genre].append((base, end_row))
         for row in rows:
             changes = row.get("changes_observed")
             if changes and now - timedelta(days=14) <= row["_time"] <= now - timedelta(days=7):
@@ -830,7 +892,8 @@ def weekly_report(directory, now, read_rows):
     lines = ["# Weekly Roblox research", "", f"Updated {now.isoformat(timespec='minutes')}.",
              "Counts are snapshots. Week-over-week comparisons match by calendar day, "
              "not clock time, so drifted run times no longer break matching. "
-             "Design suggestions use advertised features, starting player-count bands and game age. "
+             "Design suggestions pool related genres and earlier 7-day windows; they use "
+             "advertised features, starting player-count bands and game age. "
              "Discovery is a sample. An association does not establish cause.", ""]
     total = sum(len(counts) for counts in current_counts.values())
     lines.extend(["## Coverage", "",
@@ -842,11 +905,22 @@ def weekly_report(directory, now, read_rows):
                   (", ".join(f"{chart}: {chart_counts[chart]}" for chart in sorted(chart_counts))
                    or "none recorded") + ".", ""])
     for genre, games in sorted(categories.items()):
-        counts = current_counts[genre]
+        counts = current_counts.get(genre, [])
+        if not counts:
+            continue  # pairs only from an earlier genre label; no current games
+        # The suggestion pools this genre's related genres; the match
+        # count below is this genre's own distinct matched games.
+        pooled = []
+        for pooled_genre in sorted(related_genres(genre)):
+            pooled.extend(categories.get(pooled_genre, []))
+        pooled_genres = sorted({e.get("genre") or b.get("genre")
+                                for b, e in pooled if e.get("genre") or b.get("genre")})
+        matched_games = len({b.get("universe_id") for b, _e in games})
         lines.extend([f"## {genre}", "", f"Games observed: {len(counts)}. Concurrent player counts "
                       f"range from {min(counts):,} to {max(counts):,}. "
-                      f"Games with a week-over-week match: {len(games)}.", "",
-                      category_idea(games), ""])
+                      f"Games with a week-over-week match: {matched_games}.", "",
+                      category_idea(pooled, source_genres=pooled_genres,
+                                    window_label=_window_label(pooled)), ""])
         if followups[genre]:
             lines.extend(["Observed changes with a seven-day follow-up", "", *followups[genre], ""])
     folder = directory / "reports"
