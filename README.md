@@ -27,8 +27,12 @@ scripts are private to each game's creator, and no public API exposes them.
   and the next run resumes from its checkpoint instead of re-fetching.
 - All Roblox calls are public, keyless JSON APIs. Nothing scrapes HTML,
   downloads place files, or uses cookies. The social-links endpoint was
-  withdrawn behind authentication in Sep 2026, so it may return 401 —
-  that is expected and non-fatal.
+  withdrawn in Sep 2026 and now returns 404 for keyless callers — that
+  is expected and non-fatal, and `social_links` stays blank.
+- Weekly sampled enrichment (badges, gamepasses, social/media, creator
+  size, thumbnails) is carried forward into later rows, and a week that
+  produces no enrichment values is retried on the next run instead of
+  being marked done.
 
 ## Data
 
@@ -59,7 +63,7 @@ readable — missing columns default to `""`).
 | `changes_observed` | Which of name/description/updated/icon/thumbnails changed vs the previous snapshot, plus advertised-feature gains/losses | derived |
 | `like_ratio`, `visits_per_day`, `favorites_per_day`, `days_since_update` | Derived rates: `up/(up+down)`, visits/favourites per day since creation, days since last update. `None` (blank) when inputs are missing | derived |
 | `badge_count`, `top_badges` | Badge count + top 5 badge names by awarded count (weekly, top 25 sampled) | badges API |
-| `gamepass_count`, `gamepass_min_price`, `gamepass_max_price`, `gamepass_names` | Gamepass count, cheapest/most-expensive Robux price, names (weekly, top 25 sampled) | game-passes API |
+| `gamepass_count`, `gamepass_min_price`, `gamepass_max_price`, `gamepass_names` | Gamepass count, cheapest/most-expensive Robux price, names (weekly, top 25 sampled) | game-passes API (live shape `{"gamePasses": [...]}`) |
 | `social_links`, `has_video` | Social links as JSON `{title: url}`; whether the game has a video in its media (weekly, top 25 sampled) | social-links / media APIs |
 | `quality_cohort` | `established`, `new` (created ≤30 days), `low_rated` (like-ratio < 0.5), or `abandoned` (0 players + no update in >1 year) | derived |
 | `schema_version` | CSV schema version (`2`) | collector |

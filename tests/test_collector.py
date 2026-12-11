@@ -200,6 +200,94 @@ class CollectorTests(unittest.TestCase):
         state = json.loads((self.output / "collection-state.json").read_text())
         self.assertNotIn("pending", state)
 
+    def enrichment_get(self, fail_sampled=False):
+        """get_json fake for a one-game research-due run.
+
+        Uses the real Roblox response shapes: game-passes come back as
+        ``{"gamePasses": [...]}`` and media ``assetType`` is the string
+        "Video"/"Image". With ``fail_sampled`` every sampled-enrichment
+        endpoint raises, the way a 429 storm would surface.
+        """
+        def get(url, **params):
+            if url == collector.EXPLORE:
+                return {"sorts": [chart(collector.TOP_CHART, 1)]}
+            if url == collector.GAMES:
+                return {"data": [dict(details(1, 100),
+                                     creator={"type": "Group", "id": 5})]}
+            if fail_sampled and ("badges" in url or "game-passes" in url
+                                 or "social-links" in url or url.endswith("/media")
+                                 or url.startswith("https://groups.roblox.com")):
+                raise RuntimeError("down")
+            if "badges" in url:
+                return {"data": [{"name": "Win", "awardedCount": 10}],
+                        "nextPageCursor": ""}
+            if "game-passes" in url:
+                return {"gamePasses": [{"name": "VIP", "price": 99}],
+                        "nextPageToken": ""}
+            if "social-links" in url:
+                return {"data": []}
+            if url.endswith("/media"):
+                return {"data": [{"assetType": "Video", "videoHash": "abc"}]}
+            if url.startswith("https://groups.roblox.com"):
+                return {"memberCount": 1234}
+            if url.endswith("/gamesV2"):
+                return {"data": []}
+            if url.endswith("/votes"):
+                return {"data": [{"id": 1, "upVotes": 5, "downVotes": 1}]}
+            if url.endswith("/icons"):
+                return {"data": [{"targetId": 1, "state": "Completed",
+                                  "imageUrl": "icon-url"}]}
+            return {"data": [{"universeId": 1, "thumbnails": []}]}
+        return get
+
+    def state(self):
+        return json.loads((self.output / "collection-state.json").read_text())
+
+    @patch("collector.get_json")
+    @patch("collector.utc_now", return_value="2026-12-07T01:00:00Z")
+    def test_research_due_run_writes_sampled_enrichment(self, clock, get_json):
+        get_json.side_effect = self.enrichment_get()
+        rows = collector.collect(self.output, "first")
+        self.assertEqual(rows[0]["badge_count"], 1)
+        self.assertIn("Win", rows[0]["top_badges"])
+        self.assertEqual(rows[0]["gamepass_count"], 1)
+        self.assertEqual(rows[0]["gamepass_min_price"], 99)
+        self.assertEqual(rows[0]["gamepass_max_price"], 99)
+        self.assertIs(rows[0]["has_video"], True)
+        self.assertEqual(rows[0]["creator_member_count"], 1234)
+        self.assertEqual(self.state()["last_research_week"], "2026-W50")
+
+    @patch("collector.get_json")
+    @patch("collector.utc_now", return_value="2026-12-07T01:00:00Z")
+    def test_failed_weekly_enrichment_does_not_advance_the_week(self, clock, get_json):
+        get_json.side_effect = self.enrichment_get(fail_sampled=True)
+        rows = collector.collect(self.output, "first")
+        self.assertEqual(len(rows), 1)
+        self.assertNotIn("badge_count", rows[0])
+        self.assertNotIn("gamepass_count", rows[0])
+        self.assertNotIn("creator_member_count", rows[0])
+        # has_video is still written as False when the media endpoint
+        # fails (optional_rows returns []), which is why the retry guard
+        # must not count it as a successful enrichment value.
+        self.assertIs(rows[0]["has_video"], False)
+        self.assertNotIn("last_research_week", self.state())
+
+    @patch("collector.get_json")
+    def test_sampled_enrichment_survives_into_next_days_rows(self, get_json):
+        get_json.side_effect = self.enrichment_get()
+        with patch("collector.utc_now", return_value="2026-12-07T01:00:00Z"):
+            rows = collector.collect(self.output, "first")
+        self.assertEqual(rows[0]["badge_count"], 1)
+        # Next day, same ISO week: no new weekly run, but the sampled
+        # values are carried forward into the new rows.
+        with patch("collector.utc_now", return_value="2026-12-08T01:00:00Z"):
+            rows = collector.collect(self.output, "second")
+        self.assertEqual(rows[0]["badge_count"], "1")
+        self.assertEqual(rows[0]["gamepass_count"], "1")
+        self.assertEqual(rows[0]["has_video"], "True")
+        self.assertEqual(rows[0]["creator_member_count"], "1234")
+        self.assertEqual(self.state()["last_research_week"], "2026-W50")
+
     @patch("collector.get_json")
     @patch("collector.utc_now", return_value="2026-12-06T01:00:00Z")
     def test_discovery_refreshes_daily_and_keeps_cached_enrichment(self, clock, get_json):

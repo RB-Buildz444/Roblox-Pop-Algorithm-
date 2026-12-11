@@ -2,9 +2,10 @@
 
 All Roblox calls here are public, keyless JSON GETs (plus one POST to the
 official omni-search API for keyword discovery). Anything Roblox has
-withdrawn behind authentication (notably social links, since Sep 2026) is
-treated as optional: a failure only logs a warning and leaves the field
-blank. Nothing here scrapes HTML, downloads place files, or uses cookies.
+withdrawn (notably social links, since Sep 2026 — the endpoint now
+returns 404) is treated as optional: a failure only logs a warning and
+leaves the field blank. Nothing here scrapes HTML, downloads place files,
+or uses cookies.
 """
 import hashlib
 import json
@@ -220,21 +221,30 @@ def creator_games(details, run_id, get):
     return sources
 
 
-def enrich_creators(details, get):
+def enrich_creators(details, get, sample_ids=None):
     """Item 8: creator size for the sampled creators (optional, non-fatal).
 
     Group creators get memberCount; user creators get account age in days
     (from ``created``) plus their verified flag. Only the first 6 distinct
-    creators are queried, matching the creator_games sampling.
+    creators of the sampled top games are queried, in player-count order,
+    so the creators of the biggest sampled games are covered first —
+    not the first 6 creators alphabetically.
     """
+    if sample_ids is None:
+        sample_ids = top_sample_ids(details)
     creators = {}
-    for game in details.values():
-        kind, uid = game.get("creator_type"), game.get("creator_id")
-        if kind in {"Group", "User"} and uid:
-            creators.setdefault((kind, uid), game)
-    for (kind, uid), _game in list(sorted(creators.items()))[:6]:
-        url = (f"https://groups.roblox.com/v1/groups/{uid}" if kind == "Group"
-               else f"https://users.roblox.com/v1/users/{uid}")
+    for game_uid in sample_ids:
+        game = details.get(game_uid)
+        if game is None:
+            continue
+        kind, creator_id = game.get("creator_type"), game.get("creator_id")
+        if kind in {"Group", "User"} and creator_id:
+            creators.setdefault((kind, creator_id), game)
+        if len(creators) >= 6:
+            break
+    for (kind, creator_id), _game in creators.items():
+        url = (f"https://groups.roblox.com/v1/groups/{creator_id}" if kind == "Group"
+               else f"https://users.roblox.com/v1/users/{creator_id}")
         # These endpoints return a single object, not a "data" list.
         try:
             info = get(url)
@@ -244,7 +254,7 @@ def enrich_creators(details, get):
         if not isinstance(info, dict):
             continue
         for game in details.values():
-            if game.get("creator_type") == kind and game.get("creator_id") == uid:
+            if game.get("creator_type") == kind and game.get("creator_id") == creator_id:
                 if kind == "Group":
                     game["creator_member_count"] = info.get("memberCount")
                 else:
@@ -412,8 +422,11 @@ def enrich_gamepasses(details, get, sample_ids=None):
     Uses the current endpoint
     ``apis.roblox.com/game-passes/v1/universes/{id}/game-passes`` — the
     old ``games.roblox.com/v1/games/{id}/game-passes`` endpoint was
-    deprecated 31 Aug 2025 and must not be used. Stores gamepass_count,
-    cheapest/most-expensive Robux price, and pass names (JSON list).
+    deprecated 31 Aug 2025 and must not be used. The live endpoint
+    returns ``{"gamePasses": [...], "nextPageToken": ...}`` — there is
+    no ``"data"`` key (``"data"`` is kept only as a fallback). Stores
+    gamepass_count, cheapest/most-expensive Robux price, and pass names
+    (JSON list).
     """
     for uid in sample_ids or top_sample_ids(details):
         game = details.get(uid)
@@ -426,7 +439,9 @@ def enrich_gamepasses(details, get, sample_ids=None):
                 if token:
                     params["pageToken"] = token
                 payload = get(GAMEPASSES_URL.format(id=uid), **params)
-                rows = payload.get("data") if isinstance(payload, dict) else None
+                rows = payload.get("gamePasses") if isinstance(payload, dict) else None
+                if rows is None:
+                    rows = payload.get("data") if isinstance(payload, dict) else None
                 if not isinstance(rows, list):
                     break
                 passes.extend(rows)
@@ -448,11 +463,10 @@ def enrich_gamepasses(details, get, sample_ids=None):
 def enrich_social_media(details, get, sample_ids=None):
     """Item 7: social links + game media, weekly and sampled.
 
-    Note: Roblox withdrew the social-links endpoint behind
-    authentication in Sep 2026, so it may now return 401 for keyless
-    callers. That is expected and non-fatal: the field is simply left
-    blank. ``has_video`` comes from the media endpoint, which remains
-    public.
+    Note: Roblox withdrew the social-links endpoint in Sep 2026; it
+    now returns 404 for keyless callers. That is expected and non-fatal:
+    the field is simply left blank. ``has_video`` comes from the media
+    endpoint, which remains public.
     """
     for uid in sample_ids or top_sample_ids(details):
         game = details.get(uid)
@@ -468,8 +482,10 @@ def enrich_social_media(details, get, sample_ids=None):
             logging.warning("Optional social links for universe %s unavailable: %s", uid, err)
         try:
             rows = optional_rows(get, MEDIA_URL.format(id=uid))
+            # The live media endpoint returns assetType as a string
+            # ("Video"/"Image"), not an object with a "name" key.
             game["has_video"] = any(
-                (row.get("assetType") or {}).get("name") == "Video" or row.get("videoHash")
+                row.get("assetType") == "Video" or row.get("videoHash")
                 for row in rows)
         except Exception as err:  # noqa: BLE001 - optional source, never fatal
             logging.warning("Optional media for universe %s unavailable: %s", uid, err)

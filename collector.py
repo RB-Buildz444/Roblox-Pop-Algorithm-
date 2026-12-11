@@ -44,7 +44,17 @@ LEGACY_FIELDS = (
     "genre", "player_count", *SELECTION_FIELDS,
 )
 FIELDS = (*LEGACY_FIELDS, *research.NEW_FIELDS)
-ENRICHMENT_FIELDS = ("upvotes", "downvotes", "icon_url", "thumbnail_urls")
+# Sampled weekly enrichment (badges, gamepasses, social/media, creator
+# size, thumbnails) is carried forward into later rows exactly like the
+# votes/icons above, so a value collected on the weekly run does not
+# vanish from the next day's rows.
+SAMPLED_ENRICHMENT_FIELDS = (
+    "badge_count", "top_badges", "gamepass_count", "gamepass_min_price",
+    "gamepass_max_price", "gamepass_names", "social_links", "has_video",
+    "creator_member_count", "creator_age_days", "thumbnail_colors",
+    "thumbnail_brightness", "thumbnail_dominant_color",
+)
+ENRICHMENT_FIELDS = ("upvotes", "downvotes", "icon_url", "thumbnail_urls") + SAMPLED_ENRICHMENT_FIELDS
 RATE_LIMIT_HEADERS = ("Retry-After", "x-ratelimit-limit", "x-ratelimit-remaining", "x-ratelimit-reset")
 
 
@@ -434,13 +444,43 @@ def collect_snapshot(directory, run_id, tracked, previous):
                 # Items 5-8, 14: weekly sampled enrichment. Every call is
                 # optional — a failure only logs a warning inside the
                 # helper and leaves the fields blank.
-                sample = research.top_sample_ids(details)
+                # Sample only tracked games: details also holds untracked
+                # creator-catalog games whose values would be discarded
+                # when rows are built.
+                sample = [uid for uid in research.top_sample_ids(details) if uid in tracked]
                 research.enrich_badges(details, get_json, sample)
                 research.enrich_gamepasses(details, get_json, sample)
                 research.enrich_social_media(details, get_json, sample)
-                research.enrich_creators(details, get_json)
+                research.enrich_creators(details, get_json, sample)
                 research.analyze_thumbnails(details, sample_ids=sample)
-                state["last_research_week"] = research_week
+                populated = {
+                    field: sum(1 for uid in sample
+                               if details.get(uid, {}).get(field) not in (None, ""))
+                    for field in SAMPLED_ENRICHMENT_FIELDS
+                }
+                # has_video is written as False when the media endpoint
+                # fails (optional_rows returns []), so it cannot prove a
+                # helper ran: only fields written on genuine success
+                # count towards the week. badge_count/gamepass_count are
+                # written for every sampled game on success (0 when the
+                # game has none), so a missing one is a failed call.
+                succeeded = any(
+                    populated[field] > 0
+                    for field in SAMPLED_ENRICHMENT_FIELDS if field != "has_video")
+                logging.info(
+                    "Weekly enrichment: sampled %d games; populated %s; "
+                    "missing badge/gamepass counts %s",
+                    len(sample), populated,
+                    {field: len(sample) - populated[field]
+                     for field in ("badge_count", "gamepass_count")})
+                if succeeded:
+                    state["last_research_week"] = research_week
+                else:
+                    # A failed week must not count as done, or the
+                    # enrichment would stay empty until next week.
+                    logging.warning(
+                        "Weekly enrichment produced no values; week %s will retry on the next run",
+                        research_week)
         except RateLimited as error:
             record_cooldown(state, error)
             report_pause(f"{error} Core observations are complete. Optional research was deferred.")

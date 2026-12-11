@@ -160,12 +160,15 @@ class ResearchTests(unittest.TestCase):
                 return {"data": [{"name": "Win 100 rounds", "awardedCount": 50},
                                  {"name": "Reach Level 50", "awardedCount": 5}], "nextPageCursor": ""}
             if "game-passes" in url:
-                return {"data": [{"name": "VIP", "price": 100}, {"name": "2x Speed", "price": 25}],
+                # Live shape: {"gamePasses": [...]}, no "data" key.
+                return {"gamePasses": [{"name": "VIP", "price": 100},
+                                       {"name": "2x Speed", "price": 25}],
                         "nextPageToken": ""}
             if "social-links" in url:
                 return {"data": [{"title": "Discord", "url": "https://discord.gg/x"}]}
             if url.endswith("/media"):
-                return {"data": [{"assetType": {"name": "Video"}, "videoHash": "abc"}]}
+                # Live shape: assetType is the string "Video"/"Image".
+                return {"data": [{"assetType": "Video", "videoHash": "abc"}]}
             if url.startswith("https://groups.roblox.com"):
                 return {"memberCount": 1234}
             return {"data": []}
@@ -182,9 +185,36 @@ class ResearchTests(unittest.TestCase):
         self.assertIs(details[1]["has_video"], True)
         research.enrich_creators(details, get)
         self.assertEqual(details[1]["creator_member_count"], 1234)
+        # Image-only media means no video.
+        image_only = {1: {"player_count": 100}}
+        research.enrich_social_media(
+            image_only, lambda u, **p: {"data": [{"assetType": "Image"}]}, [1])
+        self.assertIs(image_only[1]["has_video"], False)
+        # The old {"data": [...]} game-passes shape still works as a fallback.
+        legacy = {1: {"player_count": 100}}
+        research.enrich_gamepasses(
+            legacy, lambda u, **p: {"data": [{"name": "VIP", "price": 50}],
+                                    "nextPageToken": ""}, [1])
+        self.assertEqual(legacy[1]["gamepass_count"], 1)
         # A failing optional source leaves the fields blank, not an exception.
         research.enrich_badges(details, lambda u, **p: (_ for _ in ()).throw(RuntimeError("down")), [1])
         self.assertEqual(details[1]["badge_count"], 2)
+
+    def test_enrich_creators_prefers_sampled_top_games(self):
+        # 7 group creators; the sample names the 3 smallest games by
+        # player count, which are NOT the first 6 alphabetically.
+        details = {uid: {"player_count": 100 - uid, "creator_type": "Group",
+                         "creator_id": uid} for uid in range(1, 8)}
+
+        def get(url, **params):
+            return {"memberCount": int(url.rsplit("/", 1)[-1]) * 10}
+
+        research.enrich_creators(details, get, sample_ids=[7, 6, 5])
+        self.assertEqual(details[7]["creator_member_count"], 70)
+        self.assertEqual(details[6]["creator_member_count"], 60)
+        self.assertEqual(details[5]["creator_member_count"], 50)
+        for uid in (1, 2, 3, 4):
+            self.assertNotIn("creator_member_count", details[uid])
 
     def test_thumbnail_analysis_png(self):
         import struct
