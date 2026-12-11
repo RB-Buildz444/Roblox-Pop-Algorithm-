@@ -1,13 +1,13 @@
 # What the collector is learning
 
-Daily sample for 2026-12-10 UTC · 383 games with player counts.
+Daily sample for 2026-12-11 UTC · 418 games with player counts.
 
-Quality filter (item 10): excluded from the learning sample — 21 abandoned. 0-player games stay in the separate "new" cohort, not the established one.
+Quality filter (item 10): excluded from the learning sample — 20 abandoned. 0-player games stay in the separate "new" cohort, not the established one.
 
 Forecast question: will this game have more concurrent players in tomorrow’s comparable snapshot?
 
-Next-day forecasts checked: 1,913 game-days.
-Average squared probability error (lower is better): 0.2632 with advertised features, 0.2628 using only genre and starting player band.
+Next-day forecasts checked: 2,296 game-days.
+Average squared probability error (lower is better): 0.2652 with advertised features, 0.2653 using only genre and starting player band.
 
 ## Smaller games gaining players
 
@@ -16,43 +16,48 @@ Up to three per genre with a starting count of 1–999 and at least two consecut
 
 ### Action
 
-- **Napoleonic Wars** (4260784961): 406 → 896 (+490, +121%); 2 daily gains.
-  - Action wording: Unknown.
+- **\[🗡️MAJOR UPD\] Dead West 1912** (10778720672): 909 → 1,173 (+264, +29%); 2 daily gains.
+  - Action wording: - Collect and use dozens of accurate guns, and customize and engrave them, to your liking.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **\[❄️\] Naramo Nuclear Plant** (7101140819): 581 → 646 (+65, +11%); 2 daily gains.
-  - Action wording: Unknown.
-  - Reward wording: Unknown.
-  - Goal wording: Unknown.
+- **1.8 Bedwars** (10778175217): 708 → 842 (+134, +19%); 2 daily gains.
+  - Action wording: ⛏️ Collect iron, gold, diamonds and emeralds from generators to buy wool, swords, armor, bows, TNT, fireballs and more.
+  - Reward wording: ⭐ Earn gold and XP every game and level up.
+  - Goal wording: …gold, diamonds and emeralds from generators to buy wool, swords, armor, bows, TNT, fireballs and more.
   - Comparable flat or declining game: none observed.
-- **Rogue Demon \[AMERICAN BREATHING\]** (3421408084): 451 → 499 (+48, +11%); 3 daily gains.
+- **Dodge the Bull 🐂** (10778698170): 146 → 182 (+36, +25%); 3 daily gains.
   - Action wording: Unknown.
-  - Reward wording: Unknown.
+  - Reward wording: ⚡ Unlock abilities: Blink, Shield, Flashbang, Time Stop, Decoys and more..
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
 
 ### Obby & Platformer
 
-- **GRUMPY GRAN! (SCARY OBBY)** (3502524667): 697 → 763 (+66, +9%); 2 daily gains.
+- **GRUMPY GRAN! (SCARY OBBY)** (3502524667): 763 → 924 (+161, +21%); 3 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **Keyboard Tower - Candy & Chocolate** (9079674072): 35 → 49 (+14, +40%); 3 daily gains.
-  - Action wording: Unknown.
-  - Reward wording: 🎀 Join the “SecretVerse Studio” group to unlock FREE exclusive in-game items!.
-  - Goal wording: 🎀 Join the “SecretVerse Studio” group to unlock FREE exclusive in-game items!.
-  - Comparable flat or declining game: none observed.
-- **Escape The Castle Fortress! Obby (NEW)** (91549766): 20 → 32 (+12, +60%); 2 daily gains.
+- **Escape The Castle Fortress! Obby (NEW)** (91549766): 32 → 47 (+15, +47%); 3 daily gains.
   - Action wording: Jump on Enemies heads to knock them out..
+  - Reward wording: Unknown.
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+- **Escape Miss Ani-Tron's Detention! (SCARY OBBY)** (2781888563): 144 → 150 (+6, +4%); 2 daily gains.
+  - Action wording: Note: This game contains Jump scares!.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
 
 ### Party & Casual
 
-- **\[UPD\] STEAL or DOUBLE 😈** (10464347732): 56 → 94 (+38, +68%); 2 daily gains.
+- **RB Battles Minigames!🏆** (1739980248): 145 → 158 (+13, +9%); 2 daily gains.
+  - Action wording: Level up, earn coins, and explore all of the secrets the mysterious lobby has to offer..
+  - Reward wording: Level up, earn coins, and explore all of the secrets the mysterious lobby has to offer..
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+- **\[UPD\] STEAL or DOUBLE 😈** (10464347732): 94 → 100 (+6, +6%); 3 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
@@ -60,15 +65,23 @@ Up to three per genre with a starting count of 1–999 and at least two consecut
 
 ### Puzzle
 
-- **Animash** (10502793346): 14 → 16 (+2, +14%); 2 daily gains.
+- **Animash** (10502793346): 16 → 24 (+8, +50%); 3 daily gains.
   - Action wording: Trade them, battle them, level them up!.
+  - Reward wording: Unknown.
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+
+### RPG
+
+- **UNTITLED RPG GAME** (8570876289): 266 → 554 (+288, +108%); 2 daily gains.
+  - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
 
 ### Roleplay & Avatar Sim
 
-- **Kaizen \[RP\]** (123956318): 159 → 176 (+17, +11%); 2 daily gains.
+- **Kaizen \[RP\]** (123956318): 176 → 181 (+5, +3%); 3 daily gains.
   - Action wording: Explore the town of Kaizen while you're at it; there is tons of sight-seeing and exploring to do!.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
@@ -76,20 +89,15 @@ Up to three per genre with a starting count of 1–999 and at least two consecut
 
 ### Shooter
 
-- **War Rivals** (10465807951): 18 → 27 (+9, +50%); 3 daily gains.
-  - Action wording: 💥 Build your loadout.
-  - Reward wording: ⭐ Like the game and join the group to earn FREE Sniper Rifle, Rare KizmoTek Camo Bundle, AND a KizmoTek Weapon Charm!.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-- **Drag to Shoot** (10778163796): 22 → 30 (+8, +36%); 3 daily gains.
-  - Action wording: Unknown.
+- **OVERKILL** (7872343282): 321 → 385 (+64, +20%); 2 daily gains.
+  - Action wording: Compete in teams, duels, or free-for-all matches — the first to 5 points wins!.
   - Reward wording: Unknown.
-  - Goal wording: Unknown.
+  - Goal wording: …deckbuilder shooter where you stack upgrades to become stronger each round..
   - Comparable flat or declining game: none observed.
 
 ### Shopping
 
-- **\[TESTING SERVER\] My Avatar!** (8965805202): 47 → 49 (+2, +4%); 2 daily gains.
+- **\[TESTING SERVER\] My Avatar!** (8965805202): 49 → 56 (+7, +14%); 3 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
@@ -97,36 +105,26 @@ Up to three per genre with a starting count of 1–999 and at least two consecut
 
 ### Simulation
 
-- **Voxel Car Destruction** (10777948861): 91 → 120 (+29, +32%); 3 daily gains.
+- **Voxel Car Destruction** (10777948861): 120 → 241 (+121, +101%); 4 daily gains.
   - Action wording: 🚗 Drive supercars, muscle cars, trucks and more.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **⚽ My Soccer Farm** (10619518458): 32 → 58 (+26, +81%); 2 daily gains.
+- **BYBAT: Scene Builder** (9063922112): 253 → 305 (+52, +21%); 2 daily gains.
+  - Action wording: Also known as Build Your Base and Troops.
+  - Reward wording: Unknown.
+  - Goal wording: Unknown.
+  - Comparable game: Garden Game \[🎄XMAS\] (2350428800), 161 → 151.
+- **⚽ My Soccer Farm** (10619518458): 58 → 96 (+38, +66%); 3 daily gains.
   - Action wording: ⚽ Buy Players and collect Soccer Balls!.
   - Reward wording: 🔀 Merge Players to unlock rarer ones!.
   - Goal wording: 🔀 Merge Players to unlock rarer ones!.
-  - Comparable flat or declining game: none observed.
-- **\[UPD7\] Create Pottery!** (10767628417): 34 → 39 (+5, +15%); 3 daily gains.
-  - Action wording: Grow your little studio into a pottery empire!.
-  - Reward wording: 📱 Take jobs from your phone to earn gems.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
+  - Comparable game: +1 Speed Death RNG (10262021332), 12 → 11.
 
 ### Survival
 
-- **TRUST YOURSELF \[SKINWALKER\]** (10781448725): 27 → 67 (+40, +148%); 3 daily gains.
+- **TRUST YOURSELF \[SKINWALKER\]** (10781448725): 67 → 93 (+26, +39%); 4 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-- **Save the Elves** (10778945229): 39 → 66 (+27, +69%); 2 daily gains.
-  - Action wording: 👹 Don't let Krampus catch you….
-  - Reward wording: Unknown.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-- **Daybreak** (2618786652): 248 → 270 (+22, +9%); 2 daily gains.
-  - Action wording: \> Play as a diverse and unique cast of characters with their own abilities!.
-  - Reward wording: \> Unlock all sorts of skins, voice lines, and other cosmetics!.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
