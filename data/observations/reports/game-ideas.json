@@ -9,9 +9,9 @@
         "design_focus": "Give every pulse a distinct windup and a clear hit response.",
         "source_universe_ids": [
           3508322461,
+          7219654364,
           10773149360,
           3808081382,
-          7219654364,
           10764627709
         ],
         "buildability": "game_builder",
@@ -121,19 +121,141 @@
         "rank_score": 0.8701,
         "source_health": {
           "avg_like_ratio": 0.8701,
-          "avg_visits_per_day": 5258992.37,
+          "avg_visits_per_day": 5265838.94,
           "sources_with_rates": 5
         },
         "evidence": {
-          "3508322461": "2026-12-12T19:32:44+00:00",
-          "10773149360": "2026-12-12T19:33:00+00:00",
-          "3808081382": "2026-12-12T19:32:47+00:00",
-          "7219654364": "2026-12-12T19:32:50+00:00",
-          "10764627709": "2026-12-12T19:32:57+00:00"
+          "3508322461": "2026-12-12T22:30:22+00:00",
+          "7219654364": "2026-12-12T22:30:29+00:00",
+          "10773149360": "2026-12-12T22:30:38+00:00",
+          "3808081382": "2026-12-12T22:30:25+00:00",
+          "10764627709": "2026-12-12T22:30:35+00:00"
         }
       }
     ],
     "Adventure": [
+      {
+        "id": "collecting",
+        "title": "Pocket Weather",
+        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
+        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
+        "source_universe_ids": [
+          7018190066
+        ],
+        "buildability": "game_builder",
+        "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
+        "design": {
+          "kind": "progression",
+          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
+          "return_hook": "Watch for different weather and fill missing display slots.",
+          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
+          "locations": [
+            "Launch Dock",
+            "Narrow Ridge",
+            "Drift Basin"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Catch a slow puff and bottle it at the dock.",
+              "expected": "The matching bottle appears in the display."
+            },
+            {
+              "id": "core-loop",
+              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+              "expected": "The spill can be recovered from and both bottle types remain on display."
+            },
+            {
+              "id": "location-1",
+              "location": "Launch Dock",
+              "action": "Travel from spawn to Launch Dock and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Narrow Ridge",
+              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Drift Basin",
+              "action": "Travel from spawn to Drift Basin and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "drift_basin",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+            "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+            "return_hook": "Watch for different weather and fill missing display slots.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Catch a slow puff and bottle it at the dock.",
+                "expected": "The matching bottle appears in the display."
+              },
+              {
+                "id": "core-loop",
+                "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+                "expected": "The spill can be recovered from and both bottle types remain on display."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "drift_basin",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+            },
+            "locations": [
+              "Launch Dock",
+              "Narrow Ridge",
+              "Drift Basin"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Launch Dock",
+                "action": "Travel from spawn to Launch Dock and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Narrow Ridge",
+                "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Drift Basin",
+                "action": "Travel from spawn to Drift Basin and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.9253,
+        "source_health": {
+          "avg_like_ratio": 0.9253,
+          "avg_visits_per_day": 9447916.26,
+          "sources_with_rates": 1
+        },
+        "evidence": {
+          "7018190066": "2026-12-12T22:30:29+00:00"
+        }
+      },
       {
         "id": "exploring-survival",
         "title": "Whiteout Beacons",
@@ -250,12 +372,12 @@
         "rank_score": 0.8967,
         "source_health": {
           "avg_like_ratio": 0.8967,
-          "avg_visits_per_day": 4879862.72,
+          "avg_visits_per_day": 4883141.71,
           "sources_with_rates": 2
         },
         "evidence": {
-          "7018190066": "2026-12-12T19:32:50+00:00",
-          "10774617307": "2026-12-12T19:33:00+00:00"
+          "7018190066": "2026-12-12T22:30:29+00:00",
+          "10774617307": "2026-12-12T22:30:38+00:00"
         }
       }
     ],
@@ -377,13 +499,13 @@
         "rank_score": 0.6565,
         "source_health": {
           "avg_like_ratio": 0.6565,
-          "avg_visits_per_day": 4184037.62,
+          "avg_visits_per_day": 4183853.56,
           "sources_with_rates": 3
         },
         "evidence": {
-          "703124385": "2026-12-12T19:32:41+00:00",
-          "3310460039": "2026-12-12T19:32:44+00:00",
-          "10774795801": "2026-12-12T19:33:00+00:00"
+          "703124385": "2026-12-12T22:30:19+00:00",
+          "3310460039": "2026-12-12T22:30:22+00:00",
+          "10774795801": "2026-12-12T22:30:38+00:00"
         }
       },
       {
@@ -503,13 +625,13 @@
         "rank_score": 0.6565,
         "source_health": {
           "avg_like_ratio": 0.6565,
-          "avg_visits_per_day": 4184037.62,
+          "avg_visits_per_day": 4183853.56,
           "sources_with_rates": 3
         },
         "evidence": {
-          "703124385": "2026-12-12T19:32:41+00:00",
-          "3310460039": "2026-12-12T19:32:44+00:00",
-          "10774795801": "2026-12-12T19:33:00+00:00"
+          "703124385": "2026-12-12T22:30:19+00:00",
+          "3310460039": "2026-12-12T22:30:22+00:00",
+          "10774795801": "2026-12-12T22:30:38+00:00"
         }
       },
       {
@@ -627,11 +749,11 @@
         "rank_score": 0.6233,
         "source_health": {
           "avg_like_ratio": 0.6233,
-          "avg_visits_per_day": 262749.38,
+          "avg_visits_per_day": 266429.03,
           "sources_with_rates": 1
         },
         "evidence": {
-          "10774795801": "2026-12-12T19:33:00+00:00"
+          "10774795801": "2026-12-12T22:30:38+00:00"
         }
       }
     ],
@@ -642,8 +764,8 @@
         "player_action": "Play a quick memory round by opening crates in the order their colored lanterns flashed.",
         "design_focus": "Use shapes as well as colors, reveal misses quickly and restart with one action.",
         "source_universe_ids": [
-          2936053166,
           10777508357,
+          2936053166,
           2729513759,
           7008097940
         ],
@@ -754,14 +876,14 @@
         "rank_score": 0.881,
         "source_health": {
           "avg_like_ratio": 0.881,
-          "avg_visits_per_day": 1841426.46,
+          "avg_visits_per_day": 1844172.82,
           "sources_with_rates": 4
         },
         "evidence": {
-          "2936053166": "2026-12-12T19:32:44+00:00",
-          "10777508357": "2026-12-12T19:33:06+00:00",
-          "2729513759": "2026-12-12T19:32:44+00:00",
-          "7008097940": "2026-12-12T19:32:50+00:00"
+          "10777508357": "2026-12-12T22:30:45+00:00",
+          "2936053166": "2026-12-12T22:30:22+00:00",
+          "2729513759": "2026-12-12T22:30:22+00:00",
+          "7008097940": "2026-12-12T22:30:29+00:00"
         }
       }
     ],
@@ -883,13 +1005,13 @@
         "rank_score": 0.8133,
         "source_health": {
           "avg_like_ratio": 0.8133,
-          "avg_visits_per_day": 188884.11,
+          "avg_visits_per_day": 189494.15,
           "sources_with_rates": 3
         },
         "evidence": {
-          "10770449429": "2026-12-12T19:32:57+00:00",
-          "9948575164": "2026-12-12T19:32:53+00:00",
-          "10502793346": "2026-12-12T19:32:53+00:00"
+          "10770449429": "2026-12-12T22:30:35+00:00",
+          "9948575164": "2026-12-12T22:30:32+00:00",
+          "10502793346": "2026-12-12T22:30:32+00:00"
         }
       }
     ],
@@ -1013,15 +1135,15 @@
         "rank_score": 0.9395,
         "source_health": {
           "avg_like_ratio": 0.9395,
-          "avg_visits_per_day": 5642855.67,
+          "avg_visits_per_day": 5654179.41,
           "sources_with_rates": 5
         },
         "evidence": {
-          "10774764208": "2026-12-12T19:33:00+00:00",
-          "994732206": "2026-12-12T19:32:41+00:00",
-          "4658598196": "2026-12-12T19:32:47+00:00",
-          "8172250815": "2026-12-12T19:32:50+00:00",
-          "1451439645": "2026-12-12T19:32:41+00:00"
+          "10774764208": "2026-12-12T22:30:38+00:00",
+          "994732206": "2026-12-12T22:30:19+00:00",
+          "4658598196": "2026-12-12T22:30:25+00:00",
+          "8172250815": "2026-12-12T22:30:29+00:00",
+          "1451439645": "2026-12-12T22:30:19+00:00"
         }
       }
     ],
@@ -1143,13 +1265,13 @@
         "rank_score": 0.875,
         "source_health": {
           "avg_like_ratio": 0.875,
-          "avg_visits_per_day": 17420402.06,
+          "avg_visits_per_day": 17421779.04,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1686885941": "2026-12-12T19:32:44+00:00",
-          "5203828273": "2026-12-12T19:32:47+00:00",
-          "3240075297": "2026-12-12T19:32:44+00:00"
+          "1686885941": "2026-12-12T22:30:22+00:00",
+          "5203828273": "2026-12-12T22:30:25+00:00",
+          "3240075297": "2026-12-12T22:30:22+00:00"
         }
       },
       {
@@ -1158,8 +1280,8 @@
         "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
         "design_focus": "Show the finished window from the street and make edits instantly visible.",
         "source_universe_ids": [
-          1686885941,
           383310974,
+          1686885941,
           5203828273,
           3240075297
         ],
@@ -1284,14 +1406,14 @@
         "rank_score": 0.8724,
         "source_health": {
           "avg_like_ratio": 0.8724,
-          "avg_visits_per_day": 16394419.43,
+          "avg_visits_per_day": 16395670.05,
           "sources_with_rates": 4
         },
         "evidence": {
-          "1686885941": "2026-12-12T19:32:44+00:00",
-          "383310974": "2026-12-12T19:32:41+00:00",
-          "5203828273": "2026-12-12T19:32:47+00:00",
-          "3240075297": "2026-12-12T19:32:44+00:00"
+          "383310974": "2026-12-12T22:30:19+00:00",
+          "1686885941": "2026-12-12T22:30:22+00:00",
+          "5203828273": "2026-12-12T22:30:25+00:00",
+          "3240075297": "2026-12-12T22:30:22+00:00"
         }
       },
       {
@@ -1409,11 +1531,11 @@
         "rank_score": 0.8646,
         "source_health": {
           "avg_like_ratio": 0.8646,
-          "avg_visits_per_day": 13316471.53,
+          "avg_visits_per_day": 13317343.1,
           "sources_with_rates": 1
         },
         "evidence": {
-          "383310974": "2026-12-12T19:32:41+00:00"
+          "383310974": "2026-12-12T22:30:19+00:00"
         }
       }
     ],
@@ -1425,8 +1547,8 @@
         "design_focus": "Draw the first bounce preview and make the hit obvious with light and sound.",
         "source_universe_ids": [
           6035872082,
-          10773416193,
           10776916779,
+          10773416193,
           5995470825
         ],
         "buildability": "game_builder",
@@ -1536,140 +1658,144 @@
         "rank_score": 0.8776,
         "source_health": {
           "avg_like_ratio": 0.8776,
-          "avg_visits_per_day": 6171032.82,
+          "avg_visits_per_day": 6177447.2,
           "sources_with_rates": 4
         },
         "evidence": {
-          "6035872082": "2026-12-12T19:32:47+00:00",
-          "10773416193": "2026-12-12T19:33:00+00:00",
-          "10776916779": "2026-12-12T19:33:03+00:00",
-          "5995470825": "2026-12-12T19:32:47+00:00"
+          "6035872082": "2026-12-12T22:30:25+00:00",
+          "10776916779": "2026-12-12T22:30:42+00:00",
+          "10773416193": "2026-12-12T22:30:38+00:00",
+          "5995470825": "2026-12-12T22:30:25+00:00"
         }
       }
     ],
     "Simulation": [
       {
-        "id": "collecting",
-        "title": "Pocket Weather",
-        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
-        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
+        "id": "building",
+        "title": "Rainpipe Rooftops",
+        "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
+        "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
         "source_universe_ids": [
           10563114921,
-          9584852943
+          10776692342,
+          7709344486,
+          10773618503
         ],
-        "buildability": "game_builder",
-        "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
+        "buildability": "shared",
+        "build_note": "Rooftops are terrain; snapping, flow preview and watering are mechanics.",
         "design": {
           "kind": "progression",
-          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
-          "return_hook": "Watch for different weather and fill missing display slots.",
-          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
+          "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
+          "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
+          "release_content": "Three rooftops: one straight courtyard, one branching greenhouse and one roof with two competing planters. Add free rearrangement after completion.",
+          "return_hook": "Return to improve water distribution and find unused solutions.",
+          "playtest": "Build a working route on each roof, remove a piece and verify the preview and actual water flow agree.",
           "locations": [
-            "Launch Dock",
-            "Narrow Ridge",
-            "Drift Basin"
+            "Straight Courtyard",
+            "Branching Greenhouse",
+            "Two Planter Roof"
           ],
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Catch a slow puff and bottle it at the dock.",
-              "expected": "The matching bottle appears in the display."
+              "action": "Place a straight gutter and run the first shower.",
+              "expected": "The preview and the water flow both show water reaching the planter."
             },
             {
               "id": "core-loop",
-              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-              "expected": "The spill can be recovered from and both bottle types remain on display."
+              "action": "Build a route on each roof and remove a gutter.",
+              "expected": "Both the flow preview and the shower reflect the changed route."
             },
             {
               "id": "location-1",
-              "location": "Launch Dock",
-              "action": "Travel from spawn to Launch Dock and try its featured activity.",
+              "location": "Straight Courtyard",
+              "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             },
             {
               "id": "location-2",
-              "location": "Narrow Ridge",
-              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+              "location": "Branching Greenhouse",
+              "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             },
             {
               "id": "location-3",
-              "location": "Drift Basin",
-              "action": "Travel from spawn to Drift Basin and try its featured activity.",
+              "location": "Two Planter Roof",
+              "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
           ],
           "world_shape": {
-            "shape": "drift_basin",
-            "size_x": 384,
-            "size_z": 384,
-            "max_height_studs": 48,
-            "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+            "shape": "rooftops",
+            "size_x": 256,
+            "size_z": 256,
+            "max_height_studs": 64,
+            "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
           },
           "mechanics": {
             "kind": "progression",
-            "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-            "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-            "return_hook": "Watch for different weather and fill missing display slots.",
+            "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
+            "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
+            "return_hook": "Return to improve water distribution and find unused solutions.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Catch a slow puff and bottle it at the dock.",
-                "expected": "The matching bottle appears in the display."
+                "action": "Place a straight gutter and run the first shower.",
+                "expected": "The preview and the water flow both show water reaching the planter."
               },
               {
                 "id": "core-loop",
-                "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-                "expected": "The spill can be recovered from and both bottle types remain on display."
+                "action": "Build a route on each roof and remove a gutter.",
+                "expected": "Both the flow preview and the shower reflect the changed route."
               }
             ]
           },
           "terrain": {
             "world_shape": {
-              "shape": "drift_basin",
-              "size_x": 384,
-              "size_z": 384,
-              "max_height_studs": 48,
-              "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+              "shape": "rooftops",
+              "size_x": 256,
+              "size_z": 256,
+              "max_height_studs": 64,
+              "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
             },
             "locations": [
-              "Launch Dock",
-              "Narrow Ridge",
-              "Drift Basin"
+              "Straight Courtyard",
+              "Branching Greenhouse",
+              "Two Planter Roof"
             ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Launch Dock",
-                "action": "Travel from spawn to Launch Dock and try its featured activity.",
+                "location": "Straight Courtyard",
+                "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
                 "expected": "The location is reachable and its activity responds to the player."
               },
               {
                 "id": "location-2",
-                "location": "Narrow Ridge",
-                "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+                "location": "Branching Greenhouse",
+                "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
                 "expected": "The location is reachable and its activity responds to the player."
               },
               {
                 "id": "location-3",
-                "location": "Drift Basin",
-                "action": "Travel from spawn to Drift Basin and try its featured activity.",
+                "location": "Two Planter Roof",
+                "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
                 "expected": "The location is reachable and its activity responds to the player."
               }
             ]
           }
         },
-        "rank_score": 0.939,
+        "rank_score": 0.9103,
         "source_health": {
-          "avg_like_ratio": 0.939,
-          "avg_visits_per_day": 57100080.72,
-          "sources_with_rates": 2
+          "avg_like_ratio": 0.9103,
+          "avg_visits_per_day": 58192746.14,
+          "sources_with_rates": 4
         },
         "evidence": {
-          "10563114921": "2026-12-12T19:32:53+00:00",
-          "9584852943": "2026-12-12T19:32:53+00:00"
+          "10563114921": "2026-12-12T22:30:32+00:00",
+          "10776692342": "2026-12-12T22:30:42+00:00",
+          "7709344486": "2026-12-12T22:30:29+00:00",
+          "10773618503": "2026-12-12T22:30:38+00:00"
         }
       },
       {
@@ -1679,8 +1805,8 @@
         "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
         "source_universe_ids": [
           7709344486,
-          9584852943,
           10563114921,
+          10773618503,
           10776692342
         ],
         "buildability": "shared",
@@ -1787,143 +1913,17 @@
             ]
           }
         },
-        "rank_score": 0.9226,
+        "rank_score": 0.9103,
         "source_health": {
-          "avg_like_ratio": 0.9226,
-          "avg_visits_per_day": 62203040.12,
+          "avg_like_ratio": 0.9103,
+          "avg_visits_per_day": 58192746.14,
           "sources_with_rates": 4
         },
         "evidence": {
-          "7709344486": "2026-12-12T19:32:50+00:00",
-          "9584852943": "2026-12-12T19:32:53+00:00",
-          "10563114921": "2026-12-12T19:32:53+00:00",
-          "10776692342": "2026-12-12T19:33:03+00:00"
-        }
-      },
-      {
-        "id": "building",
-        "title": "Rainpipe Rooftops",
-        "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
-        "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
-        "source_universe_ids": [
-          10563114921,
-          7709344486,
-          10776692342
-        ],
-        "buildability": "shared",
-        "build_note": "Rooftops are terrain; snapping, flow preview and watering are mechanics.",
-        "design": {
-          "kind": "progression",
-          "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
-          "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
-          "release_content": "Three rooftops: one straight courtyard, one branching greenhouse and one roof with two competing planters. Add free rearrangement after completion.",
-          "return_hook": "Return to improve water distribution and find unused solutions.",
-          "playtest": "Build a working route on each roof, remove a piece and verify the preview and actual water flow agree.",
-          "locations": [
-            "Straight Courtyard",
-            "Branching Greenhouse",
-            "Two Planter Roof"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Place a straight gutter and run the first shower.",
-              "expected": "The preview and the water flow both show water reaching the planter."
-            },
-            {
-              "id": "core-loop",
-              "action": "Build a route on each roof and remove a gutter.",
-              "expected": "Both the flow preview and the shower reflect the changed route."
-            },
-            {
-              "id": "location-1",
-              "location": "Straight Courtyard",
-              "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Branching Greenhouse",
-              "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Two Planter Roof",
-              "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "rooftops",
-            "size_x": 256,
-            "size_z": 256,
-            "max_height_studs": 64,
-            "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
-            "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
-            "return_hook": "Return to improve water distribution and find unused solutions.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Place a straight gutter and run the first shower.",
-                "expected": "The preview and the water flow both show water reaching the planter."
-              },
-              {
-                "id": "core-loop",
-                "action": "Build a route on each roof and remove a gutter.",
-                "expected": "Both the flow preview and the shower reflect the changed route."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "rooftops",
-              "size_x": 256,
-              "size_z": 256,
-              "max_height_studs": 64,
-              "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
-            },
-            "locations": [
-              "Straight Courtyard",
-              "Branching Greenhouse",
-              "Two Planter Roof"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Straight Courtyard",
-                "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Branching Greenhouse",
-                "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Two Planter Roof",
-                "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.9081,
-        "source_health": {
-          "avg_like_ratio": 0.9081,
-          "avg_visits_per_day": 76030830.42,
-          "sources_with_rates": 3
-        },
-        "evidence": {
-          "10563114921": "2026-12-12T19:32:53+00:00",
-          "7709344486": "2026-12-12T19:32:50+00:00",
-          "10776692342": "2026-12-12T19:33:03+00:00"
+          "7709344486": "2026-12-12T22:30:29+00:00",
+          "10563114921": "2026-12-12T22:30:32+00:00",
+          "10773618503": "2026-12-12T22:30:38+00:00",
+          "10776692342": "2026-12-12T22:30:42+00:00"
         }
       }
     ],
@@ -2047,7 +2047,7 @@
           "sources_with_rates": 1
         },
         "evidence": {
-          "7430918530": "2026-12-12T19:32:50+00:00"
+          "7430918530": "2026-12-12T22:30:29+00:00"
         }
       }
     ],
@@ -2059,8 +2059,8 @@
         "design_focus": "Use the ball's trail and an immediate score sound to make bank shots readable.",
         "source_universe_ids": [
           6931042565,
-          10770730129,
           7529591378,
+          10770730129,
           10155360168,
           10767012496
         ],
@@ -2171,15 +2171,15 @@
         "rank_score": 0.8908,
         "source_health": {
           "avg_like_ratio": 0.8908,
-          "avg_visits_per_day": 2926316.32,
+          "avg_visits_per_day": 2924097.45,
           "sources_with_rates": 5
         },
         "evidence": {
-          "6931042565": "2026-12-12T19:32:50+00:00",
-          "10770730129": "2026-12-12T19:32:57+00:00",
-          "7529591378": "2026-12-12T19:32:50+00:00",
-          "10155360168": "2026-12-12T19:32:53+00:00",
-          "10767012496": "2026-12-12T19:32:57+00:00"
+          "6931042565": "2026-12-12T22:30:29+00:00",
+          "7529591378": "2026-12-12T22:30:29+00:00",
+          "10770730129": "2026-12-12T22:30:35+00:00",
+          "10155360168": "2026-12-12T22:30:32+00:00",
+          "10767012496": "2026-12-12T22:30:35+00:00"
         }
       }
     ],
@@ -2301,13 +2301,13 @@
         "rank_score": 0.9688,
         "source_health": {
           "avg_like_ratio": 0.9688,
-          "avg_visits_per_day": 758494.02,
+          "avg_visits_per_day": 759478.51,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1176784616": "2026-12-12T19:32:41+00:00",
-          "7660436108": "2026-12-12T19:32:50+00:00",
-          "10776693015": "2026-12-12T19:33:03+00:00"
+          "1176784616": "2026-12-12T22:30:19+00:00",
+          "7660436108": "2026-12-12T22:30:29+00:00",
+          "10776693015": "2026-12-12T22:30:42+00:00"
         }
       },
       {
@@ -2319,8 +2319,8 @@
           4778845442,
           3183403065,
           7660436108,
-          1176784616,
-          10776693015
+          10776693015,
+          1176784616
         ],
         "buildability": "game_builder",
         "build_note": "Raft routing, previews and junction feedback are mechanics; the canal is terrain.",
@@ -2429,15 +2429,15 @@
         "rank_score": 0.9389,
         "source_health": {
           "avg_like_ratio": 0.9389,
-          "avg_visits_per_day": 1754979.4,
+          "avg_visits_per_day": 1755879.11,
           "sources_with_rates": 5
         },
         "evidence": {
-          "4778845442": "2026-12-12T19:32:47+00:00",
-          "3183403065": "2026-12-12T19:32:44+00:00",
-          "7660436108": "2026-12-12T19:32:50+00:00",
-          "1176784616": "2026-12-12T19:32:41+00:00",
-          "10776693015": "2026-12-12T19:33:03+00:00"
+          "4778845442": "2026-12-12T22:30:25+00:00",
+          "3183403065": "2026-12-12T22:30:22+00:00",
+          "7660436108": "2026-12-12T22:30:29+00:00",
+          "10776693015": "2026-12-12T22:30:42+00:00",
+          "1176784616": "2026-12-12T22:30:19+00:00"
         }
       },
       {
@@ -2570,12 +2570,12 @@
         "rank_score": 0.894,
         "source_health": {
           "avg_like_ratio": 0.894,
-          "avg_visits_per_day": 3249707.47,
+          "avg_visits_per_day": 3250480.01,
           "sources_with_rates": 2
         },
         "evidence": {
-          "3183403065": "2026-12-12T19:32:44+00:00",
-          "4778845442": "2026-12-12T19:32:47+00:00"
+          "3183403065": "2026-12-12T22:30:22+00:00",
+          "4778845442": "2026-12-12T22:30:25+00:00"
         }
       }
     ],
@@ -2698,14 +2698,14 @@
         "rank_score": 0.8698,
         "source_health": {
           "avg_like_ratio": 0.8698,
-          "avg_visits_per_day": 6244761.4,
+          "avg_visits_per_day": 6253420.72,
           "sources_with_rates": 4
         },
         "evidence": {
-          "5569032992": "2026-12-12T19:32:47+00:00",
-          "66654135": "2026-12-12T19:32:41+00:00",
-          "6331902150": "2026-12-12T19:32:47+00:00",
-          "10777305926": "2026-12-12T19:33:03+00:00"
+          "5569032992": "2026-12-12T22:30:25+00:00",
+          "66654135": "2026-12-12T22:30:19+00:00",
+          "6331902150": "2026-12-12T22:30:25+00:00",
+          "10777305926": "2026-12-12T22:30:42+00:00"
         }
       }
     ]
