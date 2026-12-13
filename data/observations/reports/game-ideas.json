@@ -9,9 +9,9 @@
         "design_focus": "Give every pulse a distinct windup and a clear hit response.",
         "source_universe_ids": [
           3508322461,
-          10773149360,
           7219654364,
           3808081382,
+          10773149360,
           10764627709
         ],
         "buildability": "game_builder",
@@ -121,19 +121,141 @@
         "rank_score": 0.8701,
         "source_health": {
           "avg_like_ratio": 0.8701,
-          "avg_visits_per_day": 5289669.72,
+          "avg_visits_per_day": 5296250.02,
           "sources_with_rates": 5
         },
         "evidence": {
-          "3508322461": "2026-12-13T19:31:57+00:00",
-          "10773149360": "2026-12-13T19:32:14+00:00",
-          "7219654364": "2026-12-13T19:32:04+00:00",
-          "3808081382": "2026-12-13T19:32:00+00:00",
-          "10764627709": "2026-12-13T19:32:11+00:00"
+          "3508322461": "2026-12-13T22:27:20+00:00",
+          "7219654364": "2026-12-13T22:27:27+00:00",
+          "3808081382": "2026-12-13T22:27:23+00:00",
+          "10773149360": "2026-12-13T22:27:36+00:00",
+          "10764627709": "2026-12-13T22:27:33+00:00"
         }
       }
     ],
     "Adventure": [
+      {
+        "id": "collecting",
+        "title": "Pocket Weather",
+        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
+        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
+        "source_universe_ids": [
+          7018190066
+        ],
+        "buildability": "game_builder",
+        "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
+        "design": {
+          "kind": "progression",
+          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
+          "return_hook": "Watch for different weather and fill missing display slots.",
+          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
+          "locations": [
+            "Launch Dock",
+            "Narrow Ridge",
+            "Drift Basin"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Catch a slow puff and bottle it at the dock.",
+              "expected": "The matching bottle appears in the display."
+            },
+            {
+              "id": "core-loop",
+              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+              "expected": "The spill can be recovered from and both bottle types remain on display."
+            },
+            {
+              "id": "location-1",
+              "location": "Launch Dock",
+              "action": "Travel from spawn to Launch Dock and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Narrow Ridge",
+              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Drift Basin",
+              "action": "Travel from spawn to Drift Basin and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "drift_basin",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+            "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+            "return_hook": "Watch for different weather and fill missing display slots.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Catch a slow puff and bottle it at the dock.",
+                "expected": "The matching bottle appears in the display."
+              },
+              {
+                "id": "core-loop",
+                "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+                "expected": "The spill can be recovered from and both bottle types remain on display."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "drift_basin",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+            },
+            "locations": [
+              "Launch Dock",
+              "Narrow Ridge",
+              "Drift Basin"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Launch Dock",
+                "action": "Travel from spawn to Launch Dock and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Narrow Ridge",
+                "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Drift Basin",
+                "action": "Travel from spawn to Drift Basin and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.9253,
+        "source_health": {
+          "avg_like_ratio": 0.9253,
+          "avg_visits_per_day": 9439634.69,
+          "sources_with_rates": 1
+        },
+        "evidence": {
+          "7018190066": "2026-12-13T22:27:27+00:00"
+        }
+      },
       {
         "id": "exploring-survival",
         "title": "Whiteout Beacons",
@@ -250,12 +372,12 @@
         "rank_score": 0.8967,
         "source_health": {
           "avg_like_ratio": 0.8967,
-          "avg_visits_per_day": 4897840.41,
+          "avg_visits_per_day": 4901061.61,
           "sources_with_rates": 2
         },
         "evidence": {
-          "7018190066": "2026-12-13T19:32:04+00:00",
-          "10774617307": "2026-12-13T19:32:14+00:00"
+          "7018190066": "2026-12-13T22:27:27+00:00",
+          "10774617307": "2026-12-13T22:27:36+00:00"
         }
       }
     ],
@@ -377,13 +499,13 @@
         "rank_score": 0.6565,
         "source_health": {
           "avg_like_ratio": 0.6565,
-          "avg_visits_per_day": 4189032.42,
+          "avg_visits_per_day": 4188522.07,
           "sources_with_rates": 3
         },
         "evidence": {
-          "703124385": "2026-12-13T19:31:53+00:00",
-          "3310460039": "2026-12-13T19:31:57+00:00",
-          "10774795801": "2026-12-13T19:32:17+00:00"
+          "703124385": "2026-12-13T22:27:17+00:00",
+          "3310460039": "2026-12-13T22:27:20+00:00",
+          "10774795801": "2026-12-13T22:27:40+00:00"
         }
       },
       {
@@ -503,13 +625,13 @@
         "rank_score": 0.6565,
         "source_health": {
           "avg_like_ratio": 0.6565,
-          "avg_visits_per_day": 4189032.42,
+          "avg_visits_per_day": 4188522.07,
           "sources_with_rates": 3
         },
         "evidence": {
-          "703124385": "2026-12-13T19:31:53+00:00",
-          "3310460039": "2026-12-13T19:31:57+00:00",
-          "10774795801": "2026-12-13T19:32:17+00:00"
+          "703124385": "2026-12-13T22:27:17+00:00",
+          "3310460039": "2026-12-13T22:27:20+00:00",
+          "10774795801": "2026-12-13T22:27:40+00:00"
         }
       },
       {
@@ -627,11 +749,11 @@
         "rank_score": 0.6233,
         "source_health": {
           "avg_like_ratio": 0.6233,
-          "avg_visits_per_day": 278798.37,
+          "avg_visits_per_day": 281550.71,
           "sources_with_rates": 1
         },
         "evidence": {
-          "10774795801": "2026-12-13T19:32:17+00:00"
+          "10774795801": "2026-12-13T22:27:40+00:00"
         }
       }
     ],
@@ -642,9 +764,9 @@
         "player_action": "Play a quick memory round by opening crates in the order their colored lanterns flashed.",
         "design_focus": "Use shapes as well as colors, reveal misses quickly and restart with one action.",
         "source_universe_ids": [
+          10777508357,
           2729513759,
-          2936053166,
-          10777508357
+          2936053166
         ],
         "buildability": "game_builder",
         "build_note": "Countdown, reveal, input and results are server-run; the boards are flat terrain.",
@@ -753,13 +875,13 @@
         "rank_score": 0.9106,
         "source_health": {
           "avg_like_ratio": 0.9106,
-          "avg_visits_per_day": 881150.47,
+          "avg_visits_per_day": 884453.42,
           "sources_with_rates": 3
         },
         "evidence": {
-          "2729513759": "2026-12-13T19:31:57+00:00",
-          "2936053166": "2026-12-13T19:31:57+00:00",
-          "10777508357": "2026-12-13T19:32:21+00:00"
+          "10777508357": "2026-12-13T22:27:43+00:00",
+          "2729513759": "2026-12-13T22:27:20+00:00",
+          "2936053166": "2026-12-13T22:27:20+00:00"
         }
       }
     ],
@@ -881,13 +1003,13 @@
         "rank_score": 0.8133,
         "source_health": {
           "avg_like_ratio": 0.8133,
-          "avg_visits_per_day": 191598.03,
+          "avg_visits_per_day": 192064.68,
           "sources_with_rates": 3
         },
         "evidence": {
-          "10770449429": "2026-12-13T19:32:11+00:00",
-          "9948575164": "2026-12-13T19:32:07+00:00",
-          "10502793346": "2026-12-13T19:32:11+00:00"
+          "10770449429": "2026-12-13T22:27:33+00:00",
+          "9948575164": "2026-12-13T22:27:30+00:00",
+          "10502793346": "2026-12-13T22:27:33+00:00"
         }
       }
     ],
@@ -902,7 +1024,7 @@
           994732206,
           4658598196,
           8172250815,
-          7671049560
+          1451439645
         ],
         "buildability": "game_builder",
         "build_note": "Tools, inventory and tide windows are mechanics; the island is terrain.",
@@ -1008,140 +1130,18 @@
             ]
           }
         },
-        "rank_score": 0.9453,
+        "rank_score": 0.9395,
         "source_health": {
-          "avg_like_ratio": 0.9453,
-          "avg_visits_per_day": 5798147.91,
+          "avg_like_ratio": 0.9395,
+          "avg_visits_per_day": 5765209.14,
           "sources_with_rates": 5
         },
         "evidence": {
-          "10774764208": "2026-12-13T19:32:14+00:00",
-          "994732206": "2026-12-13T19:31:53+00:00",
-          "4658598196": "2026-12-13T19:32:00+00:00",
-          "8172250815": "2026-12-13T19:32:04+00:00",
-          "7671049560": "2026-12-13T19:32:04+00:00"
-        }
-      },
-      {
-        "id": "collecting",
-        "title": "Pocket Weather",
-        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
-        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
-        "source_universe_ids": [
-          7671049560
-        ],
-        "buildability": "game_builder",
-        "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
-        "design": {
-          "kind": "progression",
-          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
-          "return_hook": "Watch for different weather and fill missing display slots.",
-          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
-          "locations": [
-            "Launch Dock",
-            "Narrow Ridge",
-            "Drift Basin"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Catch a slow puff and bottle it at the dock.",
-              "expected": "The matching bottle appears in the display."
-            },
-            {
-              "id": "core-loop",
-              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-              "expected": "The spill can be recovered from and both bottle types remain on display."
-            },
-            {
-              "id": "location-1",
-              "location": "Launch Dock",
-              "action": "Travel from spawn to Launch Dock and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Narrow Ridge",
-              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Drift Basin",
-              "action": "Travel from spawn to Drift Basin and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "drift_basin",
-            "size_x": 384,
-            "size_z": 384,
-            "max_height_studs": 48,
-            "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-            "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-            "return_hook": "Watch for different weather and fill missing display slots.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Catch a slow puff and bottle it at the dock.",
-                "expected": "The matching bottle appears in the display."
-              },
-              {
-                "id": "core-loop",
-                "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-                "expected": "The spill can be recovered from and both bottle types remain on display."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "drift_basin",
-              "size_x": 384,
-              "size_z": 384,
-              "max_height_studs": 48,
-              "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
-            },
-            "locations": [
-              "Launch Dock",
-              "Narrow Ridge",
-              "Drift Basin"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Launch Dock",
-                "action": "Travel from spawn to Launch Dock and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Narrow Ridge",
-                "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Drift Basin",
-                "action": "Travel from spawn to Drift Basin and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.9445,
-        "source_health": {
-          "avg_like_ratio": 0.9445,
-          "avg_visits_per_day": 1852406.64,
-          "sources_with_rates": 1
-        },
-        "evidence": {
-          "7671049560": "2026-12-13T19:32:04+00:00"
+          "10774764208": "2026-12-13T22:27:36+00:00",
+          "994732206": "2026-12-13T22:27:17+00:00",
+          "4658598196": "2026-12-13T22:27:23+00:00",
+          "8172250815": "2026-12-13T22:27:27+00:00",
+          "1451439645": "2026-12-13T22:27:17+00:00"
         }
       }
     ],
@@ -1263,13 +1263,13 @@
         "rank_score": 0.875,
         "source_health": {
           "avg_like_ratio": 0.875,
-          "avg_visits_per_day": 17421235.53,
+          "avg_visits_per_day": 17422559.12,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1686885941": "2026-12-13T19:31:57+00:00",
-          "5203828273": "2026-12-13T19:32:00+00:00",
-          "3240075297": "2026-12-13T19:31:57+00:00"
+          "1686885941": "2026-12-13T22:27:20+00:00",
+          "5203828273": "2026-12-13T22:27:23+00:00",
+          "3240075297": "2026-12-13T22:27:20+00:00"
         }
       },
       {
@@ -1278,8 +1278,8 @@
         "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
         "design_focus": "Show the finished window from the street and make edits instantly visible.",
         "source_universe_ids": [
-          1686885941,
           383310974,
+          1686885941,
           5203828273,
           3240075297
         ],
@@ -1404,14 +1404,14 @@
         "rank_score": 0.8724,
         "source_health": {
           "avg_like_ratio": 0.8724,
-          "avg_visits_per_day": 16395479.05,
+          "avg_visits_per_day": 16396648.57,
           "sources_with_rates": 4
         },
         "evidence": {
-          "1686885941": "2026-12-13T19:31:57+00:00",
-          "383310974": "2026-12-13T19:31:53+00:00",
-          "5203828273": "2026-12-13T19:32:00+00:00",
-          "3240075297": "2026-12-13T19:31:57+00:00"
+          "383310974": "2026-12-13T22:27:17+00:00",
+          "1686885941": "2026-12-13T22:27:20+00:00",
+          "5203828273": "2026-12-13T22:27:23+00:00",
+          "3240075297": "2026-12-13T22:27:20+00:00"
         }
       },
       {
@@ -1529,11 +1529,11 @@
         "rank_score": 0.8646,
         "source_health": {
           "avg_like_ratio": 0.8646,
-          "avg_visits_per_day": 13318209.61,
+          "avg_visits_per_day": 13318916.9,
           "sources_with_rates": 1
         },
         "evidence": {
-          "383310974": "2026-12-13T19:31:53+00:00"
+          "383310974": "2026-12-13T22:27:17+00:00"
         }
       }
     ],
@@ -1656,14 +1656,14 @@
         "rank_score": 0.8776,
         "source_health": {
           "avg_like_ratio": 0.8776,
-          "avg_visits_per_day": 6198160.55,
+          "avg_visits_per_day": 6203237.21,
           "sources_with_rates": 4
         },
         "evidence": {
-          "6035872082": "2026-12-13T19:32:00+00:00",
-          "10773416193": "2026-12-13T19:32:14+00:00",
-          "10776916779": "2026-12-13T19:32:17+00:00",
-          "5995470825": "2026-12-13T19:32:00+00:00"
+          "6035872082": "2026-12-13T22:27:23+00:00",
+          "10773416193": "2026-12-13T22:27:36+00:00",
+          "10776916779": "2026-12-13T22:27:40+00:00",
+          "5995470825": "2026-12-13T22:27:23+00:00"
         }
       }
     ],
@@ -1786,14 +1786,14 @@
         "rank_score": 0.9103,
         "source_health": {
           "avg_like_ratio": 0.9103,
-          "avg_visits_per_day": 58235509.19,
+          "avg_visits_per_day": 58265547.6,
           "sources_with_rates": 4
         },
         "evidence": {
-          "10563114921": "2026-12-13T19:32:11+00:00",
-          "10776692342": "2026-12-13T19:32:17+00:00",
-          "10773618503": "2026-12-13T19:32:14+00:00",
-          "7709344486": "2026-12-13T19:32:04+00:00"
+          "10563114921": "2026-12-13T22:27:33+00:00",
+          "10776692342": "2026-12-13T22:27:40+00:00",
+          "10773618503": "2026-12-13T22:27:36+00:00",
+          "7709344486": "2026-12-13T22:27:27+00:00"
         }
       },
       {
@@ -1914,14 +1914,14 @@
         "rank_score": 0.9103,
         "source_health": {
           "avg_like_ratio": 0.9103,
-          "avg_visits_per_day": 58235509.19,
+          "avg_visits_per_day": 58265547.6,
           "sources_with_rates": 4
         },
         "evidence": {
-          "7709344486": "2026-12-13T19:32:04+00:00",
-          "10563114921": "2026-12-13T19:32:11+00:00",
-          "10773618503": "2026-12-13T19:32:14+00:00",
-          "10776692342": "2026-12-13T19:32:17+00:00"
+          "7709344486": "2026-12-13T22:27:27+00:00",
+          "10563114921": "2026-12-13T22:27:33+00:00",
+          "10773618503": "2026-12-13T22:27:36+00:00",
+          "10776692342": "2026-12-13T22:27:40+00:00"
         }
       }
     ],
@@ -2045,7 +2045,7 @@
           "sources_with_rates": 1
         },
         "evidence": {
-          "7430918530": "2026-12-13T19:32:04+00:00"
+          "7430918530": "2026-12-13T22:27:27+00:00"
         }
       }
     ],
@@ -2057,10 +2057,10 @@
         "design_focus": "Use the ball's trail and an immediate score sound to make bank shots readable.",
         "source_universe_ids": [
           6931042565,
-          10770730129,
           7529591378,
+          10770730129,
           10155360168,
-          10767012496
+          184199275
         ],
         "buildability": "game_builder",
         "build_note": "Possession, score and the match clock are server-owned; the courts are flat terrain.",
@@ -2166,18 +2166,18 @@
             ]
           }
         },
-        "rank_score": 0.8908,
+        "rank_score": 0.8855,
         "source_health": {
-          "avg_like_ratio": 0.8908,
-          "avg_visits_per_day": 2947039.32,
+          "avg_like_ratio": 0.8855,
+          "avg_visits_per_day": 2265848.52,
           "sources_with_rates": 5
         },
         "evidence": {
-          "6931042565": "2026-12-13T19:32:04+00:00",
-          "10770730129": "2026-12-13T19:32:11+00:00",
-          "7529591378": "2026-12-13T19:32:04+00:00",
-          "10155360168": "2026-12-13T19:32:07+00:00",
-          "10767012496": "2026-12-13T19:32:11+00:00"
+          "6931042565": "2026-12-13T22:27:27+00:00",
+          "7529591378": "2026-12-13T22:27:27+00:00",
+          "10770730129": "2026-12-13T22:27:33+00:00",
+          "10155360168": "2026-12-13T22:27:30+00:00",
+          "184199275": "2026-12-13T22:27:17+00:00"
         }
       }
     ],
@@ -2299,13 +2299,13 @@
         "rank_score": 0.9688,
         "source_health": {
           "avg_like_ratio": 0.9688,
-          "avg_visits_per_day": 766794.25,
+          "avg_visits_per_day": 767673.95,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1176784616": "2026-12-13T19:31:53+00:00",
-          "7660436108": "2026-12-13T19:32:04+00:00",
-          "10776693015": "2026-12-13T19:32:17+00:00"
+          "1176784616": "2026-12-13T22:27:17+00:00",
+          "7660436108": "2026-12-13T22:27:27+00:00",
+          "10776693015": "2026-12-13T22:27:40+00:00"
         }
       },
       {
@@ -2314,8 +2314,8 @@
         "player_action": "Place and rotate signal flags before each crossing to guide rafts away from hazards.",
         "design_focus": "Preview the route and show exactly which flags changed it.",
         "source_universe_ids": [
-          4778845442,
           3183403065,
+          4778845442,
           7660436108,
           10776693015,
           1176784616
@@ -2427,15 +2427,15 @@
         "rank_score": 0.9389,
         "source_health": {
           "avg_like_ratio": 0.9389,
-          "avg_visits_per_day": 1761628.94,
+          "avg_visits_per_day": 1762407.58,
           "sources_with_rates": 5
         },
         "evidence": {
-          "4778845442": "2026-12-13T19:32:00+00:00",
-          "3183403065": "2026-12-13T19:31:57+00:00",
-          "7660436108": "2026-12-13T19:32:04+00:00",
-          "10776693015": "2026-12-13T19:32:17+00:00",
-          "1176784616": "2026-12-13T19:31:53+00:00"
+          "3183403065": "2026-12-13T22:27:20+00:00",
+          "4778845442": "2026-12-13T22:27:23+00:00",
+          "7660436108": "2026-12-13T22:27:27+00:00",
+          "10776693015": "2026-12-13T22:27:40+00:00",
+          "1176784616": "2026-12-13T22:27:17+00:00"
         }
       },
       {
@@ -2568,12 +2568,12 @@
         "rank_score": 0.894,
         "source_health": {
           "avg_like_ratio": 0.894,
-          "avg_visits_per_day": 3253880.97,
+          "avg_visits_per_day": 3254508.02,
           "sources_with_rates": 2
         },
         "evidence": {
-          "3183403065": "2026-12-13T19:31:57+00:00",
-          "4778845442": "2026-12-13T19:32:00+00:00"
+          "3183403065": "2026-12-13T22:27:20+00:00",
+          "4778845442": "2026-12-13T22:27:23+00:00"
         }
       }
     ],
@@ -2696,14 +2696,14 @@
         "rank_score": 0.8698,
         "source_health": {
           "avg_like_ratio": 0.8698,
-          "avg_visits_per_day": 6274460.11,
+          "avg_visits_per_day": 6282182.6,
           "sources_with_rates": 4
         },
         "evidence": {
-          "5569032992": "2026-12-13T19:32:00+00:00",
-          "66654135": "2026-12-13T19:31:53+00:00",
-          "6331902150": "2026-12-13T19:32:00+00:00",
-          "10777305926": "2026-12-13T19:32:21+00:00"
+          "5569032992": "2026-12-13T22:27:23+00:00",
+          "66654135": "2026-12-13T22:27:17+00:00",
+          "6331902150": "2026-12-13T22:27:23+00:00",
+          "10777305926": "2026-12-13T22:27:43+00:00"
         }
       }
     ]
