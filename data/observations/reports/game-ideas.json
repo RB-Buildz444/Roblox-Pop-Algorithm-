@@ -9,8 +9,8 @@
         "design_focus": "Give every pulse a distinct windup and a clear hit response.",
         "source_universe_ids": [
           3508322461,
-          3808081382,
           7219654364,
+          3808081382,
           10773149360,
           10764627709
         ],
@@ -121,15 +121,15 @@
         "rank_score": 0.8699,
         "source_health": {
           "avg_like_ratio": 0.8699,
-          "avg_visits_per_day": 5311842.75,
+          "avg_visits_per_day": 5306714.89,
           "sources_with_rates": 5
         },
         "evidence": {
-          "3508322461": "2026-12-14T16:55:47+00:00",
-          "3808081382": "2026-12-14T16:55:50+00:00",
-          "7219654364": "2026-12-14T16:55:54+00:00",
-          "10773149360": "2026-12-14T16:56:04+00:00",
-          "10764627709": "2026-12-14T16:56:00+00:00"
+          "3508322461": "2026-12-14T19:42:33+00:00",
+          "7219654364": "2026-12-14T19:42:40+00:00",
+          "3808081382": "2026-12-14T19:42:37+00:00",
+          "10773149360": "2026-12-14T19:42:51+00:00",
+          "10764627709": "2026-12-14T19:42:47+00:00"
         }
       }
     ],
@@ -249,11 +249,11 @@
         "rank_score": 0.9253,
         "source_health": {
           "avg_like_ratio": 0.9253,
-          "avg_visits_per_day": 9442243.42,
+          "avg_visits_per_day": 9429465.62,
           "sources_with_rates": 1
         },
         "evidence": {
-          "7018190066": "2026-12-14T16:55:54+00:00"
+          "7018190066": "2026-12-14T19:42:40+00:00"
         }
       },
       {
@@ -372,12 +372,136 @@
         "rank_score": 0.8984,
         "source_health": {
           "avg_like_ratio": 0.8984,
-          "avg_visits_per_day": 4910088.1,
+          "avg_visits_per_day": 4905892.33,
           "sources_with_rates": 2
         },
         "evidence": {
-          "7018190066": "2026-12-14T16:55:54+00:00",
-          "10774617307": "2026-12-14T16:56:07+00:00"
+          "7018190066": "2026-12-14T19:42:40+00:00",
+          "10774617307": "2026-12-14T19:42:54+00:00"
+        }
+      },
+      {
+        "id": "exploring-puzzles",
+        "title": "Echo Orchard Switches",
+        "player_action": "Find hidden trees with a handbell, then match their pitches on a small set of chimes.",
+        "design_focus": "Pair each pitch with a distinct shape and let players replay clues freely.",
+        "source_universe_ids": [
+          7018190066,
+          10780718533
+        ],
+        "buildability": "shared",
+        "build_note": "Orchard, grove and ridge are terrain; bell clues and chime panels are mechanics.",
+        "design": {
+          "kind": "progression",
+          "opening": "Use the bell to find one tree and copy its pitch and shape at a nearby chime stand.",
+          "systems": "Found trees reveal replayable clues. Chime panels check an ordered sequence and explain a mismatch without consuming clues.",
+          "release_content": "An orchard clearing, a grove and a ridge. Add one local sequence in each area plus a final panel combining clues from all three.",
+          "return_hook": "Return for alternate chime panels and discover shortcuts between areas.",
+          "playtest": "Find clues with sound muted, enter a wrong sequence and solve the final panel using clues found in all three areas.",
+          "locations": [
+            "Orchard Clearing",
+            "Chime Grove",
+            "Chime Ridge"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Mute sound, find a tree and copy the shape clue at the chime stand.",
+              "expected": "The clue can be used without sound and the panel accepts the matching input."
+            },
+            {
+              "id": "core-loop",
+              "action": "Enter a wrong sequence, then solve the final panel using clues from all three areas.",
+              "expected": "The game shows the mismatch, keeps the clues and accepts the combined sequence."
+            },
+            {
+              "id": "location-1",
+              "location": "Orchard Clearing",
+              "action": "Travel from spawn to Orchard Clearing and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Chime Grove",
+              "action": "Travel from spawn to Chime Grove and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Chime Ridge",
+              "action": "Travel from spawn to Chime Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "open_world",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "An orchard clearing, a grove and a ridge, each with a chime stand."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Use the bell to find one tree and copy its pitch and shape at a nearby chime stand.",
+            "systems": "Found trees reveal replayable clues. Chime panels check an ordered sequence and explain a mismatch without consuming clues.",
+            "return_hook": "Return for alternate chime panels and discover shortcuts between areas.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Mute sound, find a tree and copy the shape clue at the chime stand.",
+                "expected": "The clue can be used without sound and the panel accepts the matching input."
+              },
+              {
+                "id": "core-loop",
+                "action": "Enter a wrong sequence, then solve the final panel using clues from all three areas.",
+                "expected": "The game shows the mismatch, keeps the clues and accepts the combined sequence."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "open_world",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "An orchard clearing, a grove and a ridge, each with a chime stand."
+            },
+            "locations": [
+              "Orchard Clearing",
+              "Chime Grove",
+              "Chime Ridge"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Orchard Clearing",
+                "action": "Travel from spawn to Orchard Clearing and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Chime Grove",
+                "action": "Travel from spawn to Chime Grove and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Chime Ridge",
+                "action": "Travel from spawn to Chime Ridge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8118,
+        "source_health": {
+          "avg_like_ratio": 0.8118,
+          "avg_visits_per_day": 4838384.03,
+          "sources_with_rates": 2
+        },
+        "evidence": {
+          "7018190066": "2026-12-14T19:42:40+00:00",
+          "10780718533": "2026-12-14T19:43:01+00:00"
         }
       }
     ],
@@ -499,13 +623,13 @@
         "rank_score": 0.6266,
         "source_health": {
           "avg_like_ratio": 0.6266,
-          "avg_visits_per_day": 4112040.16,
+          "avg_visits_per_day": 4112190.71,
           "sources_with_rates": 3
         },
         "evidence": {
-          "703124385": "2026-12-14T16:55:43+00:00",
-          "3310460039": "2026-12-14T16:55:47+00:00",
-          "597286316": "2026-12-14T16:55:43+00:00"
+          "703124385": "2026-12-14T19:42:30+00:00",
+          "3310460039": "2026-12-14T19:42:33+00:00",
+          "597286316": "2026-12-14T19:42:30+00:00"
         }
       }
     ],
@@ -519,7 +643,7 @@
           2936053166,
           10777508357,
           2729513759,
-          10772740216
+          10774657974
         ],
         "buildability": "game_builder",
         "build_note": "Countdown, reveal, input and results are server-run; the boards are flat terrain.",
@@ -625,17 +749,17 @@
             ]
           }
         },
-        "rank_score": 0.8078,
+        "rank_score": 0.8824,
         "source_health": {
-          "avg_like_ratio": 0.8078,
-          "avg_visits_per_day": 785144.68,
+          "avg_like_ratio": 0.8824,
+          "avg_visits_per_day": 863329.58,
           "sources_with_rates": 4
         },
         "evidence": {
-          "2936053166": "2026-12-14T16:55:47+00:00",
-          "10777508357": "2026-12-14T16:56:11+00:00",
-          "2729513759": "2026-12-14T16:55:47+00:00",
-          "10772740216": "2026-12-14T16:56:04+00:00"
+          "2936053166": "2026-12-14T19:42:33+00:00",
+          "10777508357": "2026-12-14T19:42:58+00:00",
+          "2729513759": "2026-12-14T19:42:33+00:00",
+          "10774657974": "2026-12-14T19:42:54+00:00"
         }
       }
     ],
@@ -756,12 +880,12 @@
         "rank_score": 0.7372,
         "source_health": {
           "avg_like_ratio": 0.7372,
-          "avg_visits_per_day": 254141.11,
+          "avg_visits_per_day": 254208.15,
           "sources_with_rates": 2
         },
         "evidence": {
-          "10770449429": "2026-12-14T16:56:04+00:00",
-          "9948575164": "2026-12-14T16:55:57+00:00"
+          "10770449429": "2026-12-14T19:42:51+00:00",
+          "9948575164": "2026-12-14T19:42:44+00:00"
         }
       }
     ],
@@ -775,8 +899,8 @@
           10774764208,
           994732206,
           4658598196,
-          1451439645,
-          8172250815
+          8172250815,
+          1451439645
         ],
         "buildability": "game_builder",
         "build_note": "Tools, inventory and tide windows are mechanics; the island is terrain.",
@@ -885,15 +1009,15 @@
         "rank_score": 0.9391,
         "source_health": {
           "avg_like_ratio": 0.9391,
-          "avg_visits_per_day": 5823011.32,
+          "avg_visits_per_day": 5834702.46,
           "sources_with_rates": 5
         },
         "evidence": {
-          "10774764208": "2026-12-14T16:56:07+00:00",
-          "994732206": "2026-12-14T16:55:43+00:00",
-          "4658598196": "2026-12-14T16:55:50+00:00",
-          "1451439645": "2026-12-14T16:55:47+00:00",
-          "8172250815": "2026-12-14T16:55:54+00:00"
+          "10774764208": "2026-12-14T19:42:54+00:00",
+          "994732206": "2026-12-14T19:42:30+00:00",
+          "4658598196": "2026-12-14T19:42:37+00:00",
+          "8172250815": "2026-12-14T19:42:40+00:00",
+          "1451439645": "2026-12-14T19:42:33+00:00"
         }
       }
     ],
@@ -1015,13 +1139,13 @@
         "rank_score": 0.875,
         "source_health": {
           "avg_like_ratio": 0.875,
-          "avg_visits_per_day": 17418397.36,
+          "avg_visits_per_day": 17419457.47,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1686885941": "2026-12-14T16:55:47+00:00",
-          "5203828273": "2026-12-14T16:55:50+00:00",
-          "3240075297": "2026-12-14T16:55:47+00:00"
+          "1686885941": "2026-12-14T19:42:33+00:00",
+          "5203828273": "2026-12-14T19:42:37+00:00",
+          "3240075297": "2026-12-14T19:42:33+00:00"
         }
       },
       {
@@ -1156,14 +1280,14 @@
         "rank_score": 0.8724,
         "source_health": {
           "avg_like_ratio": 0.8724,
-          "avg_visits_per_day": 16394206.09,
+          "avg_visits_per_day": 16394181.62,
           "sources_with_rates": 4
         },
         "evidence": {
-          "1686885941": "2026-12-14T16:55:47+00:00",
-          "383310974": "2026-12-14T16:55:43+00:00",
-          "5203828273": "2026-12-14T16:55:50+00:00",
-          "3240075297": "2026-12-14T16:55:47+00:00"
+          "1686885941": "2026-12-14T19:42:33+00:00",
+          "383310974": "2026-12-14T19:42:30+00:00",
+          "5203828273": "2026-12-14T19:42:37+00:00",
+          "3240075297": "2026-12-14T19:42:33+00:00"
         }
       },
       {
@@ -1281,11 +1405,11 @@
         "rank_score": 0.8647,
         "source_health": {
           "avg_like_ratio": 0.8647,
-          "avg_visits_per_day": 13321632.28,
+          "avg_visits_per_day": 13318354.05,
           "sources_with_rates": 1
         },
         "evidence": {
-          "383310974": "2026-12-14T16:55:43+00:00"
+          "383310974": "2026-12-14T19:42:30+00:00"
         }
       }
     ],
@@ -1298,8 +1422,8 @@
         "source_universe_ids": [
           6035872082,
           10773416193,
-          9294074907,
-          5995470825
+          5995470825,
+          9294074907
         ],
         "buildability": "game_builder",
         "build_note": "Bounce rules, targets and scoring are mechanics; the yards are flat terrain.",
@@ -1408,14 +1532,14 @@
         "rank_score": 0.8956,
         "source_health": {
           "avg_like_ratio": 0.8956,
-          "avg_visits_per_day": 6571576.91,
+          "avg_visits_per_day": 6573925.8,
           "sources_with_rates": 4
         },
         "evidence": {
-          "6035872082": "2026-12-14T16:55:50+00:00",
-          "10773416193": "2026-12-14T16:56:04+00:00",
-          "9294074907": "2026-12-14T16:55:57+00:00",
-          "5995470825": "2026-12-14T16:55:50+00:00"
+          "6035872082": "2026-12-14T19:42:37+00:00",
+          "10773416193": "2026-12-14T19:42:51+00:00",
+          "5995470825": "2026-12-14T19:42:37+00:00",
+          "9294074907": "2026-12-14T19:42:44+00:00"
         }
       }
     ],
@@ -1428,8 +1552,8 @@
         "source_universe_ids": [
           10563114921,
           10776692342,
-          10773618503,
-          7709344486
+          7709344486,
+          10773618503
         ],
         "buildability": "shared",
         "build_note": "Rooftops are terrain; snapping, flow preview and watering are mechanics.",
@@ -1538,14 +1662,14 @@
         "rank_score": 0.9094,
         "source_health": {
           "avg_like_ratio": 0.9094,
-          "avg_visits_per_day": 58225261.74,
+          "avg_visits_per_day": 58210114.0,
           "sources_with_rates": 4
         },
         "evidence": {
-          "10563114921": "2026-12-14T16:56:00+00:00",
-          "10776692342": "2026-12-14T16:56:11+00:00",
-          "10773618503": "2026-12-14T16:56:04+00:00",
-          "7709344486": "2026-12-14T16:55:54+00:00"
+          "10563114921": "2026-12-14T19:42:47+00:00",
+          "10776692342": "2026-12-14T19:42:58+00:00",
+          "7709344486": "2026-12-14T19:42:40+00:00",
+          "10773618503": "2026-12-14T19:42:51+00:00"
         }
       },
       {
@@ -1666,14 +1790,14 @@
         "rank_score": 0.9094,
         "source_health": {
           "avg_like_ratio": 0.9094,
-          "avg_visits_per_day": 58225261.74,
+          "avg_visits_per_day": 58210114.0,
           "sources_with_rates": 4
         },
         "evidence": {
-          "7709344486": "2026-12-14T16:55:54+00:00",
-          "10563114921": "2026-12-14T16:56:00+00:00",
-          "10773618503": "2026-12-14T16:56:04+00:00",
-          "10776692342": "2026-12-14T16:56:11+00:00"
+          "7709344486": "2026-12-14T19:42:40+00:00",
+          "10563114921": "2026-12-14T19:42:47+00:00",
+          "10773618503": "2026-12-14T19:42:51+00:00",
+          "10776692342": "2026-12-14T19:42:58+00:00"
         }
       }
     ],
@@ -1797,7 +1921,7 @@
           "sources_with_rates": 1
         },
         "evidence": {
-          "7430918530": "2026-12-14T16:55:54+00:00"
+          "7430918530": "2026-12-14T19:42:40+00:00"
         }
       }
     ],
@@ -1812,7 +1936,7 @@
           10770730129,
           10155360168,
           10767012496,
-          10769832216
+          7529591378
         ],
         "buildability": "game_builder",
         "build_note": "Possession, score and the match clock are server-owned; the courts are flat terrain.",
@@ -1918,18 +2042,18 @@
             ]
           }
         },
-        "rank_score": 0.8613,
+        "rank_score": 0.8916,
         "source_health": {
-          "avg_like_ratio": 0.8613,
-          "avg_visits_per_day": 3113058.87,
+          "avg_like_ratio": 0.8916,
+          "avg_visits_per_day": 2957230.88,
           "sources_with_rates": 5
         },
         "evidence": {
-          "6931042565": "2026-12-14T16:55:54+00:00",
-          "10770730129": "2026-12-14T16:56:04+00:00",
-          "10155360168": "2026-12-14T16:55:57+00:00",
-          "10767012496": "2026-12-14T16:56:00+00:00",
-          "10769832216": "2026-12-14T16:56:04+00:00"
+          "6931042565": "2026-12-14T19:42:40+00:00",
+          "10770730129": "2026-12-14T19:42:51+00:00",
+          "10155360168": "2026-12-14T19:42:44+00:00",
+          "10767012496": "2026-12-14T19:42:47+00:00",
+          "7529591378": "2026-12-14T19:42:40+00:00"
         }
       }
     ],
@@ -2051,13 +2175,13 @@
         "rank_score": 0.9693,
         "source_health": {
           "avg_like_ratio": 0.9693,
-          "avg_visits_per_day": 772592.76,
+          "avg_visits_per_day": 772119.01,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1176784616": "2026-12-14T16:55:43+00:00",
-          "7660436108": "2026-12-14T16:55:54+00:00",
-          "10776693015": "2026-12-14T16:56:11+00:00"
+          "1176784616": "2026-12-14T19:42:30+00:00",
+          "7660436108": "2026-12-14T19:42:40+00:00",
+          "10776693015": "2026-12-14T19:42:58+00:00"
         }
       },
       {
@@ -2179,15 +2303,15 @@
         "rank_score": 0.9394,
         "source_health": {
           "avg_like_ratio": 0.9394,
-          "avg_visits_per_day": 1765596.42,
+          "avg_visits_per_day": 1765515.57,
           "sources_with_rates": 5
         },
         "evidence": {
-          "3183403065": "2026-12-14T16:55:47+00:00",
-          "4778845442": "2026-12-14T16:55:50+00:00",
-          "7660436108": "2026-12-14T16:55:54+00:00",
-          "10776693015": "2026-12-14T16:56:11+00:00",
-          "1176784616": "2026-12-14T16:55:43+00:00"
+          "3183403065": "2026-12-14T19:42:33+00:00",
+          "4778845442": "2026-12-14T19:42:37+00:00",
+          "7660436108": "2026-12-14T19:42:40+00:00",
+          "10776693015": "2026-12-14T19:42:58+00:00",
+          "1176784616": "2026-12-14T19:42:30+00:00"
         }
       },
       {
@@ -2320,12 +2444,12 @@
         "rank_score": 0.8945,
         "source_health": {
           "avg_like_ratio": 0.8945,
-          "avg_visits_per_day": 3255101.92,
+          "avg_visits_per_day": 3255610.4,
           "sources_with_rates": 2
         },
         "evidence": {
-          "3183403065": "2026-12-14T16:55:47+00:00",
-          "4778845442": "2026-12-14T16:55:50+00:00"
+          "3183403065": "2026-12-14T19:42:33+00:00",
+          "4778845442": "2026-12-14T19:42:37+00:00"
         }
       }
     ],
@@ -2339,7 +2463,7 @@
           66654135,
           5569032992,
           6331902150,
-          3647333358
+          10777305926
         ],
         "buildability": "game_builder",
         "build_note": "Warmth drain, shelters and batteries are mechanics; the depot is terrain.",
@@ -2445,17 +2569,17 @@
             ]
           }
         },
-        "rank_score": 0.8959,
+        "rank_score": 0.8716,
         "source_health": {
-          "avg_like_ratio": 0.8959,
-          "avg_visits_per_day": 6898209.28,
+          "avg_like_ratio": 0.8716,
+          "avg_visits_per_day": 6286758.11,
           "sources_with_rates": 4
         },
         "evidence": {
-          "66654135": "2026-12-14T16:55:43+00:00",
-          "5569032992": "2026-12-14T16:55:50+00:00",
-          "6331902150": "2026-12-14T16:55:50+00:00",
-          "3647333358": "2026-12-14T16:55:50+00:00"
+          "66654135": "2026-12-14T19:42:30+00:00",
+          "5569032992": "2026-12-14T19:42:37+00:00",
+          "6331902150": "2026-12-14T19:42:37+00:00",
+          "10777305926": "2026-12-14T19:42:58+00:00"
         }
       }
     ]
