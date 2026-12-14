@@ -118,18 +118,18 @@
             ]
           }
         },
-        "rank_score": 0.8701,
+        "rank_score": 0.8699,
         "source_health": {
-          "avg_like_ratio": 0.8701,
-          "avg_visits_per_day": 5296250.02,
+          "avg_like_ratio": 0.8699,
+          "avg_visits_per_day": 5303025.87,
           "sources_with_rates": 5
         },
         "evidence": {
-          "3508322461": "2026-12-13T22:27:20+00:00",
-          "7219654364": "2026-12-13T22:27:27+00:00",
-          "3808081382": "2026-12-13T22:27:23+00:00",
-          "10773149360": "2026-12-13T22:27:36+00:00",
-          "10764627709": "2026-12-13T22:27:33+00:00"
+          "3508322461": "2026-12-14T02:02:26+00:00",
+          "7219654364": "2026-12-14T02:02:30+00:00",
+          "3808081382": "2026-12-14T02:02:26+00:00",
+          "10773149360": "2026-12-14T02:02:47+00:00",
+          "10764627709": "2026-12-14T02:02:40+00:00"
         }
       }
     ],
@@ -249,11 +249,11 @@
         "rank_score": 0.9253,
         "source_health": {
           "avg_like_ratio": 0.9253,
-          "avg_visits_per_day": 9439634.69,
+          "avg_visits_per_day": 9440265.02,
           "sources_with_rates": 1
         },
         "evidence": {
-          "7018190066": "2026-12-13T22:27:27+00:00"
+          "7018190066": "2026-12-14T02:02:30+00:00"
         }
       },
       {
@@ -369,15 +369,15 @@
             ]
           }
         },
-        "rank_score": 0.8967,
+        "rank_score": 0.8984,
         "source_health": {
-          "avg_like_ratio": 0.8967,
-          "avg_visits_per_day": 4901061.61,
+          "avg_like_ratio": 0.8984,
+          "avg_visits_per_day": 4904160.6,
           "sources_with_rates": 2
         },
         "evidence": {
-          "7018190066": "2026-12-13T22:27:27+00:00",
-          "10774617307": "2026-12-13T22:27:36+00:00"
+          "7018190066": "2026-12-14T02:02:30+00:00",
+          "10774617307": "2026-12-14T02:02:47+00:00"
         }
       }
     ],
@@ -388,9 +388,9 @@
         "player_action": "Cross an old printworks where rolling stamps briefly make safe platforms.",
         "design_focus": "Show the next stamp's footprint early and respawn close to missed jumps.",
         "source_universe_ids": [
-          703124385,
           3310460039,
-          10774795801
+          703124385,
+          597286316
         ],
         "buildability": "world_builder",
         "build_note": "The stamped course is the game; timing and split times are light game-builder mechanics.",
@@ -496,264 +496,16 @@
             ]
           }
         },
-        "rank_score": 0.6565,
+        "rank_score": 0.6266,
         "source_health": {
-          "avg_like_ratio": 0.6565,
-          "avg_visits_per_day": 4188522.07,
+          "avg_like_ratio": 0.6266,
+          "avg_visits_per_day": 4111445.04,
           "sources_with_rates": 3
         },
         "evidence": {
-          "703124385": "2026-12-13T22:27:17+00:00",
-          "3310460039": "2026-12-13T22:27:20+00:00",
-          "10774795801": "2026-12-13T22:27:40+00:00"
-        }
-      },
-      {
-        "id": "obstacles-racing",
-        "title": "Printworks Sprint",
-        "player_action": "Choose a short stamped route or a safer long route through a timed obstacle course.",
-        "design_focus": "Show the upcoming stamp footprints and give immediate split times at checkpoints.",
-        "source_universe_ids": [
-          703124385,
-          3310460039,
-          10774795801
-        ],
-        "buildability": "world_builder",
-        "build_note": "The branching course is the game; heats, checkpoints and split times are light mechanics.",
-        "design": {
-          "kind": "rounds",
-          "opening": "Teach the rolling-stamp jump, then show both the safe route and shortcut before the heat begins.",
-          "systems": "Stamps create temporary platforms. Ordered checkpoints and split times keep both routes comparable while retaining distinct risk.",
-          "release_content": "Practice press, a branching floor course and a raised conveyor course. Include timed heats, checkpoint respawn and a replay board.",
-          "return_hook": "Compare route times and see how the shortcut changes a personal best.",
-          "playtest": "Finish via both routes, miss a jump and verify checkpoint recovery, then restart a timed heat with a clean timer.",
-          "locations": [
-            "Practice Press",
-            "Branching Floor",
-            "Raised Conveyor"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Practice the stamp jump and look at the heat routes.",
-              "expected": "The platform timing and both the safe and shortcut routes are readable."
-            },
-            {
-              "id": "core-loop",
-              "action": "Finish via both routes, miss a jump and restart a heat.",
-              "expected": "Routes record their split times, a miss resumes at the checkpoint, and the restart clears the timer."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Press",
-              "action": "Travel from spawn to Practice Press and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Branching Floor",
-              "action": "Travel from spawn to Branching Floor and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Raised Conveyor",
-              "action": "Travel from spawn to Raised Conveyor and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "linear_course",
-            "size_x": 480,
-            "size_z": 64,
-            "max_height_studs": 48,
-            "terrain": "A practice press plus a branching floor course and a raised conveyor course."
-          },
-          "mechanics": {
-            "kind": "rounds",
-            "opening": "Teach the rolling-stamp jump, then show both the safe route and shortcut before the heat begins.",
-            "systems": "Stamps create temporary platforms. Ordered checkpoints and split times keep both routes comparable while retaining distinct risk.",
-            "return_hook": "Compare route times and see how the shortcut changes a personal best.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Practice the stamp jump and look at the heat routes.",
-                "expected": "The platform timing and both the safe and shortcut routes are readable."
-              },
-              {
-                "id": "core-loop",
-                "action": "Finish via both routes, miss a jump and restart a heat.",
-                "expected": "Routes record their split times, a miss resumes at the checkpoint, and the restart clears the timer."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "linear_course",
-              "size_x": 480,
-              "size_z": 64,
-              "max_height_studs": 48,
-              "terrain": "A practice press plus a branching floor course and a raised conveyor course."
-            },
-            "locations": [
-              "Practice Press",
-              "Branching Floor",
-              "Raised Conveyor"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Practice Press",
-                "action": "Travel from spawn to Practice Press and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Branching Floor",
-                "action": "Travel from spawn to Branching Floor and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Raised Conveyor",
-                "action": "Travel from spawn to Raised Conveyor and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.6565,
-        "source_health": {
-          "avg_like_ratio": 0.6565,
-          "avg_visits_per_day": 4188522.07,
-          "sources_with_rates": 3
-        },
-        "evidence": {
-          "703124385": "2026-12-13T22:27:17+00:00",
-          "3310460039": "2026-12-13T22:27:20+00:00",
-          "10774795801": "2026-12-13T22:27:40+00:00"
-        }
-      },
-      {
-        "id": "racing",
-        "title": "Slipstream Post",
-        "player_action": "Race a wind cart past roadside sails that give a burst when passed close.",
-        "design_focus": "Make speed gains visible and keep each turn readable at full speed.",
-        "source_universe_ids": [
-          10774795801
-        ],
-        "buildability": "shared",
-        "build_note": "Circuits and sail placement are terrain; steering, boost and lap timing are mechanics.",
-        "design": {
-          "kind": "rounds",
-          "opening": "Let a player practice steering and catch one tailwind before joining a timed heat.",
-          "systems": "Steering angle changes boost and cornering. Checkpoints enforce route order, and the timer compares completed runs.",
-          "release_content": "Practice yard plus two circuits with different corner layouts and sail placement. Include countdown, lap tracking, finish board and reset.",
-          "return_hook": "Replay each course for a personal best and compare safe versus fast lines.",
-          "playtest": "Run both circuits, skip a checkpoint to verify the lap is rejected, then finish and verify the next heat starts cleanly.",
-          "locations": [
-            "Practice Yard",
-            "Sail Circuit",
-            "Corner Circuit"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Steer into a tailwind in practice.",
-              "expected": "The sail reacts and the vehicle gains speed."
-            },
-            {
-              "id": "core-loop",
-              "action": "Skip a checkpoint, then drive a valid lap and start another heat.",
-              "expected": "The skipped lap is rejected, the valid lap counts, and the next heat starts with a clean timer."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Yard",
-              "action": "Travel from spawn to Practice Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Sail Circuit",
-              "action": "Travel from spawn to Sail Circuit and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Corner Circuit",
-              "action": "Travel from spawn to Corner Circuit and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "circuit",
-            "size_x": 512,
-            "size_z": 128,
-            "max_height_studs": 32,
-            "terrain": "A practice yard plus two loop circuits with distinct corners and sail placement."
-          },
-          "mechanics": {
-            "kind": "rounds",
-            "opening": "Let a player practice steering and catch one tailwind before joining a timed heat.",
-            "systems": "Steering angle changes boost and cornering. Checkpoints enforce route order, and the timer compares completed runs.",
-            "return_hook": "Replay each course for a personal best and compare safe versus fast lines.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Steer into a tailwind in practice.",
-                "expected": "The sail reacts and the vehicle gains speed."
-              },
-              {
-                "id": "core-loop",
-                "action": "Skip a checkpoint, then drive a valid lap and start another heat.",
-                "expected": "The skipped lap is rejected, the valid lap counts, and the next heat starts with a clean timer."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "circuit",
-              "size_x": 512,
-              "size_z": 128,
-              "max_height_studs": 32,
-              "terrain": "A practice yard plus two loop circuits with distinct corners and sail placement."
-            },
-            "locations": [
-              "Practice Yard",
-              "Sail Circuit",
-              "Corner Circuit"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Practice Yard",
-                "action": "Travel from spawn to Practice Yard and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Sail Circuit",
-                "action": "Travel from spawn to Sail Circuit and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Corner Circuit",
-                "action": "Travel from spawn to Corner Circuit and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.6233,
-        "source_health": {
-          "avg_like_ratio": 0.6233,
-          "avg_visits_per_day": 281550.71,
-          "sources_with_rates": 1
-        },
-        "evidence": {
-          "10774795801": "2026-12-13T22:27:40+00:00"
+          "3310460039": "2026-12-14T02:02:26+00:00",
+          "703124385": "2026-12-14T02:02:19+00:00",
+          "597286316": "2026-12-14T02:02:19+00:00"
         }
       }
     ],
@@ -766,7 +518,8 @@
         "source_universe_ids": [
           10777508357,
           2729513759,
-          2936053166
+          2936053166,
+          10772740216
         ],
         "buildability": "game_builder",
         "build_note": "Countdown, reveal, input and results are server-run; the boards are flat terrain.",
@@ -872,16 +625,17 @@
             ]
           }
         },
-        "rank_score": 0.9106,
+        "rank_score": 0.8078,
         "source_health": {
-          "avg_like_ratio": 0.9106,
-          "avg_visits_per_day": 884453.42,
-          "sources_with_rates": 3
+          "avg_like_ratio": 0.8078,
+          "avg_visits_per_day": 777204.74,
+          "sources_with_rates": 4
         },
         "evidence": {
-          "10777508357": "2026-12-13T22:27:43+00:00",
-          "2729513759": "2026-12-13T22:27:20+00:00",
-          "2936053166": "2026-12-13T22:27:20+00:00"
+          "10777508357": "2026-12-14T02:02:54+00:00",
+          "2729513759": "2026-12-14T02:02:23+00:00",
+          "2936053166": "2026-12-14T02:02:23+00:00",
+          "10772740216": "2026-12-14T02:02:47+00:00"
         }
       }
     ],
@@ -893,8 +647,7 @@
         "design_focus": "Show each shadow move in real time and display the target next to the result.",
         "source_universe_ids": [
           10770449429,
-          9948575164,
-          10502793346
+          9948575164
         ],
         "buildability": "game_builder",
         "build_note": "Shutters, shadows and unlocks are mechanics; the galleries are small indoor terrain.",
@@ -1000,16 +753,15 @@
             ]
           }
         },
-        "rank_score": 0.8133,
+        "rank_score": 0.7372,
         "source_health": {
-          "avg_like_ratio": 0.8133,
-          "avg_visits_per_day": 192064.68,
-          "sources_with_rates": 3
+          "avg_like_ratio": 0.7372,
+          "avg_visits_per_day": 252021.15,
+          "sources_with_rates": 2
         },
         "evidence": {
-          "10770449429": "2026-12-13T22:27:33+00:00",
-          "9948575164": "2026-12-13T22:27:30+00:00",
-          "10502793346": "2026-12-13T22:27:33+00:00"
+          "10770449429": "2026-12-14T02:02:43+00:00",
+          "9948575164": "2026-12-14T02:02:36+00:00"
         }
       }
     ],
@@ -1130,18 +882,18 @@
             ]
           }
         },
-        "rank_score": 0.9395,
+        "rank_score": 0.9391,
         "source_health": {
-          "avg_like_ratio": 0.9395,
-          "avg_visits_per_day": 5765209.14,
+          "avg_like_ratio": 0.9391,
+          "avg_visits_per_day": 5779149.21,
           "sources_with_rates": 5
         },
         "evidence": {
-          "10774764208": "2026-12-13T22:27:36+00:00",
-          "994732206": "2026-12-13T22:27:17+00:00",
-          "4658598196": "2026-12-13T22:27:23+00:00",
-          "8172250815": "2026-12-13T22:27:27+00:00",
-          "1451439645": "2026-12-13T22:27:17+00:00"
+          "10774764208": "2026-12-14T02:02:47+00:00",
+          "994732206": "2026-12-14T02:02:19+00:00",
+          "4658598196": "2026-12-14T02:02:26+00:00",
+          "8172250815": "2026-12-14T02:02:33+00:00",
+          "1451439645": "2026-12-14T02:02:23+00:00"
         }
       }
     ],
@@ -1263,13 +1015,13 @@
         "rank_score": 0.875,
         "source_health": {
           "avg_like_ratio": 0.875,
-          "avg_visits_per_day": 17422559.12,
+          "avg_visits_per_day": 17422832.38,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1686885941": "2026-12-13T22:27:20+00:00",
-          "5203828273": "2026-12-13T22:27:23+00:00",
-          "3240075297": "2026-12-13T22:27:20+00:00"
+          "1686885941": "2026-12-14T02:02:23+00:00",
+          "5203828273": "2026-12-14T02:02:30+00:00",
+          "3240075297": "2026-12-14T02:02:23+00:00"
         }
       },
       {
@@ -1404,14 +1156,14 @@
         "rank_score": 0.8724,
         "source_health": {
           "avg_like_ratio": 0.8724,
-          "avg_visits_per_day": 16396648.57,
+          "avg_visits_per_day": 16397024.33,
           "sources_with_rates": 4
         },
         "evidence": {
-          "383310974": "2026-12-13T22:27:17+00:00",
-          "1686885941": "2026-12-13T22:27:20+00:00",
-          "5203828273": "2026-12-13T22:27:23+00:00",
-          "3240075297": "2026-12-13T22:27:20+00:00"
+          "383310974": "2026-12-14T02:02:19+00:00",
+          "1686885941": "2026-12-14T02:02:23+00:00",
+          "5203828273": "2026-12-14T02:02:30+00:00",
+          "3240075297": "2026-12-14T02:02:23+00:00"
         }
       },
       {
@@ -1526,14 +1278,14 @@
             ]
           }
         },
-        "rank_score": 0.8646,
+        "rank_score": 0.8647,
         "source_health": {
-          "avg_like_ratio": 0.8646,
-          "avg_visits_per_day": 13318916.9,
+          "avg_like_ratio": 0.8647,
+          "avg_visits_per_day": 13319600.18,
           "sources_with_rates": 1
         },
         "evidence": {
-          "383310974": "2026-12-13T22:27:17+00:00"
+          "383310974": "2026-12-14T02:02:19+00:00"
         }
       }
     ],
@@ -1546,8 +1298,8 @@
         "source_universe_ids": [
           6035872082,
           10773416193,
-          10776916779,
-          5995470825
+          5995470825,
+          9294074907
         ],
         "buildability": "game_builder",
         "build_note": "Bounce rules, targets and scoring are mechanics; the yards are flat terrain.",
@@ -1653,17 +1405,17 @@
             ]
           }
         },
-        "rank_score": 0.8776,
+        "rank_score": 0.8956,
         "source_health": {
-          "avg_like_ratio": 0.8776,
-          "avg_visits_per_day": 6203237.21,
+          "avg_like_ratio": 0.8956,
+          "avg_visits_per_day": 6566455.76,
           "sources_with_rates": 4
         },
         "evidence": {
-          "6035872082": "2026-12-13T22:27:23+00:00",
-          "10773416193": "2026-12-13T22:27:36+00:00",
-          "10776916779": "2026-12-13T22:27:40+00:00",
-          "5995470825": "2026-12-13T22:27:23+00:00"
+          "6035872082": "2026-12-14T02:02:30+00:00",
+          "10773416193": "2026-12-14T02:02:47+00:00",
+          "5995470825": "2026-12-14T02:02:30+00:00",
+          "9294074907": "2026-12-14T02:02:36+00:00"
         }
       }
     ],
@@ -1676,8 +1428,8 @@
         "source_universe_ids": [
           10563114921,
           10776692342,
-          10773618503,
-          7709344486
+          7709344486,
+          10773618503
         ],
         "buildability": "shared",
         "build_note": "Rooftops are terrain; snapping, flow preview and watering are mechanics.",
@@ -1783,17 +1535,17 @@
             ]
           }
         },
-        "rank_score": 0.9103,
+        "rank_score": 0.9094,
         "source_health": {
-          "avg_like_ratio": 0.9103,
-          "avg_visits_per_day": 58265547.6,
+          "avg_like_ratio": 0.9094,
+          "avg_visits_per_day": 58244038.45,
           "sources_with_rates": 4
         },
         "evidence": {
-          "10563114921": "2026-12-13T22:27:33+00:00",
-          "10776692342": "2026-12-13T22:27:40+00:00",
-          "10773618503": "2026-12-13T22:27:36+00:00",
-          "7709344486": "2026-12-13T22:27:27+00:00"
+          "10563114921": "2026-12-14T02:02:40+00:00",
+          "10776692342": "2026-12-14T02:02:54+00:00",
+          "7709344486": "2026-12-14T02:02:33+00:00",
+          "10773618503": "2026-12-14T02:02:47+00:00"
         }
       },
       {
@@ -1911,17 +1663,17 @@
             ]
           }
         },
-        "rank_score": 0.9103,
+        "rank_score": 0.9094,
         "source_health": {
-          "avg_like_ratio": 0.9103,
-          "avg_visits_per_day": 58265547.6,
+          "avg_like_ratio": 0.9094,
+          "avg_visits_per_day": 58244038.45,
           "sources_with_rates": 4
         },
         "evidence": {
-          "7709344486": "2026-12-13T22:27:27+00:00",
-          "10563114921": "2026-12-13T22:27:33+00:00",
-          "10773618503": "2026-12-13T22:27:36+00:00",
-          "10776692342": "2026-12-13T22:27:40+00:00"
+          "7709344486": "2026-12-14T02:02:33+00:00",
+          "10563114921": "2026-12-14T02:02:40+00:00",
+          "10773618503": "2026-12-14T02:02:47+00:00",
+          "10776692342": "2026-12-14T02:02:54+00:00"
         }
       }
     ],
@@ -2045,7 +1797,7 @@
           "sources_with_rates": 1
         },
         "evidence": {
-          "7430918530": "2026-12-13T22:27:27+00:00"
+          "7430918530": "2026-12-14T02:02:33+00:00"
         }
       }
     ],
@@ -2166,18 +1918,18 @@
             ]
           }
         },
-        "rank_score": 0.8855,
+        "rank_score": 0.8861,
         "source_health": {
-          "avg_like_ratio": 0.8855,
-          "avg_visits_per_day": 2265848.52,
+          "avg_like_ratio": 0.8861,
+          "avg_visits_per_day": 2268321.05,
           "sources_with_rates": 5
         },
         "evidence": {
-          "6931042565": "2026-12-13T22:27:27+00:00",
-          "7529591378": "2026-12-13T22:27:27+00:00",
-          "10770730129": "2026-12-13T22:27:33+00:00",
-          "10155360168": "2026-12-13T22:27:30+00:00",
-          "184199275": "2026-12-13T22:27:17+00:00"
+          "6931042565": "2026-12-14T02:02:30+00:00",
+          "7529591378": "2026-12-14T02:02:33+00:00",
+          "10770730129": "2026-12-14T02:02:43+00:00",
+          "10155360168": "2026-12-14T02:02:36+00:00",
+          "184199275": "2026-12-14T02:02:19+00:00"
         }
       }
     ],
@@ -2296,16 +2048,16 @@
             ]
           }
         },
-        "rank_score": 0.9688,
+        "rank_score": 0.9693,
         "source_health": {
-          "avg_like_ratio": 0.9688,
-          "avg_visits_per_day": 767673.95,
+          "avg_like_ratio": 0.9693,
+          "avg_visits_per_day": 768525.39,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1176784616": "2026-12-13T22:27:17+00:00",
-          "7660436108": "2026-12-13T22:27:27+00:00",
-          "10776693015": "2026-12-13T22:27:40+00:00"
+          "1176784616": "2026-12-14T02:02:19+00:00",
+          "7660436108": "2026-12-14T02:02:33+00:00",
+          "10776693015": "2026-12-14T02:02:54+00:00"
         }
       },
       {
@@ -2424,18 +2176,18 @@
             ]
           }
         },
-        "rank_score": 0.9389,
+        "rank_score": 0.9394,
         "source_health": {
-          "avg_like_ratio": 0.9389,
-          "avg_visits_per_day": 1762407.58,
+          "avg_like_ratio": 0.9394,
+          "avg_visits_per_day": 1763128.6,
           "sources_with_rates": 5
         },
         "evidence": {
-          "3183403065": "2026-12-13T22:27:20+00:00",
-          "4778845442": "2026-12-13T22:27:23+00:00",
-          "7660436108": "2026-12-13T22:27:27+00:00",
-          "10776693015": "2026-12-13T22:27:40+00:00",
-          "1176784616": "2026-12-13T22:27:17+00:00"
+          "3183403065": "2026-12-14T02:02:23+00:00",
+          "4778845442": "2026-12-14T02:02:26+00:00",
+          "7660436108": "2026-12-14T02:02:33+00:00",
+          "10776693015": "2026-12-14T02:02:54+00:00",
+          "1176784616": "2026-12-14T02:02:19+00:00"
         }
       },
       {
@@ -2565,15 +2317,15 @@
             ]
           }
         },
-        "rank_score": 0.894,
+        "rank_score": 0.8945,
         "source_health": {
-          "avg_like_ratio": 0.894,
-          "avg_visits_per_day": 3254508.02,
+          "avg_like_ratio": 0.8945,
+          "avg_visits_per_day": 3255033.43,
           "sources_with_rates": 2
         },
         "evidence": {
-          "3183403065": "2026-12-13T22:27:20+00:00",
-          "4778845442": "2026-12-13T22:27:23+00:00"
+          "3183403065": "2026-12-14T02:02:23+00:00",
+          "4778845442": "2026-12-14T02:02:26+00:00"
         }
       }
     ],
@@ -2584,8 +2336,8 @@
         "player_action": "Carry a heat lamp through a freezing depot where nearby batteries charge or cool in real time.",
         "design_focus": "Show remaining warmth on the lamp and let safe spots be visible from a distance.",
         "source_universe_ids": [
-          5569032992,
           66654135,
+          5569032992,
           6331902150,
           10777305926
         ],
@@ -2693,17 +2445,17 @@
             ]
           }
         },
-        "rank_score": 0.8698,
+        "rank_score": 0.8716,
         "source_health": {
-          "avg_like_ratio": 0.8698,
-          "avg_visits_per_day": 6282182.6,
+          "avg_like_ratio": 0.8716,
+          "avg_visits_per_day": 6290995.5,
           "sources_with_rates": 4
         },
         "evidence": {
-          "5569032992": "2026-12-13T22:27:23+00:00",
-          "66654135": "2026-12-13T22:27:17+00:00",
-          "6331902150": "2026-12-13T22:27:23+00:00",
-          "10777305926": "2026-12-13T22:27:43+00:00"
+          "66654135": "2026-12-14T02:02:19+00:00",
+          "5569032992": "2026-12-14T02:02:30+00:00",
+          "6331902150": "2026-12-14T02:02:30+00:00",
+          "10777305926": "2026-12-14T02:02:54+00:00"
         }
       }
     ]
