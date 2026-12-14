@@ -120,142 +120,140 @@
         "rank_score": 0.8713,
         "source_health": {
           "avg_like_ratio": 0.8713,
-          "avg_visits_per_day": 5811270.73,
+          "avg_visits_per_day": 5812300.96,
           "sources_with_rates": 4
         },
         "evidence": {
-          "3508322461": "2026-12-14T08:49:12+00:00",
-          "3808081382": "2026-12-14T08:49:15+00:00",
-          "10773149360": "2026-12-14T08:49:28+00:00",
-          "10764627709": "2026-12-14T08:49:25+00:00"
+          "3508322461": "2026-12-14T11:13:42+00:00",
+          "3808081382": "2026-12-14T11:13:46+00:00",
+          "10773149360": "2026-12-14T11:13:59+00:00",
+          "10764627709": "2026-12-14T11:13:56+00:00"
         }
       }
     ],
     "Adventure": [
       {
-        "id": "exploring-survival",
-        "title": "Whiteout Beacons",
-        "player_action": "Follow pulse beacons through fog and warm up at shelters before seeking the next beacon.",
-        "design_focus": "Show signal direction and remaining warmth without requiring sound.",
+        "id": "collecting",
+        "title": "Pocket Weather",
+        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
+        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
         "source_universe_ids": [
           7018190066,
-          9796898051,
-          10774617307
+          10774769300
         ],
-        "buildability": "shared",
-        "build_note": "Sectors and shelters are terrain; beacons, warmth and checkpoints are mechanics.",
+        "buildability": "game_builder",
+        "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
         "design": {
           "kind": "progression",
-          "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
-          "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
-          "release_content": "Three linked sectors: depot yard, fog lane and ridge. Each has two beacons and a rest point, with a shortcut between the last two shelters.",
-          "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
-          "playtest": "Reach each sector with sound muted, run out of warmth once and verify restart from the last shelter.",
+          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
+          "return_hook": "Watch for different weather and fill missing display slots.",
+          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
           "locations": [
-            "Depot Yard",
-            "Fog Lane",
-            "Beacon Ridge"
+            "Launch Dock",
+            "Narrow Ridge",
+            "Drift Basin"
           ],
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Mute sound and use a beacon to reach the next shelter.",
-              "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+              "action": "Catch a slow puff and bottle it at the dock.",
+              "expected": "The matching bottle appears in the display."
             },
             {
               "id": "core-loop",
-              "action": "Visit all sectors and deliberately run out of warmth.",
-              "expected": "The player restarts at the last shelter and can retry the crossing."
+              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+              "expected": "The spill can be recovered from and both bottle types remain on display."
             },
             {
               "id": "location-1",
-              "location": "Depot Yard",
-              "action": "Travel from spawn to Depot Yard and try its featured activity.",
+              "location": "Launch Dock",
+              "action": "Travel from spawn to Launch Dock and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             },
             {
               "id": "location-2",
-              "location": "Fog Lane",
-              "action": "Travel from spawn to Fog Lane and try its featured activity.",
+              "location": "Narrow Ridge",
+              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             },
             {
               "id": "location-3",
-              "location": "Beacon Ridge",
-              "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
+              "location": "Drift Basin",
+              "action": "Travel from spawn to Drift Basin and try its featured activity.",
               "expected": "The location is reachable and its activity responds to the player."
             }
           ],
           "world_shape": {
-            "shape": "depot",
+            "shape": "drift_basin",
             "size_x": 384,
             "size_z": 384,
             "max_height_studs": 48,
-            "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
+            "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
           },
           "mechanics": {
             "kind": "progression",
-            "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
-            "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
-            "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
+            "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+            "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+            "return_hook": "Watch for different weather and fill missing display slots.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Mute sound and use a beacon to reach the next shelter.",
-                "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+                "action": "Catch a slow puff and bottle it at the dock.",
+                "expected": "The matching bottle appears in the display."
               },
               {
                 "id": "core-loop",
-                "action": "Visit all sectors and deliberately run out of warmth.",
-                "expected": "The player restarts at the last shelter and can retry the crossing."
+                "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+                "expected": "The spill can be recovered from and both bottle types remain on display."
               }
             ]
           },
           "terrain": {
             "world_shape": {
-              "shape": "depot",
+              "shape": "drift_basin",
               "size_x": 384,
               "size_z": 384,
               "max_height_studs": 48,
-              "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
+              "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
             },
             "locations": [
-              "Depot Yard",
-              "Fog Lane",
-              "Beacon Ridge"
+              "Launch Dock",
+              "Narrow Ridge",
+              "Drift Basin"
             ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Depot Yard",
-                "action": "Travel from spawn to Depot Yard and try its featured activity.",
+                "location": "Launch Dock",
+                "action": "Travel from spawn to Launch Dock and try its featured activity.",
                 "expected": "The location is reachable and its activity responds to the player."
               },
               {
                 "id": "location-2",
-                "location": "Fog Lane",
-                "action": "Travel from spawn to Fog Lane and try its featured activity.",
+                "location": "Narrow Ridge",
+                "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
                 "expected": "The location is reachable and its activity responds to the player."
               },
               {
                 "id": "location-3",
-                "location": "Beacon Ridge",
-                "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
+                "location": "Drift Basin",
+                "action": "Travel from spawn to Drift Basin and try its featured activity.",
                 "expected": "The location is reachable and its activity responds to the player."
               }
             ]
           }
         },
-        "rank_score": 0.9063,
+        "rank_score": 0.9109,
         "source_health": {
-          "avg_like_ratio": 0.9063,
-          "avg_visits_per_day": 3397908.65,
-          "sources_with_rates": 3
+          "avg_like_ratio": 0.9109,
+          "avg_visits_per_day": 4954579.08,
+          "sources_with_rates": 2
         },
         "evidence": {
-          "7018190066": "2026-12-14T08:49:18+00:00",
-          "9796898051": "2026-12-14T08:49:22+00:00",
-          "10774617307": "2026-12-14T08:49:31+00:00"
+          "7018190066": "2026-12-14T11:13:49+00:00",
+          "10774769300": "2026-12-14T11:14:03+00:00"
         }
       }
     ],
@@ -377,13 +375,13 @@
         "rank_score": 0.6266,
         "source_health": {
           "avg_like_ratio": 0.6266,
-          "avg_visits_per_day": 4111649.26,
+          "avg_visits_per_day": 4111741.03,
           "sources_with_rates": 3
         },
         "evidence": {
-          "703124385": "2026-12-14T08:49:09+00:00",
-          "3310460039": "2026-12-14T08:49:12+00:00",
-          "597286316": "2026-12-14T08:49:09+00:00"
+          "703124385": "2026-12-14T11:13:39+00:00",
+          "3310460039": "2026-12-14T11:13:42+00:00",
+          "597286316": "2026-12-14T11:13:39+00:00"
         }
       }
     ],
@@ -506,14 +504,14 @@
         "rank_score": 0.8078,
         "source_health": {
           "avg_like_ratio": 0.8078,
-          "avg_visits_per_day": 783963.6,
+          "avg_visits_per_day": 786127.56,
           "sources_with_rates": 4
         },
         "evidence": {
-          "10777508357": "2026-12-14T08:49:35+00:00",
-          "2936053166": "2026-12-14T08:49:12+00:00",
-          "2729513759": "2026-12-14T08:49:12+00:00",
-          "10772740216": "2026-12-14T08:49:28+00:00"
+          "10777508357": "2026-12-14T11:14:06+00:00",
+          "2936053166": "2026-12-14T11:13:42+00:00",
+          "2729513759": "2026-12-14T11:13:42+00:00",
+          "10772740216": "2026-12-14T11:13:59+00:00"
         }
       }
     ],
@@ -634,12 +632,12 @@
         "rank_score": 0.7372,
         "source_health": {
           "avg_like_ratio": 0.7372,
-          "avg_visits_per_day": 252881.02,
+          "avg_visits_per_day": 253157.53,
           "sources_with_rates": 2
         },
         "evidence": {
-          "10770449429": "2026-12-14T08:49:28+00:00",
-          "9948575164": "2026-12-14T08:49:22+00:00"
+          "10770449429": "2026-12-14T11:13:59+00:00",
+          "9948575164": "2026-12-14T11:13:53+00:00"
         }
       }
     ],
@@ -763,15 +761,15 @@
         "rank_score": 0.9353,
         "source_health": {
           "avg_like_ratio": 0.9353,
-          "avg_visits_per_day": 6124758.75,
+          "avg_visits_per_day": 6137158.0,
           "sources_with_rates": 5
         },
         "evidence": {
-          "10774764208": "2026-12-14T08:49:31+00:00",
-          "994732206": "2026-12-14T08:49:09+00:00",
-          "4658598196": "2026-12-14T08:49:15+00:00",
-          "1451439645": "2026-12-14T08:49:12+00:00",
-          "7671049560": "2026-12-14T08:49:18+00:00"
+          "10774764208": "2026-12-14T11:14:03+00:00",
+          "994732206": "2026-12-14T11:13:39+00:00",
+          "4658598196": "2026-12-14T11:13:46+00:00",
+          "1451439645": "2026-12-14T11:13:42+00:00",
+          "7671049560": "2026-12-14T11:13:49+00:00"
         }
       }
     ],
@@ -893,13 +891,139 @@
         "rank_score": 0.8957,
         "source_health": {
           "avg_like_ratio": 0.8957,
-          "avg_visits_per_day": 16065293.86,
+          "avg_visits_per_day": 16062821.6,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1686885941": "2026-12-14T08:49:12+00:00",
-          "5203828273": "2026-12-14T08:49:15+00:00",
-          "1831550657": "2026-12-14T08:49:12+00:00"
+          "1686885941": "2026-12-14T11:13:42+00:00",
+          "5203828273": "2026-12-14T11:13:46+00:00",
+          "1831550657": "2026-12-14T11:13:42+00:00"
+        }
+      },
+      {
+        "id": "exploring-survival",
+        "title": "Whiteout Beacons",
+        "player_action": "Follow pulse beacons through fog and warm up at shelters before seeking the next beacon.",
+        "design_focus": "Show signal direction and remaining warmth without requiring sound.",
+        "source_universe_ids": [
+          1686885941,
+          1831550657,
+          5203828273
+        ],
+        "buildability": "shared",
+        "build_note": "Sectors and shelters are terrain; beacons, warmth and checkpoints are mechanics.",
+        "design": {
+          "kind": "progression",
+          "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
+          "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
+          "release_content": "Three linked sectors: depot yard, fog lane and ridge. Each has two beacons and a rest point, with a shortcut between the last two shelters.",
+          "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
+          "playtest": "Reach each sector with sound muted, run out of warmth once and verify restart from the last shelter.",
+          "locations": [
+            "Depot Yard",
+            "Fog Lane",
+            "Beacon Ridge"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Mute sound and use a beacon to reach the next shelter.",
+              "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+            },
+            {
+              "id": "core-loop",
+              "action": "Visit all sectors and deliberately run out of warmth.",
+              "expected": "The player restarts at the last shelter and can retry the crossing."
+            },
+            {
+              "id": "location-1",
+              "location": "Depot Yard",
+              "action": "Travel from spawn to Depot Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Fog Lane",
+              "action": "Travel from spawn to Fog Lane and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Beacon Ridge",
+              "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "depot",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
+            "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
+            "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Mute sound and use a beacon to reach the next shelter.",
+                "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+              },
+              {
+                "id": "core-loop",
+                "action": "Visit all sectors and deliberately run out of warmth.",
+                "expected": "The player restarts at the last shelter and can retry the crossing."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "depot",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
+            },
+            "locations": [
+              "Depot Yard",
+              "Fog Lane",
+              "Beacon Ridge"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Depot Yard",
+                "action": "Travel from spawn to Depot Yard and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Fog Lane",
+                "action": "Travel from spawn to Fog Lane and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Beacon Ridge",
+                "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8957,
+        "source_health": {
+          "avg_like_ratio": 0.8957,
+          "avg_visits_per_day": 16062821.6,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "1686885941": "2026-12-14T11:13:42+00:00",
+          "1831550657": "2026-12-14T11:13:42+00:00",
+          "5203828273": "2026-12-14T11:13:46+00:00"
         }
       },
       {
@@ -908,8 +1032,8 @@
         "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
         "design_focus": "Show the finished window from the street and make edits instantly visible.",
         "source_universe_ids": [
-          383310974,
           1686885941,
+          383310974,
           5203828273,
           1831550657
         ],
@@ -1034,14 +1158,14 @@
         "rank_score": 0.8879,
         "source_health": {
           "avg_like_ratio": 0.8879,
-          "avg_visits_per_day": 15379080.12,
+          "avg_visits_per_day": 15377296.32,
           "sources_with_rates": 4
         },
         "evidence": {
-          "383310974": "2026-12-14T08:49:09+00:00",
-          "1686885941": "2026-12-14T08:49:12+00:00",
-          "5203828273": "2026-12-14T08:49:15+00:00",
-          "1831550657": "2026-12-14T08:49:12+00:00"
+          "1686885941": "2026-12-14T11:13:42+00:00",
+          "383310974": "2026-12-14T11:13:39+00:00",
+          "5203828273": "2026-12-14T11:13:46+00:00",
+          "1831550657": "2026-12-14T11:13:42+00:00"
         }
       },
       {
@@ -1159,11 +1283,11 @@
         "rank_score": 0.8647,
         "source_health": {
           "avg_like_ratio": 0.8647,
-          "avg_visits_per_day": 13320438.92,
+          "avg_visits_per_day": 13320720.47,
           "sources_with_rates": 1
         },
         "evidence": {
-          "383310974": "2026-12-14T08:49:09+00:00"
+          "383310974": "2026-12-14T11:13:39+00:00"
         }
       }
     ],
@@ -1286,14 +1410,14 @@
         "rank_score": 0.8956,
         "source_health": {
           "avg_like_ratio": 0.8956,
-          "avg_visits_per_day": 6570445.99,
+          "avg_visits_per_day": 6572111.19,
           "sources_with_rates": 4
         },
         "evidence": {
-          "6035872082": "2026-12-14T08:49:15+00:00",
-          "10773416193": "2026-12-14T08:49:28+00:00",
-          "9294074907": "2026-12-14T08:49:22+00:00",
-          "5995470825": "2026-12-14T08:49:15+00:00"
+          "6035872082": "2026-12-14T11:13:46+00:00",
+          "10773416193": "2026-12-14T11:13:59+00:00",
+          "9294074907": "2026-12-14T11:13:53+00:00",
+          "5995470825": "2026-12-14T11:13:46+00:00"
         }
       }
     ],
@@ -1415,13 +1539,13 @@
         "rank_score": 0.9071,
         "source_health": {
           "avg_like_ratio": 0.9071,
-          "avg_visits_per_day": 75941771.68,
+          "avg_visits_per_day": 75972388.82,
           "sources_with_rates": 3
         },
         "evidence": {
-          "10563114921": "2026-12-14T08:49:25+00:00",
-          "10776692342": "2026-12-14T08:49:35+00:00",
-          "7709344486": "2026-12-14T08:49:18+00:00"
+          "10563114921": "2026-12-14T11:13:56+00:00",
+          "10776692342": "2026-12-14T11:14:06+00:00",
+          "7709344486": "2026-12-14T11:13:49+00:00"
         }
       },
       {
@@ -1542,138 +1666,14 @@
         "rank_score": 0.8874,
         "source_health": {
           "avg_like_ratio": 0.8874,
-          "avg_visits_per_day": 58508419.32,
+          "avg_visits_per_day": 58531438.2,
           "sources_with_rates": 4
         },
         "evidence": {
-          "6701277882": "2026-12-14T08:49:18+00:00",
-          "7709344486": "2026-12-14T08:49:18+00:00",
-          "10563114921": "2026-12-14T08:49:25+00:00",
-          "10776692342": "2026-12-14T08:49:35+00:00"
-        }
-      },
-      {
-        "id": "collecting",
-        "title": "Pocket Weather",
-        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
-        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
-        "source_universe_ids": [
-          10563114921,
-          6701277882
-        ],
-        "buildability": "game_builder",
-        "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
-        "design": {
-          "kind": "progression",
-          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
-          "return_hook": "Watch for different weather and fill missing display slots.",
-          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
-          "locations": [
-            "Launch Dock",
-            "Narrow Ridge",
-            "Drift Basin"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Catch a slow puff and bottle it at the dock.",
-              "expected": "The matching bottle appears in the display."
-            },
-            {
-              "id": "core-loop",
-              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-              "expected": "The spill can be recovered from and both bottle types remain on display."
-            },
-            {
-              "id": "location-1",
-              "location": "Launch Dock",
-              "action": "Travel from spawn to Launch Dock and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Narrow Ridge",
-              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Drift Basin",
-              "action": "Travel from spawn to Drift Basin and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "drift_basin",
-            "size_x": 384,
-            "size_z": 384,
-            "max_height_studs": 48,
-            "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-            "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-            "return_hook": "Watch for different weather and fill missing display slots.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Catch a slow puff and bottle it at the dock.",
-                "expected": "The matching bottle appears in the display."
-              },
-              {
-                "id": "core-loop",
-                "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-                "expected": "The spill can be recovered from and both bottle types remain on display."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "drift_basin",
-              "size_x": 384,
-              "size_z": 384,
-              "max_height_studs": 48,
-              "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
-            },
-            "locations": [
-              "Launch Dock",
-              "Narrow Ridge",
-              "Drift Basin"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Launch Dock",
-                "action": "Travel from spawn to Launch Dock and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Narrow Ridge",
-                "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Drift Basin",
-                "action": "Travel from spawn to Drift Basin and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.8699,
-        "source_health": {
-          "avg_like_ratio": 0.8699,
-          "avg_visits_per_day": 49583637.29,
-          "sources_with_rates": 2
-        },
-        "evidence": {
-          "10563114921": "2026-12-14T08:49:25+00:00",
-          "6701277882": "2026-12-14T08:49:18+00:00"
+          "6701277882": "2026-12-14T11:13:49+00:00",
+          "7709344486": "2026-12-14T11:13:49+00:00",
+          "10563114921": "2026-12-14T11:13:56+00:00",
+          "10776692342": "2026-12-14T11:14:06+00:00"
         }
       },
       {
@@ -1791,11 +1791,11 @@
         "rank_score": 0.8284,
         "source_health": {
           "avg_like_ratio": 0.8284,
-          "avg_visits_per_day": 6208362.24,
+          "avg_visits_per_day": 6208586.35,
           "sources_with_rates": 1
         },
         "evidence": {
-          "6701277882": "2026-12-14T08:49:18+00:00"
+          "6701277882": "2026-12-14T11:13:49+00:00"
         }
       }
     ],
@@ -1919,7 +1919,7 @@
           "sources_with_rates": 1
         },
         "evidence": {
-          "7430918530": "2026-12-14T08:49:18+00:00"
+          "7430918530": "2026-12-14T11:13:49+00:00"
         }
       }
     ],
@@ -1933,8 +1933,8 @@
           6931042565,
           10155360168,
           10770730129,
-          7529591378,
-          10769832216
+          10769832216,
+          6325068386
         ],
         "buildability": "game_builder",
         "build_note": "Possession, score and the match clock are server-owned; the courts are flat terrain.",
@@ -2040,18 +2040,18 @@
             ]
           }
         },
-        "rank_score": 0.8598,
+        "rank_score": 0.8683,
         "source_health": {
-          "avg_like_ratio": 0.8598,
-          "avg_visits_per_day": 2424952.76,
+          "avg_like_ratio": 0.8683,
+          "avg_visits_per_day": 3529969.98,
           "sources_with_rates": 5
         },
         "evidence": {
-          "6931042565": "2026-12-14T08:49:18+00:00",
-          "10155360168": "2026-12-14T08:49:22+00:00",
-          "10770730129": "2026-12-14T08:49:28+00:00",
-          "7529591378": "2026-12-14T08:49:18+00:00",
-          "10769832216": "2026-12-14T08:49:28+00:00"
+          "6931042565": "2026-12-14T11:13:49+00:00",
+          "10155360168": "2026-12-14T11:13:53+00:00",
+          "10770730129": "2026-12-14T11:13:59+00:00",
+          "10769832216": "2026-12-14T11:13:59+00:00",
+          "6325068386": "2026-12-14T11:13:46+00:00"
         }
       }
     ],
@@ -2173,13 +2173,13 @@
         "rank_score": 0.9693,
         "source_health": {
           "avg_like_ratio": 0.9693,
-          "avg_visits_per_day": 770106.92,
+          "avg_visits_per_day": 770703.29,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1176784616": "2026-12-14T08:49:09+00:00",
-          "7660436108": "2026-12-14T08:49:18+00:00",
-          "10776693015": "2026-12-14T08:49:35+00:00"
+          "1176784616": "2026-12-14T11:13:39+00:00",
+          "7660436108": "2026-12-14T11:13:49+00:00",
+          "10776693015": "2026-12-14T11:14:06+00:00"
         }
       },
       {
@@ -2301,15 +2301,15 @@
         "rank_score": 0.9394,
         "source_health": {
           "avg_like_ratio": 0.9394,
-          "avg_visits_per_day": 1763541.66,
+          "avg_visits_per_day": 1764060.06,
           "sources_with_rates": 5
         },
         "evidence": {
-          "3183403065": "2026-12-14T08:49:12+00:00",
-          "4778845442": "2026-12-14T08:49:15+00:00",
-          "7660436108": "2026-12-14T08:49:18+00:00",
-          "10776693015": "2026-12-14T08:49:35+00:00",
-          "1176784616": "2026-12-14T08:49:09+00:00"
+          "3183403065": "2026-12-14T11:13:42+00:00",
+          "4778845442": "2026-12-14T11:13:46+00:00",
+          "7660436108": "2026-12-14T11:13:49+00:00",
+          "10776693015": "2026-12-14T11:14:06+00:00",
+          "1176784616": "2026-12-14T11:13:39+00:00"
         }
       },
       {
@@ -2442,12 +2442,12 @@
         "rank_score": 0.8945,
         "source_health": {
           "avg_like_ratio": 0.8945,
-          "avg_visits_per_day": 3253693.79,
+          "avg_visits_per_day": 3254095.2,
           "sources_with_rates": 2
         },
         "evidence": {
-          "3183403065": "2026-12-14T08:49:12+00:00",
-          "4778845442": "2026-12-14T08:49:15+00:00"
+          "3183403065": "2026-12-14T11:13:42+00:00",
+          "4778845442": "2026-12-14T11:13:46+00:00"
         }
       }
     ],
@@ -2570,14 +2570,14 @@
         "rank_score": 0.8959,
         "source_health": {
           "avg_like_ratio": 0.8959,
-          "avg_visits_per_day": 6896522.61,
+          "avg_visits_per_day": 6896601.83,
           "sources_with_rates": 4
         },
         "evidence": {
-          "5569032992": "2026-12-14T08:49:15+00:00",
-          "66654135": "2026-12-14T08:49:09+00:00",
-          "3647333358": "2026-12-14T08:49:15+00:00",
-          "6331902150": "2026-12-14T08:49:15+00:00"
+          "5569032992": "2026-12-14T11:13:46+00:00",
+          "66654135": "2026-12-14T11:13:39+00:00",
+          "3647333358": "2026-12-14T11:13:46+00:00",
+          "6331902150": "2026-12-14T11:13:46+00:00"
         }
       }
     ]
