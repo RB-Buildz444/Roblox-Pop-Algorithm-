@@ -276,7 +276,10 @@ class RecipeAndLearningTests(unittest.TestCase):
         vl.record_game(state, pick, recipe, "2026-12-15")
         suggestions = vl.suggest_recipes(state, "2026-12-15")
         self.assertEqual(len(suggestions), 3)
-        self.assertTrue(all(s["exploration"] for s in suggestions))
+        # Coherence guard: anchored on a real game; exploration only
+        # from a same-category game, so a slot may stay empty.
+        self.assertTrue(all(s["anchor_game"] for s in suggestions))
+        self.assertTrue(any(s["exploration"] for s in suggestions))
 
 
 class ToolAndCacheFixTests(unittest.TestCase):
@@ -528,13 +531,14 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(state["videos"], {})  # nothing poisoned cached
         status = state["last_run_status"]
         self.assertTrue(status["degraded"])
-        self.assertEqual(status["missing_tools"], ["yt_dlp", "ffmpeg"])
+        # Vision on hold: ffmpeg absence cannot degrade the run.
+        self.assertEqual(status["missing_tools"], ["yt_dlp"])
         self.assertEqual(status["empty_videos"], 3)
         self.assertEqual(status["transcripts"], 0)
         report = (directory / "reports"
                   / "video-learning.md").read_text()
         self.assertIn("DEGRADED RUN", report)
-        self.assertIn("ffmpeg MISSING", report)
+        self.assertIn("vision OFF", report)
 
 
 class DiagnosticFixTests(unittest.TestCase):
@@ -733,3 +737,149 @@ class DiagnosticFixTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TranscriptFirstTests(unittest.TestCase):
+    """Vision on hold: caption-gated selection, no frames, counts."""
+
+    def _candidates(self):
+        return {
+            "gameplay": [
+                candidate("gp-nocap", "Dodge the Bull Roblox gameplay"),
+                candidate("gp-cap", "Dodge the Bull Roblox gameplay",
+                          views="100 views"),
+            ],
+            "review": [
+                candidate("rv-nocap", "Dodge the Bull Roblox review"),
+            ],
+        }
+
+    def test_only_captioned_videos_chosen_and_counts(self):
+        stats = {}
+        chosen = vl.choose_videos(
+            self._candidates(), "Dodge the Bull",
+            caption_checker=lambda vid: vid == "gp-cap",
+            caption_stats=stats)
+        self.assertEqual([c["video_id"] for c in chosen], ["gp-cap"])
+        self.assertTrue(chosen[0]["captions_listed"])
+        self.assertEqual(stats["empty_slots"], ["review"])
+        self.assertEqual(stats["checked"], 3)
+        self.assertEqual(stats["with_captions"], 1)
+
+    def test_cc_badge_counts_without_metadata_check(self):
+        candidates = {"gameplay": [candidate(
+            "gp", "Dodge the Bull Roblox gameplay", badges=["CC"])],
+            "review": []}
+        stats = {}
+        chosen = vl.choose_videos(
+            candidates, "Dodge the Bull",
+            caption_checker=lambda vid: self.fail("badge should count"),
+            caption_stats=stats)
+        self.assertEqual([c["video_id"] for c in chosen], ["gp"])
+        self.assertEqual(stats["with_captions"], 1)
+
+    def test_check_captions_metadata(self):
+        class Result:
+            def __init__(self, stdout, returncode=0, stderr=""):
+                self.stdout = stdout
+                self.returncode = returncode
+                self.stderr = stderr
+
+        def runner(command, timeout):
+            self.assertIn("--dump-single-json", command)
+            return Result(json.dumps(
+                {"subtitles": {}, "automatic_captions": {"en": []}}))
+
+        self.assertTrue(vl.check_captions(
+            "v1", runner=runner, command=["yt-dlp"],
+            which=lambda name: None))
+        self.assertFalse(vl.check_captions(
+            "v2", runner=lambda c, timeout: Result("{}"),
+            command=["yt-dlp"], which=lambda name: None))
+        failures = []
+        self.assertIsNone(vl.check_captions(
+            "v3",
+            runner=lambda c, timeout: Result(
+                "", returncode=1, stderr="HTTP Error 429"),
+            command=["yt-dlp"], which=lambda name: None,
+            failures=failures))
+        self.assertEqual(failures[0]["error_class"], "http_429")
+        self.assertEqual(failures[0]["stage"], "captions_check")
+
+    def test_vision_off_skips_frames(self):
+        state = vl.empty_state()
+        video = {"video_id": "v1", "title": "t", "kind": "review",
+                 "url": "u", "duration": "10:00"}
+        analysis = vl.analyse_video(
+            video, state,
+            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS,
+            fetch_frames_fn=lambda vid, duration: self.fail(
+                "frames fetched while vision on hold"))
+        self.assertEqual(analysis["frames"], [])
+        self.assertEqual(analysis["frames_sampled"], 0)
+        self.assertFalse(vl.vision_enabled({}))
+        self.assertTrue(vl.vision_enabled(
+            {"COLLECTOR_VIDEO_VISION": "1"}))
+
+    def test_frames_only_cache_reeligible_for_transcript(self):
+        state = vl.empty_state()
+        state["videos"]["v1"] = {
+            "video_id": "v1", "transcript": {"source": "none"},
+            "frames": [{"timestamp": 5, "tags": {"setting": ["arena"]}}],
+            "frames_sampled": 1}
+        video = {"video_id": "v1", "title": "t", "kind": "gameplay",
+                 "url": "u", "duration": "10:00"}
+        analysis = vl.analyse_video(
+            video, state,
+            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS,
+            fetch_frames_fn=lambda vid, duration: self.fail("no frames"))
+        self.assertEqual(analysis["transcript"]["source"], "lexicon")
+        self.assertEqual(len(analysis["frames"]), 1)  # kept, merged
+        self.assertEqual(
+            state["videos"]["v1"]["transcript"]["source"], "lexicon")
+        again = vl.analyse_video(
+            video, state,
+            fetch_transcript_fn=lambda vid: self.fail("cache miss"),
+            fetch_frames_fn=lambda vid, duration: self.fail("cache miss"))
+        self.assertTrue(again["cache_hit"])
+
+    def test_status_vision_off_ffmpeg_not_missing_and_counts(self):
+        status = vl.run_status(
+            [{"transcript": {"source": "lexicon"}, "frames": [],
+              "frames_sampled": 0}],
+            {"yt_dlp": True, "ffmpeg": False, "js_runtime": True},
+            "2026-12-15", games_picked=3, vision=False,
+            caption_availability={
+                "checked": 5, "with_captions": 2, "unknown": 1,
+                "per_game": [{"name": "Game", "checked": 5,
+                              "with_captions": 2,
+                              "empty_slots": ["review"]}]})
+        self.assertEqual(status["missing_tools"], [])
+        self.assertFalse(status["degraded"])
+        state = vl.empty_state()
+        state["last_run"] = "2026-12-15"
+        state["last_run_status"] = status
+        text = vl.report(state)
+        self.assertIn("vision OFF", text)
+        self.assertIn("2 of 5 checked candidates had captions", text)
+        self.assertIn("empty slots", text)
+
+    def test_suggestions_coherent_anchor(self):
+        state = vl.empty_state()
+        for uid, role in (("1", "breakout"), ("9", "popular_benchmark")):
+            pick, recipe = recipe_for(uid, role)
+            vl.record_game(state, pick, recipe, "2026-12-15")
+        # A different-category game with wild tags must not leak in.
+        pick, recipe = recipe_for("2", "breakout", layout="desert ring",
+                                  places=("snowman",))
+        pick["genre"] = "Simulation"
+        recipe["genre"] = "Simulation"
+        vl.record_game(state, pick, recipe, "2026-12-15")
+        for suggestion in vl.suggest_recipes(state, "2026-12-15"):
+            self.assertNotEqual(suggestion.get("layout_type"),
+                                "desert ring")
+            self.assertNotIn("snowman",
+                             str(suggestion.get("named_places")))
+            if suggestion["exploration"]:
+                self.assertNotIn("snowman", suggestion["exploration"])
+                self.assertNotIn("desert", suggestion["exploration"])

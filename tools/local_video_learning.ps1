@@ -163,9 +163,19 @@ if ($RemoveSchedule) {
 Say 'Checking the tools video learning needs'
 Ensure-Tool 'git' 'Git.Git' 'downloads the Collector and pushes results'
 $PythonCmd = Ensure-Python
-Ensure-Tool 'ffmpeg' 'Gyan.FFmpeg' 'cuts storyboard frames'
+# Vision/frame tagging is ON HOLD (Kyle, 2026-12-15): transcript-first
+# runs need no ffmpeg, no Ollama and no model download, and do not
+# touch the GPU. Set COLLECTOR_VIDEO_VISION=1 to restore frame tagging.
+$VisionOn = ($env:COLLECTOR_VIDEO_VISION -eq '1')
+if ($VisionOn) {
+    Ensure-Tool 'ffmpeg' 'Gyan.FFmpeg' 'cuts storyboard frames'
+}
 Ensure-Tool 'deno' 'DenoLand.Deno' 'JavaScript runtime yt-dlp needs for YouTube'
-Ensure-Tool 'ollama' 'Ollama.Ollama' 'runs the vision model that tags frames'
+if ($VisionOn) {
+    Ensure-Tool 'ollama' 'Ollama.Ollama' 'runs the vision model that tags frames'
+} else {
+    Write-Host '  vision : OFF (on hold) - transcripts only, GPU untouched, no model download'
+}
 
 $Repo = Resolve-Repo
 Set-Location $Repo
@@ -281,7 +291,7 @@ Write-Host "  yt-dlp : $($ytVersion.Trim())"
 # provider into .bgutil-pot-provider (gitignored), install its JS
 # dependencies with deno, and point yt-dlp at it via
 # COLLECTOR_POT_SERVER_HOME. Fail-soft: any problem here only means
-# transcripts may stay blocked; frames still run.
+# transcripts may stay blocked this run.
 Say 'Preparing the YouTube PO-token provider'
 $PotHome = Join-Path $Repo '.bgutil-pot-provider'
 $PotServer = Join-Path $PotHome 'server'
@@ -305,15 +315,16 @@ try {
         $env:COLLECTOR_POT_SERVER_HOME = $PotServer
         Write-Host '  PO-token provider: ready (script mode)'
     } else {
-        Write-Host '  PO-token provider: not ready; transcripts may stay blocked, frames still run.'
+        Write-Host '  PO-token provider: not ready; transcripts may stay blocked this run.'
     }
 } catch {
-    Write-Host "  PO-token provider setup failed ($($_.Exception.Message)); continuing without it - transcripts may stay blocked, frames still run."
+    Write-Host "  PO-token provider setup failed ($($_.Exception.Message)); continuing without it - transcripts may stay blocked this run."
     $env:COLLECTOR_POT_SERVER_HOME = $null
 }
 
 # ------------------------------------------------------------------- ollama
 
+if ($VisionOn) {
 Say 'Checking the vision model (Ollama)'
 function Test-Ollama {
     try {
@@ -348,14 +359,24 @@ if ($modelList -notmatch [regex]::Escape($Model)) {
     }
 }
 Write-Host "  model : $Model"
+} else {
+    $Model = $null
+}
 
 # ---------------------------------------------------------------------- run
 
-Say 'Learning from gameplay and review videos'
-Write-Host 'This studies 2 breakout games + 1 popular benchmark. It can take'
-Write-Host 'several minutes. Leave this window open.'
+Say 'Learning from gameplay and review video transcripts'
+Write-Host 'This studies 2 breakout games + 1 popular benchmark, only using'
+Write-Host 'videos that have captions. Light CPU/network only - no GPU.'
+Write-Host 'It can take several minutes. Leave this window open.'
 $env:COLLECTOR_VIDEO = '1'
-$env:COLLECTOR_VIDEO_MODEL = $Model
+if ($VisionOn) {
+    $env:COLLECTOR_VIDEO_VISION = '1'
+    $env:COLLECTOR_VIDEO_MODEL = $Model
+} else {
+    $env:COLLECTOR_VIDEO_VISION = $null
+    $env:COLLECTOR_VIDEO_MODEL = $null
+}
 & $VenvPython (Join-Path $Repo 'video_learning.py')
 $runCode = $LASTEXITCODE
 if ($runCode -ne 0) {

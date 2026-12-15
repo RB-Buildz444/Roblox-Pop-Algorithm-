@@ -92,30 +92,37 @@ clients, 0 transcripts, 0 frames). Double-click
 Learning" Windows scheduled task (Mondays 09:00 local, catches up if
 the PC was off; `Remove-Video-Learning-Schedule.bat` removes it).
 The runner (`tools/local_video_learning.ps1`) installs missing tools
-via winget, pulls, runs with a local venv + Ollama, and commits/pushes
-only the two report files when they change. Locally it uses the
-`qwen2.5vl:7b` vision model on Kyle's GPU (the 3b default below is
-for GitHub's CPU); the runner exports it as `COLLECTOR_VIDEO_MODEL`. The GitHub workflow
+via winget, pulls, runs with a local venv, and commits/pushes
+only the two report files when they change. **Vision/frame tagging
+is on hold** (Kyle, 2026-12-15: 16 evenly-spread frames can miss
+short moments and pin the GPU tagging talking stretches), so the
+weekly run is transcript-first and light: no ffmpeg, no Ollama, no
+model download, GPU untouched — safe to schedule Mondays 09:00.
+Frame tagging returns only with `COLLECTOR_VIDEO_VISION=1` (which
+restores the ffmpeg/Ollama/`qwen2.5vl:7b` path); thumbnail vision in
+the main collect job is separate and unaffected. The GitHub workflow
 (`.github/workflows/video-learning.yml`) is manual/diagnostic only —
 no schedule. Either way it stays separate from collection so YouTube
 blocking it can never break the 3-hourly run. Each run studies
-2 breakout-watchlist
-games + 1 popular benchmark in the same category where possible
-(categories rotate between runs; each game's role is recorded). For
-each game it picks one gameplay and one review video (recent, captioned
-where possible, 3–30 minutes, no shorts/livestreams; the reason for
-each choice is stored), reads the transcript first (yt-dlp captions),
-then tags ~16 sampled storyboard frames with the same swappable Ollama
-vision model as thumbnail vision (`COLLECTOR_VIDEO_MODEL`, else
-`COLLECTOR_VISION_MODEL`, else `qwen2.5vl:3b`). Videos with real
-evidence are cached by id and never processed twice; a video that
-produced no transcript and no tagged frames (missing tool, blocked
-fetch) is not cached and retries on a later run, and empty cached
-entries from earlier degraded runs are invalidated automatically.
-Output per game is a map recipe (layout,
-hub/districts, named places, path style, density, building scale,
-colour/material style, landmarks, backdrop, gathering flow, avoid
-list) with mechanics notes kept separate for the game builder.
+2 breakout-watchlist games + 1 popular benchmark in the same
+category where possible (categories rotate between runs; each
+game's role is recorded). For each game it searches related
+gameplay/review videos, checks caption availability before choosing
+(CC badge, else yt-dlp metadata; capped and paced), and only picks
+videos with captions listed — review/commentary first, recent,
+3–30 minutes, no shorts/livestreams; a slot with no captioned
+candidate stays empty and is reported, with checked-vs-captioned
+counts per game. Ideas come from the spoken transcript (places,
+layout/district talk, gathering spots, praise, complaints; mechanics
+kept separate) via a deterministic lexicon, plus a model summary
+only when a model is already configured — no model is downloaded
+for transcript runs. Videos with a real transcript are cached by id;
+a transcript-empty video is not cached and retries, and a video
+cached with frames but no transcript from the vision era is
+re-eligible for a transcript fetch. Output per game is a map recipe
+(layout, hub/districts, named places, path style, density, building
+scale, colour/material style, landmarks, backdrop, gathering flow,
+avoid list) with mechanics notes kept separate for the game builder.
 
 Learning memory, no model retraining: analyses are saved with the
 game's stats and role; patterns are trusted only once confirmed across
@@ -125,25 +132,27 @@ half-life, and absorb owner feedback from
 `data/observations/reports/video-feedback.json` (entries with `id`,
 `patterns`, `rating`, `fun`, `stuck`, `district_returned`, or tag
 corrections with `video_id`/`field`/`wrong`/`correct`). Suggested
-recipes mostly use proven patterns with one deliberate
-new-combination slot, so maps stay varied. Only derived
+recipes anchor on one real game using only its confirmed patterns
+(so fields were actually co-seen — no indoor/desert/snowman mixes),
+with one labelled same-category exploration slot, so maps stay
+varied. Only derived
 tags/summaries/recipes, video ids/links, evidence timestamps and
 scores are stored — never videos, frames or full transcripts.
-Everything is fail-soft: missing yt-dlp/ffmpeg/model or a YouTube block
-degrades to transcript-only or skips that video/game. Both runners
+Everything is fail-soft: missing yt-dlp or a YouTube block skips
+that video/game and labels the run degraded. Both runners
 install yt-dlp into the same interpreter that runs the script (local:
 `.venv-video`; workflow: setup-python + `python -m pip`; code also
-falls back to `sys.executable -m yt_dlp`), install deno (the JS
+falls back to `sys.executable -m yt_dlp`) and install deno (the JS
 runtime yt-dlp enables by default for YouTube extraction; an existing
-node is passed via `--js-runtimes` instead), ensure ffmpeg, and
-verify the tools in the log. The local runner also installs
+node is passed via `--js-runtimes` instead); ffmpeg is only ensured
+when vision is switched back on. The local runner also installs
 yt-dlp's `curl-cffi` impersonation extra and the
 `bgutil-ytdlp-pot-provider` plugin (pinned 1.3.0), clones the
 provider into `.bgutil-pot-provider/` (gitignored, about 200 MB
 first run only) and runs it in script mode via deno
 (`COLLECTOR_POT_SERVER_HOME`), so PO tokens can be minted for the
 subtitle clients YouTube gates behind them; provider setup is
-fail-soft (frames still run without it). yt-dlp is invoked through
+fail-soft (transcripts may stay blocked without it). yt-dlp is invoked through
 the venv interpreter so those extras/plugin are actually loaded.
 Caption/storyboard fetches try the default YouTube player
 client first, then `tv`/`web_safari`/`mweb` fallbacks, stopping at
