@@ -1,0 +1,68 @@
+name: Video learning
+
+# Separate from the 3-hourly collect job on purpose: video work is
+# heavy (model + captions + frames) and YouTube can block it, so it
+# runs weekly on its own schedule and can never delay or break
+# collection. It shares the collect concurrency group only so the two
+# jobs never push to the branch at the same time.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roblox-observations
+  cancel-in-progress: false
+
+jobs:
+  video-learning:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      # Same small CPU vision model as thumbnail vision, cached.
+      # Every install step is continue-on-error and video_learning.py
+      # is fail-soft, so a blocked download degrades the run to
+      # transcript-only or a skip instead of failing it.
+      - name: Cache vision model
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-qwen2.5vl-3b
+      - name: Install Ollama and vision model
+        continue-on-error: true
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:11434/api/version && break || sleep 2; done
+          ollama pull qwen2.5vl:3b
+      - name: Install yt-dlp (captions and storyboard frames)
+        continue-on-error: true
+        run: pip install "yt-dlp==2026.12.12"
+      - name: Learn from gameplay and review videos
+        env:
+          COLLECTOR_VIDEO: "1"
+          # Swap the model here (or COLLECTOR_VISION_MODEL) without
+          # code changes; defaults to qwen2.5vl:3b.
+          COLLECTOR_VIDEO_MODEL: "qwen2.5vl:3b"
+        run: python3 video_learning.py
+      - name: Commit and push video learning state
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git add -- data/observations/reports/video-learning.json data/observations/reports/video-learning.md
+          if git diff --cached --quiet; then
+            echo "No video learning changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Video learning update (run ${GITHUB_RUN_ID})"
+          git push origin "HEAD:refs/heads/${DEFAULT_BRANCH}"
