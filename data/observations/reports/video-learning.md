@@ -6,8 +6,9 @@ Last run: 2026-12-15
 
 ## Last run health
 
-**DEGRADED RUN — little or nothing was learned.** Missing tools: none; 3 of 3 videos came back empty (no transcript, no tagged frames) and will retry next run; empty recipes below are not evidence about those games.
-Tools: yt-dlp present, ffmpeg present. Videos chosen: 3 (0 cache hits); transcripts: 0; frames sampled: 0, tagged: 0; empty videos: 3.
+**DEGRADED RUN — little or nothing was learned.** Missing tools: none; 5 of 5 videos came back empty (no transcript, no tagged frames) and will retry next run; empty recipes below are not evidence about those games.
+Tools: yt-dlp present, ffmpeg present, JS runtime present. Videos chosen: 5 (0 cache hits); transcripts: 0; frames sampled: 0, tagged: 0; empty videos: 5.
+Fetch failures by class (attempts, 5 videos affected): http_403×17, http_429×63. Full yt-dlp errors are in the workflow run log.
 
 ## Games studied
 

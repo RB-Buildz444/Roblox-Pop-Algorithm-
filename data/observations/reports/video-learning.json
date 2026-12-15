@@ -73,8 +73,8 @@
      {
       "kind": "gameplay",
       "timestamps": [],
-      "url": "https://www.youtube.com/watch?v=OmWGGZuHPXs",
-      "video_id": "OmWGGZuHPXs"
+      "url": "https://www.youtube.com/watch?v=ExDfqnFMMy8",
+      "video_id": "ExDfqnFMMy8"
      },
      {
       "kind": "review",
@@ -98,6 +98,19 @@
    },
    "role": "breakout",
    "snapshots": [
+    {
+     "breakout_prediction": null,
+     "count": 55,
+     "date": "2026-12-15",
+     "delta": 44,
+     "like_ratio": 0.7586,
+     "role": "breakout",
+     "streak": 3,
+     "tags": [
+      "building",
+      "boss fights"
+     ]
+    },
     {
      "breakout_prediction": null,
      "count": 55,
@@ -148,6 +161,18 @@
    },
    "role": "breakout",
    "snapshots": [
+    {
+     "breakout_prediction": null,
+     "count": 525,
+     "date": "2026-12-15",
+     "delta": 239,
+     "like_ratio": 0.8986,
+     "role": "breakout",
+     "streak": 6,
+     "tags": [
+      "rounds"
+     ]
+    },
     {
      "breakout_prediction": null,
      "count": 525,
@@ -227,8 +252,8 @@
      {
       "kind": "gameplay",
       "timestamps": [],
-      "url": "https://www.youtube.com/watch?v=NbkLRK4tIpY",
-      "video_id": "NbkLRK4tIpY"
+      "url": "https://www.youtube.com/watch?v=zYHgSrUlHGA",
+      "video_id": "zYHgSrUlHGA"
      },
      {
       "kind": "review",
@@ -252,6 +277,16 @@
    },
    "role": "popular_benchmark",
    "snapshots": [
+    {
+     "breakout_prediction": null,
+     "count": 103874,
+     "date": "2026-12-15",
+     "delta": -50738,
+     "like_ratio": 0.8624,
+     "role": "popular_benchmark",
+     "streak": 0,
+     "tags": []
+    },
     {
      "breakout_prediction": null,
      "count": 103874,
@@ -317,17 +352,23 @@
   "cache_hits": 0,
   "date": "2026-12-15",
   "degraded": true,
-  "empty_videos": 3,
+  "empty_videos": 5,
+  "failure_classes": {
+   "http_403": 17,
+   "http_429": 63
+  },
   "frames_sampled": 0,
   "frames_tagged": 0,
   "games_picked": 3,
   "missing_tools": [],
   "tools": {
    "ffmpeg": true,
+   "js_runtime": true,
    "yt_dlp": true
   },
   "transcripts": 0,
-  "videos_chosen": 3
+  "videos_chosen": 5,
+  "videos_with_fetch_failures": 5
  },
  "patterns": {
   "backdrop:sandbox": {
@@ -393,11 +434,10 @@
  },
  "rotation": {
   "benchmark_uids": [
-   "10563114921"
+   "3508322461"
   ],
   "genres": [
-   "Simulation",
-   "Sports & Racing"
+   "Action"
   ]
  },
  "schema_version": 1,
@@ -419,27 +459,6 @@
   }
  ],
  "videos": {
-  "A7j4xNucVC0": {
-   "chosen_because": "title names the game; Roblox in title; review wording: better than; published 11mo ago; length 11:37",
-   "duration": "11:37",
-   "frames": [],
-   "frames_sampled": 0,
-   "kind": "review",
-   "published": "11mo ago",
-   "title": "This New Roblox Anime Game Is WAY Better Than Expected! | Anime Genesis",
-   "transcript": {
-    "complaints": [],
-    "evidence": {},
-    "layout": [],
-    "mechanics": [],
-    "places": [],
-    "praise": [],
-    "source": "none"
-   },
-   "url": "https://www.youtube.com/watch?v=A7j4xNucVC0",
-   "video_id": "A7j4xNucVC0",
-   "views": "4,355 views"
-  },
   "NbkLRK4tIpY": {
    "chosen_because": "title names the game; gameplay wording: playing; published 10mo ago; length 16:08",
    "duration": "16:08",
@@ -481,48 +500,6 @@
    "url": "https://www.youtube.com/watch?v=OmWGGZuHPXs",
    "video_id": "OmWGGZuHPXs",
    "views": "7,157 views"
-  },
-  "u6x8jCkVKIY": {
-   "chosen_because": "title names the game; Roblox in title; published 2w ago; length 15:38",
-   "duration": "15:38",
-   "frames": [],
-   "frames_sampled": 0,
-   "kind": "gameplay",
-   "published": "2w ago",
-   "title": "I NEED TO DODGE THE BULL IN ROBLOX | Roblox - Bull Rush",
-   "transcript": {
-    "complaints": [],
-    "evidence": {},
-    "layout": [],
-    "mechanics": [],
-    "places": [],
-    "praise": [],
-    "source": "none"
-   },
-   "url": "https://www.youtube.com/watch?v=u6x8jCkVKIY",
-   "video_id": "u6x8jCkVKIY",
-   "views": "37 views"
-  },
-  "v8uRn-EvZyQ": {
-   "chosen_because": "title names the game; Roblox in title; review wording: review; published 4mo ago; length 10:23",
-   "duration": "10:23",
-   "frames": [],
-   "frames_sampled": 0,
-   "kind": "review",
-   "published": "4mo ago",
-   "title": "Jujutsu Shenanigans : Is it safe for kids? | ROBLOX Parent Maturity Review",
-   "transcript": {
-    "complaints": [],
-    "evidence": {},
-    "layout": [],
-    "mechanics": [],
-    "places": [],
-    "praise": [],
-    "source": "none"
-   },
-   "url": "https://www.youtube.com/watch?v=v8uRn-EvZyQ",
-   "video_id": "v8uRn-EvZyQ",
-   "views": "22,264 views"
   }
  }
 }
