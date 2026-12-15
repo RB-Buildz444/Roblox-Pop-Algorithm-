@@ -1,8 +1,8 @@
-name: Video learning
+name: Transcript learning
 
 # MANUAL ONLY. YouTube blocks GitHub Actions servers from fetching
-# captions/storyboards: run #3 (2026-12-15) got HTTP 403/429 on all
-# 80 fetch attempts across 4 player clients, 0 transcripts, 0 frames.
+# captions: run #3 (2026-12-15) got HTTP 403/429 on all
+# 80 fetch attempts across 4 player clients, 0 transcripts.
 # The weekly run therefore happens on Kyle's PC instead
 # (Run-Video-Learning-Local.bat + the "Collector Video Learning"
 # scheduled task, Mondays 09:00 local). This workflow stays for
@@ -38,25 +38,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Same small CPU vision model as thumbnail vision, cached.
-      # Install steps are continue-on-error and video_learning.py is
-      # fail-soft, so a blocked download degrades the run instead of
-      # failing it — but the verify step and the report now label a
-      # missing-tool run DEGRADED instead of silent success.
-      - name: Cache vision model
-        continue-on-error: true
-        uses: actions/cache@v4
-        with:
-          path: ~/.ollama/models
-          key: ollama-qwen2.5vl-3b
-      - name: Install Ollama and vision model
-        continue-on-error: true
-        run: |
-          curl -fsSL https://ollama.com/install.sh | sh
-          ollama serve > /tmp/ollama.log 2>&1 &
-          for i in $(seq 1 30); do curl -fs http://127.0.0.1:11434/api/version && break || sleep 2; done
-          ollama pull qwen2.5vl:3b
-      - name: Install yt-dlp (captions and storyboard frames)
+      - name: Install yt-dlp (captions)
         continue-on-error: true
         # [default] extra brings yt-dlp-ejs, the JS challenge-solver
         # scripts deno runs; plain yt-dlp warns the solver was
@@ -73,14 +55,7 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Ensure ffmpeg (storyboard frame cropping)
-        continue-on-error: true
-        run: |
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y ffmpeg
-          fi
-      - name: Verify video tools
+      - name: Verify transcript tools
         continue-on-error: true
         run: |
           echo "python: $(command -v python) ($(python --version 2>&1))"
@@ -90,18 +65,14 @@ jobs:
             echo "::warning::yt-dlp module NOT importable by $(command -v python); run will be DEGRADED"
           fi
           command -v yt-dlp && yt-dlp --version || echo "::warning::yt-dlp binary not on PATH (module fallback will be used)"
-          command -v ffmpeg && ffmpeg -version | head -1 || echo "::warning::ffmpeg NOT available; frames will be skipped and the run labelled DEGRADED"
           command -v deno && deno --version | head -1 || echo "::warning::deno NOT available; yt-dlp extraction without a JS runtime is deprecated and may return nothing"
           python -c "import yt_dlp_ejs; print('yt-dlp-ejs solver scripts OK')" || echo "::warning::yt-dlp-ejs NOT importable; JS challenge solving may fail and formats may be missing"
           command -v node && node --version || true
-      - name: Learn from gameplay and review videos
+      - name: Learn from gameplay and review video transcripts
         env:
           COLLECTOR_VIDEO: "1"
-          # Swap the model here (or COLLECTOR_VISION_MODEL) without
-          # code changes; defaults to qwen2.5vl:3b.
-          COLLECTOR_VIDEO_MODEL: "qwen2.5vl:3b"
         run: python video_learning.py
-      - name: Commit and push video learning state
+      - name: Commit and push transcript learning state
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
@@ -112,5 +83,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Video learning update (run ${GITHUB_RUN_ID})"
+          git commit -m "Transcript learning update (run ${GITHUB_RUN_ID})"
           git push origin "HEAD:refs/heads/${DEFAULT_BRANCH}"
