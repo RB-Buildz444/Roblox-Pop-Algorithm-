@@ -4,11 +4,19 @@ Map patterns learned from gameplay/review videos of breakout games, checked agai
 
 Last run: 2026-12-15
 
+## Last run health
+
+**DEGRADED RUN — little or nothing was learned.** Missing tools: none; 3 of 3 videos came back empty (no transcript, no tagged frames) and will retry next run; empty recipes below are not evidence about those games.
+Tools: yt-dlp present, ffmpeg present. Videos chosen: 3 (0 cache hits); transcripts: 0; frames sampled: 0, tagged: 0; empty videos: 3.
+
 ## Games studied
 
+- **Steal An Egg** (10563114921, Simulation, popular_benchmark): layout [], hub None, places [], style [], avoid [] (confidence 0.0).
 - **[ UPDATE 1.0 ] Anime Genesis** (10769536915, Action, breakout): layout [], hub None, places [], style [], avoid [] (confidence 0.0).
 - **Dodge the Bull 🐂** (10778698170, Action, breakout): layout [], hub None, places [], style [], avoid [] (confidence 0.0).
+- **Illegal Bugs** (10780040818, Simulation, breakout): layout [], hub None, places [], style [], avoid [] (confidence 0.0).
 - **Jujutsu Shenanigans** (3508322461, Action, popular_benchmark): layout [], hub None, places [], style [], avoid [] (confidence 0.0).
+- **[UPDATE] Real Futsal** (7866265085, Sports & Racing, breakout): layout [], hub None, places [], style [], avoid [] (confidence 0.0).
 
 ## Confirmed patterns (2+ games)
 
@@ -16,6 +24,6 @@ None yet — patterns need a second game to confirm.
 
 ## Suggested recipe combinations
 
-- {"exploration": null, "generated_on": "2026-12-15"}
-- {"exploration": null, "generated_on": "2026-12-15"}
-- {"exploration": null, "generated_on": "2026-12-15"}
+- {"backdrop": "sandbox", "exploration": "backdrop:sandbox", "generated_on": "2026-12-15"}
+- {"districts": "blue sky", "exploration": "districts:blue sky", "generated_on": "2026-12-15"}
+- {"districts": "dinosaur", "exploration": "districts:dinosaur", "generated_on": "2026-12-15"}

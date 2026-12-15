@@ -2,6 +2,61 @@
  "corrections": [],
  "feedback": [],
  "games": {
+  "10563114921": {
+   "analysed_at": "2026-12-15",
+   "genre": "Simulation",
+   "name": "Steal An Egg",
+   "recipe": {
+    "avoid": [],
+    "backdrop": "sandbox",
+    "building_scale": [],
+    "colour_material_style": [],
+    "confidence": 0.0,
+    "density": null,
+    "districts": [
+     "sandbox",
+     "dinosaur",
+     "grass",
+     "blue sky"
+    ],
+    "evidence": [
+     {
+      "kind": "gameplay",
+      "timestamps": [],
+      "url": "https://www.youtube.com/watch?v=o6Tomxyf29I",
+      "video_id": "o6Tomxyf29I"
+     }
+    ],
+    "genre": "Simulation",
+    "hub": null,
+    "landmarks_props": [],
+    "layout_type": [],
+    "mechanics_notes": [],
+    "name": "Steal An Egg",
+    "named_places": [],
+    "praise": [],
+    "road_path_style": [],
+    "role": "popular_benchmark",
+    "spawn_gathering_flow": null,
+    "uid": "10563114921"
+   },
+   "role": "popular_benchmark",
+   "snapshots": [
+    {
+     "breakout_prediction": null,
+     "count": 449295,
+     "date": "2026-12-15",
+     "delta": -79384,
+     "like_ratio": 0.9114,
+     "role": "popular_benchmark",
+     "streak": 0,
+     "tags": [
+      "collecting",
+      "upgrades"
+     ]
+    }
+   ]
+  },
   "10769536915": {
    "analysed_at": "2026-12-15",
    "genre": "Action",
@@ -107,6 +162,55 @@
     }
    ]
   },
+  "10780040818": {
+   "analysed_at": "2026-12-15",
+   "genre": "Simulation",
+   "name": "Illegal Bugs",
+   "recipe": {
+    "avoid": [],
+    "backdrop": null,
+    "building_scale": [],
+    "colour_material_style": [],
+    "confidence": 0.0,
+    "density": null,
+    "districts": [],
+    "evidence": [
+     {
+      "kind": "gameplay",
+      "timestamps": [],
+      "url": "https://www.youtube.com/watch?v=eeE0TqqLu1M",
+      "video_id": "eeE0TqqLu1M"
+     }
+    ],
+    "genre": "Simulation",
+    "hub": null,
+    "landmarks_props": [],
+    "layout_type": [],
+    "mechanics_notes": [],
+    "name": "Illegal Bugs",
+    "named_places": [],
+    "praise": [],
+    "road_path_style": [],
+    "role": "breakout",
+    "spawn_gathering_flow": null,
+    "uid": "10780040818"
+   },
+   "role": "breakout",
+   "snapshots": [
+    {
+     "breakout_prediction": null,
+     "count": 152,
+     "date": "2026-12-15",
+     "delta": 14,
+     "like_ratio": 0.84,
+     "role": "breakout",
+     "streak": 3,
+     "tags": [
+      "rounds"
+     ]
+    }
+   ]
+  },
   "3508322461": {
    "analysed_at": "2026-12-15",
    "genre": "Action",
@@ -159,30 +263,158 @@
      "tags": []
     }
    ]
+  },
+  "7866265085": {
+   "analysed_at": "2026-12-15",
+   "genre": "Sports & Racing",
+   "name": "[UPDATE] Real Futsal",
+   "recipe": {
+    "avoid": [],
+    "backdrop": null,
+    "building_scale": [],
+    "colour_material_style": [],
+    "confidence": 0.0,
+    "density": null,
+    "districts": [],
+    "evidence": [
+     {
+      "kind": "gameplay",
+      "timestamps": [],
+      "url": "https://www.youtube.com/watch?v=0pV07Gp84kc",
+      "video_id": "0pV07Gp84kc"
+     }
+    ],
+    "genre": "Sports & Racing",
+    "hub": null,
+    "landmarks_props": [],
+    "layout_type": [],
+    "mechanics_notes": [],
+    "name": "[UPDATE] Real Futsal",
+    "named_places": [],
+    "praise": [],
+    "road_path_style": [],
+    "role": "breakout",
+    "spawn_gathering_flow": null,
+    "uid": "7866265085"
+   },
+   "role": "breakout",
+   "snapshots": [
+    {
+     "breakout_prediction": null,
+     "count": 3,
+     "date": "2026-12-15",
+     "delta": 1,
+     "like_ratio": 0.7463,
+     "role": "breakout",
+     "streak": 2,
+     "tags": []
+    }
+   ]
   }
  },
  "last_run": "2026-12-15",
- "patterns": {},
+ "last_run_status": {
+  "cache_hits": 0,
+  "date": "2026-12-15",
+  "degraded": true,
+  "empty_videos": 3,
+  "frames_sampled": 0,
+  "frames_tagged": 0,
+  "games_picked": 3,
+  "missing_tools": [],
+  "tools": {
+   "ffmpeg": true,
+   "yt_dlp": true
+  },
+  "transcripts": 0,
+  "videos_chosen": 3
+ },
+ "patterns": {
+  "backdrop:sandbox": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "districts:blue sky": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "districts:dinosaur": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "districts:grass": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "districts:sandbox": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  }
+ },
  "rotation": {
   "benchmark_uids": [
-   "3508322461"
+   "10563114921"
   ],
   "genres": [
-   "Action"
+   "Simulation",
+   "Sports & Racing"
   ]
  },
  "schema_version": 1,
  "suggested_recipes": [
   {
-   "exploration": null,
+   "backdrop": "sandbox",
+   "exploration": "backdrop:sandbox",
    "generated_on": "2026-12-15"
   },
   {
-   "exploration": null,
+   "districts": "blue sky",
+   "exploration": "districts:blue sky",
    "generated_on": "2026-12-15"
   },
   {
-   "exploration": null,
+   "districts": "dinosaur",
+   "exploration": "districts:dinosaur",
    "generated_on": "2026-12-15"
   }
  ],
