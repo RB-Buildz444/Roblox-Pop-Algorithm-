@@ -1,11 +1,12 @@
 <#
-Collector video learning, local Windows runner.
+Collector transcript learning, local Windows runner.
 
 Why local: YouTube blocks GitHub Actions servers (run #3 on
-2026-12-15: every caption/storyboard fetch came back HTTP 403/429,
-0 transcripts, 0 frames). A home connection is not blocked, so the
-weekly run happens on Kyle's PC instead. The GitHub workflow is
-manual-only now.
+2026-12-15: every caption fetch came back HTTP 403/429,
+0 transcripts). A home connection is not blocked, so the weekly
+run happens on Kyle's PC instead. The GitHub workflow is
+manual-only now. Transcripts only; nothing downloaded
+beyond yt-dlp and the PO-token provider.
 
 Normally started by double-clicking Run-Video-Learning-Local.bat in
 the repo root, or weekly by the "Collector Video Learning" scheduled
@@ -47,8 +48,7 @@ function Refresh-Path {
     $extra = @(
         "$env:ProgramFiles\Git\cmd",
         "$env:LOCALAPPDATA\Microsoft\WinGet\Links",
-        "$env:USERPROFILE\.deno\bin",
-        "$env:LOCALAPPDATA\Programs\Ollama"
+        "$env:USERPROFILE\.deno\bin"
     ) -join ';'
     $env:Path = "$machine;$user;$extra"
 }
@@ -151,7 +151,7 @@ if ($RemoveSchedule) {
     if ($existing) {
         Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
         Write-Host "Removed the weekly scheduled task '$TaskName'."
-        Write-Host 'Video learning will now only run when you double-click Run-Video-Learning-Local.bat.'
+        Write-Host 'Transcript learning will now only run when you double-click Run-Video-Learning-Local.bat.'
     } else {
         Write-Host "No scheduled task named '$TaskName' was found. Nothing to remove."
     }
@@ -160,22 +160,11 @@ if ($RemoveSchedule) {
 
 # ------------------------------------------------------------------- tools
 
-Say 'Checking the tools video learning needs'
+Say 'Checking the tools transcript learning needs'
 Ensure-Tool 'git' 'Git.Git' 'downloads the Collector and pushes results'
 $PythonCmd = Ensure-Python
-# Vision/frame tagging is ON HOLD (Kyle, 2026-12-15): transcript-first
-# runs need no ffmpeg, no Ollama and no model download, and do not
-# touch the GPU. Set COLLECTOR_VIDEO_VISION=1 to restore frame tagging.
-$VisionOn = ($env:COLLECTOR_VIDEO_VISION -eq '1')
-if ($VisionOn) {
-    Ensure-Tool 'ffmpeg' 'Gyan.FFmpeg' 'cuts storyboard frames'
-}
 Ensure-Tool 'deno' 'DenoLand.Deno' 'JavaScript runtime yt-dlp needs for YouTube'
-if ($VisionOn) {
-    Ensure-Tool 'ollama' 'Ollama.Ollama' 'runs the vision model that tags frames'
-} else {
-    Write-Host '  vision : OFF (on hold) - transcripts only, GPU untouched, no model download'
-}
+Write-Host '  transcripts only - light CPU/network, no model download'
 
 $Repo = Resolve-Repo
 Set-Location $Repo
@@ -216,7 +205,7 @@ if ($InstallSchedule) {
 Say 'Updating the Collector from GitHub'
 $branch = (Invoke-Git @('rev-parse', '--abbrev-ref', 'HEAD')).Output.Trim()
 if ($branch -ne 'main') {
-    Fail "This Collector folder is on branch '$branch', not 'main'. Video learning only runs on main so results land in the right place."
+    Fail "This Collector folder is on branch '$branch', not 'main'. Transcript learning only runs on main so results land in the right place."
 }
 
 # Commit identity + credential helper, repo-local, only if unset.
@@ -277,7 +266,7 @@ $ytVersion = & $VenvPython -m yt_dlp --version 2>&1 | Out-String
 # tokens for the subtitle clients YouTube gates behind them.
 $extrasCheck = & $VenvPython -c "import curl_cffi, yt_dlp_plugins" 2>&1 | Out-String
 if ($ytVersion.Trim() -ne '2026.12.12' -or $LASTEXITCODE -ne 0) {
-    Write-Host 'Installing yt-dlp (the YouTube caption/frame downloader)...'
+    Write-Host 'Installing yt-dlp (the YouTube caption downloader)...'
     & $VenvPython -m pip install 'yt-dlp[default,curl-cffi]==2026.12.12' 'bgutil-ytdlp-pot-provider==1.3.0'
     $ytVersion = & $VenvPython -m yt_dlp --version 2>&1 | Out-String
     if ($ytVersion.Trim() -ne '2026.12.12') {
@@ -322,61 +311,13 @@ try {
     $env:COLLECTOR_POT_SERVER_HOME = $null
 }
 
-# ------------------------------------------------------------------- ollama
-
-if ($VisionOn) {
-Say 'Checking the vision model (Ollama)'
-function Test-Ollama {
-    try {
-        Invoke-RestMethod -Uri 'http://127.0.0.1:11434/api/version' -TimeoutSec 3 | Out-Null
-        return $true
-    } catch {
-        return $false
-    }
-}
-if (-not (Test-Ollama)) {
-    Write-Host 'Starting Ollama...'
-    Start-Process -FilePath 'ollama' -ArgumentList 'serve' -WindowStyle Hidden
-    $waited = 0
-    while (-not (Test-Ollama) -and $waited -lt 30) {
-        Start-Sleep -Seconds 2
-        $waited += 2
-    }
-    if (-not (Test-Ollama)) {
-        Fail 'Ollama did not start. Open the Ollama app yourself, wait a few seconds, then run this again.'
-    }
-}
-$Model = $env:COLLECTOR_VIDEO_MODEL
-if (-not $Model) { $Model = $env:COLLECTOR_VISION_MODEL }
-if (-not $Model) { $Model = 'qwen2.5vl:7b' }
-$modelList = & ollama list 2>&1 | Out-String
-if ($modelList -notmatch [regex]::Escape($Model)) {
-    Write-Host "Downloading the vision model $Model (about 6 GB for the 7b, first run only)..."
-    & ollama pull $Model
-    $modelList = & ollama list 2>&1 | Out-String
-    if ($modelList -notmatch [regex]::Escape($Model)) {
-        Fail "Downloading the vision model $Model failed (see above). Check the internet connection and run this again."
-    }
-}
-Write-Host "  model : $Model"
-} else {
-    $Model = $null
-}
-
 # ---------------------------------------------------------------------- run
 
 Say 'Learning from gameplay and review video transcripts'
 Write-Host 'This studies 2 breakout games + 1 popular benchmark, only using'
-Write-Host 'videos that have captions. Light CPU/network only - no GPU.'
+Write-Host 'videos that have captions. Light CPU/network only.'
 Write-Host 'It can take several minutes. Leave this window open.'
 $env:COLLECTOR_VIDEO = '1'
-if ($VisionOn) {
-    $env:COLLECTOR_VIDEO_VISION = '1'
-    $env:COLLECTOR_VIDEO_MODEL = $Model
-} else {
-    $env:COLLECTOR_VIDEO_VISION = $null
-    $env:COLLECTOR_VIDEO_MODEL = $null
-}
 & $VenvPython (Join-Path $Repo 'video_learning.py')
 $runCode = $LASTEXITCODE
 if ($runCode -ne 0) {

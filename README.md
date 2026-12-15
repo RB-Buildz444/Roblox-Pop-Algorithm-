@@ -26,9 +26,9 @@ scripts are private to each game's creator, and no public API exposes them.
   records `resume_after` in `data/observations/collection-state.json`
   and the next run resumes from its checkpoint instead of re-fetching.
 - All Roblox calls are public, keyless JSON APIs. Nothing downloads
-  place files or uses cookies. (The separate weekly video-learning run
-  on Kyle's PC, below, is the one exception to "no HTML": it reads public YouTube
-  search pages, captions and storyboard sheets.) The social-links endpoint was
+  place files or uses cookies. (The separate weekly transcript-learning
+  run on Kyle's PC, below, is the one exception to "no HTML": it reads
+  public YouTube search pages and captions.) The social-links endpoint was
   withdrawn in Sep 2026 and now returns 404 for keyless callers — that
   is expected and non-fatal, and `social_links` stays blank.
 - Weekly sampled enrichment (badges, gamepasses, social/media, creator
@@ -78,93 +78,89 @@ readable — missing columns default to `""`).
 | `learning-state.json`, `learning.md` | `learning.refresh` | Next-day "will this game have more players tomorrow?" forecast per game (daily sample = first run starting 17:00–20:00 UTC, the slot the cron actually hits), squared-error scores vs a genre+size baseline, and smaller games (1–999 players) with ≥2 consecutive daily gains. Abandoned games are excluded from the sample and counted in the report. |
 | `builder-research.json` | `builder_research.report` | Games <1,000 typical players that are ≥20% above their 7-day baseline for 3 consecutive snapshots, with listing evidence and flat/declining peers. Includes `trend_summary` (up/down over 24 h and 7 d) and `games_excluded_abandoned`. |
 | `thumbnail-vision.json` | `vision.refresh` | Checklist tags (setting/layout/buildings/characters/ui/text) for top-game and breakout-riser thumbnails from a small CPU vision model in the collect job, cached by picture hash, fail-soft. |
-| `video-learning.json`, `video-learning.md` | `video_learning.refresh` | Map patterns learned from gameplay/review videos (see below). |
+| `video-learning.json`, `video-learning.md` | `video_learning.refresh` | Map ideas learned from gameplay/review video transcripts (see below). |
 | `game-ideas.json` (schema v4) | `game_ideas.publish` | Up to 5 original game briefs per genre (title, player action, design focus, source universe ids, rank score + source health, buildability tag, full release design + playtest checks), built from the top 5 games per genre by player count. Each idea appears in one home genre only, briefs are ranked by their sources' live like-ratio then visits/day, and every design carries a `world_shape` preset (shape, size, max height — all inside Roblox limits) plus a mechanics/terrain split. Abandoned games are never brief sources. |
 
-### Video learning — `video_learning.py`
+### Transcript learning — `video_learning.py`
 
 Runs weekly on Kyle's PC, not in GitHub Actions: YouTube blocks
-Actions servers from fetching captions/storyboards (run #3,
-2026-12-15: HTTP 403/429 on all 80 fetch attempts across 4 player
-clients, 0 transcripts, 0 frames). Double-click
-`Run-Video-Learning-Local.bat` to run it now;
-`Install-Video-Learning-Schedule.bat` registers the "Collector Video
-Learning" Windows scheduled task (Mondays 09:00 local, catches up if
-the PC was off; `Remove-Video-Learning-Schedule.bat` removes it).
-The runner (`tools/local_video_learning.ps1`) installs missing tools
-via winget, pulls, runs with a local venv, and commits/pushes
-only the two report files when they change. **Vision/frame tagging
-is on hold** (Kyle, 2026-12-15: 16 evenly-spread frames can miss
-short moments and pin the GPU tagging talking stretches), so the
-weekly run is transcript-first and light: no ffmpeg, no Ollama, no
-model download, GPU untouched — safe to schedule Mondays 09:00.
-Frame tagging returns only with `COLLECTOR_VIDEO_VISION=1` (which
-restores the ffmpeg/Ollama/`qwen2.5vl:7b` path); thumbnail vision in
-the main collect job is separate and unaffected. The GitHub workflow
-(`.github/workflows/video-learning.yml`) is manual/diagnostic only —
-no schedule. Either way it stays separate from collection so YouTube
-blocking it can never break the 3-hourly run. Each run studies
-2 breakout-watchlist games + 1 popular benchmark in the same
-category where possible (categories rotate between runs; each
-game's role is recorded). For each game it searches related
-gameplay/review videos, checks caption availability before choosing
-(CC badge, else yt-dlp metadata; capped and paced), and only picks
-videos with captions listed — review/commentary first, recent,
-3–30 minutes, no shorts/livestreams; a slot with no captioned
-candidate stays empty and is reported, with checked-vs-captioned
+Actions servers from fetching captions (run #3, 2026-12-15:
+HTTP 403/429 on all 80 fetch attempts across 4 player clients,
+0 transcripts). Double-click `Run-Video-Learning-Local.bat` to run
+it now; `Install-Video-Learning-Schedule.bat` registers the
+"Collector Video Learning" Windows scheduled task (Mondays 09:00
+local, catches up if the PC was off;
+`Remove-Video-Learning-Schedule.bat` removes it). The runner
+(`tools/local_video_learning.ps1`) installs missing tools via
+winget, pulls, runs with a local venv, and commits/pushes only the
+two report files when they change. Transcripts only (Kyle,
+2026-12-15): no vision model, no ffmpeg, no model download, GPU
+untouched — light enough to schedule Mondays 09:00. Thumbnail
+vision in the main collect job is separate and unaffected. The
+GitHub workflow (`.github/workflows/video-learning.yml`) is
+manual/diagnostic only — no schedule. Either way it stays separate
+from collection so YouTube blocking it can never break the
+3-hourly run. Each run studies 2 breakout-watchlist games + 1
+popular benchmark in the same category where possible (categories
+rotate between runs; each game's role is recorded). For each game
+it searches related gameplay/review videos, checks caption
+availability before choosing (CC badge, else yt-dlp metadata;
+capped and paced), and only picks videos with captions listed —
+review/commentary first, recent, 3–30 minutes, no
+shorts/livestreams; a slot with no captioned candidate stays empty
+and is reported, with candidates/scored/checked-vs-captioned
 counts per game. Ideas come from the spoken transcript (places,
-layout/district talk, gathering spots, praise, complaints; mechanics
-kept separate) via a deterministic lexicon, plus a model summary
-only when a model is already configured — no model is downloaded
-for transcript runs. Videos with a real transcript are cached by id;
-a transcript-empty video is not cached and retries, and a video
-cached with frames but no transcript from the vision era is
-re-eligible for a transcript fetch. Output per game is a map recipe
-(layout, hub/districts, named places, path style, density, building
-scale, colour/material style, landmarks, backdrop, gathering flow,
-avoid list) with mechanics notes kept separate for the game builder.
+layout/district talk, gathering spots, praise, complaints;
+mechanics kept separate) via a deterministic lexicon. Videos with
+a real transcript are cached by id; a transcript-empty video is
+not cached and retries. Historical analyses cached by earlier
+versions stay in state untouched. Output per game is a map recipe
+(layout, hub/districts, named places, path style, density,
+building scale, colour/material style, landmarks, backdrop,
+gathering flow, avoid list) with mechanics notes kept separate for
+the game builder.
 
 Learning memory, no model retraining: analyses are saved with the
-game's stats and role; patterns are trusted only once confirmed across
-2+ games, scores move with whether source games later grow or fade
-(benchmark patterns are the proven standard), decay with a 30-day
-half-life, and absorb owner feedback from
+game's stats and role; patterns are trusted only once confirmed
+across 2+ games, scores move with whether source games later grow
+or fade (benchmark patterns are the proven standard), decay with a
+30-day half-life, and absorb owner feedback from
 `data/observations/reports/video-feedback.json` (entries with `id`,
 `patterns`, `rating`, `fun`, `stuck`, `district_returned`, or tag
 corrections with `video_id`/`field`/`wrong`/`correct`). Suggested
 recipes anchor on one real game using only its confirmed patterns
 (so fields were actually co-seen — no indoor/desert/snowman mixes),
 with one labelled same-category exploration slot, so maps stay
-varied. Only derived
-tags/summaries/recipes, video ids/links, evidence timestamps and
-scores are stored — never videos, frames or full transcripts.
-Everything is fail-soft: missing yt-dlp or a YouTube block skips
-that video/game and labels the run degraded. Both runners
-install yt-dlp into the same interpreter that runs the script (local:
-`.venv-video`; workflow: setup-python + `python -m pip`; code also
-falls back to `sys.executable -m yt_dlp`) and install deno (the JS
-runtime yt-dlp enables by default for YouTube extraction; an existing
-node is passed via `--js-runtimes` instead); ffmpeg is only ensured
-when vision is switched back on. The local runner also installs
-yt-dlp's `curl-cffi` impersonation extra and the
+varied. Only derived tags/summaries/recipes, video ids/links,
+evidence timestamps and scores are stored — never videos or full
+transcripts. Everything is fail-soft: missing yt-dlp or a YouTube
+block skips that video/game. Both runners install yt-dlp into the
+same interpreter that runs the script (local: `.venv-video`;
+workflow: setup-python + `python -m pip`; code also falls back to
+`sys.executable -m yt_dlp`) and install deno (the JS runtime
+yt-dlp enables by default for YouTube extraction; an existing node
+is passed via `--js-runtimes` instead). The local runner also
+installs yt-dlp's `curl-cffi` impersonation extra and the
 `bgutil-ytdlp-pot-provider` plugin (pinned 1.3.0), clones the
 provider into `.bgutil-pot-provider/` (gitignored, about 200 MB
 first run only) and runs it in script mode via deno
 (`COLLECTOR_POT_SERVER_HOME`), so PO tokens can be minted for the
-subtitle clients YouTube gates behind them; provider setup is
-fail-soft (transcripts may stay blocked without it). yt-dlp is invoked through
-the venv interpreter so those extras/plugin are actually loaded.
-Caption/storyboard fetches try the default YouTube player
-client first, then `tv`/`web_safari`/`mweb` fallbacks, stopping at
-the first success, with polite sleeps between attempts (longer
-after an HTTP 429) and between games. Every failed yt-dlp attempt logs its returncode,
-player client, failure class (bot check, HTTP 403/429, PO token, no
-captions, timeout, …) and a truncated stderr tail in the workflow
-log; only the classes are stored, summarised as fetch-failure counts
-in the last-run health. A degraded run is labelled DEGRADED in
-`video-learning.md` (last-run health: missing tools, transcripts,
-frames sampled/tagged, empty videos, fetch-failure classes) and in
-the log — it never reads as a good run.
+mweb subtitle client; provider setup is fail-soft (transcripts
+may stay blocked without it). yt-dlp is invoked through the venv
+interpreter so those extras/plugin are actually loaded. Caption
+fetches try the default YouTube player client first, then mweb
+with a PO token, stopping at the first success. An HTTP 429 stops
+attempts on that video, waits minutes-scale, and moves to the
+next captioned candidate for the slot; total transcript attempts
+per run and videos tried per slot are capped. Every failed yt-dlp
+attempt logs its returncode, player client, failure class (bot
+check, HTTP 403/429, PO token, no captions, timeout, …) and a
+truncated stderr tail in the run log; only the classes are stored,
+summarised as fetch-failure counts in the last-run health. Run
+health is labelled in `video-learning.md` and the log: healthy
+(every chosen video produced a transcript), partial (some
+transcripts downloaded, some videos empty and retrying), or
+degraded (no transcripts at all).
 
 ### Retention
 

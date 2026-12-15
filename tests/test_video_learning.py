@@ -121,19 +121,10 @@ class TranscriptTests(unittest.TestCase):
         self.assertEqual(analysis["evidence"]["hub"], 0)
         self.assertEqual(analysis["source"], "lexicon")
 
-    def test_model_summary_merges_and_failure_degrades(self):
-        reply = json.dumps({"places": ["sky island"], "layout": [],
-                            "praise": ["cozy"], "complaints": [],
-                            "mechanics": []})
-        analysis = vl.analyse_transcript(
-            self.SEGMENTS, generate=lambda prompt, model=None: reply)
-        self.assertIn("sky island", analysis["places"])
-        self.assertEqual(analysis["source"], "lexicon+model")
-
-        def boom(prompt, model=None):
-            raise OSError("model down")
-        analysis = vl.analyse_transcript(self.SEGMENTS, generate=boom)
+    def test_transcript_analysis_is_lexicon_only(self):
+        analysis = vl.analyse_transcript(self.SEGMENTS)
         self.assertEqual(analysis["source"], "lexicon")
+        self.assertEqual(vl.analyse_transcript([])["source"], "none")
 
     def test_parse_json3_and_missing_tool(self):
         text = json.dumps({"events": [
@@ -145,48 +136,6 @@ class TranscriptTests(unittest.TestCase):
                                 command=[]), [])
 
 
-class FrameTests(unittest.TestCase):
-    def test_sample_indices(self):
-        indices = vl.sample_frame_indices(200, wanted=16)
-        self.assertEqual(len(indices), 16)
-        self.assertGreaterEqual(indices[0], 10)
-        self.assertLessEqual(indices[-1], 190)
-        self.assertEqual(vl.sample_frame_indices(3), [0, 1, 2])
-        self.assertEqual(vl.sample_frame_indices(0), [])
-
-    def test_parse_storyboard_mhtml(self):
-        mhtml = (
-            b"MIME-Version: 1.0\n"
-            b"Content-type: multipart/related; boundary=\"b\"\n\n"
-            b"--b\nContent-Type: text/html\n\n<html></html>\n"
-            b"--b\nContent-Type: image/webp\n"
-            b"Content-Transfer-Encoding: base64\n\n"
-            b"aGVsbG8=\n--b--\n")
-        self.assertEqual(vl.parse_storyboard_mhtml(mhtml), [b"hello"])
-        self.assertEqual(vl.parse_storyboard_mhtml(b"junk"), [])
-
-    def test_tag_frames_fail_soft_keeps_prior(self):
-        frames = [(0, b"a"), (30, b"b"), (60, b"c")]
-        calls = []
-
-        def describe(data, prompt):
-            calls.append(data)
-            if data == b"b":
-                raise OSError("model down")
-            return json.dumps({"setting": ["arena"], "layout": ["ring"],
-                               "buildings": [], "characters": [],
-                               "ui": [], "text": [], "palette": ["red"],
-                               "landmarks": ["bull"]})
-
-        tagged = vl.tag_frames(frames, describe=describe)
-        self.assertEqual(len(tagged), 1)
-        self.assertEqual(tagged[0]["tags"]["landmarks"], ["bull"])
-
-    def test_fetch_frames_missing_tools(self):
-        self.assertEqual(
-            vl.fetch_frames("x", 600, which=lambda name: None), [])
-
-
 def recipe_for(uid, role, layout="central hub", places=("market",)):
     pick = {"uid": uid, "name": f"Game {uid}", "genre": "Action",
             "role": role, "stats": {"count": 100}}
@@ -194,13 +143,10 @@ def recipe_for(uid, role, layout="central hub", places=("market",)):
         "video_id": f"v{uid}", "kind": "gameplay",
         "url": f"https://www.youtube.com/watch?v=v{uid}",
         "transcript": {"source": "lexicon", "places": list(places),
-                       "layout": ["hub", "road"], "praise": ["fun"],
+                       "layout": [layout, "hub", "road"],
+                       "praise": ["fun"],
                        "complaints": ["lag"], "mechanics": ["collect"],
                        "evidence": {"hub": 5}},
-        "frames": [{"timestamp": 30, "tags": {
-            "setting": ["arena"], "layout": [layout],
-            "buildings": ["towers"], "characters": [], "ui": [],
-            "text": [], "palette": ["bright"], "landmarks": ["gate"]}}],
     }]
     return pick, vl.build_recipe(pick, analyses)
 
@@ -213,7 +159,7 @@ class RecipeAndLearningTests(unittest.TestCase):
         self.assertEqual(recipe["role"], "breakout")
         self.assertEqual(recipe["mechanics_notes"], ["collect"])
         self.assertNotIn("collect", recipe["named_places"])
-        self.assertEqual(recipe["evidence"][0]["timestamps"], [5, 30])
+        self.assertEqual(recipe["evidence"][0]["timestamps"], [5])
         self.assertEqual(recipe["confidence"], 1.0)
 
     def test_pattern_confirmation_needs_two_games(self):
@@ -259,9 +205,10 @@ class RecipeAndLearningTests(unittest.TestCase):
         ]
         self.assertEqual(vl.apply_feedback(state, entries), 2)
         self.assertEqual(vl.apply_feedback(state, entries), 0)
+        # Historical cached analyses are never rewritten.
         self.assertEqual(
             state["videos"]["v1"]["frames"][0]["tags"]["setting"],
-            ["arena"])
+            ["city"])
         self.assertEqual(state["corrections"][0]["correct"], "arena")
         self.assertEqual(state["feedback"][0]["district_returned"],
                          "market")
@@ -308,11 +255,10 @@ class ToolAndCacheFixTests(unittest.TestCase):
             vl.yt_dlp_command(which=lambda name: None,
                               find_spec=lambda name: None))
         status = vl.tool_status(
-            which=lambda name: "/usr/bin/ffmpeg"
-            if name == "ffmpeg" else None,
+            which=lambda name: None,
             executable="/opt/py/bin/python",
             find_spec=lambda name: object())
-        self.assertEqual(status, {"yt_dlp": True, "ffmpeg": True,
+        self.assertEqual(status, {"yt_dlp": True,
                                   "js_runtime": False})
 
     def test_yt_dlp_args_include_pot_server_home(self):
@@ -325,22 +271,46 @@ class ToolAndCacheFixTests(unittest.TestCase):
         args = vl._yt_dlp_args(lambda name: None, None, environ={})
         self.assertEqual(args, [])
 
-    def test_fetch_transcript_waits_longer_after_429(self):
-        sleeps = []
+    def test_fetch_transcript_429_stops_client_chain(self):
+        # 429 is IP-wide: no further client attempts on this video
+        # (the caller backs off and moves to the next candidate).
+        calls, sleeps = [], []
 
         class Result:
             returncode = 1
             stderr = "ERROR: HTTP Error 429: Too Many Requests"
 
         def runner(command, timeout):
+            calls.append(command)
             return Result()
 
         self.assertEqual(
             vl.fetch_transcript(
                 "x", runner=runner, which=lambda name: None,
-                command=["yt-dlp"], sleeper=sleeps.append,
-                clients=(None, "tv")), [])
-        self.assertEqual(sleeps, [vl.RATE_LIMIT_SLEEP_SECONDS])
+                command=["yt-dlp"], sleeper=sleeps.append), [])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(sleeps, [])
+        self.assertEqual(vl.PLAYER_CLIENTS, (None, "mweb"))
+
+    def test_fetch_transcript_attempt_budget_cap(self):
+        calls = []
+
+        class Result:
+            returncode = 1
+            stderr = "HTTP Error 403: Forbidden"
+
+        def runner(command, timeout):
+            calls.append(command)
+            return Result()
+
+        budget = [1]
+        self.assertEqual(
+            vl.fetch_transcript(
+                "x", runner=runner, which=lambda name: None,
+                command=["yt-dlp"], sleeper=lambda s: None,
+                attempt_budget=budget), [])
+        self.assertEqual(len(calls), 1)  # cap stops the mweb attempt
+        self.assertEqual(budget, [0])
 
     def test_fetch_transcript_uses_module_command(self):
         calls = []
@@ -370,16 +340,14 @@ class ToolAndCacheFixTests(unittest.TestCase):
         state = vl.empty_state()
         analysis = vl.analyse_video(
             self._video(), state,
-            fetch_transcript_fn=lambda vid: [],
-            fetch_frames_fn=lambda vid, duration: [])
+            fetch_transcript_fn=lambda vid: [])
         self.assertTrue(analysis["empty"])
         self.assertTrue(analysis["retry_next_run"])
         self.assertNotIn("v1", state["videos"])
         # Next run retries instead of serving the empty cache entry.
         analysis = vl.analyse_video(
             self._video(), state,
-            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS,
-            fetch_frames_fn=lambda vid, duration: [])
+            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS)
         self.assertNotIn("cache_hit", analysis)
         self.assertIn("v1", state["videos"])
 
@@ -391,35 +359,26 @@ class ToolAndCacheFixTests(unittest.TestCase):
             "frames": [], "frames_sampled": 0}
         analysis = vl.analyse_video(
             self._video(), state,
-            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS,
-            fetch_frames_fn=lambda vid, duration: [(30, b"frame")],
-            describe=lambda data, prompt: json.dumps(
-                {"setting": ["arena"], "layout": [], "buildings": [],
-                 "characters": [], "ui": [], "text": [], "palette": [],
-                 "landmarks": []}))
+            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS)
         self.assertNotIn("cache_hit", analysis)
         self.assertEqual(analysis["transcript"]["source"], "lexicon")
-        self.assertEqual(len(analysis["frames"]), 1)
-        self.assertEqual(state["videos"]["v1"]["frames_sampled"], 1)
+        self.assertIn("v1", state["videos"])
 
     def test_real_transcript_with_no_hits_stays_cached(self):
         state = vl.empty_state()
         vl.analyse_video(
             self._video(), state,
-            fetch_transcript_fn=lambda vid: [(0, "hello there friend")],
-            fetch_frames_fn=lambda vid, duration: [])
+            fetch_transcript_fn=lambda vid: [(0, "hello there friend")])
         self.assertIn("v1", state["videos"])
         again = vl.analyse_video(
             self._video(), state,
-            fetch_transcript_fn=lambda vid: self.fail("cache miss"),
-            fetch_frames_fn=lambda vid, duration: self.fail("cache miss"))
+            fetch_transcript_fn=lambda vid: self.fail("cache miss"))
         self.assertTrue(again["cache_hit"])
 
     def test_degraded_status_and_report_label(self):
-        empty = {"transcript": {"source": "none"}, "frames": [],
-                 "frames_sampled": 0}
+        empty = {"transcript": {"source": "none"}}
         status = vl.run_status(
-            [empty], {"yt_dlp": False, "ffmpeg": True},
+            [empty], {"yt_dlp": False, "js_runtime": True},
             "2026-12-15", games_picked=3)
         self.assertTrue(status["degraded"])
         self.assertEqual(status["missing_tools"], ["yt_dlp"])
@@ -432,12 +391,26 @@ class ToolAndCacheFixTests(unittest.TestCase):
         self.assertIn("yt-dlp MISSING", text)
         self.assertIn("transcripts: 0", text)
         healthy = vl.run_status(
-            [{"transcript": {"source": "lexicon"},
-              "frames": [{"timestamp": 1, "tags": {}}],
-              "frames_sampled": 16}],
-            {"yt_dlp": True, "ffmpeg": True}, "2026-12-15",
+            [{"transcript": {"source": "lexicon"}}],
+            {"yt_dlp": True, "js_runtime": True}, "2026-12-15",
             games_picked=3)
         self.assertFalse(healthy["degraded"])
+        self.assertEqual(healthy["health"], "healthy")
+        # Partial: some transcripts, some empty — not degraded
+        # (Kyle's 2026-12-15 run: 2 of 4 transcripts).
+        partial = vl.run_status(
+            [{"transcript": {"source": "lexicon"}}, empty],
+            {"yt_dlp": True, "js_runtime": True}, "2026-12-15",
+            games_picked=3)
+        self.assertEqual(partial["health"], "partial")
+        self.assertFalse(partial["degraded"])
+        state["last_run_status"] = partial
+        text = vl.report(state)
+        self.assertIn("Partial run", text)
+        self.assertIn("1 of 2 transcripts", text)
+        self.assertNotIn("DEGRADED", text)
+        self.assertNotIn("vision", text.lower())
+        self.assertNotIn("frames", text.lower())
 
 
 class RefreshTests(unittest.TestCase):
@@ -467,32 +440,20 @@ class RefreshTests(unittest.TestCase):
 
         studied = vl.refresh(
             directory, today="2026-12-15", search=search,
-            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS,
-            fetch_frames_fn=lambda vid, duration: [(30, b"frame")],
-            generate=lambda prompt, model=None: json.dumps(
-                {"places": [], "layout": [], "praise": [],
-                 "complaints": [], "mechanics": []}),
-            describe=lambda data, prompt: json.dumps(
-                {"setting": ["arena"], "layout": ["central hub"],
-                 "buildings": [], "characters": [], "ui": [], "text": [],
-                 "palette": ["bright"], "landmarks": []}))
+            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS)
         self.assertEqual(studied, 3)
         state = json.loads(
             (directory / "reports" / "video-learning.json").read_text())
         self.assertEqual(len(state["videos"]), 6)
         roles = {g["role"] for g in state["games"].values()}
         self.assertEqual(roles, {"breakout", "popular_benchmark"})
-        self.assertIn("layout_type:central hub",
-                      vl.confirmed_patterns(state))
+        self.assertIn("hub:hub", vl.confirmed_patterns(state))
         self.assertTrue(
             (directory / "reports" / "video-learning.md").exists())
         # Second run: same picks rotate, cached videos not re-fetched.
         studied = vl.refresh(
             directory, today="2026-12-22", search=search,
-            fetch_transcript_fn=lambda vid: self.fail("cache miss"),
-            fetch_frames_fn=lambda vid, duration: self.fail("cache miss"),
-            generate=lambda prompt, model=None: "{}",
-            describe=lambda data, prompt: "{}")
+            fetch_transcript_fn=lambda vid: self.fail("cache miss"))
         self.assertGreaterEqual(studied, 1)
 
     def test_refresh_off_without_env_or_clients(self):
@@ -507,8 +468,7 @@ class RefreshTests(unittest.TestCase):
 
         studied = vl.refresh(
             directory, today="2026-12-15", search=search,
-            fetch_transcript_fn=lambda vid: [],
-            fetch_frames_fn=lambda vid, duration: [])
+            fetch_transcript_fn=lambda vid: [])
         self.assertEqual(studied, 0)  # no raise; games skipped cleanly
 
     def test_refresh_degraded_run_labelled_and_not_cached(self):
@@ -523,22 +483,22 @@ class RefreshTests(unittest.TestCase):
         studied = vl.refresh(
             directory, today="2026-12-15", search=search,
             fetch_transcript_fn=lambda vid: [],
-            fetch_frames_fn=lambda vid, duration: [],
-            tools={"yt_dlp": False, "ffmpeg": False})
+            tools={"yt_dlp": False, "js_runtime": False})
         self.assertEqual(studied, 3)
         state = json.loads(
             (directory / "reports" / "video-learning.json").read_text())
         self.assertEqual(state["videos"], {})  # nothing poisoned cached
         status = state["last_run_status"]
         self.assertTrue(status["degraded"])
-        # Vision on hold: ffmpeg absence cannot degrade the run.
         self.assertEqual(status["missing_tools"], ["yt_dlp"])
+        self.assertEqual(status["health"], "degraded")
         self.assertEqual(status["empty_videos"], 3)
         self.assertEqual(status["transcripts"], 0)
         report = (directory / "reports"
                   / "video-learning.md").read_text()
         self.assertIn("DEGRADED RUN", report)
-        self.assertIn("vision OFF", report)
+        self.assertNotIn("vision", report.lower())
+        self.assertNotIn("frames", report.lower())
 
 
 class DiagnosticFixTests(unittest.TestCase):
@@ -590,7 +550,7 @@ class DiagnosticFixTests(unittest.TestCase):
         def runner(command, timeout):
             calls.append(command)
             client = self._client_of(command)
-            if client in ("default", "tv"):
+            if client == "default":
                 return self.Result(
                     1, "ERROR: Sign in to confirm you're not a bot")
             out = Path(command[command.index("-o") + 1])
@@ -608,18 +568,19 @@ class DiagnosticFixTests(unittest.TestCase):
                 command=["yt-dlp"], failures=failures,
                 sleeper=sleeps.append)
         self.assertEqual(segments, [(0, "hello hub")])
-        # Default -> tv -> web_safari, stopping at first success;
-        # nonzero return skips the second language per client.
+        # Default -> mweb, stopping at first success; nonzero
+        # return skips the second language per client. No tv /
+        # web_safari attempts (they cannot serve captions here).
         self.assertEqual([self._client_of(c) for c in calls],
-                         ["default", "tv", "web_safari"])
-        self.assertEqual(sleeps, [vl.CLIENT_FALLBACK_SLEEP_SECONDS] * 2)
+                         ["default", "mweb"])
+        self.assertEqual(sleeps, [vl.CLIENT_FALLBACK_SLEEP_SECONDS])
         for command in calls:
             self.assertIn("--js-runtimes", command)
             self.assertIn("node", command)
         self.assertEqual(
             [(f["client"], f["error_class"], f["returncode"])
              for f in failures],
-            [("default", "bot_check", 1), ("tv", "bot_check", 1)])
+            [("default", "bot_check", 1)])
         joined = "\n".join(logs.output)
         self.assertIn("class=bot_check", joined)
         self.assertIn("not a bot", joined)  # stderr tail is logged
@@ -642,57 +603,20 @@ class DiagnosticFixTests(unittest.TestCase):
         self.assertEqual([f["error_class"] for f in failures],
                          ["http_403"] * len(vl.PLAYER_CLIENTS))
 
-    def test_frames_fallback_and_failure_recording(self):
-        calls, failures = [], []
-        mhtml = (
-            b"MIME-Version: 1.0\n"
-            b"Content-type: multipart/related; boundary=\"b\"\n\n"
-            b"--b\nContent-Type: image/webp\n"
-            b"Content-Transfer-Encoding: base64\n\n"
-            b"aGVsbG8=\n--b--\n")
-
-        def runner(command, timeout):
-            calls.append(command)
-            if command[0] == "ffmpeg":
-                Path(command[-1]).write_bytes(b"jpeg")
-                return self.Result(0)
-            if self._client_of(command) == "default":
-                return self.Result(1, "HTTP Error 429: Too Many "
-                                      "Requests")
-            out = Path(command[command.index("-o") + 1])
-            out.with_name(out.name.replace(
-                ".%(ext)s", ".mhtml")).write_bytes(mhtml)
-            return self.Result(0)
-
-        frames = vl.fetch_frames(
-            "vid1", 600, runner=runner,
-            which=lambda name: f"/usr/bin/{name}",
-            command=["yt-dlp"], failures=failures,
-            sleeper=lambda seconds: None)
-        self.assertEqual(len(frames), 1)  # identical crops deduped
-        yt_calls = [c for c in calls if c[0] == "yt-dlp"]
-        self.assertEqual([self._client_of(c) for c in yt_calls],
-                         ["default"] * 3 + ["tv"])
-        self.assertEqual([f["error_class"] for f in failures],
-                         ["http_429"] * 3)
-        self.assertTrue(all(f["stage"] == "frames" for f in failures))
-
     def test_failure_summary_in_status_and_report(self):
         empty = {"video_id": "v1", "transcript": {"source": "none"},
-                 "frames": [], "frames_sampled": 0,
                  "fetch_failures": [
                      {"stage": "transcript", "video_id": "v1",
                       "client": "default", "returncode": 1,
                       "error_class": "bot_check"},
-                     {"stage": "frames", "video_id": "v1",
-                      "client": "tv", "returncode": 1,
+                     {"stage": "transcript", "video_id": "v1",
+                      "client": "mweb", "returncode": 1,
                       "error_class": "bot_check"},
-                     {"stage": "frames", "video_id": "v1",
+                     {"stage": "transcript", "video_id": "v1",
                       "client": "mweb", "returncode": 1,
                       "error_class": "http_403"}]}
         status = vl.run_status(
-            [empty], {"yt_dlp": True, "ffmpeg": True,
-                      "js_runtime": False},
+            [empty], {"yt_dlp": True, "js_runtime": False},
             "2026-12-15", games_picked=3)
         self.assertTrue(status["degraded"])
         # JS runtime absence is diagnostic, not a missing tool.
@@ -710,7 +634,7 @@ class DiagnosticFixTests(unittest.TestCase):
         # Cache hits fetched nothing: stored failures don't recount.
         cached = {**empty, "cache_hit": True}
         status = vl.run_status(
-            [cached], {"yt_dlp": True, "ffmpeg": True},
+            [cached], {"yt_dlp": True, "js_runtime": True},
             "2026-12-15", games_picked=3)
         self.assertEqual(status["failure_classes"], {})
 
@@ -727,8 +651,7 @@ class DiagnosticFixTests(unittest.TestCase):
                  "url": "https://www.youtube.com/watch?v=v1",
                  "duration": "10:00"}
         analysis = vl.analyse_video(
-            video, state, fetch_transcript_fn=fetch_transcript_fn,
-            fetch_frames_fn=lambda vid, duration: [])
+            video, state, fetch_transcript_fn=fetch_transcript_fn)
         self.assertTrue(analysis["empty"])
         self.assertEqual(
             [f["error_class"] for f in analysis["fetch_failures"]],
@@ -739,8 +662,8 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class TranscriptFirstTests(unittest.TestCase):
-    """Vision on hold: caption-gated selection, no frames, counts."""
+class TranscriptsOnlyTests(unittest.TestCase):
+    """Transcripts only: caption-gated selection, counts, fallback."""
 
     def _candidates(self):
         return {
@@ -806,20 +729,34 @@ class TranscriptFirstTests(unittest.TestCase):
         self.assertEqual(failures[0]["error_class"], "http_429")
         self.assertEqual(failures[0]["stage"], "captions_check")
 
-    def test_vision_off_skips_frames(self):
+    def test_no_vision_code_left(self):
+        for name in ("fetch_frames", "tag_frames", "vision_enabled",
+                     "sample_frame_indices", "parse_storyboard_mhtml",
+                     "crop_cell", "FRAME_PROMPT", "VISION_ENV"):
+            self.assertFalse(hasattr(vl, name), name)
         state = vl.empty_state()
         video = {"video_id": "v1", "title": "t", "kind": "review",
                  "url": "u", "duration": "10:00"}
         analysis = vl.analyse_video(
             video, state,
-            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS,
-            fetch_frames_fn=lambda vid, duration: self.fail(
-                "frames fetched while vision on hold"))
-        self.assertEqual(analysis["frames"], [])
-        self.assertEqual(analysis["frames_sampled"], 0)
-        self.assertFalse(vl.vision_enabled({}))
-        self.assertTrue(vl.vision_enabled(
-            {"COLLECTOR_VIDEO_VISION": "1"}))
+            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS)
+        self.assertNotIn("frames", analysis)
+        self.assertNotIn("frames_sampled", analysis)
+
+    def test_historical_cache_preserved_when_fetch_fails(self):
+        state = vl.empty_state()
+        historical = {
+            "video_id": "v1", "transcript": {"source": "none"},
+            "frames": [{"timestamp": 5, "tags": {"setting": ["arena"]}}],
+            "frames_sampled": 1}
+        state["videos"]["v1"] = historical
+        video = {"video_id": "v1", "title": "t", "kind": "gameplay",
+                 "url": "u", "duration": "10:00"}
+        analysis = vl.analyse_video(
+            video, state, fetch_transcript_fn=lambda vid: [])
+        self.assertTrue(analysis["empty"])
+        # Learned historical data is not wiped by the failed retry.
+        self.assertEqual(state["videos"]["v1"], historical)
 
     def test_frames_only_cache_reeligible_for_transcript(self):
         state = vl.empty_state()
@@ -831,38 +768,105 @@ class TranscriptFirstTests(unittest.TestCase):
                  "url": "u", "duration": "10:00"}
         analysis = vl.analyse_video(
             video, state,
-            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS,
-            fetch_frames_fn=lambda vid, duration: self.fail("no frames"))
+            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS)
         self.assertEqual(analysis["transcript"]["source"], "lexicon")
-        self.assertEqual(len(analysis["frames"]), 1)  # kept, merged
+        self.assertEqual(len(analysis["frames"]), 1)  # historical kept
         self.assertEqual(
             state["videos"]["v1"]["transcript"]["source"], "lexicon")
         again = vl.analyse_video(
             video, state,
-            fetch_transcript_fn=lambda vid: self.fail("cache miss"),
-            fetch_frames_fn=lambda vid, duration: self.fail("cache miss"))
+            fetch_transcript_fn=lambda vid: self.fail("cache miss"))
         self.assertTrue(again["cache_hit"])
 
-    def test_status_vision_off_ffmpeg_not_missing_and_counts(self):
+    def test_status_counts_and_caption_availability(self):
         status = vl.run_status(
-            [{"transcript": {"source": "lexicon"}, "frames": [],
-              "frames_sampled": 0}],
-            {"yt_dlp": True, "ffmpeg": False, "js_runtime": True},
-            "2026-12-15", games_picked=3, vision=False,
+            [{"transcript": {"source": "lexicon"}}],
+            {"yt_dlp": True, "js_runtime": True},
+            "2026-12-15", games_picked=3,
             caption_availability={
+                "candidates": 9, "scored": 6,
                 "checked": 5, "with_captions": 2, "unknown": 1,
-                "per_game": [{"name": "Game", "checked": 5,
-                              "with_captions": 2,
+                "per_game": [{"name": "Game", "candidates": 9,
+                              "scored": 6, "checked": 5,
+                              "with_captions": 2, "unknown": 1,
                               "empty_slots": ["review"]}]})
         self.assertEqual(status["missing_tools"], [])
         self.assertFalse(status["degraded"])
+        self.assertNotIn("vision", status)
+        self.assertNotIn("frames_tagged", status)
         state = vl.empty_state()
         state["last_run"] = "2026-12-15"
         state["last_run_status"] = status
         text = vl.report(state)
-        self.assertIn("vision OFF", text)
         self.assertIn("2 of 5 checked candidates had captions", text)
+        self.assertIn("9 candidates, 6 scored", text)
         self.assertIn("empty slots", text)
+        self.assertNotIn("vision", text.lower())
+        self.assertNotIn("frames", text.lower())
+
+    def test_counting_when_no_candidate_scores(self):
+        # krillion but anime replay: search candidates exist but
+        # none pass scoring — counts must say so, not a bare 0/0.
+        candidates = {
+            "gameplay": [candidate("a", "Some Other Game Roblox"),
+                         candidate("b", "krillion codes free robux")],
+            "review": [candidate("c", "Unrelated Roblox review")],
+        }
+        stats = {}
+        chosen = vl.choose_videos(
+            candidates, "krillion but anime",
+            caption_checker=lambda vid: True, caption_stats=stats)
+        self.assertEqual(chosen, [])
+        self.assertEqual(stats["candidates"], 3)
+        self.assertEqual(stats["scored"], 0)
+        self.assertEqual(stats["checked"], 0)
+        self.assertEqual(stats["with_captions"], 0)
+        self.assertEqual(sorted(stats["empty_slots"]),
+                         ["gameplay", "review"])
+
+    def test_refresh_falls_back_to_next_captioned_candidate(self):
+        # First chosen video rate-limited/empty: after the long
+        # backoff the slot tries the next captioned candidate.
+        directory = RefreshTests._directory(self)
+        sleeps, fetched = [], []
+
+        def search(name):
+            core = vl.clean_game_name(name)
+            return {"gameplay": [
+                        candidate(f"{core}-gp1",
+                                  f"{core} Roblox gameplay",
+                                  views="50,000 views"),
+                        candidate(f"{core}-gp2",
+                                  f"{core} Roblox gameplay",
+                                  views="100 views")],
+                    "review": []}
+
+        def fetch(vid, failures=None, attempt_budget=None):
+            fetched.append(vid)
+            if vid.endswith("gp1"):
+                failures.append({"stage": "transcript",
+                                 "video_id": vid, "client": "default",
+                                 "returncode": 1,
+                                 "error_class": "http_429"})
+                return []
+            return TranscriptTests.SEGMENTS
+
+        studied = vl.refresh(
+            directory, today="2026-12-15", search=search,
+            fetch_transcript_fn=fetch, sleeper=sleeps.append,
+            caption_checker=lambda vid: True)
+        self.assertEqual(studied, 3)
+        self.assertTrue(any(v.endswith("gp2") for v in fetched))
+        self.assertIn(vl.RATE_LIMIT_SLEEP_SECONDS, sleeps)
+        state = json.loads(
+            (directory / "reports" / "video-learning.json").read_text())
+        status = state["last_run_status"]
+        self.assertEqual(status["transcripts"], 3)
+        self.assertEqual(status["health"], "healthy")
+        captions = status["caption_availability"]
+        self.assertGreater(captions["candidates"], 0)
+        self.assertGreater(captions["checked"],
+                           captions["with_captions"] - 3)
 
     def test_suggestions_coherent_anchor(self):
         state = vl.empty_state()

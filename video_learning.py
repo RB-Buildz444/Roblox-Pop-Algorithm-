@@ -1,54 +1,47 @@
-"""Video learning for the Collector: learn map patterns from gameplay.
+"""Transcript learning for the Collector: learn map ideas from speech.
 
 Kyle's "video bot", built as a Collector module (not a new bot, not
 world-builder code). Each run picks a small mixed sample — 2 breakout
 watchlist games + 1 popular benchmark in the same category where
-possible, rotating categories between runs — finds one gameplay and one
-review video per game on YouTube that actually has captions, and
-learns ideas from the spoken transcript. Frame/vision tagging is ON
-HOLD (Kyle, 2026-12-15: 16 evenly-spread frames can miss short
-moments and pin the GPU at 99% tagging talking stretches); the frame
-code stays dormant behind COLLECTOR_VIDEO_VISION=1. Thumbnail vision
-in the main collect job is separate and untouched. The output is a map recipe the world
-builder can use (layout, hub/districts, named places, paths, density,
-scale, style, landmarks, backdrop, gathering flow, avoid list) with
-mechanics notes kept separate for the game builder.
+possible, rotating categories between runs — finds one gameplay and
+one review video per game on YouTube that actually has captions, and
+learns ideas from the spoken transcript. Transcripts only (Kyle,
+2026-12-15: "take vision out of it completely now and I just want
+transcripts"); there is no frame or vision-model code in this module.
+Thumbnail vision in the main collect job is separate and untouched.
+The output is a map recipe the world builder can use (layout,
+hub/districts, named places, paths, density, scale, style,
+landmarks, backdrop, gathering flow, avoid list) with mechanics
+notes kept separate for the game builder.
 
-Learning memory (no model retraining): every analysis is saved with the
-game's stats and role (breakout vs popular benchmark) at the time.
-Patterns extracted from recipes are only trusted once confirmed across
-2+ games; their scores move later with whether the source games kept
-growing or faded (benchmark patterns act as the proven standard),
-decay with age, and absorb Kyle's map feedback (fun / stuck / district
-returned to) and tag corrections. Suggested recipes mostly use proven
-patterns but deliberately try one new combination slot for variety —
-this feeds a universal builder, so the same map every time is a bug.
+Learning memory (no model retraining): every analysis is saved with
+the game's stats and role (breakout vs popular benchmark) at the
+time. Patterns extracted from recipes are only trusted once
+confirmed across 2+ games; their scores move later with whether the
+source games kept growing or faded (benchmark patterns act as the
+proven standard), decay with age, and absorb Kyle's map feedback
+(fun / stuck / district returned to). Suggested recipes mostly use
+proven patterns but deliberately try one new combination slot for
+variety — this feeds a universal builder, so the same map every
+time is a bug.
 
-Fail-soft everywhere, like vision.py: search or captions failing
-skips that video/game (a slot with no captioned candidate stays
-empty and is reported, never filled with a frame-only video) and
-never fails collection. This runs as its own scheduled workflow
-(.github/workflows/video-learning.yml), separate from the 3-hourly
-collect job. Only derived tags/summaries/recipes, video ids/links,
-evidence timestamps and scores are stored — never downloaded videos,
-frames or full transcripts.
+Fail-soft: search or captions failing skips that video/game (a slot
+with no captioned candidate stays empty and is reported) and never
+fails collection. Only derived tags/summaries/recipes, video
+ids/links, evidence timestamps and scores are stored — never
+downloaded videos or full transcripts. Historical analyses cached
+by earlier versions are kept in state untouched; new analyses are
+transcript-only.
 
-Opt-in via COLLECTOR_VIDEO=1 (set by its workflow) so tests and local
-runs never touch the network unless asked. External tools: yt-dlp
-(captions + storyboard sheets; raw timedtext/storyboard URLs return
-empty/403 without it) and ffmpeg (cropping storyboard cells). Both are
-optional at runtime — missing tools degrade the run, they do not fail
-it — but a degraded run is labelled as such in the report and log, and
-a video that produced no transcript and no tagged frames is never
-cached as done: it retries on a later run (the first live run cached
-five empty analyses when yt-dlp was not reachable from the script's
-interpreter/PATH, which is also why yt-dlp is invoked via
-`sys.executable -m yt_dlp` when the binary is not on PATH). Model:
-COLLECTOR_VIDEO_MODEL, else COLLECTOR_VISION_MODEL, else
-vision.DEFAULT_MODEL.
+Opt-in via COLLECTOR_VIDEO=1 (set by its runners) so tests and local
+runs never touch the network unless asked. External tool: yt-dlp
+(raw timedtext URLs return empty/403 without it), invoked via
+`sys.executable -m yt_dlp` when the binary is not on PATH, with the
+bgutil PO-token provider when the local runner set one up. A video
+that produced no transcript is never cached as done: it retries on
+a later run.
 """
 
-import hashlib
 import importlib.util
 import inspect
 import json
@@ -65,15 +58,10 @@ import urllib.parse
 import urllib.request
 from collections import Counter
 from datetime import date, datetime, timezone
-from email import policy
-from email.parser import BytesParser
 from pathlib import Path
 
-import vision
 
 VIDEO_ENV = "COLLECTOR_VIDEO"
-VISION_ENV = "COLLECTOR_VIDEO_VISION"
-MODEL_ENV = "COLLECTOR_VIDEO_MODEL"
 # Caption checks per slot before giving up: metadata calls are paced
 # and capped so selection stays light (no GPU, small network).
 CAPTION_CHECK_LIMIT = 6
@@ -81,27 +69,28 @@ CAPTION_CHECK_SLEEP_SECONDS = 2
 MAX_BREAKOUT_GAMES = 2
 MAX_BENCHMARK_GAMES = 1
 MAX_VIDEOS_PER_GAME = 2
-FRAMES_PER_VIDEO = 16
-MAX_TRANSCRIPT_CHARS = 24000
 TIME_BUDGET_SECONDS = 2400
-# yt-dlp extraction fallbacks (run #2, 2026-12-15: tools present yet
-# 0 transcripts/0 frames and no cause in the log, because subprocess
-# stderr was captured and discarded). Default client first, then
-# alternate YouTube player clients; verified against yt-dlp
-# 2026.12.12 (INNERTUBE_CLIENTS: tv/web_safari/mweb/android/ios;
-# android is marked broken and ios PO-token-gated in its own tests,
-# so they are not in the chain). Per-attempt timeout drops from the
-# old single-client 180s to 60s so the bounded chain stays inside
-# the existing time budget; a small sleep separates client retries.
-PLAYER_CLIENTS = (None, "tv", "web_safari", "mweb")
+# yt-dlp extraction clients. Only clients that can actually serve
+# captions: the default client, then mweb with a PO token (the local
+# runner's bgutil provider mints them). The old chain also burned
+# attempts on tv (DRM/format_unavailable for captions, Kyle's run
+# 2026-12-15) and web_safari, which only added 429s. Per-attempt
+# timeout 60s keeps the bounded chain inside the time budget.
+PLAYER_CLIENTS = (None, "mweb")
 YT_DLP_TIMEOUT_SECONDS = 60
 CLIENT_FALLBACK_SLEEP_SECONDS = 5
-# After an HTTP 429 the next client waits longer: hammering straight
-# through the fallback chain is what turns a soft rate limit into a
-# hard one (first local run, 2026-12-15: 429 on the default client).
-RATE_LIMIT_SLEEP_SECONDS = 20
-# Pause between games so transcript/storyboard fetches are spread out.
+# HTTP 429 is an IP-wide rate limit: stop trying clients for that
+# video, wait minutes-scale before the next video, and prefer the
+# next captioned candidate for the slot over hammering the same
+# video (Kyle's run 2026-12-15: 2 of 4 transcripts blocked by 429s
+# after the old chain burned 4 clients per video).
+RATE_LIMIT_SLEEP_SECONDS = 120
+# Pause between games so transcript fetches are spread out.
 VIDEO_FETCH_SLEEP_SECONDS = 5
+# Hard caps per run: transcript download attempts (yt-dlp calls)
+# and videos tried per slot (chosen + captioned fallbacks).
+MAX_TRANSCRIPT_ATTEMPTS = 12
+MAX_VIDEOS_PER_SLOT = 3
 # Local runner sets this to the bgutil PO-token provider's server/
 # folder (script mode); unset everywhere else (GitHub manual job).
 POT_SERVER_HOME_ENV = "COLLECTOR_POT_SERVER_HOME"
@@ -110,32 +99,6 @@ DECAY_HALF_LIFE_DAYS = 30
 STATE_NAME = "video-learning.json"
 REPORT_NAME = "video-learning.md"
 FEEDBACK_NAME = "video-feedback.json"
-FRAME_CHECKLIST = ("setting", "layout", "buildings", "characters",
-                   "ui", "text", "palette", "landmarks")
-FRAME_PROMPT = (
-    "You are tagging one sampled frame from a Roblox gameplay video. "
-    "Answer with ONLY a JSON object with exactly these keys: "
-    + ", ".join(FRAME_CHECKLIST) + ". Each value is a list of at most 4 "
-    "short lowercase tags (1-3 words each) describing only what is "
-    "visible: setting = place/biome, layout = how the scene/map area is "
-    "arranged, buildings = structures shown, characters = who/what is "
-    "shown, ui = interface elements, text = exact words readable, "
-    "palette = dominant colours/material style, landmarks = distinctive "
-    "props or focal points. Ignore facecams and channel overlays. Use "
-    "an empty list when nothing applies. No prose, no markdown."
-)
-TRANSCRIPT_PROMPT = (
-    "You are summarising a YouTube transcript about a Roblox game so a "
-    "map builder can learn from it. Answer with ONLY a JSON object with "
-    "exactly these keys, each a list of at most 6 short lowercase "
-    "phrases: places (named areas/districts/landmarks in the game), "
-    "layout (how the map is arranged: hub, roads, zones, flow), "
-    "praise (what the speaker likes about the world), complaints (what "
-    "they dislike: empty, confusing, lag, too big/small), gathering "
-    "(where players hang out / meet / return to), mechanics "
-    "(gameplay systems, kept separate from the map). Only use what the "
-    "transcript says; empty list when nothing applies. No prose."
-)
 REVIEW_WORDS = ("review", "worth", "should you play", "opinion",
                 "honest", "is it good", "explained", "beginner guide",
                 "impressions", "better than", "unique", "insane",
@@ -144,7 +107,7 @@ JUNK_WORDS = ("codes", "code", "script", "hack", "executor",
               "free robux", "giveaway")
 GAMEPLAY_WORDS = ("gameplay", "playthrough", "full game", "playing",
                   "walkthrough", "no commentary", "first look")
-# Deterministic transcript lexicon: always runs (even with no model),
+# Deterministic transcript lexicon:
 # gives evidence timestamps for world/mechanics terms.
 WORLD_TERMS = {
     "hub": ("hub", "lobby", "spawn", "plaza", "town square", "main area"),
@@ -178,18 +141,6 @@ RECIPE_FIELDS = ("layout_type", "hub", "districts", "named_places",
                  "road_path_style", "density", "building_scale",
                  "colour_material_style", "landmarks_props", "backdrop",
                  "spawn_gathering_flow", "avoid")
-
-
-def vision_enabled(environ=None):
-    """Frame tagging is on hold unless explicitly switched back on."""
-    environ = os.environ if environ is None else environ
-    return environ.get(VISION_ENV) == "1"
-
-
-def model_name():
-    return (os.environ.get(MODEL_ENV)
-            or os.environ.get(vision.MODEL_ENV)
-            or vision.DEFAULT_MODEL)
 
 
 def clean_game_name(name):
@@ -434,19 +385,26 @@ def choose_videos(candidates_by_kind, game_name, caption_checker=None,
                   check_limit=CAPTION_CHECK_LIMIT):
     """One review + one gameplay video, both with captions.
 
-    Transcript-first (Kyle, 2026-12-15): when a caption_checker is
-    given (live runs), candidates are checked for listed captions
+    Only captioned videos are chosen when a caption_checker is
+    given (live runs): candidates are checked for listed captions
     before choosing — CC badge from search counts, otherwise the
-    checker asks yt-dlp metadata — and only captioned videos are
-    chosen. Review/commentary is picked first. A slot with no
-    captioned candidate (within the capped, paced checks) stays
-    empty; there is no frame-only fallback while vision is on hold.
-    caption_stats, when given, is filled with checked/with_captions
-    counts and empty_slots so the report can say how many related
-    videos actually have transcripts. Without a checker (unit tests
-    with injected search) selection is ungated as before.
+    checker asks yt-dlp metadata. Review/commentary is picked
+    first. A slot with no captioned candidate (within the capped,
+    paced checks) stays empty. caption_stats, when given, is
+    filled with candidates/scored/checked/with_captions/unknown
+    counts and empty_slots, counting every candidate seen and
+    checked even when a game ends with no captioned video at all
+    (krillion but anime, 2026-12-15, reported a misleading 0/0
+    because none of its search candidates passed scoring). Each
+    chosen video carries "alternates": the next scored candidates
+    for its slot, so a rate-limited transcript fetch can move to
+    the next captioned candidate instead of hammering one video.
+    Without a checker (unit tests with injected search) selection
+    is ungated as before.
     """
     stats = caption_stats if caption_stats is not None else {}
+    stats.setdefault("candidates", 0)
+    stats.setdefault("scored", 0)
     stats.setdefault("checked", 0)
     stats.setdefault("with_captions", 0)
     stats.setdefault("unknown", 0)
@@ -460,6 +418,8 @@ def choose_videos(candidates_by_kind, game_name, caption_checker=None,
             result = score_video(candidate, game_name, kind)
             if result:
                 scored.append((result[0], candidate, result[1]))
+        stats["candidates"] += len(candidates_by_kind.get(kind) or [])
+        stats["scored"] += len(scored)
         scored.sort(key=lambda item: (-item[0], item[1]["video_id"]))
         picked = None
         checks = 0
@@ -488,8 +448,18 @@ def choose_videos(candidates_by_kind, game_name, caption_checker=None,
         if picked:
             score, candidate, reason = picked
             used.add(candidate["video_id"])
+            alternates = [
+                {**alt, "kind": kind, "score": round(alt_score, 2),
+                 "chosen_because": alt_reason + "; fallback candidate",
+                 "captions_listed": False,
+                 "url": "https://www.youtube.com/watch?v="
+                        + alt["video_id"]}
+                for alt_score, alt, alt_reason in scored
+                if alt["video_id"] != candidate["video_id"]
+                and alt["video_id"] not in used]
             chosen_by_kind[kind] = {
                 **candidate, "kind": kind, "score": round(score, 2),
+                "alternates": alternates,
                 "chosen_because": reason,
                 "captions_listed": caption_checker is not None,
                 "url": "https://www.youtube.com/watch?v="
@@ -578,11 +548,11 @@ def tool_status(which=shutil.which, executable=None, find_spec=None):
 
     js_runtime is reported for diagnosis but is not a missing-tool
     degraded trigger on its own: extraction can still succeed
-    without it, and an empty run is already labelled degraded.
+    without it, and a run with no transcripts is already labelled
+    degraded.
     """
     return {"yt_dlp": yt_dlp_command(which, executable, find_spec)
             is not None,
-            "ffmpeg": bool(which("ffmpeg")),
             "js_runtime": js_runtime(which) is not None}
 
 
@@ -592,8 +562,8 @@ def _yt_dlp_args(which, client, environ=None):
     When the local runner has set up the bgutil PO-token provider
     (script mode) it exports COLLECTOR_POT_SERVER_HOME pointing at
     the provider's server/ folder; pass it through so the plugin
-    can mint PO tokens for the clients YouTube gates behind them
-    (web_safari/mweb subtitles). Unset = no provider, old behaviour.
+    can mint PO tokens for the mweb client YouTube gates
+    subtitles behind. Unset = no provider, old behaviour.
     """
     args = []
     runtime = js_runtime(which)
@@ -687,7 +657,7 @@ def _record_fetch_failure(failures, stage, video_id, client,
 
 def fetch_transcript(video_id, runner=None, which=shutil.which,
                      command=None, failures=None, sleeper=time.sleep,
-                     clients=PLAYER_CLIENTS):
+                     clients=PLAYER_CLIENTS, attempt_budget=None):
     """Captions via yt-dlp -> [(start_seconds, text)] or [].
 
     Raw timedtext URLs return empty bodies without a PO token, so
@@ -695,14 +665,19 @@ def fetch_transcript(video_id, runner=None, which=shutil.which,
     The transcript itself is never stored — only derived tags and
     evidence timestamps leave this function via analyse_transcript.
 
-    Attempts: default player client, then PLAYER_CLIENTS fallbacks
+    Attempts: default player client, then mweb with a PO token
     (small sleep between clients, stop at first success). English
     first per client; if the speech was not recognised as English,
-    the original-language track is tried so the model summary still
-    has something to work from. A nonzero return skips the second
-    language for that client (a block/error will not change with
-    --sub-langs) and moves to the next client. Every failed attempt
-    logs its stderr tail and records a failure class.
+    the original-language track is tried too. A nonzero return
+    skips the second language for that client (a block/error will
+    not change with --sub-langs). An HTTP 429 stops the chain for
+    this video outright: it is an IP-wide rate limit, so more
+    client attempts only make it worse — the caller waits
+    RATE_LIMIT_SLEEP_SECONDS and moves to the next candidate.
+    attempt_budget, when given, is a one-item list counting down
+    the run's remaining transcript download attempts; at zero no
+    further yt-dlp calls are made. Every failed attempt logs its
+    stderr tail and records a failure class.
     """
     runner = runner or _run
     command = command if command is not None else yt_dlp_command(which)
@@ -716,11 +691,19 @@ def fetch_transcript(video_id, runner=None, which=shutil.which,
     last_class = None
     with tempfile.TemporaryDirectory() as tmp:
         for index, client in enumerate(clients):
+            if last_class == "http_429":
+                break  # rate-limited: do not burn more attempts
             if index:
-                sleeper(RATE_LIMIT_SLEEP_SECONDS
-                        if last_class == "http_429"
-                        else CLIENT_FALLBACK_SLEEP_SECONDS)
+                sleeper(CLIENT_FALLBACK_SLEEP_SECONDS)
             for lang_index, langs in enumerate(("en.*,en", ".*-orig")):
+                if attempt_budget is not None:
+                    if attempt_budget[0] <= 0:
+                        _record_fetch_failure(
+                            failures, "transcript", video_id, client,
+                            detail="transcript attempt cap reached "
+                                   "for this run")
+                        return []
+                    attempt_budget[0] -= 1
                 stem = f"captions-{index}-{lang_index}"
                 try:
                     result = runner(command + _yt_dlp_args(which, client) + [
@@ -812,12 +795,11 @@ def parse_json3(text):
     return segments
 
 
-def analyse_transcript(segments, generate=None, model=None):
+def analyse_transcript(segments):
     """Transcript -> derived places/layout/praise/complaints/mechanics.
 
-    Deterministic lexicon matching always runs and records evidence
-    timestamps; the model summary (when available) adds named places
-    and phrasing the lexicon cannot see. Neither stores transcript text.
+    Deterministic lexicon matching records evidence timestamps.
+    Transcript text itself is never stored.
     """
     analysis = {"places": [], "layout": [], "praise": [],
                 "complaints": [], "gathering": [], "mechanics": [],
@@ -855,214 +837,19 @@ def analyse_transcript(segments, generate=None, model=None):
     analysis["evidence"] = evidence_for(
         [t for group in world_hits.values() for t in group]
         + analysis["complaints"])
-    if generate is not None:
-        excerpt = " ".join(text for _, text in segments)
-        excerpt = excerpt[:MAX_TRANSCRIPT_CHARS]
-        try:
-            reply = generate(TRANSCRIPT_PROMPT + "\n\nTranscript:\n" + excerpt,
-                             model=model or model_name())
-            summary = vision.parse_tags(
-                reply, checklist=("places", "layout", "praise",
-                                  "complaints", "gathering",
-                                  "mechanics"))
-        except Exception as err:  # noqa: BLE001 - fail-soft
-            logging.warning("Transcript summary unavailable: %s", err)
-            summary = None
-        if summary:
-            analysis["source"] = "lexicon+model"
-            for key in ("places", "layout", "praise", "complaints",
-                        "gathering", "mechanics"):
-                for tag in summary.get(key) or []:
-                    if tag not in analysis[key]:
-                        analysis[key].append(tag)
-                analysis[key] = analysis[key][:10]
     return analysis
 
-
-# ----------------------------------------------------------------- frames
-
-# yt-dlp storyboard formats: format -> (cell w, cell h, cols, rows).
-STORYBOARDS = {"sb0": (320, 180, 3, 3), "sb1": (160, 90, 5, 5),
-               "sb2": (80, 45, 10, 10)}
-FRAME_INTERVAL_SECONDS = 5
-
-
-def sample_frame_indices(total, wanted=FRAMES_PER_VIDEO):
-    """Evenly spaced frame indices, skipping intro/outro edges."""
-    if total <= 0:
-        return []
-    if total <= wanted:
-        return list(range(total))
-    low, high = int(total * 0.05), int(total * 0.95)
-    step = (high - low) / max(1, wanted - 1)
-    return sorted({int(low + step * i) for i in range(wanted)})
-
-
-def parse_storyboard_mhtml(data):
-    """mhtml storyboard download -> [sheet image bytes] in order."""
-    try:
-        message = BytesParser(policy=policy.default).parsebytes(data)
-    except Exception:  # noqa: BLE001 - fail-soft
-        return []
-    sheets = []
-    for part in message.walk():
-        if part.get_content_type().startswith("image/"):
-            payload = part.get_payload(decode=True)
-            if payload:
-                sheets.append(payload)
-    return sheets
-
-
-def crop_cell(sheet_bytes, cell, index, runner=None, which=shutil.which):
-    """One storyboard cell -> jpeg bytes via ffmpeg, or None."""
-    runner = runner or _run
-    if not which("ffmpeg"):
-        return None
-    width, height, cols, rows = cell
-    row, col = divmod(index % (cols * rows), cols)
-    try:
-        with tempfile.TemporaryDirectory() as tmp:
-            sheet = Path(tmp) / "sheet.img"
-            frame = Path(tmp) / "frame.jpg"
-            sheet.write_bytes(sheet_bytes)
-            result = runner([
-                "ffmpeg", "-v", "error", "-i", str(sheet),
-                "-vf", f"crop={width}:{height}:{col * width}:{row * height}",
-                "-frames:v", "1", str(frame)], timeout=60)
-            if result.returncode != 0 or not frame.exists():
-                return None
-            return frame.read_bytes()
-    except Exception as err:  # noqa: BLE001 - fail-soft
-        logging.warning("Frame crop failed: %s", err)
-        return None
-
-
-def fetch_frames(video_id, duration, runner=None, which=shutil.which,
-                 wanted=FRAMES_PER_VIDEO, command=None, failures=None,
-                 sleeper=time.sleep, clients=PLAYER_CLIENTS):
-    """Sampled frames -> [(timestamp_seconds, jpeg_bytes)] or [].
-
-    Uses YouTube storyboard sheets (small, fast) instead of downloading
-    the video itself, which is heavily throttled. Missing yt-dlp or
-    ffmpeg, or a blocked storyboard, degrades to no frames.
-
-    Attempts mirror fetch_transcript: default player client, then
-    PLAYER_CLIENTS fallbacks with a small sleep between clients,
-    stopping at the first storyboard that parses. Every failed
-    attempt logs its stderr tail and records a failure class.
-    """
-    runner = runner or _run
-    command = command if command is not None else yt_dlp_command(which)
-    missing = [name for name, present in
-               (("yt-dlp", bool(command)), ("ffmpeg", bool(which("ffmpeg"))))
-               if not present]
-    if missing:
-        logging.warning("%s unavailable; frames skipped",
-                        " and ".join(missing))
-        _record_fetch_failure(
-            failures, "frames", video_id, None,
-            detail=f"{' and '.join(missing)} tool missing")
-        return []
-    sheets, cell = [], None
-    with tempfile.TemporaryDirectory() as tmp:
-        for index, client in enumerate(clients):
-            if sheets:
-                break
-            if index:
-                sleeper(CLIENT_FALLBACK_SLEEP_SECONDS)
-            for fmt in ("sb0", "sb1", "sb2"):
-                stem = f"sb-{index}-{fmt}"
-                try:
-                    result = runner(command + _yt_dlp_args(which, client) + [
-                        "--no-playlist", "-f", fmt,
-                        "-o", str(Path(tmp) / f"{stem}.%(ext)s"),
-                        f"https://www.youtube.com/watch?v={video_id}"],
-                        timeout=YT_DLP_TIMEOUT_SECONDS)
-                except Exception as err:  # noqa: BLE001 - fail-soft
-                    _record_fetch_failure(
-                        failures, "frames", video_id, client,
-                        detail=_exception_detail(err))
-                    break
-                files = sorted(Path(tmp).glob(f"{stem}.*"))
-                if result.returncode == 0 and files:
-                    sheets = parse_storyboard_mhtml(files[0].read_bytes())
-                    if sheets:
-                        cell = STORYBOARDS[fmt]
-                        break
-                    _record_fetch_failure(
-                        failures, "frames", video_id, client,
-                        returncode=0,
-                        detail="storyboard file parsed to no sheets")
-                    continue
-                _record_fetch_failure(
-                    failures, "frames", video_id, client,
-                    returncode=result.returncode,
-                    stderr=getattr(result, "stderr", "") or "")
-    if not sheets or cell is None:
-        return []
-    per_sheet = cell[2] * cell[3]
-    total = per_sheet * len(sheets)
-    if duration:
-        total = min(total, max(1, int(duration) // FRAME_INTERVAL_SECONDS))
-    frames, seen_hashes = [], set()
-    for index in sample_frame_indices(total, wanted):
-        sheet = sheets[min(index // per_sheet, len(sheets) - 1)]
-        data = crop_cell(sheet, cell, index, runner=runner, which=which)
-        if not data:
-            continue
-        digest = hashlib.sha256(data).hexdigest()
-        if digest in seen_hashes:
-            continue  # static/menu frame repeated; describe once
-        seen_hashes.add(digest)
-        frames.append((index * FRAME_INTERVAL_SECONDS, data))
-    return frames
-
-
-def tag_frames(frames, describe=None, model=None, corrections=()):
-    """Frames -> [{timestamp, tags}]; model failure stops, keeps prior."""
-    describe = describe or (
-        lambda data, prompt: vision.ollama_describe(
-            data, model=model or model_name(), prompt=prompt))
-    prompt = FRAME_PROMPT
-    if corrections:
-        examples = "; ".join(
-            f"not '{c.get('wrong')}', use '{c.get('correct')}'"
-            for c in corrections[-5:] if c.get("correct"))
-        if examples:
-            prompt += f" Past corrections from the owner: {examples}."
-    tagged = []
-    for timestamp, data in frames:
-        try:
-            tags = vision.parse_tags(describe(data, prompt),
-                                     checklist=FRAME_CHECKLIST)
-        except Exception as err:  # noqa: BLE001 - fail-soft
-            logging.warning("Frame vision unavailable (%s); "
-                            "keeping %d tagged frames", err, len(tagged))
-            break
-        if tags:
-            tagged.append({"timestamp": timestamp, "tags": tags})
-    return tagged
-
-
 # ----------------------------------------------------------------- recipe
-
-def _top_tags(tagged_frames, key, limit=4):
-    counter = Counter()
-    for frame in tagged_frames:
-        for tag in frame["tags"].get(key) or []:
-            counter[tag] += 1
-    return [tag for tag, _ in counter.most_common(limit)]
-
 
 def build_recipe(pick, video_analyses, thumbnail_tags=None):
     """Game pick + per-video analyses -> usable map recipe.
 
-    Deterministic aggregation: frame-tag frequency, transcript places/
-    praise/complaints, thumbnail tags as a weak extra vote. Mechanics
-    stay in their own field for the game builder. Confidence reflects
-    how much real evidence (transcript + tagged frames) backed it.
+    Deterministic aggregation of transcript places/layout/praise/
+    complaints, with thumbnail tags (main collect job, separate)
+    as a weak extra vote for setting/buildings. Mechanics stay in
+    their own field for the game builder. Confidence reflects how
+    many chosen videos actually produced transcript evidence.
     """
-    frames = [f for v in video_analyses for f in v.get("frames") or []]
     transcripts = [v.get("transcript") or {} for v in video_analyses]
 
     def merged(key, limit=8):
@@ -1076,18 +863,10 @@ def build_recipe(pick, video_analyses, thumbnail_tags=None):
     places = merged("places")
     layout_words = merged("layout")
     complaints = merged("complaints")
-    setting = _top_tags(frames, "setting")
-    layout = _top_tags(frames, "layout")
-    buildings = _top_tags(frames, "buildings")
-    palette = _top_tags(frames, "palette")
-    landmarks = _top_tags(frames, "landmarks")
+    setting, buildings = [], []
     if thumbnail_tags:
-        for tag in thumbnail_tags.get("setting") or []:
-            if tag not in setting:
-                setting.append(tag)
-        for tag in thumbnail_tags.get("buildings") or []:
-            if tag not in buildings:
-                buildings.append(tag)
+        setting = list(thumbnail_tags.get("setting") or [])
+        buildings = list(thumbnail_tags.get("buildings") or [])
     hub = next((w for w in layout_words
                 if w in ("hub", "lobby", "spawn", "plaza", "town square",
                          "main area")), None)
@@ -1096,16 +875,14 @@ def build_recipe(pick, video_analyses, thumbnail_tags=None):
                              "spread out")), None)
     evidence = []
     for video in video_analyses:
-        stamps = sorted({f["timestamp"] for f in video.get("frames") or []}
-                        | set((video.get("transcript") or {})
-                              .get("evidence", {}).values()))
+        stamps = sorted(set((video.get("transcript") or {})
+                            .get("evidence", {}).values()))
         evidence.append({"video_id": video["video_id"],
                          "kind": video.get("kind"),
                          "url": video.get("url"),
                          "timestamps": stamps[:20]})
+
     def _backed(video):
-        if video.get("frames"):
-            return True
         transcript = video.get("transcript") or {}
         return any(transcript.get(key) for key in
                    ("places", "layout", "praise", "complaints",
@@ -1115,8 +892,8 @@ def build_recipe(pick, video_analyses, thumbnail_tags=None):
     recipe = {
         "uid": pick["uid"], "name": pick["name"], "genre": pick["genre"],
         "role": pick["role"],
-        "layout_type": layout[:3] or layout_words[:3],
-        "hub": hub or (layout[0] if layout else None),
+        "layout_type": layout_words[:3],
+        "hub": hub,
         "districts": setting[:4],
         "named_places": places[:6],
         "road_path_style": [w for w in layout_words
@@ -1124,8 +901,8 @@ def build_recipe(pick, video_analyses, thumbnail_tags=None):
                                      "sidewalk", "trail")][:3],
         "density": density,
         "building_scale": buildings[:3],
-        "colour_material_style": palette[:4],
-        "landmarks_props": (landmarks + places)[:6],
+        "colour_material_style": [],
+        "landmarks_props": places[:6],
         "backdrop": setting[0] if setting else None,
         "spawn_gathering_flow": (
             f"spawn at {hub}, gather around "
@@ -1140,7 +917,6 @@ def build_recipe(pick, video_analyses, thumbnail_tags=None):
         if video_analyses else 0.0,
     }
     return recipe
-
 
 def recipe_patterns(recipe):
     """Recipe -> pattern keys like 'layout_type:central hub'."""
@@ -1257,9 +1033,9 @@ def apply_feedback(state, feedback_entries):
     """Kyle's map feedback + tag corrections, consumed idempotently.
 
     Feedback entry: {id, patterns: [...], rating: -1..1, fun, stuck,
-    district_returned}. Correction entry: {id, video_id, field,
-    wrong, correct} — applied to the cached analysis and kept as an
-    example for future vision prompts.
+    district_returned}. Correction entries ({id, video_id, field,
+    wrong, correct}) are recorded as-is for the owner; historical
+    cached analyses are never rewritten.
     """
     applied = 0
     known = ({entry.get("id") for entry in state["feedback"]}
@@ -1273,12 +1049,6 @@ def apply_feedback(state, feedback_entries):
                 "id": entry_id, "video_id": entry["video_id"],
                 "field": entry.get("field"), "wrong": entry.get("wrong"),
                 "correct": entry["correct"]})
-            cached = state["videos"].get(entry["video_id"]) or {}
-            for frame in cached.get("frames") or []:
-                tags = frame["tags"].get(entry.get("field")) or []
-                frame["tags"][entry.get("field")] = [
-                    entry["correct"] if tag == entry.get("wrong") else tag
-                    for tag in tags]
         else:
             rating = max(-1.0, min(1.0, _num(entry.get("rating"))))
             for pattern in entry.get("patterns") or []:
@@ -1343,82 +1113,72 @@ def suggest_recipes(state, today, count=3):
 # ---------------------------------------------------------------- refresh
 
 def analysis_is_empty(analysis):
-    """True when an analysis carries no evidence at all.
+    """True when an analysis carries no transcript evidence.
 
-    No transcript (source "none"/missing) and no tagged frames means
-    the run learned nothing from this video — usually a missing tool
-    or a blocked fetch, not a property of the video. Such analyses
-    must never be cached as done; they retry on a later run. A real
+    No transcript (source "none"/missing) means the run learned
+    nothing from this video — usually a missing tool or a blocked
+    fetch, not a property of the video. Such analyses must never
+    be cached as done; they retry on a later run. A real
     transcript that simply matched no lexicon terms (source
     "lexicon") is evidence and stays cached.
     """
     transcript = (analysis or {}).get("transcript") or {}
-    return (transcript.get("source") in (None, "none")
-            and not (analysis or {}).get("frames"))
-
+    return transcript.get("source") in (None, "none")
 
 def analyse_video(video, state, fetch_transcript_fn=None,
-                  fetch_frames_fn=None, generate=None, describe=None,
-                  model=None, budget_deadline=None, vision=None):
+                  attempt_budget=None):
     """One chosen video -> analysis dict (never raises).
 
-    Cache hit by video id returns the stored analysis untouched, so a
-    video with real evidence is processed once, ever. An empty cached
-    analysis (e.g. the five poisoned entries from the first live run,
-    when yt-dlp was unreachable) is invalidated and re-analysed, and a
-    fresh empty result is not stored, so it retries next run instead
-    of being remembered as done.
+    Cache hit by video id returns the stored analysis untouched, so
+    a video with a real transcript is processed once, ever. An
+    empty cached analysis (e.g. the five poisoned entries from the
+    first live run, when yt-dlp was unreachable) is invalidated
+    and re-analysed, and a fresh empty result is not stored, so it
+    retries next run instead of being remembered as done. A cached
+    analysis from an earlier version with no transcript is
+    re-eligible for a transcript fetch; if that fetch fails the
+    historical entry is left in state untouched, and if it
+    succeeds any historical fields are carried over unchanged.
     """
-    if vision is None:
-        # Injected describe (tests) implies vision; live runs need
-        # COLLECTOR_VIDEO_VISION=1 — frame tagging is on hold.
-        vision = describe is not None or vision_enabled()
     cached = state["videos"].get(video["video_id"])
-    cached_frames = []
     if cached and not analysis_is_empty(cached):
-        transcript_source = (cached.get("transcript") or {}).get("source")
-        if transcript_source not in (None, "none"):
-            return {**cached, "cache_hit": True}
-        # Cached from the vision era: frames but no transcript.
-        # Re-eligible for a transcript fetch; frames are kept and
-        # merged, never re-tagged while vision is on hold.
-        cached_frames = cached.get("frames") or []
-        logging.warning("Cached analysis for %s has frames but no "
-                        "transcript; retrying transcript only",
-                        video["video_id"])
+        return {**cached, "cache_hit": True}
+    historical = {}
     if cached:
-        logging.warning("Cached analysis for %s is empty (no transcript, "
-                        "no tagged frames); invalidating and retrying",
-                        video["video_id"])
-        del state["videos"][video["video_id"]]
+        historical = {key: cached[key] for key in
+                      ("frames", "frames_sampled") if key in cached}
+        if historical:
+            logging.warning("Cached analysis for %s has no "
+                            "transcript; retrying transcript",
+                            video["video_id"])
+        else:
+            logging.warning("Cached analysis for %s is empty (no "
+                            "transcript); invalidating and retrying",
+                            video["video_id"])
+            del state["videos"][video["video_id"]]
     fetch_transcript_fn = fetch_transcript_fn or fetch_transcript
-    fetch_frames_fn = fetch_frames_fn or fetch_frames
     analysis = {key: video.get(key) for key in
                 ("video_id", "title", "kind", "url", "duration",
                  "published", "views", "chosen_because")}
+    analysis.update(historical)
     analysis["transcript"] = {"source": "none"}
-    analysis["frames"] = []
-    analysis["frames_sampled"] = 0
     # Failure classes only (no stderr text): why fetches came back
     # empty, summarised into last_run_status and the report.
     failures = []
     analysis["fetch_failures"] = failures
-
-    def _call_fetch(fn, *args):
-        # Real fetchers accept failures=; injected test doubles may
-        # not, so only pass it when the signature allows.
-        try:
-            params = inspect.signature(fn).parameters
-        except (TypeError, ValueError):
-            params = {}
-        if "failures" in params or any(
-                p.kind is inspect.Parameter.VAR_KEYWORD
-                for p in params.values()):
-            return fn(*args, failures=failures)
-        return fn(*args)
-
+    kwargs = {}
     try:
-        segments = _call_fetch(fetch_transcript_fn, video["video_id"])
+        params = inspect.signature(fetch_transcript_fn).parameters
+    except (TypeError, ValueError):
+        params = {}
+    if "failures" in params or any(
+            p.kind is inspect.Parameter.VAR_KEYWORD
+            for p in params.values()):
+        kwargs["failures"] = failures
+    if "attempt_budget" in params:
+        kwargs["attempt_budget"] = attempt_budget
+    try:
+        segments = fetch_transcript_fn(video["video_id"], **kwargs)
     except Exception as err:  # noqa: BLE001 - fail-soft
         logging.warning("Transcript failed for %s: %s",
                         video["video_id"], err)
@@ -1426,58 +1186,36 @@ def analyse_video(video, state, fetch_transcript_fn=None,
             failures, "transcript", video["video_id"], None,
             detail=_exception_detail(err))
         segments = []
-    analysis["transcript"] = analyse_transcript(
-        segments, generate=generate, model=model)
-    if cached_frames:
-        analysis["frames"] = cached_frames
-        analysis["frames_sampled"] = len(cached_frames)
-    if vision and (budget_deadline is None
-                   or time.monotonic() < budget_deadline):
-        try:
-            frames = _call_fetch(
-                fetch_frames_fn, video["video_id"],
-                duration_seconds(video.get("duration")))
-        except Exception as err:  # noqa: BLE001 - fail-soft
-            logging.warning("Frames failed for %s: %s",
-                            video["video_id"], err)
-            _record_fetch_failure(
-                failures, "frames", video["video_id"], None,
-                detail=_exception_detail(err))
-            frames = []
-        if frames and (generate is not None or describe is not None
-                       or os.environ.get(VIDEO_ENV)):
-            analysis["frames"] = tag_frames(
-                frames, describe=describe, model=model,
-                corrections=state.get("corrections") or [])
-        analysis["frames_sampled"] = len(frames)
+    analysis["transcript"] = analyse_transcript(segments)
     if analysis_is_empty(analysis):
-        # Learned nothing (missing tool, blocked fetch, model down):
-        # do not cache as done. The recipe built from it this run is
+        # Learned nothing (missing tool, blocked fetch): do not
+        # cache as done. The recipe built from it this run is
         # honestly empty, and the video retries on a later run.
+        # A historical entry, when present, stays in state as-is.
         analysis["empty"] = True
         analysis["retry_next_run"] = True
-        logging.warning("Analysis for %s is empty (no transcript, no "
-                        "tagged frames); not caching, will retry",
-                        video["video_id"])
-        if not cached_frames:
+        logging.warning("Analysis for %s is empty (no transcript); "
+                        "not caching, will retry", video["video_id"])
+        if not historical:
             state["videos"].pop(video["video_id"], None)
     else:
         state["videos"][video["video_id"]] = analysis
     return analysis
 
-
-def run_status(analyses, tools, today, games_picked=0, vision=False,
+def run_status(analyses, tools, today, games_picked=0,
                caption_availability=None):
-    """Last-run health record: counts + degraded flag for the report.
+    """Last-run health record: counts + health label for the report.
 
-    Degraded means the run cannot be read as a good one: a tool was
-    missing, any chosen video came back empty, or no video produced
-    a transcript or a tagged frame at all.
+    Health is "degraded" only when no transcript was downloaded at
+    all (or no video could be chosen for picked games): nothing
+    was learned. Some transcripts with some videos empty is
+    "partial" — Kyle's 2026-12-15 run downloaded 2 of 4
+    transcripts and was misleadingly labelled DEGRADED. Every
+    chosen video producing a transcript is "healthy".
     """
     transcripts = sum(
         1 for a in analyses
         if (a.get("transcript") or {}).get("source") not in (None, "none"))
-    frames_tagged = sum(len(a.get("frames") or []) for a in analyses)
     # Why fetches failed this run (attempts, classes only — full
     # yt-dlp stderr is in the run log). Cache hits fetched nothing,
     # so their stored failures do not count against this run.
@@ -1494,89 +1232,92 @@ def run_status(analyses, tools, today, games_picked=0, vision=False,
     status = {
         "date": today,
         "tools": tools,
-        "vision": bool(vision),
         "caption_availability": caption_availability or {},
-        # js_runtime is diagnostic only (see tool_status); ffmpeg is
-        # only needed for frames, so it cannot degrade a
-        # transcript-first run while vision is on hold.
+        # js_runtime is diagnostic only (see tool_status).
         "missing_tools": [name for name, present in tools.items()
-                          if not present and name != "js_runtime"
-                          and (vision or name != "ffmpeg")],
+                          if not present and name != "js_runtime"],
         "failure_classes": dict(sorted(failure_classes.items())),
         "videos_with_fetch_failures": videos_with_failures,
         "videos_chosen": len(analyses),
         "cache_hits": sum(1 for a in analyses if a.get("cache_hit")),
         "transcripts": transcripts,
-        "frames_sampled": sum(a.get("frames_sampled") or 0
-                              for a in analyses),
-        "frames_tagged": frames_tagged,
         "empty_videos": sum(1 for a in analyses
                             if analysis_is_empty(a)),
     }
     status["games_picked"] = games_picked
-    status["degraded"] = bool(
-        status["missing_tools"] or status["empty_videos"]
-        or (games_picked and not status["videos_chosen"])
-        or (status["videos_chosen"] and not transcripts
-            and not frames_tagged))
+    if not transcripts:
+        status["health"] = "degraded"
+    elif status["empty_videos"]:
+        status["health"] = "partial"
+    else:
+        status["health"] = "healthy"
+    status["degraded"] = status["health"] == "degraded"
     return status
 
-
 def report(state):
-    lines = ["# Video learning", "",
+    lines = ["# Transcript learning", "",
              "Map ideas learned from transcripts of captioned "
              "gameplay/review videos of breakout games, checked "
-             "against a popular benchmark (frame/vision tagging on "
-             "hold). Patterns are trusted only once confirmed across "
-             "2+ games; suggestions anchor on one real game so fields "
-             "were actually co-seen, with one labelled same-category "
-             "exploration slot so maps stay varied.", ""]
+             "against a popular benchmark. Patterns are trusted "
+             "only once confirmed across 2+ games; suggestions "
+             "anchor on one real game so fields were actually "
+             "co-seen, with one labelled same-category exploration "
+             "slot so maps stay varied.", ""]
     if state.get("last_run"):
         lines += [f"Last run: {state['last_run']}", ""]
     status = state.get("last_run_status") or {}
     if status:
         lines += ["## Last run health", ""]
-        if status.get("degraded"):
+        health = status.get("health") or (
+            "degraded" if status.get("degraded") else "healthy")
+        if health == "degraded":
             lines.append(
-                "**DEGRADED RUN — little or nothing was learned.** "
+                "**DEGRADED RUN — no transcripts were downloaded, "
+                "so nothing was learned this run.** "
                 f"Missing tools: {status.get('missing_tools') or 'none'}; "
                 f"{status.get('empty_videos', 0)} of "
                 f"{status.get('videos_chosen', 0)} videos came back "
-                "empty (no transcript, no tagged frames) and will "
-                "retry next run; empty recipes below are not evidence "
-                "about those games.")
+                "empty and will retry next run; empty recipes below "
+                "are not evidence about those games.")
+        elif health == "partial":
+            lines.append(
+                f"**Partial run — {status.get('transcripts', 0)} of "
+                f"{status.get('videos_chosen', 0)} transcripts "
+                "downloaded.** The empty videos will retry next "
+                "run; what was downloaded below is real evidence.")
         else:
-            lines.append("Healthy run — tools present, every chosen "
-                         "video produced evidence.")
+            lines.append("Healthy run — every chosen video "
+                         "produced a transcript.")
         tools = status.get("tools") or {}
         js_runtime_text = (
             f", JS runtime "
             f"{'present' if tools.get('js_runtime') else 'MISSING'}"
             if "js_runtime" in tools else "")
-        vision_text = ("vision ON (frames tagged)" if status.get("vision")
-                       else "vision OFF (on hold, transcript-first)")
         lines.append(
-            f"Mode: {vision_text}. Tools: yt-dlp "
+            f"Tools: yt-dlp "
             f"{'present' if tools.get('yt_dlp') else 'MISSING'}"
             f"{js_runtime_text}. "
             f"Videos chosen: {status.get('videos_chosen', 0)} "
             f"({status.get('cache_hits', 0)} cache hits); transcripts: "
-            f"{status.get('transcripts', 0)}; frames sampled: "
-            f"{status.get('frames_sampled', 0)}, tagged: "
-            f"{status.get('frames_tagged', 0)}; empty videos: "
+            f"{status.get('transcripts', 0)}; empty videos: "
             f"{status.get('empty_videos', 0)}.")
         captions = status.get("caption_availability") or {}
         if captions:
             lines.append(
                 f"Caption availability: {captions.get('with_captions', 0)} "
                 f"of {captions.get('checked', 0)} checked candidates had "
-                f"captions listed ({captions.get('unknown', 0)} unknown).")
+                f"captions listed ({captions.get('unknown', 0)} unknown; "
+                f"{captions.get('candidates', 0)} search candidates, "
+                f"{captions.get('scored', 0)} passed scoring).")
             for game in captions.get("per_game") or []:
                 empty = game.get("empty_slots") or []
                 lines.append(
                     f"- {game.get('name')}: "
                     f"{game.get('with_captions', 0)}/"
-                    f"{game.get('checked', 0)} captioned"
+                    f"{game.get('checked', 0)} captioned "
+                    f"({game.get('unknown', 0)} unknown, "
+                    f"{game.get('candidates', 0)} candidates, "
+                    f"{game.get('scored', 0)} scored)"
                     + (f"; empty slots (no captioned video): "
                        f"{', '.join(empty)}" if empty else "") + ".")
         failure_classes = status.get("failure_classes") or {}
@@ -1588,7 +1329,7 @@ def report(state):
                 f"Fetch failures by class (attempts, "
                 f"{status.get('videos_with_fetch_failures', 0)} videos "
                 f"affected): {summary}. Full yt-dlp errors are in "
-                "the workflow run log.")
+                "the run log.")
         lines.append("")
     lines += ["## Games studied", ""]
     for uid, game in sorted(state["games"].items()):
@@ -1618,17 +1359,15 @@ def report(state):
 
 
 def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
-            fetch_frames_fn=None, generate=None, describe=None,
-            model=None, budget=TIME_BUDGET_SECONDS, tools=None,
-            sleeper=None, caption_checker=None, vision=None):
-    """Run one video-learning pass; never raises. Returns games studied.
+            budget=TIME_BUDGET_SECONDS, tools=None,
+            sleeper=None, caption_checker=None):
+    """Run one transcript-learning pass; never raises.
 
-    Opt-in: without COLLECTOR_VIDEO=1 (and no injected clients, which
-    is how tests drive it) this is a no-op.
+    Returns games studied. Opt-in: without COLLECTOR_VIDEO=1 (and
+    no injected clients, which is how tests drive it) this is a
+    no-op.
     """
-    injected = any(fn is not None for fn in
-                   (search, fetch_transcript_fn, fetch_frames_fn,
-                    generate, describe))
+    injected = search is not None or fetch_transcript_fn is not None
     if not os.environ.get(VIDEO_ENV) and not injected:
         return 0
     directory = Path(directory)
@@ -1659,15 +1398,6 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
             thumbnail_games = cache.get("games") or {}
         except (OSError, ValueError):
             pass
-        if vision is None:
-            vision = describe is not None or vision_enabled()
-        if generate is None and os.environ.get(VIDEO_ENV) and (
-                vision or os.environ.get(MODEL_ENV)):
-            # Transcript summary model only when one is already
-            # configured/available; transcript-first runs download
-            # no model and use the lexicon alone.
-            generate = lambda prompt, model=None: vision.ollama_generate(  # noqa: E731
-                prompt, model=model or model_name(), timeout=300)
         if caption_checker is None and os.environ.get(VIDEO_ENV):
             def caption_checker(video_id):
                 time.sleep(CAPTION_CHECK_SLEEP_SECONDS)
@@ -1676,18 +1406,15 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
         if tools is None:
             # Injected fetch clients (tests) bypass the real tools;
             # a live run probes what this interpreter can actually run.
-            tools = ({"yt_dlp": True, "ffmpeg": True,
-                      "js_runtime": True}
+            tools = ({"yt_dlp": True, "js_runtime": True}
                      if fetch_transcript_fn is not None
-                     or fetch_frames_fn is not None else tool_status())
+                     else tool_status())
         missing = [name for name, present in tools.items()
-                   if not present and name != "js_runtime"
-                   and (vision or name != "ffmpeg")]
+                   if not present and name != "js_runtime"]
         if missing:
             logging.warning(
-                "Video learning DEGRADED: missing tools %s — transcripts/"
-                "frames will be empty and those videos will retry",
-                missing)
+                "Transcript learning: missing tools %s — transcripts "
+                "will be empty and those videos will retry", missing)
         if not tools.get("js_runtime", True):
             logging.warning(
                 "No JS runtime (deno/node) found; yt-dlp YouTube "
@@ -1695,18 +1422,21 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
                 "formats may be missing")
         studied = 0
         all_analyses = []
-        caption_totals = {"checked": 0, "with_captions": 0,
-                          "unknown": 0, "per_game": []}
+        caption_totals = {"candidates": 0, "scored": 0, "checked": 0,
+                          "with_captions": 0, "unknown": 0,
+                          "per_game": []}
         # Spread fetches out on live runs; injected test clients do
         # not sleep unless a sleeper is passed explicitly.
         sleep_between = sleeper or (
             time.sleep if os.environ.get(VIDEO_ENV) else lambda s: None)
+        attempt_budget = [MAX_TRANSCRIPT_ATTEMPTS]
         for pick_index, pick in enumerate(picks):
             if pick_index:
                 sleep_between(VIDEO_FETCH_SLEEP_SECONDS)
             if time.monotonic() - started > budget:
-                logging.warning("Video learning time budget reached; "
-                                "remaining games catch up next run")
+                logging.warning("Transcript learning time budget "
+                                "reached; remaining games catch up "
+                                "next run")
                 break
             try:
                 candidates = (search or search_videos)(pick["name"])
@@ -1715,22 +1445,74 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
                     candidates, pick["name"],
                     caption_checker=caption_checker,
                     caption_stats=game_captions)
-                for key in ("checked", "with_captions", "unknown"):
+                analyses = []
+                for video in videos:
+                    # One slot: chosen video first, then the next
+                    # captioned candidates if its transcript fetch
+                    # comes back empty (rate limit, block), capped
+                    # per slot and by the run attempt budget. A
+                    # 429 waits minutes-scale before the next try.
+                    queue = [video] + list(video.get("alternates") or [])
+                    tried = 0
+                    analysis = None
+                    for candidate in queue:
+                        if tried >= MAX_VIDEOS_PER_SLOT:
+                            break
+                        if tried and caption_checker is not None \
+                                and not candidate.get("captions_listed"):
+                            game_captions["checked"] = \
+                                game_captions.get("checked", 0) + 1
+                            if _has_caption_badge(candidate):
+                                captioned = True
+                            else:
+                                try:
+                                    captioned = caption_checker(
+                                        candidate["video_id"])
+                                except Exception:  # noqa: BLE001
+                                    captioned = None
+                            if captioned:
+                                game_captions["with_captions"] = \
+                                    game_captions.get(
+                                        "with_captions", 0) + 1
+                                candidate = {
+                                    **candidate,
+                                    "captions_listed": True}
+                            else:
+                                if captioned is None:
+                                    game_captions["unknown"] = \
+                                        game_captions.get(
+                                            "unknown", 0) + 1
+                                continue
+                        if tried:
+                            rate_limited = any(
+                                entry.get("error_class") == "http_429"
+                                for entry in
+                                (analysis or {}).get(
+                                    "fetch_failures") or [])
+                            sleep_between(
+                                RATE_LIMIT_SLEEP_SECONDS
+                                if rate_limited
+                                else VIDEO_FETCH_SLEEP_SECONDS)
+                        tried += 1
+                        analysis = analyse_video(
+                            candidate, state,
+                            fetch_transcript_fn=fetch_transcript_fn,
+                            attempt_budget=attempt_budget)
+                        if not analysis_is_empty(analysis):
+                            break
+                    if analysis is not None:
+                        analyses.append(analysis)
+                for key in ("candidates", "scored", "checked",
+                            "with_captions", "unknown"):
                     caption_totals[key] += game_captions.get(key, 0)
                 caption_totals["per_game"].append({
                     "uid": pick["uid"], "name": pick["name"],
+                    "candidates": game_captions.get("candidates", 0),
+                    "scored": game_captions.get("scored", 0),
                     "checked": game_captions.get("checked", 0),
                     "with_captions": game_captions.get("with_captions", 0),
                     "unknown": game_captions.get("unknown", 0),
                     "empty_slots": game_captions.get("empty_slots", [])})
-                analyses = [
-                    analyse_video(
-                        video, state,
-                        fetch_transcript_fn=fetch_transcript_fn,
-                        fetch_frames_fn=fetch_frames_fn,
-                        generate=generate, describe=describe, model=model,
-                        budget_deadline=started + budget, vision=vision)
-                    for video in videos]
                 all_analyses.extend(analyses)
                 recipe = build_recipe(
                     pick, analyses,
@@ -1739,8 +1521,8 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
                 record_game(state, pick, recipe, today)
                 studied += 1
             except Exception:  # noqa: BLE001 - one game must not stop rest
-                logging.exception("Video learning failed for %s; skipping",
-                                  pick.get("name"))
+                logging.exception("Transcript learning failed for %s; "
+                                  "skipping", pick.get("name"))
         if picks:
             state["rotation"] = {
                 "genres": sorted({p["genre"] for p in picks}),
@@ -1750,31 +1532,31 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
         state["last_run"] = today
         state["last_run_status"] = run_status(
             all_analyses, tools, today, games_picked=len(picks),
-            vision=vision, caption_availability=caption_totals)
+            caption_availability=caption_totals)
         reports.mkdir(parents=True, exist_ok=True)
         (reports / STATE_NAME).write_text(
             json.dumps(state, indent=1, sort_keys=True) + "\n")
         (reports / REPORT_NAME).write_text(report(state))
         status = state["last_run_status"]
-        log = logging.warning if status["degraded"] else logging.info
-        log("Video learning%s: %d games studied, %d videos chosen "
-            "(%d cache hits), %d transcripts, %d frames sampled, "
-            "%d tagged, %d empty (retry next run), missing tools %s, "
-            "fetch failures %s, %d videos cached, "
-            "%d confirmed patterns",
-            " DEGRADED" if status["degraded"] else "", studied,
-            status["videos_chosen"], status["cache_hits"],
-            status["transcripts"], status["frames_sampled"],
-            status["frames_tagged"], status["empty_videos"],
+        log = (logging.warning if status["health"] != "healthy"
+               else logging.info)
+        log("Transcript learning%s: %d games studied, %d videos "
+            "chosen (%d cache hits), %d transcripts, %d empty "
+            "(retry next run), missing tools %s, fetch failures %s, "
+            "%d videos cached, %d confirmed patterns",
+            "" if status["health"] == "healthy"
+            else f" {status['health'].upper()}",
+            studied, status["videos_chosen"], status["cache_hits"],
+            status["transcripts"], status["empty_videos"],
             status["missing_tools"] or "none",
             status.get("failure_classes") or "none",
             len(state["videos"]),
             len(confirmed_patterns(state)))
         return studied
     except Exception:  # noqa: BLE001 - never break collection
-        logging.exception("Video learning failed; collection continues")
+        logging.exception("Transcript learning failed; collection "
+                          "continues")
         return 0
-
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO,
