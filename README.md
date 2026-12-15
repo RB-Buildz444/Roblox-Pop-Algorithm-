@@ -25,8 +25,10 @@ scripts are private to each game's creator, and no public API exposes them.
 - Rate limits are honoured (`Retry-After` / `x-ratelimit-reset`); a 429
   records `resume_after` in `data/observations/collection-state.json`
   and the next run resumes from its checkpoint instead of re-fetching.
-- All Roblox calls are public, keyless JSON APIs. Nothing scrapes HTML,
-  downloads place files, or uses cookies. The social-links endpoint was
+- All Roblox calls are public, keyless JSON APIs. Nothing downloads
+  place files or uses cookies. (The separate weekly video-learning job
+  below is the one exception to "no HTML": it reads public YouTube
+  search pages, captions and storyboard sheets.) The social-links endpoint was
   withdrawn in Sep 2026 and now returns 404 for keyless callers — that
   is expected and non-fatal, and `social_links` stays blank.
 - Weekly sampled enrichment (badges, gamepasses, social/media, creator
@@ -75,7 +77,42 @@ readable — missing columns default to `""`).
 | `YYYY-Www.md` | `research.weekly_report` | Per-genre player ranges, week-over-week matches (matched by **calendar day**, not clock time), a "Prototype to test" suggestion when ≥3 matched games advertise a feature and grow faster than peers, and 7-day follow-ups on observed changes. |
 | `learning-state.json`, `learning.md` | `learning.refresh` | Next-day "will this game have more players tomorrow?" forecast per game (daily sample = first run starting 17:00–20:00 UTC, the slot the cron actually hits), squared-error scores vs a genre+size baseline, and smaller games (1–999 players) with ≥2 consecutive daily gains. Abandoned games are excluded from the sample and counted in the report. |
 | `builder-research.json` | `builder_research.report` | Games <1,000 typical players that are ≥20% above their 7-day baseline for 3 consecutive snapshots, with listing evidence and flat/declining peers. Includes `trend_summary` (up/down over 24 h and 7 d) and `games_excluded_abandoned`. |
+| `thumbnail-vision.json` | `vision.refresh` | Checklist tags (setting/layout/buildings/characters/ui/text) for top-game and breakout-riser thumbnails from a small CPU vision model in the collect job, cached by picture hash, fail-soft. |
+| `video-learning.json`, `video-learning.md` | `video_learning.refresh` | Map patterns learned from gameplay/review videos (see below). |
 | `game-ideas.json` (schema v4) | `game_ideas.publish` | Up to 5 original game briefs per genre (title, player action, design focus, source universe ids, rank score + source health, buildability tag, full release design + playtest checks), built from the top 5 games per genre by player count. Each idea appears in one home genre only, briefs are ranked by their sources' live like-ratio then visits/day, and every design carries a `world_shape` preset (shape, size, max height — all inside Roblox limits) plus a mechanics/terrain split. Abandoned games are never brief sources. |
+
+### Video learning — `video_learning.py`
+
+Weekly job (`.github/workflows/video-learning.yml`, Mondays 05:23 UTC
+plus manual dispatch), separate from collection so YouTube blocking it
+can never break the 3-hourly run. Each run studies 2 breakout-watchlist
+games + 1 popular benchmark in the same category where possible
+(categories rotate between runs; each game's role is recorded). For
+each game it picks one gameplay and one review video (recent, captioned
+where possible, 3–30 minutes, no shorts/livestreams; the reason for
+each choice is stored), reads the transcript first (yt-dlp captions),
+then tags ~16 sampled storyboard frames with the same swappable Ollama
+vision model as thumbnail vision (`COLLECTOR_VIDEO_MODEL`, else
+`COLLECTOR_VISION_MODEL`, else `qwen2.5vl:3b`). Videos are cached by id
+and never processed twice. Output per game is a map recipe (layout,
+hub/districts, named places, path style, density, building scale,
+colour/material style, landmarks, backdrop, gathering flow, avoid
+list) with mechanics notes kept separate for the game builder.
+
+Learning memory, no model retraining: analyses are saved with the
+game's stats and role; patterns are trusted only once confirmed across
+2+ games, scores move with whether source games later grow or fade
+(benchmark patterns are the proven standard), decay with a 30-day
+half-life, and absorb owner feedback from
+`data/observations/reports/video-feedback.json` (entries with `id`,
+`patterns`, `rating`, `fun`, `stuck`, `district_returned`, or tag
+corrections with `video_id`/`field`/`wrong`/`correct`). Suggested
+recipes mostly use proven patterns with one deliberate
+new-combination slot, so maps stay varied. Only derived
+tags/summaries/recipes, video ids/links, evidence timestamps and
+scores are stored — never videos, frames or full transcripts.
+Everything is fail-soft: missing yt-dlp/ffmpeg/model or a YouTube block
+degrades to transcript-only or skips that video/game.
 
 ### Retention
 

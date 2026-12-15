@@ -53,24 +53,37 @@ def _download(url):
         return response.read(2_000_001)
 
 
-def ollama_describe(image_bytes, model=DEFAULT_MODEL, timeout=180):
-    """One picture -> raw model text. Raises on any failure (caller catches)."""
-    payload = json.dumps({
+def ollama_generate(prompt, model=DEFAULT_MODEL, timeout=180, images=None):
+    """One prompt (optionally with pictures) -> raw model text.
+
+    Raises on any failure (caller catches). Shared with video_learning,
+    which reuses the same swappable model for frame tags and transcript
+    summaries.
+    """
+    body = {
         "model": model,
-        "prompt": PROMPT,
-        "images": [base64.b64encode(image_bytes).decode()],
+        "prompt": prompt,
         "stream": False,
         "format": "json",
         "options": {"temperature": 0},
-    }).encode()
+    }
+    if images:
+        body["images"] = [base64.b64encode(data).decode() for data in images]
     request = urllib.request.Request(
-        OLLAMA_URL.rstrip("/") + "/api/generate", data=payload,
+        OLLAMA_URL.rstrip("/") + "/api/generate",
+        data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
         return json.loads(response.read())["response"]
 
 
-def parse_tags(text):
+def ollama_describe(image_bytes, model=DEFAULT_MODEL, timeout=180, prompt=PROMPT):
+    """One picture -> raw model text. Raises on any failure (caller catches)."""
+    return ollama_generate(prompt, model=model, timeout=timeout,
+                           images=[image_bytes])
+
+
+def parse_tags(text, checklist=CHECKLIST):
     """Model reply -> {checklist key: [tags]} or None if unusable."""
     try:
         start, end = text.index("{"), text.rindex("}") + 1
@@ -80,7 +93,7 @@ def parse_tags(text):
     if not isinstance(raw, dict):
         return None
     tags = {}
-    for key in CHECKLIST:
+    for key in checklist:
         values = raw.get(key) or []
         if isinstance(values, str):
             values = [values]

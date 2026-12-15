@@ -1,0 +1,1135 @@
+"""Video learning for the Collector: learn map patterns from gameplay.
+
+Kyle's "video bot", built as a Collector module (not a new bot, not
+world-builder code). Each run picks a small mixed sample — 2 breakout
+watchlist games + 1 popular benchmark in the same category where
+possible, rotating categories between runs — finds one gameplay and one
+review video per game on YouTube, reads the transcript first, then tags
+~16 sampled storyboard frames with the same swappable Ollama vision
+model thumbnail vision uses. The output is a map recipe the world
+builder can use (layout, hub/districts, named places, paths, density,
+scale, style, landmarks, backdrop, gathering flow, avoid list) with
+mechanics notes kept separate for the game builder.
+
+Learning memory (no model retraining): every analysis is saved with the
+game's stats and role (breakout vs popular benchmark) at the time.
+Patterns extracted from recipes are only trusted once confirmed across
+2+ games; their scores move later with whether the source games kept
+growing or faded (benchmark patterns act as the proven standard),
+decay with age, and absorb Kyle's map feedback (fun / stuck / district
+returned to) and tag corrections. Suggested recipes mostly use proven
+patterns but deliberately try one new combination slot for variety —
+this feeds a universal builder, so the same map every time is a bug.
+
+Fail-soft everywhere, like vision.py: search, captions, frames or the
+model failing degrades to transcript-only or skips that video/game and
+never fails collection. This runs as its own scheduled workflow
+(.github/workflows/video-learning.yml), separate from the 3-hourly
+collect job. Only derived tags/summaries/recipes, video ids/links,
+evidence timestamps and scores are stored — never downloaded videos,
+frames or full transcripts.
+
+Opt-in via COLLECTOR_VIDEO=1 (set by its workflow) so tests and local
+runs never touch the network unless asked. External tools: yt-dlp
+(captions + storyboard sheets; raw timedtext/storyboard URLs return
+empty/403 without it) and ffmpeg (cropping storyboard cells). Both are
+optional at runtime — missing tools degrade the run, they do not fail
+it. Model: COLLECTOR_VIDEO_MODEL, else COLLECTOR_VISION_MODEL, else
+vision.DEFAULT_MODEL.
+"""
+
+import hashlib
+import json
+import logging
+import math
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+import urllib.parse
+import urllib.request
+from collections import Counter
+from datetime import date, datetime, timezone
+from email import policy
+from email.parser import BytesParser
+from pathlib import Path
+
+import vision
+
+VIDEO_ENV = "COLLECTOR_VIDEO"
+MODEL_ENV = "COLLECTOR_VIDEO_MODEL"
+MAX_BREAKOUT_GAMES = 2
+MAX_BENCHMARK_GAMES = 1
+MAX_VIDEOS_PER_GAME = 2
+FRAMES_PER_VIDEO = 16
+MAX_TRANSCRIPT_CHARS = 24000
+TIME_BUDGET_SECONDS = 2400
+DECAY_HALF_LIFE_DAYS = 30
+STATE_NAME = "video-learning.json"
+REPORT_NAME = "video-learning.md"
+FEEDBACK_NAME = "video-feedback.json"
+FRAME_CHECKLIST = ("setting", "layout", "buildings", "characters",
+                   "ui", "text", "palette", "landmarks")
+FRAME_PROMPT = (
+    "You are tagging one sampled frame from a Roblox gameplay video. "
+    "Answer with ONLY a JSON object with exactly these keys: "
+    + ", ".join(FRAME_CHECKLIST) + ". Each value is a list of at most 4 "
+    "short lowercase tags (1-3 words each) describing only what is "
+    "visible: setting = place/biome, layout = how the scene/map area is "
+    "arranged, buildings = structures shown, characters = who/what is "
+    "shown, ui = interface elements, text = exact words readable, "
+    "palette = dominant colours/material style, landmarks = distinctive "
+    "props or focal points. Ignore facecams and channel overlays. Use "
+    "an empty list when nothing applies. No prose, no markdown."
+)
+TRANSCRIPT_PROMPT = (
+    "You are summarising a YouTube transcript about a Roblox game so a "
+    "map builder can learn from it. Answer with ONLY a JSON object with "
+    "exactly these keys, each a list of at most 6 short lowercase "
+    "phrases: places (named areas/districts/landmarks in the game), "
+    "layout (how the map is arranged: hub, roads, zones, flow), "
+    "praise (what the speaker likes about the world), complaints (what "
+    "they dislike: empty, confusing, lag, too big/small), mechanics "
+    "(gameplay systems, kept separate from the map). Only use what the "
+    "transcript says; empty list when nothing applies. No prose."
+)
+REVIEW_WORDS = ("review", "worth", "should you play", "opinion",
+                "honest", "is it good", "explained", "beginner guide",
+                "impressions", "better than", "unique", "insane",
+                "not what you think", "tier list", "is it worth")
+JUNK_WORDS = ("codes", "code", "script", "hack", "executor",
+              "free robux", "giveaway")
+GAMEPLAY_WORDS = ("gameplay", "playthrough", "full game", "playing",
+                  "walkthrough", "no commentary", "first look")
+# Deterministic transcript lexicon: always runs (even with no model),
+# gives evidence timestamps for world/mechanics terms.
+WORLD_TERMS = {
+    "hub": ("hub", "lobby", "spawn", "plaza", "town square", "main area"),
+    "districts": ("district", "zone", "area", "island", "world", "map"),
+    "paths": ("road", "street", "path", "bridge", "sidewalk", "trail"),
+    "buildings": ("house", "shop", "store", "building", "tower", "castle",
+                  "school", "hospital", "base", "plot"),
+    "landmarks": ("fountain", "statue", "mountain", "waterfall", "beach",
+                  "forest", "cave", "arena", "park", "market", "harbor",
+                  "harbour", "port", "dock"),
+    "density": ("crowded", "busy", "empty", "huge", "massive", "small map",
+                "big map", "spread out", "compact"),
+}
+MECHANIC_TERMS = ("collect", "upgrade", "unlock", "trade", "craft",
+                  "fight", "race", "quest", "level up", "rebirth",
+                  "tycoon", "simulator", "obby", "boss", "pvp", "team")
+PRAISE_TERMS = ("love", "amazing", "beautiful", "fun", "addicting",
+                "best", "great", "awesome", "detailed", "cozy")
+COMPLAINT_TERMS = ("boring", "empty", "confusing", "lag", "laggy",
+                   "too big", "too small", "hard to find", "lost",
+                   "repetitive", "grindy", "pay to win", "broken")
+RECIPE_FIELDS = ("layout_type", "hub", "districts", "named_places",
+                 "road_path_style", "density", "building_scale",
+                 "colour_material_style", "landmarks_props", "backdrop",
+                 "spawn_gathering_flow", "avoid")
+
+
+def model_name():
+    return (os.environ.get(MODEL_ENV)
+            or os.environ.get(vision.MODEL_ENV)
+            or vision.DEFAULT_MODEL)
+
+
+def clean_game_name(name):
+    """Listing name -> searchable core name (drop update tags/emoji)."""
+    text = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", name or "")
+    text = re.sub(r"[^\w\s'&+-]", " ", text, flags=re.UNICODE)
+    text = " ".join(text.split())
+    return text[:60].strip()
+
+
+def _num(value, default=0):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+# ---------------------------------------------------------------- sample
+
+def select_games(learning_state, video_state, today=None):
+    """2 breakout + 1 popular benchmark, same category, rotating.
+
+    Breakout order comes from the watchlist when it exists; before the
+    first breakout sample lands (or for games the watchlist missed) it
+    falls back to eligible pending games ranked by streak/delta/count.
+    Categories used last run are penalised so runs rotate instead of
+    always studying the biggest category. The benchmark is the most
+    played pending game in the first breakout pick's genre (falling
+    back to any genre), skipping benchmarks analysed recently so the
+    standard rotates too. Every pick records its role.
+    """
+    pending = learning_state.get("pending") or {}
+    watchlist = (learning_state.get("breakout") or {}).get("watchlist") or []
+    recent_genres = set((video_state.get("rotation") or {}).get("genres") or [])
+    ranked = []
+    seen = set()
+    for entry in watchlist:
+        uid = str(entry.get("uid") or entry.get("universe_id") or "")
+        game = pending.get(uid)
+        if uid and game and uid not in seen:
+            ranked.append((uid, game, _num(entry.get("prediction"))))
+            seen.add(uid)
+    fallback = [(uid, game, 0.0) for uid, game in pending.items()
+                if uid not in seen and 0 < _num(game.get("count")) < 1000]
+    fallback.sort(key=lambda item: (-_num(item[1].get("streak")),
+                                    -_num(item[1].get("delta")),
+                                    -_num(item[1].get("count")), item[0]))
+    ranked.extend(fallback)
+
+    def breakout_key(item):
+        uid, game, prediction = item
+        return (-prediction,
+                1 if game.get("genre") in recent_genres else 0,
+                -_num(game.get("streak")), -_num(game.get("delta")),
+                -_num(game.get("count")), uid)
+
+    ranked.sort(key=breakout_key)
+    picks = []
+    for uid, game, prediction in ranked[:MAX_BREAKOUT_GAMES]:
+        picks.append(_pick(uid, game, "breakout",
+                           prediction=round(prediction, 4) or None))
+    if picks:
+        genre = picks[0]["genre"]
+        recent_benchmarks = set(
+            (video_state.get("rotation") or {}).get("benchmark_uids") or [])
+        pool = [(uid, game) for uid, game in pending.items()
+                if uid not in {p["uid"] for p in picks}
+                and _num(game.get("count")) >= 1000]
+        pool.sort(key=lambda item: (
+            0 if item[1].get("genre") == genre else 1,
+            1 if item[0] in recent_benchmarks else 0,
+            -_num(item[1].get("count")), item[0]))
+        if pool:
+            uid, game = pool[0]
+            picks.append(_pick(uid, game, "popular_benchmark"))
+    return picks
+
+
+def _pick(uid, game, role, prediction=None):
+    return {
+        "uid": str(uid), "name": game.get("name", ""),
+        "genre": game.get("genre") or "Unknown", "role": role,
+        "stats": {
+            "count": int(_num(game.get("count"))),
+            "delta": game.get("delta"), "streak": game.get("streak"),
+            "like_ratio": game.get("like_ratio"),
+            "tags": game.get("tags") or [],
+            "breakout_prediction": prediction,
+        },
+    }
+
+
+# ---------------------------------------------------------------- search
+
+def _fetch(url, timeout=25):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                      "Chrome/120 Safari/537.36",
+        "Accept-Language": "en-US", "Cookie": "CONSENT=YES+1"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read(2_500_000).decode("utf-8", "ignore")
+
+
+def parse_search_results(html):
+    """YouTube results page -> candidate video dicts (stdlib only)."""
+    marker = "var ytInitialData = "
+    start = html.find(marker)
+    if start < 0:
+        return []
+    try:
+        data, _ = json.JSONDecoder().raw_decode(html[start + len(marker):])
+    except ValueError:
+        return []
+    found = []
+
+    def text_of(node):
+        if not isinstance(node, dict):
+            return ""
+        if node.get("simpleText"):
+            return node["simpleText"]
+        return "".join(run.get("text", "") for run in node.get("runs") or [])
+
+    def walk(node):
+        if isinstance(node, dict):
+            renderer = node.get("videoRenderer")
+            if isinstance(renderer, dict) and renderer.get("videoId"):
+                badges = [((b.get("metadataBadgeRenderer") or {}).get("label")
+                           or "") for b in renderer.get("badges") or []]
+                found.append({
+                    "video_id": renderer["videoId"],
+                    "title": text_of(renderer.get("title")),
+                    "duration": text_of(renderer.get("lengthText")),
+                    "published": text_of(renderer.get("publishedTimeText")),
+                    "views": text_of(renderer.get("viewCountText")),
+                    "badges": [b for b in badges if b],
+                    "live": bool(renderer.get("badges") and any(
+                        "live" in b.lower() for b in badges)),
+                })
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(data)
+    return found
+
+
+def duration_seconds(text):
+    parts = (text or "").strip().split(":")
+    if not parts or not all(p.isdigit() for p in parts):
+        return None
+    seconds = 0
+    for part in parts:
+        seconds = seconds * 60 + int(part)
+    return seconds
+
+
+def _age_days(published):
+    match = re.search(
+        r"(\d+)\s*(hour|day|week|month|year|mo|w|d|y|h)\b",
+        (published or "").lower())
+    if not match:
+        return 3650
+    factor = {"hour": 0, "h": 0, "day": 1, "d": 1, "week": 7, "w": 7,
+              "month": 30, "mo": 30, "year": 365, "y": 365}
+    return int(match.group(1)) * factor[match.group(2)]
+
+
+def _views(text):
+    match = re.search(r"([\d,.]+)\s*([KMB]?)", (text or "").replace(",", ""))
+    if not match:
+        return 0
+    scale = {"": 1, "K": 1_000, "M": 1_000_000, "B": 1_000_000_000}
+    return int(float(match.group(1)) * scale[match.group(2)])
+
+
+def score_video(candidate, game_name, kind):
+    """Rank a candidate for the gameplay/review slot; None = reject.
+
+    Rejects shorts, livestreams and unreasonable lengths. Prefers
+    titles that name the game and Roblox, the right kind keywords,
+    recent uploads, captions badges and some views.
+    """
+    seconds = duration_seconds(candidate.get("duration"))
+    if candidate.get("live") or seconds is None:
+        return None
+    if seconds < 180 or seconds > 1800:
+        return None
+    title = (candidate.get("title") or "").lower()
+    core = clean_game_name(game_name).lower()
+    tokens = [t for t in re.split(r"\W+", core)
+              if len(t) > 2 and t not in ("the", "and", "for", "with")]
+    named = sum(1 for t in tokens if t in title)
+    # Short names must match fully ("Anime" alone is not Anime
+    # Genesis); longer names need at least two distinctive tokens.
+    if tokens and named < min(len(tokens), 2):
+        return None
+    if any(re.search(rf"\b{re.escape(w)}\b", title) for w in JUNK_WORDS):
+        return None  # codes/script videos teach nothing about the map
+    score = named * 3.0
+    reasons = []
+    if named:
+        reasons.append("title names the game")
+    if "roblox" in title:
+        score += 2
+        reasons.append("Roblox in title")
+    words = REVIEW_WORDS if kind == "review" else GAMEPLAY_WORDS
+    hits = [w for w in words if w in title]
+    score += len(hits) * 2.5
+    if hits:
+        reasons.append(f"{kind} wording: {hits[0]}")
+    other = GAMEPLAY_WORDS if kind == "review" else REVIEW_WORDS
+    if any(w in title for w in other) and not hits:
+        score -= 2
+    if kind == "review" and not hits:
+        return None  # no opinion/review signal: leave the slot empty
+                       # rather than mislabel a second gameplay video
+    if any("caption" in b.lower() or b.upper() == "CC"
+           for b in candidate.get("badges") or []):
+        score += 1.5
+        reasons.append("captions badge")
+    age = _age_days(candidate.get("published"))
+    score += max(0.0, 3.0 - age / 180.0)
+    if age <= 365:
+        reasons.append(f"published {candidate.get('published')}")
+    views = _views(candidate.get("views"))
+    score += min(3.0, math.log10(views + 1) / 2)
+    if 300 <= seconds <= 1200:
+        score += 1
+        reasons.append(f"length {candidate.get('duration')}")
+    return score, "; ".join(reasons)
+
+
+def choose_videos(candidates_by_kind, game_name):
+    """One gameplay + one review, never the same video twice."""
+    chosen, used = [], set()
+    for kind in ("gameplay", "review"):
+        scored = []
+        for candidate in candidates_by_kind.get(kind) or []:
+            if candidate["video_id"] in used:
+                continue
+            result = score_video(candidate, game_name, kind)
+            if result:
+                scored.append((result[0], candidate, result[1]))
+        if scored:
+            scored.sort(key=lambda item: (-item[0], item[1]["video_id"]))
+            score, candidate, reason = scored[0]
+            used.add(candidate["video_id"])
+            chosen.append({**candidate, "kind": kind,
+                           "score": round(score, 2),
+                           "chosen_because": reason,
+                           "url": "https://www.youtube.com/watch?v="
+                                  + candidate["video_id"]})
+    return chosen[:MAX_VIDEOS_PER_GAME]
+
+
+def search_videos(game_name, fetch=None):
+    """Search both slots; any failure returns what it has (maybe {})."""
+    fetch = fetch or _fetch
+    core = clean_game_name(game_name)
+    results = {}
+    queries = {"gameplay": [f'"{core}" Roblox gameplay'],
+               "review": [f'"{core}" Roblox review',
+                          f'"{core}" Roblox explained worth playing']}
+    for kind, searches in queries.items():
+        found, seen_ids = [], set()
+        for search in searches:
+            query = urllib.parse.quote(search)
+            # sp=EgIQAQ== filters to videos (no shorts/playlists).
+            url = (f"https://www.youtube.com/results?search_query={query}"
+                   "&sp=EgIQAQ%253D%253D")
+            try:
+                for candidate in parse_search_results(fetch(url)):
+                    if candidate["video_id"] not in seen_ids:
+                        seen_ids.add(candidate["video_id"])
+                        found.append(candidate)
+            except Exception as err:  # noqa: BLE001 - fail-soft
+                logging.warning("Video search failed for %s (%s): %s",
+                                core, kind, err)
+        results[kind] = found
+    return results
+
+
+# ------------------------------------------------------------- transcript
+
+def _run(command, timeout):
+    return subprocess.run(command, capture_output=True, text=True,
+                          timeout=timeout, check=False)
+
+
+def fetch_transcript(video_id, runner=None, which=shutil.which):
+    """Captions via yt-dlp -> [(start_seconds, text)] or [].
+
+    Raw timedtext URLs return empty bodies without a PO token, so
+    yt-dlp is the clean route; missing tool/captions degrade to [].
+    The transcript itself is never stored — only derived tags and
+    evidence timestamps leave this function via analyse_transcript.
+    """
+    runner = runner or _run
+    if not which("yt-dlp"):
+        logging.warning("yt-dlp not available; transcript skipped")
+        return []
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            # English first; if the speech was not recognised as
+            # English, fall back to the original-language track so the
+            # model summary still has something to work from.
+            for langs in ("en.*,en", ".*-orig"):
+                result = runner([
+                    "yt-dlp", "--no-playlist", "--skip-download",
+                    "--write-subs", "--write-auto-subs",
+                    "--sub-langs", langs, "--sub-format", "json3",
+                    "-o", str(Path(tmp) / "captions.%(ext)s"),
+                    f"https://www.youtube.com/watch?v={video_id}"],
+                    timeout=180)
+                files = sorted(Path(tmp).glob("captions*.json3"))
+                if result.returncode == 0 and files:
+                    return parse_json3(files[0].read_text(errors="ignore"))
+            return []
+    except Exception as err:  # noqa: BLE001 - fail-soft
+        logging.warning("Transcript unavailable for %s: %s", video_id, err)
+        return []
+
+
+def parse_json3(text):
+    try:
+        events = json.loads(text).get("events") or []
+    except (ValueError, AttributeError):
+        return []
+    segments = []
+    for event in events:
+        words = "".join(seg.get("utf8", "")
+                        for seg in event.get("segs") or []).strip()
+        if words:
+            segments.append((int(event.get("tStartMs", 0)) // 1000, words))
+    return segments
+
+
+def analyse_transcript(segments, generate=None, model=None):
+    """Transcript -> derived places/layout/praise/complaints/mechanics.
+
+    Deterministic lexicon matching always runs and records evidence
+    timestamps; the model summary (when available) adds named places
+    and phrasing the lexicon cannot see. Neither stores transcript text.
+    """
+    analysis = {"places": [], "layout": [], "praise": [],
+                "complaints": [], "mechanics": [], "evidence": {},
+                "source": "lexicon" if segments else "none"}
+    if not segments:
+        return analysis
+    full = " ".join(text for _, text in segments).lower()
+
+    def hits(terms):
+        found = []
+        for term in terms:
+            match = re.search(rf"\b{re.escape(term)}\b", full)
+            if match:
+                found.append(term)
+        return found
+
+    def evidence_for(terms):
+        stamps = {}
+        for start, text in segments:
+            lowered = text.lower()
+            for term in terms:
+                if term not in stamps and re.search(
+                        rf"\b{re.escape(term)}\b", lowered):
+                    stamps[term] = start
+        return stamps
+
+    world_hits = {group: hits(terms) for group, terms in WORLD_TERMS.items()}
+    analysis["layout"] = world_hits["hub"] + world_hits["paths"]
+    analysis["places"] = world_hits["landmarks"] + world_hits["buildings"]
+    analysis["praise"] = hits(PRAISE_TERMS)
+    analysis["complaints"] = hits(COMPLAINT_TERMS)
+    analysis["mechanics"] = hits(MECHANIC_TERMS)
+    analysis["evidence"] = evidence_for(
+        [t for group in world_hits.values() for t in group]
+        + analysis["complaints"])
+    if generate is not None:
+        excerpt = " ".join(text for _, text in segments)
+        excerpt = excerpt[:MAX_TRANSCRIPT_CHARS]
+        try:
+            reply = generate(TRANSCRIPT_PROMPT + "\n\nTranscript:\n" + excerpt,
+                             model=model or model_name())
+            summary = vision.parse_tags(
+                reply, checklist=("places", "layout", "praise",
+                                  "complaints", "mechanics"))
+        except Exception as err:  # noqa: BLE001 - fail-soft
+            logging.warning("Transcript summary unavailable: %s", err)
+            summary = None
+        if summary:
+            analysis["source"] = "lexicon+model"
+            for key in ("places", "layout", "praise", "complaints",
+                        "mechanics"):
+                for tag in summary.get(key) or []:
+                    if tag not in analysis[key]:
+                        analysis[key].append(tag)
+                analysis[key] = analysis[key][:10]
+    return analysis
+
+
+# ----------------------------------------------------------------- frames
+
+# yt-dlp storyboard formats: format -> (cell w, cell h, cols, rows).
+STORYBOARDS = {"sb0": (320, 180, 3, 3), "sb1": (160, 90, 5, 5),
+               "sb2": (80, 45, 10, 10)}
+FRAME_INTERVAL_SECONDS = 5
+
+
+def sample_frame_indices(total, wanted=FRAMES_PER_VIDEO):
+    """Evenly spaced frame indices, skipping intro/outro edges."""
+    if total <= 0:
+        return []
+    if total <= wanted:
+        return list(range(total))
+    low, high = int(total * 0.05), int(total * 0.95)
+    step = (high - low) / max(1, wanted - 1)
+    return sorted({int(low + step * i) for i in range(wanted)})
+
+
+def parse_storyboard_mhtml(data):
+    """mhtml storyboard download -> [sheet image bytes] in order."""
+    try:
+        message = BytesParser(policy=policy.default).parsebytes(data)
+    except Exception:  # noqa: BLE001 - fail-soft
+        return []
+    sheets = []
+    for part in message.walk():
+        if part.get_content_type().startswith("image/"):
+            payload = part.get_payload(decode=True)
+            if payload:
+                sheets.append(payload)
+    return sheets
+
+
+def crop_cell(sheet_bytes, cell, index, runner=None, which=shutil.which):
+    """One storyboard cell -> jpeg bytes via ffmpeg, or None."""
+    runner = runner or _run
+    if not which("ffmpeg"):
+        return None
+    width, height, cols, rows = cell
+    row, col = divmod(index % (cols * rows), cols)
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            sheet = Path(tmp) / "sheet.img"
+            frame = Path(tmp) / "frame.jpg"
+            sheet.write_bytes(sheet_bytes)
+            result = runner([
+                "ffmpeg", "-v", "error", "-i", str(sheet),
+                "-vf", f"crop={width}:{height}:{col * width}:{row * height}",
+                "-frames:v", "1", str(frame)], timeout=60)
+            if result.returncode != 0 or not frame.exists():
+                return None
+            return frame.read_bytes()
+    except Exception as err:  # noqa: BLE001 - fail-soft
+        logging.warning("Frame crop failed: %s", err)
+        return None
+
+
+def fetch_frames(video_id, duration, runner=None, which=shutil.which,
+                 wanted=FRAMES_PER_VIDEO):
+    """Sampled frames -> [(timestamp_seconds, jpeg_bytes)] or [].
+
+    Uses YouTube storyboard sheets (small, fast) instead of downloading
+    the video itself, which is heavily throttled. Missing yt-dlp or
+    ffmpeg, or a blocked storyboard, degrades to no frames.
+    """
+    runner = runner or _run
+    if not which("yt-dlp") or not which("ffmpeg"):
+        logging.warning("yt-dlp/ffmpeg unavailable; frames skipped")
+        return []
+    sheets, cell = [], None
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            for fmt in ("sb0", "sb1", "sb2"):
+                result = runner([
+                    "yt-dlp", "--no-playlist", "-f", fmt,
+                    "-o", str(Path(tmp) / "sb.%(ext)s"),
+                    f"https://www.youtube.com/watch?v={video_id}"],
+                    timeout=180)
+                files = sorted(Path(tmp).glob("sb.*"))
+                if result.returncode == 0 and files:
+                    sheets = parse_storyboard_mhtml(files[0].read_bytes())
+                    if sheets:
+                        cell = STORYBOARDS[fmt]
+                        break
+    except Exception as err:  # noqa: BLE001 - fail-soft
+        logging.warning("Storyboard unavailable for %s: %s", video_id, err)
+        return []
+    if not sheets or cell is None:
+        return []
+    per_sheet = cell[2] * cell[3]
+    total = per_sheet * len(sheets)
+    if duration:
+        total = min(total, max(1, int(duration) // FRAME_INTERVAL_SECONDS))
+    frames, seen_hashes = [], set()
+    for index in sample_frame_indices(total, wanted):
+        sheet = sheets[min(index // per_sheet, len(sheets) - 1)]
+        data = crop_cell(sheet, cell, index, runner=runner, which=which)
+        if not data:
+            continue
+        digest = hashlib.sha256(data).hexdigest()
+        if digest in seen_hashes:
+            continue  # static/menu frame repeated; describe once
+        seen_hashes.add(digest)
+        frames.append((index * FRAME_INTERVAL_SECONDS, data))
+    return frames
+
+
+def tag_frames(frames, describe=None, model=None, corrections=()):
+    """Frames -> [{timestamp, tags}]; model failure stops, keeps prior."""
+    describe = describe or (
+        lambda data, prompt: vision.ollama_describe(
+            data, model=model or model_name(), prompt=prompt))
+    prompt = FRAME_PROMPT
+    if corrections:
+        examples = "; ".join(
+            f"not '{c.get('wrong')}', use '{c.get('correct')}'"
+            for c in corrections[-5:] if c.get("correct"))
+        if examples:
+            prompt += f" Past corrections from the owner: {examples}."
+    tagged = []
+    for timestamp, data in frames:
+        try:
+            tags = vision.parse_tags(describe(data, prompt),
+                                     checklist=FRAME_CHECKLIST)
+        except Exception as err:  # noqa: BLE001 - fail-soft
+            logging.warning("Frame vision unavailable (%s); "
+                            "keeping %d tagged frames", err, len(tagged))
+            break
+        if tags:
+            tagged.append({"timestamp": timestamp, "tags": tags})
+    return tagged
+
+
+# ----------------------------------------------------------------- recipe
+
+def _top_tags(tagged_frames, key, limit=4):
+    counter = Counter()
+    for frame in tagged_frames:
+        for tag in frame["tags"].get(key) or []:
+            counter[tag] += 1
+    return [tag for tag, _ in counter.most_common(limit)]
+
+
+def build_recipe(pick, video_analyses, thumbnail_tags=None):
+    """Game pick + per-video analyses -> usable map recipe.
+
+    Deterministic aggregation: frame-tag frequency, transcript places/
+    praise/complaints, thumbnail tags as a weak extra vote. Mechanics
+    stay in their own field for the game builder. Confidence reflects
+    how much real evidence (transcript + tagged frames) backed it.
+    """
+    frames = [f for v in video_analyses for f in v.get("frames") or []]
+    transcripts = [v.get("transcript") or {} for v in video_analyses]
+
+    def merged(key, limit=8):
+        out = []
+        for transcript in transcripts:
+            for tag in transcript.get(key) or []:
+                if tag not in out:
+                    out.append(tag)
+        return out[:limit]
+
+    places = merged("places")
+    layout_words = merged("layout")
+    complaints = merged("complaints")
+    setting = _top_tags(frames, "setting")
+    layout = _top_tags(frames, "layout")
+    buildings = _top_tags(frames, "buildings")
+    palette = _top_tags(frames, "palette")
+    landmarks = _top_tags(frames, "landmarks")
+    if thumbnail_tags:
+        for tag in thumbnail_tags.get("setting") or []:
+            if tag not in setting:
+                setting.append(tag)
+        for tag in thumbnail_tags.get("buildings") or []:
+            if tag not in buildings:
+                buildings.append(tag)
+    hub = next((w for w in layout_words
+                if w in ("hub", "lobby", "spawn", "plaza", "town square",
+                         "main area")), None)
+    density = next((w for w in merged("layout", 20) + complaints
+                    if w in ("crowded", "busy", "empty", "compact",
+                             "spread out")), None)
+    evidence = []
+    for video in video_analyses:
+        stamps = sorted({f["timestamp"] for f in video.get("frames") or []}
+                        | set((video.get("transcript") or {})
+                              .get("evidence", {}).values()))
+        evidence.append({"video_id": video["video_id"],
+                         "kind": video.get("kind"),
+                         "url": video.get("url"),
+                         "timestamps": stamps[:20]})
+    def _backed(video):
+        if video.get("frames"):
+            return True
+        transcript = video.get("transcript") or {}
+        return any(transcript.get(key) for key in
+                   ("places", "layout", "praise", "complaints",
+                    "mechanics"))
+
+    backed = sum(1 for v in video_analyses if _backed(v))
+    recipe = {
+        "uid": pick["uid"], "name": pick["name"], "genre": pick["genre"],
+        "role": pick["role"],
+        "layout_type": layout[:3] or layout_words[:3],
+        "hub": hub or (layout[0] if layout else None),
+        "districts": setting[:4],
+        "named_places": places[:6],
+        "road_path_style": [w for w in layout_words
+                            if w in ("road", "street", "path", "bridge",
+                                     "sidewalk", "trail")][:3],
+        "density": density,
+        "building_scale": buildings[:3],
+        "colour_material_style": palette[:4],
+        "landmarks_props": (landmarks + places)[:6],
+        "backdrop": setting[0] if setting else None,
+        "spawn_gathering_flow": (
+            f"spawn at {hub}, gather around "
+            f"{places[0] if places else 'the hub'}"
+            if hub else None),
+        "avoid": complaints[:5],
+        "mechanics_notes": merged("mechanics"),
+        "praise": merged("praise"),
+        "evidence": evidence,
+        "confidence": round(backed / max(1, len(video_analyses)), 2)
+        if video_analyses else 0.0,
+    }
+    return recipe
+
+
+def recipe_patterns(recipe):
+    """Recipe -> pattern keys like 'layout_type:central hub'."""
+    patterns = []
+    for field in RECIPE_FIELDS:
+        value = recipe.get(field)
+        values = value if isinstance(value, list) else [value]
+        for item in values:
+            if item:
+                patterns.append(f"{field}:{str(item).lower()}")
+    return patterns
+
+
+# ---------------------------------------------------------- learning state
+
+def empty_state():
+    return {"schema_version": 1, "videos": {}, "games": {},
+            "patterns": {}, "feedback": [], "corrections": [],
+            "rotation": {"genres": [], "benchmark_uids": []},
+            "suggested_recipes": [], "last_run": None}
+
+
+def load_state(path):
+    try:
+        state = json.loads(Path(path).read_text())
+        if isinstance(state, dict):
+            base = empty_state()
+            base.update(state)
+            return base
+    except (OSError, ValueError):
+        pass
+    return empty_state()
+
+
+def record_game(state, pick, recipe, today):
+    """Save analysis + stats snapshot; register its patterns."""
+    uid = pick["uid"]
+    game = state["games"].setdefault(uid, {"snapshots": []})
+    game.update({"name": pick["name"], "genre": pick["genre"],
+                 "role": pick["role"], "recipe": recipe,
+                 "analysed_at": today})
+    game["snapshots"].append({"date": today, "role": pick["role"],
+                              **pick["stats"]})
+    game["snapshots"] = game["snapshots"][-12:]
+    for pattern in recipe_patterns(recipe):
+        entry = state["patterns"].setdefault(pattern, {
+            "games": [], "roles": {}, "score": 0.0,
+            "first_seen": today, "last_seen": today,
+            "last_decay": today})
+        if uid not in entry["games"]:
+            entry["games"].append(uid)
+        entry["roles"][pick["role"]] = entry["roles"].get(
+            pick["role"], 0) + 1
+        entry["last_seen"] = today
+        # A popular benchmark is the proven standard: small baseline
+        # credit. Breakout patterns earn their score from later growth.
+        if pick["role"] == "popular_benchmark":
+            entry["score"] += 0.25
+    return game
+
+
+def confirmed_patterns(state):
+    """Patterns seen in 2+ games — the only ones recipes may trust."""
+    return {key: entry for key, entry in state["patterns"].items()
+            if len(entry.get("games") or []) >= 2}
+
+
+def decay_scores(state, today):
+    """Recency decay: halve pattern scores every half-life."""
+    today_date = date.fromisoformat(today)
+    for entry in state["patterns"].values():
+        last = entry.get("last_decay") or entry.get("last_seen") or today
+        days = (today_date - date.fromisoformat(last)).days
+        if days > 0:
+            entry["score"] *= 0.5 ** (days / DECAY_HALF_LIFE_DAYS)
+            entry["last_decay"] = today
+
+
+def update_scores_from_growth(state, pending, today):
+    """Move pattern scores by whether source games grew or faded.
+
+    Compares each analysed game's latest snapshot with its current
+    pending count. Benchmark games barely move (they are the standard,
+    not the signal), so their patterns get a tenth of the weight.
+    Returns how many games were scored.
+    """
+    scored = 0
+    for uid, game in state["games"].items():
+        current = pending.get(uid)
+        snapshots = game.get("snapshots") or []
+        if not current or not snapshots:
+            continue
+        snapshot = snapshots[-1]
+        if snapshot.get("date") == today:
+            continue
+        start = _num(snapshot.get("count"))
+        now = _num(current.get("count"))
+        if start <= 0:
+            continue
+        growth = math.tanh(math.log((now + 1) / (start + 1)))
+        weight = 0.1 if game.get("role") == "popular_benchmark" else 1.0
+        for pattern in recipe_patterns(game.get("recipe") or {}):
+            entry = state["patterns"].get(pattern)
+            if entry:
+                entry["score"] += growth * weight
+        snapshot["scored_on"] = today
+        snapshot["scored_count"] = int(now)
+        scored += 1
+    return scored
+
+
+def apply_feedback(state, feedback_entries):
+    """Kyle's map feedback + tag corrections, consumed idempotently.
+
+    Feedback entry: {id, patterns: [...], rating: -1..1, fun, stuck,
+    district_returned}. Correction entry: {id, video_id, field,
+    wrong, correct} — applied to the cached analysis and kept as an
+    example for future vision prompts.
+    """
+    applied = 0
+    known = ({entry.get("id") for entry in state["feedback"]}
+             | {entry.get("id") for entry in state["corrections"]})
+    for entry in feedback_entries or []:
+        entry_id = entry.get("id")
+        if not entry_id or entry_id in known:
+            continue
+        if entry.get("correct") and entry.get("video_id"):
+            state["corrections"].append({
+                "id": entry_id, "video_id": entry["video_id"],
+                "field": entry.get("field"), "wrong": entry.get("wrong"),
+                "correct": entry["correct"]})
+            cached = state["videos"].get(entry["video_id"]) or {}
+            for frame in cached.get("frames") or []:
+                tags = frame["tags"].get(entry.get("field")) or []
+                frame["tags"][entry.get("field")] = [
+                    entry["correct"] if tag == entry.get("wrong") else tag
+                    for tag in tags]
+        else:
+            rating = max(-1.0, min(1.0, _num(entry.get("rating"))))
+            for pattern in entry.get("patterns") or []:
+                record = state["patterns"].get(pattern)
+                if record:
+                    record["score"] += rating
+            state["feedback"].append({
+                "id": entry_id, "rating": rating,
+                "fun": entry.get("fun"), "stuck": entry.get("stuck"),
+                "district_returned": entry.get("district_returned"),
+                "patterns": entry.get("patterns") or []})
+        known.add(entry_id)
+        applied += 1
+    return applied
+
+
+def suggest_recipes(state, today, count=3):
+    """Mostly proven patterns + one deliberate new-combination slot.
+
+    Deterministic rotation by date so suggestions vary between runs
+    instead of converging on one map. Only confirmed (2+ games)
+    patterns fill the proven slots; the exploration slot may use an
+    unconfirmed pattern, clearly labelled.
+    """
+    confirmed = confirmed_patterns(state)
+    by_field = {}
+    for pattern, entry in confirmed.items():
+        field, _, value = pattern.partition(":")
+        by_field.setdefault(field, []).append((entry["score"], value))
+    for values in by_field.values():
+        values.sort(reverse=True)
+    unconfirmed = [p for p, e in state["patterns"].items()
+                   if len(e.get("games") or []) < 2]
+    unconfirmed.sort()
+    seed = date.fromisoformat(today).toordinal()
+    suggestions = []
+    for slot in range(count):
+        recipe = {"generated_on": today, "exploration": None}
+        for field in RECIPE_FIELDS:
+            values = by_field.get(field) or []
+            if values:
+                recipe[field] = values[(seed + slot) % len(values)][1]
+        if unconfirmed:
+            pattern = unconfirmed[(seed + slot) % len(unconfirmed)]
+            field, _, value = pattern.partition(":")
+            recipe["exploration"] = pattern
+            recipe[field] = value
+        suggestions.append(recipe)
+    return suggestions
+
+
+# ---------------------------------------------------------------- refresh
+
+def analyse_video(video, state, fetch_transcript_fn=None,
+                  fetch_frames_fn=None, generate=None, describe=None,
+                  model=None, budget_deadline=None):
+    """One chosen video -> cached analysis dict (never raises).
+
+    Cache hit by video id returns the stored analysis untouched, so a
+    video is processed once, ever.
+    """
+    cached = state["videos"].get(video["video_id"])
+    if cached:
+        return {**cached, "cache_hit": True}
+    fetch_transcript_fn = fetch_transcript_fn or fetch_transcript
+    fetch_frames_fn = fetch_frames_fn or fetch_frames
+    analysis = {key: video.get(key) for key in
+                ("video_id", "title", "kind", "url", "duration",
+                 "published", "views", "chosen_because")}
+    analysis["transcript"] = {"source": "none"}
+    analysis["frames"] = []
+    try:
+        segments = fetch_transcript_fn(video["video_id"])
+    except Exception as err:  # noqa: BLE001 - fail-soft
+        logging.warning("Transcript failed for %s: %s",
+                        video["video_id"], err)
+        segments = []
+    analysis["transcript"] = analyse_transcript(
+        segments, generate=generate, model=model)
+    if budget_deadline is None or time.monotonic() < budget_deadline:
+        try:
+            frames = fetch_frames_fn(
+                video["video_id"], duration_seconds(video.get("duration")))
+        except Exception as err:  # noqa: BLE001 - fail-soft
+            logging.warning("Frames failed for %s: %s",
+                            video["video_id"], err)
+            frames = []
+        if frames and (generate is not None or describe is not None
+                       or os.environ.get(VIDEO_ENV)):
+            analysis["frames"] = tag_frames(
+                frames, describe=describe, model=model,
+                corrections=state.get("corrections") or [])
+        analysis["frames_sampled"] = len(frames)
+    state["videos"][video["video_id"]] = analysis
+    return analysis
+
+
+def report(state):
+    lines = ["# Video learning", "",
+             "Map patterns learned from gameplay/review videos of "
+             "breakout games, checked against a popular benchmark. "
+             "Patterns are trusted only once confirmed across 2+ games; "
+             "recipes mix proven patterns with one new-combination slot "
+             "so maps stay varied.", ""]
+    if state.get("last_run"):
+        lines += [f"Last run: {state['last_run']}", ""]
+    lines += ["## Games studied", ""]
+    for uid, game in sorted(state["games"].items()):
+        recipe = game.get("recipe") or {}
+        lines.append(
+            f"- **{game.get('name')}** ({uid}, {game.get('genre')}, "
+            f"{game.get('role')}): layout {recipe.get('layout_type')}, "
+            f"hub {recipe.get('hub')}, places "
+            f"{recipe.get('named_places')}, style "
+            f"{recipe.get('colour_material_style')}, avoid "
+            f"{recipe.get('avoid')} "
+            f"(confidence {recipe.get('confidence')}).")
+    confirmed = confirmed_patterns(state)
+    lines += ["", "## Confirmed patterns (2+ games)", ""]
+    if confirmed:
+        for pattern, entry in sorted(
+                confirmed.items(), key=lambda item: -item[1]["score"]):
+            lines.append(
+                f"- `{pattern}` score {entry['score']:.2f}, "
+                f"{len(entry['games'])} games, roles {entry.get('roles')}")
+    else:
+        lines.append("None yet — patterns need a second game to confirm.")
+    lines += ["", "## Suggested recipe combinations", ""]
+    for suggestion in state.get("suggested_recipes") or []:
+        lines.append(f"- {json.dumps(suggestion, sort_keys=True)}")
+    return "\n".join(lines) + "\n"
+
+
+def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
+            fetch_frames_fn=None, generate=None, describe=None,
+            model=None, budget=TIME_BUDGET_SECONDS):
+    """Run one video-learning pass; never raises. Returns games studied.
+
+    Opt-in: without COLLECTOR_VIDEO=1 (and no injected clients, which
+    is how tests drive it) this is a no-op.
+    """
+    injected = any(fn is not None for fn in
+                   (search, fetch_transcript_fn, fetch_frames_fn,
+                    generate, describe))
+    if not os.environ.get(VIDEO_ENV) and not injected:
+        return 0
+    directory = Path(directory)
+    reports = directory / "reports"
+    today = today or datetime.now(timezone.utc).date().isoformat()
+    started = time.monotonic()
+    try:
+        learning_state = {}
+        try:
+            learning_state = json.loads(
+                (reports / "learning-state.json").read_text())
+        except (OSError, ValueError):
+            pass
+        state = load_state(reports / STATE_NAME)
+        decay_scores(state, today)
+        update_scores_from_growth(
+            state, learning_state.get("pending") or {}, today)
+        try:
+            feedback = json.loads((reports / FEEDBACK_NAME).read_text())
+            apply_feedback(state, feedback if isinstance(feedback, list)
+                           else feedback.get("entries") or [])
+        except (OSError, ValueError):
+            pass
+        thumbnail_games = {}
+        try:
+            cache = json.loads(
+                (reports / "thumbnail-vision.json").read_text())
+            thumbnail_games = cache.get("games") or {}
+        except (OSError, ValueError):
+            pass
+        if generate is None and os.environ.get(VIDEO_ENV):
+            generate = lambda prompt, model=None: vision.ollama_generate(  # noqa: E731
+                prompt, model=model or model_name(), timeout=300)
+        picks = select_games(learning_state, state, today=today)
+        studied = 0
+        for pick in picks:
+            if time.monotonic() - started > budget:
+                logging.warning("Video learning time budget reached; "
+                                "remaining games catch up next run")
+                break
+            try:
+                candidates = (search or search_videos)(pick["name"])
+                videos = choose_videos(candidates, pick["name"])
+                analyses = [
+                    analyse_video(
+                        video, state,
+                        fetch_transcript_fn=fetch_transcript_fn,
+                        fetch_frames_fn=fetch_frames_fn,
+                        generate=generate, describe=describe, model=model,
+                        budget_deadline=started + budget)
+                    for video in videos]
+                recipe = build_recipe(
+                    pick, analyses,
+                    thumbnail_tags=(thumbnail_games.get(pick["uid"]) or {})
+                    .get("tags"))
+                record_game(state, pick, recipe, today)
+                studied += 1
+            except Exception:  # noqa: BLE001 - one game must not stop rest
+                logging.exception("Video learning failed for %s; skipping",
+                                  pick.get("name"))
+        if picks:
+            state["rotation"] = {
+                "genres": sorted({p["genre"] for p in picks}),
+                "benchmark_uids": [p["uid"] for p in picks
+                                   if p["role"] == "popular_benchmark"]}
+        state["suggested_recipes"] = suggest_recipes(state, today)
+        state["last_run"] = today
+        reports.mkdir(parents=True, exist_ok=True)
+        (reports / STATE_NAME).write_text(
+            json.dumps(state, indent=1, sort_keys=True) + "\n")
+        (reports / REPORT_NAME).write_text(report(state))
+        logging.info("Video learning: %d games studied, %d videos cached, "
+                     "%d confirmed patterns", studied,
+                     len(state["videos"]), len(confirmed_patterns(state)))
+        return studied
+    except Exception:  # noqa: BLE001 - never break collection
+        logging.exception("Video learning failed; collection continues")
+        return 0
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO,
+                        format="%(levelname)s %(message)s")
+    refresh(Path(__file__).resolve().parent / "data/observations")
