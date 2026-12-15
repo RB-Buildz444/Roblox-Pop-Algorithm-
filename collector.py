@@ -16,6 +16,7 @@ import builder_research
 import game_ideas
 import learning
 import research
+import vision
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -264,6 +265,9 @@ def update_reports(directory, now):
         game_ideas.publish(directory, now, read_rows)
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         logging.exception("Game idea pool could not refresh; will retry next run")
+    # Thumbnail vision is opt-in (COLLECTOR_VISION, set by the workflow)
+    # and fail-soft inside vision.refresh: it never blocks collection.
+    vision.refresh(directory, read_rows)
 
 
 def collect(output_dir, run_id):
