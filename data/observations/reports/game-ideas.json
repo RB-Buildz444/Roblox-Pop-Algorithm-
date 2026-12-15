@@ -10,6 +10,7 @@
         "source_universe_ids": [
           3508322461,
           3808081382,
+          7219654364,
           10773149360,
           10764627709
         ],
@@ -117,17 +118,18 @@
             ]
           }
         },
-        "rank_score": 0.8713,
+        "rank_score": 0.8699,
         "source_health": {
-          "avg_like_ratio": 0.8713,
-          "avg_visits_per_day": 5832191.94,
-          "sources_with_rates": 4
+          "avg_like_ratio": 0.8699,
+          "avg_visits_per_day": 5324309.98,
+          "sources_with_rates": 5
         },
         "evidence": {
-          "3508322461": "2026-12-15T14:01:55+00:00",
-          "3808081382": "2026-12-15T14:01:55+00:00",
-          "10773149360": "2026-12-15T14:02:08+00:00",
-          "10764627709": "2026-12-15T14:02:05+00:00"
+          "3508322461": "2026-12-15T16:55:07+00:00",
+          "3808081382": "2026-12-15T16:55:07+00:00",
+          "7219654364": "2026-12-15T16:55:10+00:00",
+          "10773149360": "2026-12-15T16:55:21+00:00",
+          "10764627709": "2026-12-15T16:55:18+00:00"
         }
       }
     ],
@@ -138,8 +140,7 @@
         "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
         "design_focus": "Change the bottle's color and sound as a puff settles inside.",
         "source_universe_ids": [
-          7018190066,
-          10774769300
+          7018190066
         ],
         "buildability": "game_builder",
         "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
@@ -245,15 +246,138 @@
             ]
           }
         },
-        "rank_score": 0.9109,
+        "rank_score": 0.9253,
         "source_health": {
-          "avg_like_ratio": 0.9109,
-          "avg_visits_per_day": 4952473.2,
+          "avg_like_ratio": 0.9253,
+          "avg_visits_per_day": 9432388.57,
+          "sources_with_rates": 1
+        },
+        "evidence": {
+          "7018190066": "2026-12-15T16:55:10+00:00"
+        }
+      },
+      {
+        "id": "exploring-survival",
+        "title": "Whiteout Beacons",
+        "player_action": "Follow pulse beacons through fog and warm up at shelters before seeking the next beacon.",
+        "design_focus": "Show signal direction and remaining warmth without requiring sound.",
+        "source_universe_ids": [
+          7018190066,
+          10774617307
+        ],
+        "buildability": "shared",
+        "build_note": "Sectors and shelters are terrain; beacons, warmth and checkpoints are mechanics.",
+        "design": {
+          "kind": "progression",
+          "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
+          "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
+          "release_content": "Three linked sectors: depot yard, fog lane and ridge. Each has two beacons and a rest point, with a shortcut between the last two shelters.",
+          "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
+          "playtest": "Reach each sector with sound muted, run out of warmth once and verify restart from the last shelter.",
+          "locations": [
+            "Depot Yard",
+            "Fog Lane",
+            "Beacon Ridge"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Mute sound and use a beacon to reach the next shelter.",
+              "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+            },
+            {
+              "id": "core-loop",
+              "action": "Visit all sectors and deliberately run out of warmth.",
+              "expected": "The player restarts at the last shelter and can retry the crossing."
+            },
+            {
+              "id": "location-1",
+              "location": "Depot Yard",
+              "action": "Travel from spawn to Depot Yard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Fog Lane",
+              "action": "Travel from spawn to Fog Lane and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Beacon Ridge",
+              "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "depot",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
+            "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
+            "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Mute sound and use a beacon to reach the next shelter.",
+                "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+              },
+              {
+                "id": "core-loop",
+                "action": "Visit all sectors and deliberately run out of warmth.",
+                "expected": "The player restarts at the last shelter and can retry the crossing."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "depot",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
+            },
+            "locations": [
+              "Depot Yard",
+              "Fog Lane",
+              "Beacon Ridge"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Depot Yard",
+                "action": "Travel from spawn to Depot Yard and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Fog Lane",
+                "action": "Travel from spawn to Fog Lane and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Beacon Ridge",
+                "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8984,
+        "source_health": {
+          "avg_like_ratio": 0.8984,
+          "avg_visits_per_day": 4915143.2,
           "sources_with_rates": 2
         },
         "evidence": {
-          "7018190066": "2026-12-15T14:01:58+00:00",
-          "10774769300": "2026-12-15T14:02:12+00:00"
+          "7018190066": "2026-12-15T16:55:10+00:00",
+          "10774617307": "2026-12-15T16:55:25+00:00"
         }
       }
     ],
@@ -375,13 +499,13 @@
         "rank_score": 0.6532,
         "source_health": {
           "avg_like_ratio": 0.6532,
-          "avg_visits_per_day": 4095729.63,
+          "avg_visits_per_day": 4096024.54,
           "sources_with_rates": 3
         },
         "evidence": {
-          "4227209361": "2026-12-15T14:01:55+00:00",
-          "703124385": "2026-12-15T14:01:49+00:00",
-          "3310460039": "2026-12-15T14:01:52+00:00"
+          "4227209361": "2026-12-15T16:55:07+00:00",
+          "703124385": "2026-12-15T16:55:00+00:00",
+          "3310460039": "2026-12-15T16:55:03+00:00"
         }
       }
     ],
@@ -394,8 +518,8 @@
         "source_universe_ids": [
           10777508357,
           2936053166,
-          10774657974,
-          10772740216
+          10772740216,
+          10774657974
         ],
         "buildability": "game_builder",
         "build_note": "Countdown, reveal, input and results are server-run; the boards are flat terrain.",
@@ -504,14 +628,14 @@
         "rank_score": 0.7946,
         "source_health": {
           "avg_like_ratio": 0.7946,
-          "avg_visits_per_day": 765995.98,
+          "avg_visits_per_day": 770002.66,
           "sources_with_rates": 4
         },
         "evidence": {
-          "10777508357": "2026-12-15T14:02:15+00:00",
-          "2936053166": "2026-12-15T14:01:52+00:00",
-          "10774657974": "2026-12-15T14:02:12+00:00",
-          "10772740216": "2026-12-15T14:02:08+00:00"
+          "10777508357": "2026-12-15T16:55:28+00:00",
+          "2936053166": "2026-12-15T16:55:03+00:00",
+          "10772740216": "2026-12-15T16:55:21+00:00",
+          "10774657974": "2026-12-15T16:55:25+00:00"
         }
       }
     ],
@@ -632,12 +756,12 @@
         "rank_score": 0.735,
         "source_health": {
           "avg_like_ratio": 0.735,
-          "avg_visits_per_day": 275315.19,
+          "avg_visits_per_day": 275066.96,
           "sources_with_rates": 2
         },
         "evidence": {
-          "10421901778": "2026-12-15T14:02:05+00:00",
-          "10770449429": "2026-12-15T14:02:08+00:00"
+          "10421901778": "2026-12-15T16:55:18+00:00",
+          "10770449429": "2026-12-15T16:55:21+00:00"
         }
       }
     ],
@@ -652,7 +776,7 @@
           994732206,
           4658598196,
           1451439645,
-          7671049560
+          8172250815
         ],
         "buildability": "game_builder",
         "build_note": "Tools, inventory and tide windows are mechanics; the island is terrain.",
@@ -758,18 +882,18 @@
             ]
           }
         },
-        "rank_score": 0.9353,
+        "rank_score": 0.9391,
         "source_health": {
-          "avg_like_ratio": 0.9353,
-          "avg_visits_per_day": 6230132.45,
+          "avg_like_ratio": 0.9391,
+          "avg_visits_per_day": 5907915.56,
           "sources_with_rates": 5
         },
         "evidence": {
-          "10774764208": "2026-12-15T14:02:12+00:00",
-          "994732206": "2026-12-15T14:01:49+00:00",
-          "4658598196": "2026-12-15T14:01:55+00:00",
-          "1451439645": "2026-12-15T14:01:52+00:00",
-          "7671049560": "2026-12-15T14:01:58+00:00"
+          "10774764208": "2026-12-15T16:55:25+00:00",
+          "994732206": "2026-12-15T16:55:00+00:00",
+          "4658598196": "2026-12-15T16:55:07+00:00",
+          "1451439645": "2026-12-15T16:55:03+00:00",
+          "8172250815": "2026-12-15T16:55:10+00:00"
         }
       }
     ],
@@ -782,7 +906,7 @@
         "source_universe_ids": [
           1686885941,
           5203828273,
-          1831550657
+          3240075297
         ],
         "buildability": "world_builder",
         "build_note": "Regions, discoveries and shortcuts are the world; the bell signal is light mechanics.",
@@ -888,142 +1012,16 @@
             ]
           }
         },
-        "rank_score": 0.8957,
+        "rank_score": 0.875,
         "source_health": {
-          "avg_like_ratio": 0.8957,
-          "avg_visits_per_day": 16061353.78,
+          "avg_like_ratio": 0.875,
+          "avg_visits_per_day": 17415857.8,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1686885941": "2026-12-15T14:01:52+00:00",
-          "5203828273": "2026-12-15T14:01:55+00:00",
-          "1831550657": "2026-12-15T14:01:52+00:00"
-        }
-      },
-      {
-        "id": "exploring-survival",
-        "title": "Whiteout Beacons",
-        "player_action": "Follow pulse beacons through fog and warm up at shelters before seeking the next beacon.",
-        "design_focus": "Show signal direction and remaining warmth without requiring sound.",
-        "source_universe_ids": [
-          1686885941,
-          1831550657,
-          5203828273
-        ],
-        "buildability": "shared",
-        "build_note": "Sectors and shelters are terrain; beacons, warmth and checkpoints are mechanics.",
-        "design": {
-          "kind": "progression",
-          "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
-          "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
-          "release_content": "Three linked sectors: depot yard, fog lane and ridge. Each has two beacons and a rest point, with a shortcut between the last two shelters.",
-          "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
-          "playtest": "Reach each sector with sound muted, run out of warmth once and verify restart from the last shelter.",
-          "locations": [
-            "Depot Yard",
-            "Fog Lane",
-            "Beacon Ridge"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Mute sound and use a beacon to reach the next shelter.",
-              "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
-            },
-            {
-              "id": "core-loop",
-              "action": "Visit all sectors and deliberately run out of warmth.",
-              "expected": "The player restarts at the last shelter and can retry the crossing."
-            },
-            {
-              "id": "location-1",
-              "location": "Depot Yard",
-              "action": "Travel from spawn to Depot Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Fog Lane",
-              "action": "Travel from spawn to Fog Lane and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Beacon Ridge",
-              "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "depot",
-            "size_x": 384,
-            "size_z": 384,
-            "max_height_studs": 48,
-            "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
-            "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
-            "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Mute sound and use a beacon to reach the next shelter.",
-                "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
-              },
-              {
-                "id": "core-loop",
-                "action": "Visit all sectors and deliberately run out of warmth.",
-                "expected": "The player restarts at the last shelter and can retry the crossing."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "depot",
-              "size_x": 384,
-              "size_z": 384,
-              "max_height_studs": 48,
-              "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
-            },
-            "locations": [
-              "Depot Yard",
-              "Fog Lane",
-              "Beacon Ridge"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Depot Yard",
-                "action": "Travel from spawn to Depot Yard and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Fog Lane",
-                "action": "Travel from spawn to Fog Lane and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Beacon Ridge",
-                "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.8957,
-        "source_health": {
-          "avg_like_ratio": 0.8957,
-          "avg_visits_per_day": 16061353.78,
-          "sources_with_rates": 3
-        },
-        "evidence": {
-          "1686885941": "2026-12-15T14:01:52+00:00",
-          "1831550657": "2026-12-15T14:01:52+00:00",
-          "5203828273": "2026-12-15T14:01:55+00:00"
+          "1686885941": "2026-12-15T16:55:03+00:00",
+          "5203828273": "2026-12-15T16:55:07+00:00",
+          "3240075297": "2026-12-15T16:55:03+00:00"
         }
       },
       {
@@ -1035,7 +1033,7 @@
           1686885941,
           383310974,
           5203828273,
-          1831550657
+          3240075297
         ],
         "buildability": "game_builder",
         "build_note": "Editing, roles and replication are mechanics; the shop street is terrain.",
@@ -1155,17 +1153,17 @@
             ]
           }
         },
-        "rank_score": 0.8879,
+        "rank_score": 0.8724,
         "source_health": {
-          "avg_like_ratio": 0.8879,
-          "avg_visits_per_day": 15376245.34,
+          "avg_like_ratio": 0.8724,
+          "avg_visits_per_day": 16392245.64,
           "sources_with_rates": 4
         },
         "evidence": {
-          "1686885941": "2026-12-15T14:01:52+00:00",
-          "383310974": "2026-12-15T14:01:49+00:00",
-          "5203828273": "2026-12-15T14:01:55+00:00",
-          "1831550657": "2026-12-15T14:01:52+00:00"
+          "1686885941": "2026-12-15T16:55:03+00:00",
+          "383310974": "2026-12-15T16:55:00+00:00",
+          "5203828273": "2026-12-15T16:55:07+00:00",
+          "3240075297": "2026-12-15T16:55:03+00:00"
         }
       },
       {
@@ -1283,11 +1281,11 @@
         "rank_score": 0.8647,
         "source_health": {
           "avg_like_ratio": 0.8647,
-          "avg_visits_per_day": 13320920.02,
+          "avg_visits_per_day": 13321409.16,
           "sources_with_rates": 1
         },
         "evidence": {
-          "383310974": "2026-12-15T14:01:49+00:00"
+          "383310974": "2026-12-15T16:55:00+00:00"
         }
       }
     ],
@@ -1411,15 +1409,15 @@
         "rank_score": 0.88,
         "source_health": {
           "avg_like_ratio": 0.88,
-          "avg_visits_per_day": 5378595.55,
+          "avg_visits_per_day": 5374226.73,
           "sources_with_rates": 5
         },
         "evidence": {
-          "6035872082": "2026-12-15T14:01:55+00:00",
-          "10773416193": "2026-12-15T14:02:08+00:00",
-          "9294074907": "2026-12-15T14:02:02+00:00",
-          "5995470825": "2026-12-15T14:01:55+00:00",
-          "10776916779": "2026-12-15T14:02:15+00:00"
+          "6035872082": "2026-12-15T16:55:07+00:00",
+          "10773416193": "2026-12-15T16:55:21+00:00",
+          "9294074907": "2026-12-15T16:55:14+00:00",
+          "5995470825": "2026-12-15T16:55:07+00:00",
+          "10776916779": "2026-12-15T16:55:28+00:00"
         }
       }
     ],
@@ -1433,7 +1431,7 @@
           10563114921,
           10776692342,
           7709344486,
-          10775691788
+          10773618503
         ],
         "buildability": "shared",
         "build_note": "Rooftops are terrain; snapping, flow preview and watering are mechanics.",
@@ -1539,17 +1537,17 @@
             ]
           }
         },
-        "rank_score": 0.9185,
+        "rank_score": 0.9094,
         "source_health": {
-          "avg_like_ratio": 0.9185,
-          "avg_visits_per_day": 57481808.05,
+          "avg_like_ratio": 0.9094,
+          "avg_visits_per_day": 58187220.42,
           "sources_with_rates": 4
         },
         "evidence": {
-          "10563114921": "2026-12-15T14:02:05+00:00",
-          "10776692342": "2026-12-15T14:02:15+00:00",
-          "7709344486": "2026-12-15T14:01:58+00:00",
-          "10775691788": "2026-12-15T14:02:15+00:00"
+          "10563114921": "2026-12-15T16:55:18+00:00",
+          "10776692342": "2026-12-15T16:55:28+00:00",
+          "7709344486": "2026-12-15T16:55:10+00:00",
+          "10773618503": "2026-12-15T16:55:21+00:00"
         }
       },
       {
@@ -1560,7 +1558,7 @@
         "source_universe_ids": [
           7709344486,
           10563114921,
-          10775691788,
+          10773618503,
           10776692342
         ],
         "buildability": "shared",
@@ -1667,17 +1665,17 @@
             ]
           }
         },
-        "rank_score": 0.9185,
+        "rank_score": 0.9094,
         "source_health": {
-          "avg_like_ratio": 0.9185,
-          "avg_visits_per_day": 57481808.05,
+          "avg_like_ratio": 0.9094,
+          "avg_visits_per_day": 58187220.42,
           "sources_with_rates": 4
         },
         "evidence": {
-          "7709344486": "2026-12-15T14:01:58+00:00",
-          "10563114921": "2026-12-15T14:02:05+00:00",
-          "10775691788": "2026-12-15T14:02:15+00:00",
-          "10776692342": "2026-12-15T14:02:15+00:00"
+          "7709344486": "2026-12-15T16:55:10+00:00",
+          "10563114921": "2026-12-15T16:55:18+00:00",
+          "10773618503": "2026-12-15T16:55:21+00:00",
+          "10776692342": "2026-12-15T16:55:28+00:00"
         }
       }
     ],
@@ -1801,7 +1799,7 @@
           "sources_with_rates": 1
         },
         "evidence": {
-          "7430918530": "2026-12-15T14:01:58+00:00"
+          "7430918530": "2026-12-15T16:55:10+00:00"
         }
       }
     ],
@@ -1815,8 +1813,8 @@
           6931042565,
           10770730129,
           10155360168,
-          10769832216,
-          6325068386
+          10767012496,
+          10769832216
         ],
         "buildability": "game_builder",
         "build_note": "Possession, score and the match clock are server-owned; the courts are flat terrain.",
@@ -1922,18 +1920,18 @@
             ]
           }
         },
-        "rank_score": 0.8683,
+        "rank_score": 0.8613,
         "source_health": {
-          "avg_like_ratio": 0.8683,
-          "avg_visits_per_day": 3545141.45,
+          "avg_like_ratio": 0.8613,
+          "avg_visits_per_day": 3126227.84,
           "sources_with_rates": 5
         },
         "evidence": {
-          "6931042565": "2026-12-15T14:01:58+00:00",
-          "10770730129": "2026-12-15T14:02:08+00:00",
-          "10155360168": "2026-12-15T14:02:02+00:00",
-          "10769832216": "2026-12-15T14:02:08+00:00",
-          "6325068386": "2026-12-15T14:01:58+00:00"
+          "6931042565": "2026-12-15T16:55:10+00:00",
+          "10770730129": "2026-12-15T16:55:21+00:00",
+          "10155360168": "2026-12-15T16:55:14+00:00",
+          "10767012496": "2026-12-15T16:55:18+00:00",
+          "10769832216": "2026-12-15T16:55:21+00:00"
         }
       }
     ],
@@ -2055,13 +2053,13 @@
         "rank_score": 0.9693,
         "source_health": {
           "avg_like_ratio": 0.9693,
-          "avg_visits_per_day": 776252.97,
+          "avg_visits_per_day": 777145.65,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1176784616": "2026-12-15T14:01:49+00:00",
-          "7660436108": "2026-12-15T14:01:58+00:00",
-          "10776693015": "2026-12-15T14:02:15+00:00"
+          "1176784616": "2026-12-15T16:55:00+00:00",
+          "7660436108": "2026-12-15T16:55:10+00:00",
+          "10776693015": "2026-12-15T16:55:28+00:00"
         }
       },
       {
@@ -2183,15 +2181,15 @@
         "rank_score": 0.9394,
         "source_health": {
           "avg_like_ratio": 0.9394,
-          "avg_visits_per_day": 1768076.6,
+          "avg_visits_per_day": 1768806.92,
           "sources_with_rates": 5
         },
         "evidence": {
-          "3183403065": "2026-12-15T14:01:52+00:00",
-          "4778845442": "2026-12-15T14:01:55+00:00",
-          "7660436108": "2026-12-15T14:01:58+00:00",
-          "10776693015": "2026-12-15T14:02:15+00:00",
-          "1176784616": "2026-12-15T14:01:49+00:00"
+          "3183403065": "2026-12-15T16:55:03+00:00",
+          "4778845442": "2026-12-15T16:55:07+00:00",
+          "7660436108": "2026-12-15T16:55:10+00:00",
+          "10776693015": "2026-12-15T16:55:28+00:00",
+          "1176784616": "2026-12-15T16:55:00+00:00"
         }
       },
       {
@@ -2324,12 +2322,12 @@
         "rank_score": 0.8945,
         "source_health": {
           "avg_like_ratio": 0.8945,
-          "avg_visits_per_day": 3255812.04,
+          "avg_visits_per_day": 3256298.83,
           "sources_with_rates": 2
         },
         "evidence": {
-          "3183403065": "2026-12-15T14:01:52+00:00",
-          "4778845442": "2026-12-15T14:01:55+00:00"
+          "3183403065": "2026-12-15T16:55:03+00:00",
+          "4778845442": "2026-12-15T16:55:07+00:00"
         }
       }
     ],
@@ -2452,14 +2450,14 @@
         "rank_score": 0.8959,
         "source_health": {
           "avg_like_ratio": 0.8959,
-          "avg_visits_per_day": 6898169.92,
+          "avg_visits_per_day": 6898998.7,
           "sources_with_rates": 4
         },
         "evidence": {
-          "66654135": "2026-12-15T14:01:49+00:00",
-          "5569032992": "2026-12-15T14:01:55+00:00",
-          "6331902150": "2026-12-15T14:01:58+00:00",
-          "3647333358": "2026-12-15T14:01:55+00:00"
+          "66654135": "2026-12-15T16:55:00+00:00",
+          "5569032992": "2026-12-15T16:55:07+00:00",
+          "6331902150": "2026-12-15T16:55:10+00:00",
+          "3647333358": "2026-12-15T16:55:07+00:00"
         }
       }
     ]
