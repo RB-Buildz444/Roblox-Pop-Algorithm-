@@ -46,6 +46,7 @@ vision.DEFAULT_MODEL.
 
 import hashlib
 import importlib.util
+import inspect
 import json
 import logging
 import math
@@ -74,6 +75,19 @@ MAX_VIDEOS_PER_GAME = 2
 FRAMES_PER_VIDEO = 16
 MAX_TRANSCRIPT_CHARS = 24000
 TIME_BUDGET_SECONDS = 2400
+# yt-dlp extraction fallbacks (run #2, 2026-12-15: tools present yet
+# 0 transcripts/0 frames and no cause in the log, because subprocess
+# stderr was captured and discarded). Default client first, then
+# alternate YouTube player clients; verified against yt-dlp
+# 2026.12.12 (INNERTUBE_CLIENTS: tv/web_safari/mweb/android/ios;
+# android is marked broken and ios PO-token-gated in its own tests,
+# so they are not in the chain). Per-attempt timeout drops from the
+# old single-client 180s to 60s so the bounded chain stays inside
+# the existing time budget; a small sleep separates client retries.
+PLAYER_CLIENTS = (None, "tv", "web_safari", "mweb")
+YT_DLP_TIMEOUT_SECONDS = 60
+CLIENT_FALLBACK_SLEEP_SECONDS = 2
+STDERR_TAIL_CHARS = 600
 DECAY_HALF_LIFE_DAYS = 30
 STATE_NAME = "video-learning.json"
 REPORT_NAME = "video-learning.md"
@@ -455,21 +469,139 @@ def yt_dlp_command(which=shutil.which, executable=None, find_spec=None):
     return None
 
 
+def js_runtime(which=shutil.which):
+    """JS runtime yt-dlp can use for YouTube extraction, or None.
+
+    yt-dlp 2026.12.12 enables only deno by default and warns that
+    extraction without a JS runtime is deprecated (some formats may
+    be missing); node/quickjs/bun work when passed explicitly via
+    --js-runtimes. The workflow installs deno; this also lets a
+    local run use an existing node instead of degrading silently.
+    """
+    for name in ("deno", "node", "quickjs", "bun"):
+        if which(name):
+            return name
+    return None
+
+
 def tool_status(which=shutil.which, executable=None, find_spec=None):
-    """External-tool availability for the degraded-run report."""
+    """External-tool availability for the degraded-run report.
+
+    js_runtime is reported for diagnosis but is not a missing-tool
+    degraded trigger on its own: extraction can still succeed
+    without it, and an empty run is already labelled degraded.
+    """
     return {"yt_dlp": yt_dlp_command(which, executable, find_spec)
             is not None,
-            "ffmpeg": bool(which("ffmpeg"))}
+            "ffmpeg": bool(which("ffmpeg")),
+            "js_runtime": js_runtime(which) is not None}
+
+
+def _yt_dlp_args(which, client):
+    """Extra yt-dlp args: JS runtime + optional player client."""
+    args = []
+    runtime = js_runtime(which)
+    if runtime:
+        args += ["--js-runtimes", runtime]
+    if client:
+        args += ["--extractor-args",
+                 f"youtube:player_client={client}"]
+    return args
+
+
+def classify_yt_dlp_failure(text, returncode=None):
+    """yt-dlp stderr/exception text -> short failure class.
+
+    Only the class is stored in committed state; the stderr tail
+    itself goes to the run log (see _record_fetch_failure), never
+    into video-learning.json, so reports stay small and no
+    transcript text can leak into them.
+    """
+    low = (text or "").lower()
+    if "tool missing" in low:
+        return "tool_missing"
+    if "not a bot" in low or "sign in to confirm" in low:
+        return "bot_check"
+    if "po token" in low or "po_token" in low:
+        return "po_token"
+    if "http error 429" in low or "too many requests" in low:
+        return "http_429"
+    if "http error 403" in low or "403: forbidden" in low:
+        return "http_403"
+    if "no subtitles" in low or "no automatic captions" in low \
+            or "subtitles are disabled" in low:
+        return "no_captions"
+    if "requested format is not available" in low \
+            or "no video formats found" in low:
+        return "format_unavailable"
+    if "private video" in low or "video unavailable" in low \
+            or "this video is unavailable" in low:
+        return "video_unavailable"
+    if "javascript runtime" in low or "js runtime" in low:
+        return "js_runtime"
+    if "certificate" in low or "ssl" in low:
+        return "ssl_error"
+    if "timed out" in low or "timeout" in low:
+        return "timeout"
+    if "urlopen error" in low or "connection" in low \
+            or "network" in low or "temporary failure" in low:
+        return "network"
+    if returncode == 0:
+        return "no_output"
+    return "unknown"
+
+
+def _exception_detail(err):
+    """Short exception text for failure logs (no command dump)."""
+    if isinstance(err, subprocess.TimeoutExpired):
+        return f"timed out after {err.timeout}s"
+    return f"{type(err).__name__}: {err}"
+
+
+def _record_fetch_failure(failures, stage, video_id, client,
+                          returncode=None, stderr="", detail=""):
+    """Log one failed yt-dlp attempt; append its class summary.
+
+    Run #2 gave no cause because stderr was swallowed. Every failed
+    attempt now logs returncode, player client, failure class and a
+    truncated stderr tail, so the next degraded log names the cause
+    (bot check vs 403 vs no captions vs timeout). `failures`, when
+    given, collects only {stage, video_id, client, returncode,
+    error_class} dicts for the run-status summary.
+    """
+    text = stderr or detail
+    error_class = classify_yt_dlp_failure(text, returncode)
+    tail = " ".join((text or "").split())[-STDERR_TAIL_CHARS:]
+    logging.warning(
+        "yt-dlp %s failed for %s (client=%s, returncode=%s, "
+        "class=%s): %s", stage, video_id, client or "default",
+        returncode, error_class, tail or "(no stderr)")
+    if failures is not None:
+        failures.append({
+            "stage": stage, "video_id": video_id,
+            "client": client or "default",
+            "returncode": returncode, "error_class": error_class})
+    return error_class
 
 
 def fetch_transcript(video_id, runner=None, which=shutil.which,
-                     command=None):
+                     command=None, failures=None, sleeper=time.sleep,
+                     clients=PLAYER_CLIENTS):
     """Captions via yt-dlp -> [(start_seconds, text)] or [].
 
     Raw timedtext URLs return empty bodies without a PO token, so
     yt-dlp is the clean route; missing tool/captions degrade to [].
     The transcript itself is never stored — only derived tags and
     evidence timestamps leave this function via analyse_transcript.
+
+    Attempts: default player client, then PLAYER_CLIENTS fallbacks
+    (small sleep between clients, stop at first success). English
+    first per client; if the speech was not recognised as English,
+    the original-language track is tried so the model summary still
+    has something to work from. A nonzero return skips the second
+    language for that client (a block/error will not change with
+    --sub-langs) and moves to the next client. Every failed attempt
+    logs its stderr tail and records a failure class.
     """
     runner = runner or _run
     command = command if command is not None else yt_dlp_command(which)
@@ -477,27 +609,46 @@ def fetch_transcript(video_id, runner=None, which=shutil.which,
         logging.warning("yt-dlp not available (no binary on PATH and "
                         "no yt_dlp module for %s); transcript skipped",
                         sys.executable)
+        _record_fetch_failure(failures, "transcript", video_id, None,
+                              detail="yt-dlp tool missing")
         return []
-    try:
-        with tempfile.TemporaryDirectory() as tmp:
-            # English first; if the speech was not recognised as
-            # English, fall back to the original-language track so the
-            # model summary still has something to work from.
-            for langs in ("en.*,en", ".*-orig"):
-                result = runner(command + [
-                    "--no-playlist", "--skip-download",
-                    "--write-subs", "--write-auto-subs",
-                    "--sub-langs", langs, "--sub-format", "json3",
-                    "-o", str(Path(tmp) / "captions.%(ext)s"),
-                    f"https://www.youtube.com/watch?v={video_id}"],
-                    timeout=180)
-                files = sorted(Path(tmp).glob("captions*.json3"))
+    with tempfile.TemporaryDirectory() as tmp:
+        for index, client in enumerate(clients):
+            if index:
+                sleeper(CLIENT_FALLBACK_SLEEP_SECONDS)
+            for lang_index, langs in enumerate(("en.*,en", ".*-orig")):
+                stem = f"captions-{index}-{lang_index}"
+                try:
+                    result = runner(command + _yt_dlp_args(which, client) + [
+                        "--no-playlist", "--skip-download",
+                        "--write-subs", "--write-auto-subs",
+                        "--sub-langs", langs, "--sub-format", "json3",
+                        "-o", str(Path(tmp) / f"{stem}.%(ext)s"),
+                        f"https://www.youtube.com/watch?v={video_id}"],
+                        timeout=YT_DLP_TIMEOUT_SECONDS)
+                except Exception as err:  # noqa: BLE001 - fail-soft
+                    _record_fetch_failure(
+                        failures, "transcript", video_id, client,
+                        detail=_exception_detail(err))
+                    break
+                files = sorted(Path(tmp).glob(f"{stem}*.json3"))
                 if result.returncode == 0 and files:
-                    return parse_json3(files[0].read_text(errors="ignore"))
-            return []
-    except Exception as err:  # noqa: BLE001 - fail-soft
-        logging.warning("Transcript unavailable for %s: %s", video_id, err)
-        return []
+                    segments = parse_json3(
+                        files[0].read_text(errors="ignore"))
+                    if segments:
+                        return segments
+                    _record_fetch_failure(
+                        failures, "transcript", video_id, client,
+                        returncode=0,
+                        detail="captions file parsed to no segments")
+                    continue
+                _record_fetch_failure(
+                    failures, "transcript", video_id, client,
+                    returncode=result.returncode,
+                    stderr=getattr(result, "stderr", "") or "")
+                if result.returncode != 0:
+                    break
+    return []
 
 
 def parse_json3(text):
@@ -637,12 +788,18 @@ def crop_cell(sheet_bytes, cell, index, runner=None, which=shutil.which):
 
 
 def fetch_frames(video_id, duration, runner=None, which=shutil.which,
-                 wanted=FRAMES_PER_VIDEO, command=None):
+                 wanted=FRAMES_PER_VIDEO, command=None, failures=None,
+                 sleeper=time.sleep, clients=PLAYER_CLIENTS):
     """Sampled frames -> [(timestamp_seconds, jpeg_bytes)] or [].
 
     Uses YouTube storyboard sheets (small, fast) instead of downloading
     the video itself, which is heavily throttled. Missing yt-dlp or
     ffmpeg, or a blocked storyboard, degrades to no frames.
+
+    Attempts mirror fetch_transcript: default player client, then
+    PLAYER_CLIENTS fallbacks with a small sleep between clients,
+    stopping at the first storyboard that parses. Every failed
+    attempt logs its stderr tail and records a failure class.
     """
     runner = runner or _run
     command = command if command is not None else yt_dlp_command(which)
@@ -652,25 +809,45 @@ def fetch_frames(video_id, duration, runner=None, which=shutil.which,
     if missing:
         logging.warning("%s unavailable; frames skipped",
                         " and ".join(missing))
+        _record_fetch_failure(
+            failures, "frames", video_id, None,
+            detail=f"{' and '.join(missing)} tool missing")
         return []
     sheets, cell = [], None
-    try:
-        with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp:
+        for index, client in enumerate(clients):
+            if sheets:
+                break
+            if index:
+                sleeper(CLIENT_FALLBACK_SLEEP_SECONDS)
             for fmt in ("sb0", "sb1", "sb2"):
-                result = runner(command + [
-                    "--no-playlist", "-f", fmt,
-                    "-o", str(Path(tmp) / "sb.%(ext)s"),
-                    f"https://www.youtube.com/watch?v={video_id}"],
-                    timeout=180)
-                files = sorted(Path(tmp).glob("sb.*"))
+                stem = f"sb-{index}-{fmt}"
+                try:
+                    result = runner(command + _yt_dlp_args(which, client) + [
+                        "--no-playlist", "-f", fmt,
+                        "-o", str(Path(tmp) / f"{stem}.%(ext)s"),
+                        f"https://www.youtube.com/watch?v={video_id}"],
+                        timeout=YT_DLP_TIMEOUT_SECONDS)
+                except Exception as err:  # noqa: BLE001 - fail-soft
+                    _record_fetch_failure(
+                        failures, "frames", video_id, client,
+                        detail=_exception_detail(err))
+                    break
+                files = sorted(Path(tmp).glob(f"{stem}.*"))
                 if result.returncode == 0 and files:
                     sheets = parse_storyboard_mhtml(files[0].read_bytes())
                     if sheets:
                         cell = STORYBOARDS[fmt]
                         break
-    except Exception as err:  # noqa: BLE001 - fail-soft
-        logging.warning("Storyboard unavailable for %s: %s", video_id, err)
-        return []
+                    _record_fetch_failure(
+                        failures, "frames", video_id, client,
+                        returncode=0,
+                        detail="storyboard file parsed to no sheets")
+                    continue
+                _record_fetch_failure(
+                    failures, "frames", video_id, client,
+                    returncode=result.returncode,
+                    stderr=getattr(result, "stderr", "") or "")
     if not sheets or cell is None:
         return []
     per_sheet = cell[2] * cell[3]
@@ -1047,21 +1224,46 @@ def analyse_video(video, state, fetch_transcript_fn=None,
     analysis["transcript"] = {"source": "none"}
     analysis["frames"] = []
     analysis["frames_sampled"] = 0
+    # Failure classes only (no stderr text): why fetches came back
+    # empty, summarised into last_run_status and the report.
+    failures = []
+    analysis["fetch_failures"] = failures
+
+    def _call_fetch(fn, *args):
+        # Real fetchers accept failures=; injected test doubles may
+        # not, so only pass it when the signature allows.
+        try:
+            params = inspect.signature(fn).parameters
+        except (TypeError, ValueError):
+            params = {}
+        if "failures" in params or any(
+                p.kind is inspect.Parameter.VAR_KEYWORD
+                for p in params.values()):
+            return fn(*args, failures=failures)
+        return fn(*args)
+
     try:
-        segments = fetch_transcript_fn(video["video_id"])
+        segments = _call_fetch(fetch_transcript_fn, video["video_id"])
     except Exception as err:  # noqa: BLE001 - fail-soft
         logging.warning("Transcript failed for %s: %s",
                         video["video_id"], err)
+        _record_fetch_failure(
+            failures, "transcript", video["video_id"], None,
+            detail=_exception_detail(err))
         segments = []
     analysis["transcript"] = analyse_transcript(
         segments, generate=generate, model=model)
     if budget_deadline is None or time.monotonic() < budget_deadline:
         try:
-            frames = fetch_frames_fn(
-                video["video_id"], duration_seconds(video.get("duration")))
+            frames = _call_fetch(
+                fetch_frames_fn, video["video_id"],
+                duration_seconds(video.get("duration")))
         except Exception as err:  # noqa: BLE001 - fail-soft
             logging.warning("Frames failed for %s: %s",
                             video["video_id"], err)
+            _record_fetch_failure(
+                failures, "frames", video["video_id"], None,
+                detail=_exception_detail(err))
             frames = []
         if frames and (generate is not None or describe is not None
                        or os.environ.get(VIDEO_ENV)):
@@ -1095,11 +1297,27 @@ def run_status(analyses, tools, today, games_picked=0):
         1 for a in analyses
         if (a.get("transcript") or {}).get("source") not in (None, "none"))
     frames_tagged = sum(len(a.get("frames") or []) for a in analyses)
+    # Why fetches failed this run (attempts, classes only — full
+    # yt-dlp stderr is in the run log). Cache hits fetched nothing,
+    # so their stored failures do not count against this run.
+    failure_classes = Counter()
+    videos_with_failures = 0
+    for a in analyses:
+        if a.get("cache_hit"):
+            continue
+        entries = a.get("fetch_failures") or []
+        if entries:
+            videos_with_failures += 1
+        for entry in entries:
+            failure_classes[entry.get("error_class") or "unknown"] += 1
     status = {
         "date": today,
         "tools": tools,
+        # js_runtime is diagnostic only (see tool_status).
         "missing_tools": [name for name, present in tools.items()
-                          if not present],
+                          if not present and name != "js_runtime"],
+        "failure_classes": dict(sorted(failure_classes.items())),
+        "videos_with_fetch_failures": videos_with_failures,
         "videos_chosen": len(analyses),
         "cache_hits": sum(1 for a in analyses if a.get("cache_hit")),
         "transcripts": transcripts,
@@ -1142,17 +1360,33 @@ def report(state):
         else:
             lines.append("Healthy run — tools present, every chosen "
                          "video produced evidence.")
+        tools = status.get("tools") or {}
+        js_runtime_text = (
+            f", JS runtime "
+            f"{'present' if tools.get('js_runtime') else 'MISSING'}"
+            if "js_runtime" in tools else "")
         lines.append(
             f"Tools: yt-dlp "
-            f"{'present' if (status.get('tools') or {}).get('yt_dlp') else 'MISSING'}, "
+            f"{'present' if tools.get('yt_dlp') else 'MISSING'}, "
             f"ffmpeg "
-            f"{'present' if (status.get('tools') or {}).get('ffmpeg') else 'MISSING'}. "
+            f"{'present' if tools.get('ffmpeg') else 'MISSING'}"
+            f"{js_runtime_text}. "
             f"Videos chosen: {status.get('videos_chosen', 0)} "
             f"({status.get('cache_hits', 0)} cache hits); transcripts: "
             f"{status.get('transcripts', 0)}; frames sampled: "
             f"{status.get('frames_sampled', 0)}, tagged: "
             f"{status.get('frames_tagged', 0)}; empty videos: "
             f"{status.get('empty_videos', 0)}.")
+        failure_classes = status.get("failure_classes") or {}
+        if failure_classes:
+            summary = ", ".join(
+                f"{name}×{count}"
+                for name, count in sorted(failure_classes.items()))
+            lines.append(
+                f"Fetch failures by class (attempts, "
+                f"{status.get('videos_with_fetch_failures', 0)} videos "
+                f"affected): {summary}. Full yt-dlp errors are in "
+                "the workflow run log.")
         lines.append("")
     lines += ["## Games studied", ""]
     for uid, game in sorted(state["games"].items()):
@@ -1229,14 +1463,22 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
         if tools is None:
             # Injected fetch clients (tests) bypass the real tools;
             # a live run probes what this interpreter can actually run.
-            tools = ({"yt_dlp": True, "ffmpeg": True}
+            tools = ({"yt_dlp": True, "ffmpeg": True,
+                      "js_runtime": True}
                      if fetch_transcript_fn is not None
                      or fetch_frames_fn is not None else tool_status())
-        if not all(tools.values()):
+        missing = [name for name, present in tools.items()
+                   if not present and name != "js_runtime"]
+        if missing:
             logging.warning(
                 "Video learning DEGRADED: missing tools %s — transcripts/"
                 "frames will be empty and those videos will retry",
-                [name for name, present in tools.items() if not present])
+                missing)
+        if not tools.get("js_runtime", True):
+            logging.warning(
+                "No JS runtime (deno/node) found; yt-dlp YouTube "
+                "extraction is deprecated without one and some "
+                "formats may be missing")
         studied = 0
         all_analyses = []
         for pick in picks:
@@ -1283,12 +1525,15 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
         log("Video learning%s: %d games studied, %d videos chosen "
             "(%d cache hits), %d transcripts, %d frames sampled, "
             "%d tagged, %d empty (retry next run), missing tools %s, "
-            "%d videos cached, %d confirmed patterns",
+            "fetch failures %s, %d videos cached, "
+            "%d confirmed patterns",
             " DEGRADED" if status["degraded"] else "", studied,
             status["videos_chosen"], status["cache_hits"],
             status["transcripts"], status["frames_sampled"],
             status["frames_tagged"], status["empty_videos"],
-            status["missing_tools"] or "none", len(state["videos"]),
+            status["missing_tools"] or "none",
+            status.get("failure_classes") or "none",
+            len(state["videos"]),
             len(confirmed_patterns(state)))
         return studied
     except Exception:  # noqa: BLE001 - never break collection

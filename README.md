@@ -119,10 +119,19 @@ Everything is fail-soft: missing yt-dlp/ffmpeg/model or a YouTube block
 degrades to transcript-only or skips that video/game. The workflow
 installs yt-dlp into the same interpreter that runs the script
 (setup-python + `python -m pip`, with a `sys.executable -m yt_dlp`
-fallback in code), ensures ffmpeg, and verifies both tools in the
-log. A degraded run is labelled DEGRADED in `video-learning.md`
-(last-run health: missing tools, transcripts, frames sampled/tagged,
-empty videos) and in the log — it never reads as a good run.
+fallback in code), installs deno (the JS runtime yt-dlp enables by
+default for YouTube extraction; an existing node is passed via
+`--js-runtimes` instead), ensures ffmpeg, and verifies the tools in
+the log. Caption/storyboard fetches try the default YouTube player
+client first, then `tv`/`web_safari`/`mweb` fallbacks, stopping at
+the first success. Every failed yt-dlp attempt logs its returncode,
+player client, failure class (bot check, HTTP 403/429, PO token, no
+captions, timeout, …) and a truncated stderr tail in the workflow
+log; only the classes are stored, summarised as fetch-failure counts
+in the last-run health. A degraded run is labelled DEGRADED in
+`video-learning.md` (last-run health: missing tools, transcripts,
+frames sampled/tagged, empty videos, fetch-failure classes) and in
+the log — it never reads as a good run.
 
 ### Retention
 

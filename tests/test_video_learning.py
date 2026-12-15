@@ -301,7 +301,8 @@ class ToolAndCacheFixTests(unittest.TestCase):
             if name == "ffmpeg" else None,
             executable="/opt/py/bin/python",
             find_spec=lambda name: object())
-        self.assertEqual(status, {"yt_dlp": True, "ffmpeg": True})
+        self.assertEqual(status, {"yt_dlp": True, "ffmpeg": True,
+                                  "js_runtime": False})
 
     def test_fetch_transcript_uses_module_command(self):
         calls = []
@@ -499,6 +500,200 @@ class RefreshTests(unittest.TestCase):
                   / "video-learning.md").read_text()
         self.assertIn("DEGRADED RUN", report)
         self.assertIn("ffmpeg MISSING", report)
+
+
+class DiagnosticFixTests(unittest.TestCase):
+    """Run-#2 fix: stderr logging, JS runtime, client fallbacks."""
+
+    class Result:
+        def __init__(self, returncode=0, stderr=""):
+            self.returncode = returncode
+            self.stderr = stderr
+            self.stdout = ""
+
+    def _client_of(self, command):
+        for arg in command:
+            if arg.startswith("youtube:player_client="):
+                return arg.split("=", 1)[1]
+        return "default"
+
+    def test_classify_yt_dlp_failure(self):
+        cases = [
+            ("ERROR: Sign in to confirm you're not a bot", 1,
+             "bot_check"),
+            ("HTTP Error 403: Forbidden", 1, "http_403"),
+            ("HTTP Error 429: Too Many Requests", 1, "http_429"),
+            ("This client requires a PO Token", 1, "po_token"),
+            ("x has no automatic captions", 0, "no_captions"),
+            ("Requested format is not available", 1,
+             "format_unavailable"),
+            ("The read operation timed out", 1, "timeout"),
+            ("SSL: CERTIFICATE_VERIFY_FAILED", 1, "ssl_error"),
+            ("", 0, "no_output"),
+            ("something else", 1, "unknown"),
+        ]
+        for text, returncode, expected in cases:
+            self.assertEqual(
+                vl.classify_yt_dlp_failure(text, returncode), expected)
+
+    def test_js_runtime_preference(self):
+        self.assertEqual(
+            vl.js_runtime(which=lambda name: "/usr/bin/node"
+                          if name == "node" else None), "node")
+        self.assertEqual(
+            vl.js_runtime(which=lambda name: f"/usr/bin/{name}"),
+            "deno")
+        self.assertIsNone(vl.js_runtime(which=lambda name: None))
+
+    def test_transcript_logs_stderr_and_falls_back_clients(self):
+        calls, sleeps, failures = [], [], []
+
+        def runner(command, timeout):
+            calls.append(command)
+            client = self._client_of(command)
+            if client in ("default", "tv"):
+                return self.Result(
+                    1, "ERROR: Sign in to confirm you're not a bot")
+            out = Path(command[command.index("-o") + 1])
+            out.with_name(out.name.replace(
+                ".%(ext)s", ".en.json3")).write_text(json.dumps(
+                    {"events": [{"tStartMs": 0,
+                                 "segs": [{"utf8": "hello hub"}]}]}))
+            return self.Result(0)
+
+        with self.assertLogs(level="WARNING") as logs:
+            segments = vl.fetch_transcript(
+                "vid1", runner=runner,
+                which=lambda name: "/usr/bin/node"
+                if name == "node" else None,
+                command=["yt-dlp"], failures=failures,
+                sleeper=sleeps.append)
+        self.assertEqual(segments, [(0, "hello hub")])
+        # Default -> tv -> web_safari, stopping at first success;
+        # nonzero return skips the second language per client.
+        self.assertEqual([self._client_of(c) for c in calls],
+                         ["default", "tv", "web_safari"])
+        self.assertEqual(sleeps, [vl.CLIENT_FALLBACK_SLEEP_SECONDS] * 2)
+        for command in calls:
+            self.assertIn("--js-runtimes", command)
+            self.assertIn("node", command)
+        self.assertEqual(
+            [(f["client"], f["error_class"], f["returncode"])
+             for f in failures],
+            [("default", "bot_check", 1), ("tv", "bot_check", 1)])
+        joined = "\n".join(logs.output)
+        self.assertIn("class=bot_check", joined)
+        self.assertIn("not a bot", joined)  # stderr tail is logged
+        # Only classes are stored, never stderr text.
+        self.assertNotIn("stderr", failures[0])
+
+    def test_transcript_all_clients_fail_bounded(self):
+        calls, failures = [], []
+
+        def runner(command, timeout):
+            calls.append(command)
+            return self.Result(1, "HTTP Error 403: Forbidden")
+
+        self.assertEqual(
+            vl.fetch_transcript(
+                "vid1", runner=runner, which=lambda name: None,
+                command=["yt-dlp"], failures=failures,
+                sleeper=lambda seconds: None), [])
+        self.assertEqual(len(calls), len(vl.PLAYER_CLIENTS))
+        self.assertEqual([f["error_class"] for f in failures],
+                         ["http_403"] * len(vl.PLAYER_CLIENTS))
+
+    def test_frames_fallback_and_failure_recording(self):
+        calls, failures = [], []
+        mhtml = (
+            b"MIME-Version: 1.0\n"
+            b"Content-type: multipart/related; boundary=\"b\"\n\n"
+            b"--b\nContent-Type: image/webp\n"
+            b"Content-Transfer-Encoding: base64\n\n"
+            b"aGVsbG8=\n--b--\n")
+
+        def runner(command, timeout):
+            calls.append(command)
+            if command[0] == "ffmpeg":
+                Path(command[-1]).write_bytes(b"jpeg")
+                return self.Result(0)
+            if self._client_of(command) == "default":
+                return self.Result(1, "HTTP Error 429: Too Many "
+                                      "Requests")
+            out = Path(command[command.index("-o") + 1])
+            out.with_name(out.name.replace(
+                ".%(ext)s", ".mhtml")).write_bytes(mhtml)
+            return self.Result(0)
+
+        frames = vl.fetch_frames(
+            "vid1", 600, runner=runner,
+            which=lambda name: f"/usr/bin/{name}",
+            command=["yt-dlp"], failures=failures,
+            sleeper=lambda seconds: None)
+        self.assertEqual(len(frames), 1)  # identical crops deduped
+        yt_calls = [c for c in calls if c[0] == "yt-dlp"]
+        self.assertEqual([self._client_of(c) for c in yt_calls],
+                         ["default"] * 3 + ["tv"])
+        self.assertEqual([f["error_class"] for f in failures],
+                         ["http_429"] * 3)
+        self.assertTrue(all(f["stage"] == "frames" for f in failures))
+
+    def test_failure_summary_in_status_and_report(self):
+        empty = {"video_id": "v1", "transcript": {"source": "none"},
+                 "frames": [], "frames_sampled": 0,
+                 "fetch_failures": [
+                     {"stage": "transcript", "video_id": "v1",
+                      "client": "default", "returncode": 1,
+                      "error_class": "bot_check"},
+                     {"stage": "frames", "video_id": "v1",
+                      "client": "tv", "returncode": 1,
+                      "error_class": "bot_check"},
+                     {"stage": "frames", "video_id": "v1",
+                      "client": "mweb", "returncode": 1,
+                      "error_class": "http_403"}]}
+        status = vl.run_status(
+            [empty], {"yt_dlp": True, "ffmpeg": True,
+                      "js_runtime": False},
+            "2026-12-15", games_picked=3)
+        self.assertTrue(status["degraded"])
+        # JS runtime absence is diagnostic, not a missing tool.
+        self.assertEqual(status["missing_tools"], [])
+        self.assertEqual(status["failure_classes"],
+                         {"bot_check": 2, "http_403": 1})
+        self.assertEqual(status["videos_with_fetch_failures"], 1)
+        state = vl.empty_state()
+        state["last_run"] = "2026-12-15"
+        state["last_run_status"] = status
+        text = vl.report(state)
+        self.assertIn("JS runtime MISSING", text)
+        self.assertIn("bot_check×2", text)
+        self.assertIn("http_403×1", text)
+        # Cache hits fetched nothing: stored failures don't recount.
+        cached = {**empty, "cache_hit": True}
+        status = vl.run_status(
+            [cached], {"yt_dlp": True, "ffmpeg": True},
+            "2026-12-15", games_picked=3)
+        self.assertEqual(status["failure_classes"], {})
+
+    def test_analyse_video_collects_fetch_failures(self):
+        def fetch_transcript_fn(vid, failures=None):
+            failures.append({"stage": "transcript", "video_id": vid,
+                             "client": "default", "returncode": 1,
+                             "error_class": "bot_check"})
+            return []
+
+        state = vl.empty_state()
+        video = {"video_id": "v1", "title": "Game Roblox gameplay",
+                 "kind": "gameplay",
+                 "url": "https://www.youtube.com/watch?v=v1",
+                 "duration": "10:00"}
+        analysis = vl.analyse_video(
+            video, state, fetch_transcript_fn=fetch_transcript_fn,
+            fetch_frames_fn=lambda vid, duration: [])
+        self.assertTrue(analysis["empty"])
+        self.assertEqual(
+            [f["error_class"] for f in analysis["fetch_failures"]],
+            ["bot_check"])
 
 
 if __name__ == "__main__":
