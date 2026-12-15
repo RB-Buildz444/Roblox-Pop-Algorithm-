@@ -56,7 +56,21 @@ jobs:
           ollama pull qwen2.5vl:3b
       - name: Install yt-dlp (captions and storyboard frames)
         continue-on-error: true
-        run: python -m pip install "yt-dlp==2026.12.12"
+        # [default] extra brings yt-dlp-ejs, the JS challenge-solver
+        # scripts deno runs; plain yt-dlp warns the solver was
+        # skipped and formats may be missing.
+        run: python -m pip install "yt-dlp[default]==2026.12.12"
+      # yt-dlp enables only deno by default and warns YouTube
+      # extraction without a JS runtime is deprecated (some formats
+      # may be missing) — run #2 had tools present yet extracted
+      # nothing, with no cause logged. Install deno so extraction
+      # runs the supported path; video_learning.py also passes
+      # --js-runtimes explicitly and logs yt-dlp stderr on failure.
+      - name: Install deno (JS runtime for yt-dlp)
+        continue-on-error: true
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
       - name: Ensure ffmpeg (storyboard frame cropping)
         continue-on-error: true
         run: |
@@ -75,6 +89,9 @@ jobs:
           fi
           command -v yt-dlp && yt-dlp --version || echo "::warning::yt-dlp binary not on PATH (module fallback will be used)"
           command -v ffmpeg && ffmpeg -version | head -1 || echo "::warning::ffmpeg NOT available; frames will be skipped and the run labelled DEGRADED"
+          command -v deno && deno --version | head -1 || echo "::warning::deno NOT available; yt-dlp extraction without a JS runtime is deprecated and may return nothing"
+          python -c "import yt_dlp_ejs; print('yt-dlp-ejs solver scripts OK')" || echo "::warning::yt-dlp-ejs NOT importable; JS challenge solving may fail and formats may be missing"
+          command -v node && node --version || true
       - name: Learn from gameplay and review videos
         env:
           COLLECTOR_VIDEO: "1"
