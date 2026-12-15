@@ -1,14 +1,16 @@
 name: Video learning
 
-# Separate from the 3-hourly collect job on purpose: video work is
-# heavy (model + captions + frames) and YouTube can block it, so it
-# runs weekly on its own schedule and can never delay or break
-# collection. It shares the collect concurrency group only so the two
-# jobs never push to the branch at the same time.
+# MANUAL ONLY. YouTube blocks GitHub Actions servers from fetching
+# captions/storyboards: run #3 (2026-12-15) got HTTP 403/429 on all
+# 80 fetch attempts across 4 player clients, 0 transcripts, 0 frames.
+# The weekly run therefore happens on Kyle's PC instead
+# (Run-Video-Learning-Local.bat + the "Collector Video Learning"
+# scheduled task, Mondays 09:00 local). This workflow stays for
+# manual/diagnostic runs only; do not re-add a schedule, it would
+# just burn ~26 minutes retrying a blocked IP. It shares the collect
+# concurrency group only so jobs never push at the same time.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 5 * * 1'
 
 permissions:
   contents: write
