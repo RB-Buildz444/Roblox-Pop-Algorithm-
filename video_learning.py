@@ -86,7 +86,16 @@ TIME_BUDGET_SECONDS = 2400
 # the existing time budget; a small sleep separates client retries.
 PLAYER_CLIENTS = (None, "tv", "web_safari", "mweb")
 YT_DLP_TIMEOUT_SECONDS = 60
-CLIENT_FALLBACK_SLEEP_SECONDS = 2
+CLIENT_FALLBACK_SLEEP_SECONDS = 5
+# After an HTTP 429 the next client waits longer: hammering straight
+# through the fallback chain is what turns a soft rate limit into a
+# hard one (first local run, 2026-12-15: 429 on the default client).
+RATE_LIMIT_SLEEP_SECONDS = 20
+# Pause between games so transcript/storyboard fetches are spread out.
+VIDEO_FETCH_SLEEP_SECONDS = 5
+# Local runner sets this to the bgutil PO-token provider's server/
+# folder (script mode); unset everywhere else (GitHub manual job).
+POT_SERVER_HOME_ENV = "COLLECTOR_POT_SERVER_HOME"
 STDERR_TAIL_CHARS = 600
 DECAY_HALF_LIFE_DAYS = 30
 STATE_NAME = "video-learning.json"
@@ -453,19 +462,22 @@ def yt_dlp_command(which=shutil.which, executable=None, find_spec=None):
 
     The first live Actions run installed yt-dlp with bare `pip` and
     the binary was not reachable from the script at runtime, so every
-    video degraded silently. Prefer the binary when it is on PATH,
-    else run the installed module with the very interpreter running
-    this script (`sys.executable -m yt_dlp`), which cannot drift to a
-    different Python than the one pip installed into.
+    video degraded silently. Prefer the installed module with the
+    very interpreter running this script (`sys.executable -m
+    yt_dlp`): the local runner installs yt-dlp's extras (curl-cffi
+    impersonation) and the bgutil PO-token plugin into that venv, and
+    a stray yt-dlp binary elsewhere on PATH would silently miss both
+    (first local run: "no impersonate target is available"). The
+    PATH binary is only a fallback when the module is absent.
     """
-    if which("yt-dlp"):
-        return ["yt-dlp"]
     find_spec = find_spec or importlib.util.find_spec
     try:
         if find_spec("yt_dlp") is not None:
             return [executable or sys.executable, "-m", "yt_dlp"]
     except (ImportError, ValueError):
         pass
+    if which("yt-dlp"):
+        return ["yt-dlp"]
     return None
 
 
@@ -497,12 +509,24 @@ def tool_status(which=shutil.which, executable=None, find_spec=None):
             "js_runtime": js_runtime(which) is not None}
 
 
-def _yt_dlp_args(which, client):
-    """Extra yt-dlp args: JS runtime + optional player client."""
+def _yt_dlp_args(which, client, environ=None):
+    """Extra yt-dlp args: JS runtime, PO-token provider, client.
+
+    When the local runner has set up the bgutil PO-token provider
+    (script mode) it exports COLLECTOR_POT_SERVER_HOME pointing at
+    the provider's server/ folder; pass it through so the plugin
+    can mint PO tokens for the clients YouTube gates behind them
+    (web_safari/mweb subtitles). Unset = no provider, old behaviour.
+    """
     args = []
     runtime = js_runtime(which)
     if runtime:
         args += ["--js-runtimes", runtime]
+    environ = os.environ if environ is None else environ
+    pot_home = environ.get(POT_SERVER_HOME_ENV)
+    if pot_home:
+        args += ["--extractor-args",
+                 f"youtubepot-bgutilscript:server_home={pot_home}"]
     if client:
         args += ["--extractor-args",
                  f"youtube:player_client={client}"]
@@ -612,10 +636,13 @@ def fetch_transcript(video_id, runner=None, which=shutil.which,
         _record_fetch_failure(failures, "transcript", video_id, None,
                               detail="yt-dlp tool missing")
         return []
+    last_class = None
     with tempfile.TemporaryDirectory() as tmp:
         for index, client in enumerate(clients):
             if index:
-                sleeper(CLIENT_FALLBACK_SLEEP_SECONDS)
+                sleeper(RATE_LIMIT_SLEEP_SECONDS
+                        if last_class == "http_429"
+                        else CLIENT_FALLBACK_SLEEP_SECONDS)
             for lang_index, langs in enumerate(("en.*,en", ".*-orig")):
                 stem = f"captions-{index}-{lang_index}"
                 try:
@@ -627,7 +654,7 @@ def fetch_transcript(video_id, runner=None, which=shutil.which,
                         f"https://www.youtube.com/watch?v={video_id}"],
                         timeout=YT_DLP_TIMEOUT_SECONDS)
                 except Exception as err:  # noqa: BLE001 - fail-soft
-                    _record_fetch_failure(
+                    last_class = _record_fetch_failure(
                         failures, "transcript", video_id, client,
                         detail=_exception_detail(err))
                     break
@@ -637,12 +664,12 @@ def fetch_transcript(video_id, runner=None, which=shutil.which,
                         files[0].read_text(errors="ignore"))
                     if segments:
                         return segments
-                    _record_fetch_failure(
+                    last_class = _record_fetch_failure(
                         failures, "transcript", video_id, client,
                         returncode=0,
                         detail="captions file parsed to no segments")
                     continue
-                _record_fetch_failure(
+                last_class = _record_fetch_failure(
                     failures, "transcript", video_id, client,
                     returncode=result.returncode,
                     stderr=getattr(result, "stderr", "") or "")
@@ -1417,7 +1444,8 @@ def report(state):
 
 def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
             fetch_frames_fn=None, generate=None, describe=None,
-            model=None, budget=TIME_BUDGET_SECONDS, tools=None):
+            model=None, budget=TIME_BUDGET_SECONDS, tools=None,
+            sleeper=None):
     """Run one video-learning pass; never raises. Returns games studied.
 
     Opt-in: without COLLECTOR_VIDEO=1 (and no injected clients, which
@@ -1481,7 +1509,13 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
                 "formats may be missing")
         studied = 0
         all_analyses = []
-        for pick in picks:
+        # Spread fetches out on live runs; injected test clients do
+        # not sleep unless a sleeper is passed explicitly.
+        sleep_between = sleeper or (
+            time.sleep if os.environ.get(VIDEO_ENV) else lambda s: None)
+        for pick_index, pick in enumerate(picks):
+            if pick_index:
+                sleep_between(VIDEO_FETCH_SLEEP_SECONDS)
             if time.monotonic() - started > budget:
                 logging.warning("Video learning time budget reached; "
                                 "remaining games catch up next run")

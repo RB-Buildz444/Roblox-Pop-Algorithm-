@@ -282,9 +282,17 @@ class RecipeAndLearningTests(unittest.TestCase):
 class ToolAndCacheFixTests(unittest.TestCase):
     """First-live-run fix: tool reachability, cache, degraded label."""
 
-    def test_yt_dlp_command_prefers_binary_then_module(self):
+    def test_yt_dlp_command_prefers_module_then_binary(self):
+        # Module first: the venv holds yt-dlp's curl-cffi extra and
+        # the bgutil PO-token plugin; a PATH binary would miss both.
         self.assertEqual(
-            vl.yt_dlp_command(which=lambda name: "/usr/bin/yt-dlp"),
+            vl.yt_dlp_command(which=lambda name: "/usr/bin/yt-dlp",
+                              executable="/opt/py/bin/python",
+                              find_spec=lambda name: object()),
+            ["/opt/py/bin/python", "-m", "yt_dlp"])
+        self.assertEqual(
+            vl.yt_dlp_command(which=lambda name: "/usr/bin/yt-dlp",
+                              find_spec=lambda name: None),
             ["yt-dlp"])
         # Binary off PATH but module installed for this interpreter:
         # the exact Actions failure mode from run #1.
@@ -303,6 +311,33 @@ class ToolAndCacheFixTests(unittest.TestCase):
             find_spec=lambda name: object())
         self.assertEqual(status, {"yt_dlp": True, "ffmpeg": True,
                                   "js_runtime": False})
+
+    def test_yt_dlp_args_include_pot_server_home(self):
+        args = vl._yt_dlp_args(
+            lambda name: "deno" if name == "deno" else None, "mweb",
+            environ={"COLLECTOR_POT_SERVER_HOME": "/pot/server"})
+        self.assertIn(
+            "youtubepot-bgutilscript:server_home=/pot/server", args)
+        self.assertIn("youtube:player_client=mweb", args)
+        args = vl._yt_dlp_args(lambda name: None, None, environ={})
+        self.assertEqual(args, [])
+
+    def test_fetch_transcript_waits_longer_after_429(self):
+        sleeps = []
+
+        class Result:
+            returncode = 1
+            stderr = "ERROR: HTTP Error 429: Too Many Requests"
+
+        def runner(command, timeout):
+            return Result()
+
+        self.assertEqual(
+            vl.fetch_transcript(
+                "x", runner=runner, which=lambda name: None,
+                command=["yt-dlp"], sleeper=sleeps.append,
+                clients=(None, "tv")), [])
+        self.assertEqual(sleeps, [vl.RATE_LIMIT_SLEEP_SECONDS])
 
     def test_fetch_transcript_uses_module_command(self):
         calls = []

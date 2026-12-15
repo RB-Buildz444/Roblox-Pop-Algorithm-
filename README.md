@@ -136,9 +136,19 @@ install yt-dlp into the same interpreter that runs the script (local:
 falls back to `sys.executable -m yt_dlp`), install deno (the JS
 runtime yt-dlp enables by default for YouTube extraction; an existing
 node is passed via `--js-runtimes` instead), ensure ffmpeg, and
-verify the tools in the log. Caption/storyboard fetches try the default YouTube player
+verify the tools in the log. The local runner also installs
+yt-dlp's `curl-cffi` impersonation extra and the
+`bgutil-ytdlp-pot-provider` plugin (pinned 1.3.0), clones the
+provider into `.bgutil-pot-provider/` (gitignored, about 200 MB
+first run only) and runs it in script mode via deno
+(`COLLECTOR_POT_SERVER_HOME`), so PO tokens can be minted for the
+subtitle clients YouTube gates behind them; provider setup is
+fail-soft (frames still run without it). yt-dlp is invoked through
+the venv interpreter so those extras/plugin are actually loaded.
+Caption/storyboard fetches try the default YouTube player
 client first, then `tv`/`web_safari`/`mweb` fallbacks, stopping at
-the first success. Every failed yt-dlp attempt logs its returncode,
+the first success, with polite sleeps between attempts (longer
+after an HTTP 429) and between games. Every failed yt-dlp attempt logs its returncode,
 player client, failure class (bot check, HTTP 403/429, PO token, no
 captions, timeout, …) and a truncated stderr tail in the workflow
 log; only the classes are stored, summarised as fetch-failure counts

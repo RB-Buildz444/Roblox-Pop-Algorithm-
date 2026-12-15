@@ -262,15 +262,55 @@ if (-not (Test-Path $VenvPython)) {
     }
 }
 $ytVersion = & $VenvPython -m yt_dlp --version 2>&1 | Out-String
-if ($ytVersion.Trim() -ne '2026.12.12') {
+# curl-cffi extra = browser impersonation (removes the "no
+# impersonate target is available" warning); bgutil plugin = PO
+# tokens for the subtitle clients YouTube gates behind them.
+$extrasCheck = & $VenvPython -c "import curl_cffi, yt_dlp_plugins" 2>&1 | Out-String
+if ($ytVersion.Trim() -ne '2026.12.12' -or $LASTEXITCODE -ne 0) {
     Write-Host 'Installing yt-dlp (the YouTube caption/frame downloader)...'
-    & $VenvPython -m pip install 'yt-dlp[default]==2026.12.12'
+    & $VenvPython -m pip install 'yt-dlp[default,curl-cffi]==2026.12.12' 'bgutil-ytdlp-pot-provider==1.3.0'
     $ytVersion = & $VenvPython -m yt_dlp --version 2>&1 | Out-String
     if ($ytVersion.Trim() -ne '2026.12.12') {
         Fail 'Installing yt-dlp failed (see above). Check the internet connection and run this again.'
     }
 }
 Write-Host "  yt-dlp : $($ytVersion.Trim())"
+
+# ------------------------------------------------------- PO-token provider
+# Script mode (no server process to babysit): clone the pinned
+# provider into .bgutil-pot-provider (gitignored), install its JS
+# dependencies with deno, and point yt-dlp at it via
+# COLLECTOR_POT_SERVER_HOME. Fail-soft: any problem here only means
+# transcripts may stay blocked; frames still run.
+Say 'Preparing the YouTube PO-token provider'
+$PotHome = Join-Path $Repo '.bgutil-pot-provider'
+$PotServer = Join-Path $PotHome 'server'
+$env:COLLECTOR_POT_SERVER_HOME = $null
+try {
+    if (-not (Test-Path (Join-Path $PotServer 'node_modules'))) {
+        Write-Host 'First run only: downloading the PO-token provider (about 200 MB)...'
+        if (-not (Test-Path (Join-Path $PotHome '.git'))) {
+            & git clone --single-branch --branch 1.3.0 'https://github.com/Brainicism/bgutil-ytdlp-pot-provider.git' $PotHome
+            if ($LASTEXITCODE -ne 0) { throw 'provider download failed' }
+        }
+        Push-Location $PotServer
+        try {
+            & deno install --allow-scripts=npm:canvas --frozen
+            if ($LASTEXITCODE -ne 0) { throw 'provider dependency install failed' }
+        } finally {
+            Pop-Location
+        }
+    }
+    if (Test-Path (Join-Path $PotServer 'node_modules')) {
+        $env:COLLECTOR_POT_SERVER_HOME = $PotServer
+        Write-Host '  PO-token provider: ready (script mode)'
+    } else {
+        Write-Host '  PO-token provider: not ready; transcripts may stay blocked, frames still run.'
+    }
+} catch {
+    Write-Host "  PO-token provider setup failed ($($_.Exception.Message)); continuing without it - transcripts may stay blocked, frames still run."
+    $env:COLLECTOR_POT_SERVER_HOME = $null
+}
 
 # ------------------------------------------------------------------- ollama
 
