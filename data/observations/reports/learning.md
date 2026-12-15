@@ -9,6 +9,13 @@ Forecast question: will this game have more concurrent players in tomorrow’s c
 Next-day forecasts checked: 3,578 game-days.
 Average squared probability error (lower is better): 0.2540 with advertised features, 0.2544 using only genre and starting player band.
 
+## Breakout watchlist
+
+Forecast question: for games under 1,000 players, will the count reach 1,000 within 7 days? Inputs: recent momentum, update recency, like ratio, genre, advertised features.
+
+Breakout forecasts checked: 0 game-weeks.
+No games under the threshold in the latest sample.
+
 ## Smaller games gaining players
 
 Up to three per genre with a starting count of 1–999 and at least two consecutive daily gains. Ranked by latest absolute gain. Quotes are hints from the public description. A game can mention an action and a reward without linking them.
