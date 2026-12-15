@@ -93,8 +93,12 @@ where possible, 3–30 minutes, no shorts/livestreams; the reason for
 each choice is stored), reads the transcript first (yt-dlp captions),
 then tags ~16 sampled storyboard frames with the same swappable Ollama
 vision model as thumbnail vision (`COLLECTOR_VIDEO_MODEL`, else
-`COLLECTOR_VISION_MODEL`, else `qwen2.5vl:3b`). Videos are cached by id
-and never processed twice. Output per game is a map recipe (layout,
+`COLLECTOR_VISION_MODEL`, else `qwen2.5vl:3b`). Videos with real
+evidence are cached by id and never processed twice; a video that
+produced no transcript and no tagged frames (missing tool, blocked
+fetch) is not cached and retries on a later run, and empty cached
+entries from earlier degraded runs are invalidated automatically.
+Output per game is a map recipe (layout,
 hub/districts, named places, path style, density, building scale,
 colour/material style, landmarks, backdrop, gathering flow, avoid
 list) with mechanics notes kept separate for the game builder.
@@ -112,7 +116,13 @@ new-combination slot, so maps stay varied. Only derived
 tags/summaries/recipes, video ids/links, evidence timestamps and
 scores are stored — never videos, frames or full transcripts.
 Everything is fail-soft: missing yt-dlp/ffmpeg/model or a YouTube block
-degrades to transcript-only or skips that video/game.
+degrades to transcript-only or skips that video/game. The workflow
+installs yt-dlp into the same interpreter that runs the script
+(setup-python + `python -m pip`, with a `sys.executable -m yt_dlp`
+fallback in code), ensures ffmpeg, and verifies both tools in the
+log. A degraded run is labelled DEGRADED in `video-learning.md`
+(last-run health: missing tools, transcripts, frames sampled/tagged,
+empty videos) and in the log — it never reads as a good run.
 
 ### Retention
 

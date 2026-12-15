@@ -141,7 +141,8 @@ class TranscriptTests(unittest.TestCase):
                                         {"utf8": "hub"}]}]})
         self.assertEqual(vl.parse_json3(text), [(1, "hello hub")])
         self.assertEqual(
-            vl.fetch_transcript("x", which=lambda name: None), [])
+            vl.fetch_transcript("x", which=lambda name: None,
+                                command=[]), [])
 
 
 class FrameTests(unittest.TestCase):
@@ -278,6 +279,128 @@ class RecipeAndLearningTests(unittest.TestCase):
         self.assertTrue(all(s["exploration"] for s in suggestions))
 
 
+class ToolAndCacheFixTests(unittest.TestCase):
+    """First-live-run fix: tool reachability, cache, degraded label."""
+
+    def test_yt_dlp_command_prefers_binary_then_module(self):
+        self.assertEqual(
+            vl.yt_dlp_command(which=lambda name: "/usr/bin/yt-dlp"),
+            ["yt-dlp"])
+        # Binary off PATH but module installed for this interpreter:
+        # the exact Actions failure mode from run #1.
+        self.assertEqual(
+            vl.yt_dlp_command(which=lambda name: None,
+                              executable="/opt/py/bin/python",
+                              find_spec=lambda name: object()),
+            ["/opt/py/bin/python", "-m", "yt_dlp"])
+        self.assertIsNone(
+            vl.yt_dlp_command(which=lambda name: None,
+                              find_spec=lambda name: None))
+        status = vl.tool_status(
+            which=lambda name: "/usr/bin/ffmpeg"
+            if name == "ffmpeg" else None,
+            executable="/opt/py/bin/python",
+            find_spec=lambda name: object())
+        self.assertEqual(status, {"yt_dlp": True, "ffmpeg": True})
+
+    def test_fetch_transcript_uses_module_command(self):
+        calls = []
+
+        class Result:
+            returncode = 1
+
+        def runner(command, timeout):
+            calls.append(command)
+            return Result()
+
+        self.assertEqual(
+            vl.fetch_transcript(
+                "x", runner=runner, which=lambda name: None,
+                command=["/opt/py/bin/python", "-m", "yt_dlp"]), [])
+        self.assertTrue(calls)
+        self.assertEqual(calls[0][:3],
+                         ["/opt/py/bin/python", "-m", "yt_dlp"])
+
+    def _video(self, video_id="v1"):
+        return {"video_id": video_id, "title": "Game Roblox gameplay",
+                "kind": "gameplay",
+                "url": f"https://www.youtube.com/watch?v={video_id}",
+                "duration": "10:00"}
+
+    def test_empty_analysis_not_cached_and_retries(self):
+        state = vl.empty_state()
+        analysis = vl.analyse_video(
+            self._video(), state,
+            fetch_transcript_fn=lambda vid: [],
+            fetch_frames_fn=lambda vid, duration: [])
+        self.assertTrue(analysis["empty"])
+        self.assertTrue(analysis["retry_next_run"])
+        self.assertNotIn("v1", state["videos"])
+        # Next run retries instead of serving the empty cache entry.
+        analysis = vl.analyse_video(
+            self._video(), state,
+            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS,
+            fetch_frames_fn=lambda vid, duration: [])
+        self.assertNotIn("cache_hit", analysis)
+        self.assertIn("v1", state["videos"])
+
+    def test_poisoned_cache_entry_invalidated(self):
+        # The five run-#1 entries: transcript "none", 0 frames.
+        state = vl.empty_state()
+        state["videos"]["v1"] = {
+            "video_id": "v1", "transcript": {"source": "none"},
+            "frames": [], "frames_sampled": 0}
+        analysis = vl.analyse_video(
+            self._video(), state,
+            fetch_transcript_fn=lambda vid: TranscriptTests.SEGMENTS,
+            fetch_frames_fn=lambda vid, duration: [(30, b"frame")],
+            describe=lambda data, prompt: json.dumps(
+                {"setting": ["arena"], "layout": [], "buildings": [],
+                 "characters": [], "ui": [], "text": [], "palette": [],
+                 "landmarks": []}))
+        self.assertNotIn("cache_hit", analysis)
+        self.assertEqual(analysis["transcript"]["source"], "lexicon")
+        self.assertEqual(len(analysis["frames"]), 1)
+        self.assertEqual(state["videos"]["v1"]["frames_sampled"], 1)
+
+    def test_real_transcript_with_no_hits_stays_cached(self):
+        state = vl.empty_state()
+        vl.analyse_video(
+            self._video(), state,
+            fetch_transcript_fn=lambda vid: [(0, "hello there friend")],
+            fetch_frames_fn=lambda vid, duration: [])
+        self.assertIn("v1", state["videos"])
+        again = vl.analyse_video(
+            self._video(), state,
+            fetch_transcript_fn=lambda vid: self.fail("cache miss"),
+            fetch_frames_fn=lambda vid, duration: self.fail("cache miss"))
+        self.assertTrue(again["cache_hit"])
+
+    def test_degraded_status_and_report_label(self):
+        empty = {"transcript": {"source": "none"}, "frames": [],
+                 "frames_sampled": 0}
+        status = vl.run_status(
+            [empty], {"yt_dlp": False, "ffmpeg": True},
+            "2026-12-15", games_picked=3)
+        self.assertTrue(status["degraded"])
+        self.assertEqual(status["missing_tools"], ["yt_dlp"])
+        self.assertEqual(status["empty_videos"], 1)
+        state = vl.empty_state()
+        state["last_run"] = "2026-12-15"
+        state["last_run_status"] = status
+        text = vl.report(state)
+        self.assertIn("DEGRADED RUN", text)
+        self.assertIn("yt-dlp MISSING", text)
+        self.assertIn("transcripts: 0", text)
+        healthy = vl.run_status(
+            [{"transcript": {"source": "lexicon"},
+              "frames": [{"timestamp": 1, "tags": {}}],
+              "frames_sampled": 16}],
+            {"yt_dlp": True, "ffmpeg": True}, "2026-12-15",
+            games_picked=3)
+        self.assertFalse(healthy["degraded"])
+
+
 class RefreshTests(unittest.TestCase):
     def _directory(self):
         tmp = tempfile.TemporaryDirectory()
@@ -348,6 +471,34 @@ class RefreshTests(unittest.TestCase):
             fetch_transcript_fn=lambda vid: [],
             fetch_frames_fn=lambda vid, duration: [])
         self.assertEqual(studied, 0)  # no raise; games skipped cleanly
+
+    def test_refresh_degraded_run_labelled_and_not_cached(self):
+        # Run #1 replay: videos chosen, tools missing, all empty.
+        directory = self._directory()
+
+        def search(name):
+            core = vl.clean_game_name(name)
+            return {"gameplay": [candidate(
+                f"{core}-gp", f"{core} Roblox gameplay")], "review": []}
+
+        studied = vl.refresh(
+            directory, today="2026-12-15", search=search,
+            fetch_transcript_fn=lambda vid: [],
+            fetch_frames_fn=lambda vid, duration: [],
+            tools={"yt_dlp": False, "ffmpeg": False})
+        self.assertEqual(studied, 3)
+        state = json.loads(
+            (directory / "reports" / "video-learning.json").read_text())
+        self.assertEqual(state["videos"], {})  # nothing poisoned cached
+        status = state["last_run_status"]
+        self.assertTrue(status["degraded"])
+        self.assertEqual(status["missing_tools"], ["yt_dlp", "ffmpeg"])
+        self.assertEqual(status["empty_videos"], 3)
+        self.assertEqual(status["transcripts"], 0)
+        report = (directory / "reports"
+                  / "video-learning.md").read_text()
+        self.assertIn("DEGRADED RUN", report)
+        self.assertIn("ffmpeg MISSING", report)
 
 
 if __name__ == "__main__":

@@ -34,11 +34,18 @@ runs never touch the network unless asked. External tools: yt-dlp
 (captions + storyboard sheets; raw timedtext/storyboard URLs return
 empty/403 without it) and ffmpeg (cropping storyboard cells). Both are
 optional at runtime — missing tools degrade the run, they do not fail
-it. Model: COLLECTOR_VIDEO_MODEL, else COLLECTOR_VISION_MODEL, else
+it — but a degraded run is labelled as such in the report and log, and
+a video that produced no transcript and no tagged frames is never
+cached as done: it retries on a later run (the first live run cached
+five empty analyses when yt-dlp was not reachable from the script's
+interpreter/PATH, which is also why yt-dlp is invoked via
+`sys.executable -m yt_dlp` when the binary is not on PATH). Model:
+COLLECTOR_VIDEO_MODEL, else COLLECTOR_VISION_MODEL, else
 vision.DEFAULT_MODEL.
 """
 
 import hashlib
+import importlib.util
 import json
 import logging
 import math
@@ -46,6 +53,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.parse
@@ -426,7 +434,36 @@ def _run(command, timeout):
                           timeout=timeout, check=False)
 
 
-def fetch_transcript(video_id, runner=None, which=shutil.which):
+def yt_dlp_command(which=shutil.which, executable=None, find_spec=None):
+    """How to invoke yt-dlp from this interpreter, or None.
+
+    The first live Actions run installed yt-dlp with bare `pip` and
+    the binary was not reachable from the script at runtime, so every
+    video degraded silently. Prefer the binary when it is on PATH,
+    else run the installed module with the very interpreter running
+    this script (`sys.executable -m yt_dlp`), which cannot drift to a
+    different Python than the one pip installed into.
+    """
+    if which("yt-dlp"):
+        return ["yt-dlp"]
+    find_spec = find_spec or importlib.util.find_spec
+    try:
+        if find_spec("yt_dlp") is not None:
+            return [executable or sys.executable, "-m", "yt_dlp"]
+    except (ImportError, ValueError):
+        pass
+    return None
+
+
+def tool_status(which=shutil.which, executable=None, find_spec=None):
+    """External-tool availability for the degraded-run report."""
+    return {"yt_dlp": yt_dlp_command(which, executable, find_spec)
+            is not None,
+            "ffmpeg": bool(which("ffmpeg"))}
+
+
+def fetch_transcript(video_id, runner=None, which=shutil.which,
+                     command=None):
     """Captions via yt-dlp -> [(start_seconds, text)] or [].
 
     Raw timedtext URLs return empty bodies without a PO token, so
@@ -435,8 +472,11 @@ def fetch_transcript(video_id, runner=None, which=shutil.which):
     evidence timestamps leave this function via analyse_transcript.
     """
     runner = runner or _run
-    if not which("yt-dlp"):
-        logging.warning("yt-dlp not available; transcript skipped")
+    command = command if command is not None else yt_dlp_command(which)
+    if not command:
+        logging.warning("yt-dlp not available (no binary on PATH and "
+                        "no yt_dlp module for %s); transcript skipped",
+                        sys.executable)
         return []
     try:
         with tempfile.TemporaryDirectory() as tmp:
@@ -444,8 +484,8 @@ def fetch_transcript(video_id, runner=None, which=shutil.which):
             # English, fall back to the original-language track so the
             # model summary still has something to work from.
             for langs in ("en.*,en", ".*-orig"):
-                result = runner([
-                    "yt-dlp", "--no-playlist", "--skip-download",
+                result = runner(command + [
+                    "--no-playlist", "--skip-download",
                     "--write-subs", "--write-auto-subs",
                     "--sub-langs", langs, "--sub-format", "json3",
                     "-o", str(Path(tmp) / "captions.%(ext)s"),
@@ -597,7 +637,7 @@ def crop_cell(sheet_bytes, cell, index, runner=None, which=shutil.which):
 
 
 def fetch_frames(video_id, duration, runner=None, which=shutil.which,
-                 wanted=FRAMES_PER_VIDEO):
+                 wanted=FRAMES_PER_VIDEO, command=None):
     """Sampled frames -> [(timestamp_seconds, jpeg_bytes)] or [].
 
     Uses YouTube storyboard sheets (small, fast) instead of downloading
@@ -605,15 +645,20 @@ def fetch_frames(video_id, duration, runner=None, which=shutil.which,
     ffmpeg, or a blocked storyboard, degrades to no frames.
     """
     runner = runner or _run
-    if not which("yt-dlp") or not which("ffmpeg"):
-        logging.warning("yt-dlp/ffmpeg unavailable; frames skipped")
+    command = command if command is not None else yt_dlp_command(which)
+    missing = [name for name, present in
+               (("yt-dlp", bool(command)), ("ffmpeg", bool(which("ffmpeg"))))
+               if not present]
+    if missing:
+        logging.warning("%s unavailable; frames skipped",
+                        " and ".join(missing))
         return []
     sheets, cell = [], None
     try:
         with tempfile.TemporaryDirectory() as tmp:
             for fmt in ("sb0", "sb1", "sb2"):
-                result = runner([
-                    "yt-dlp", "--no-playlist", "-f", fmt,
+                result = runner(command + [
+                    "--no-playlist", "-f", fmt,
                     "-o", str(Path(tmp) / "sb.%(ext)s"),
                     f"https://www.youtube.com/watch?v={video_id}"],
                     timeout=180)
@@ -787,7 +832,8 @@ def empty_state():
     return {"schema_version": 1, "videos": {}, "games": {},
             "patterns": {}, "feedback": [], "corrections": [],
             "rotation": {"genres": [], "benchmark_uids": []},
-            "suggested_recipes": [], "last_run": None}
+            "suggested_recipes": [], "last_run": None,
+            "last_run_status": None}
 
 
 def load_state(path):
@@ -958,17 +1004,41 @@ def suggest_recipes(state, today, count=3):
 
 # ---------------------------------------------------------------- refresh
 
+def analysis_is_empty(analysis):
+    """True when an analysis carries no evidence at all.
+
+    No transcript (source "none"/missing) and no tagged frames means
+    the run learned nothing from this video — usually a missing tool
+    or a blocked fetch, not a property of the video. Such analyses
+    must never be cached as done; they retry on a later run. A real
+    transcript that simply matched no lexicon terms (source
+    "lexicon") is evidence and stays cached.
+    """
+    transcript = (analysis or {}).get("transcript") or {}
+    return (transcript.get("source") in (None, "none")
+            and not (analysis or {}).get("frames"))
+
+
 def analyse_video(video, state, fetch_transcript_fn=None,
                   fetch_frames_fn=None, generate=None, describe=None,
                   model=None, budget_deadline=None):
-    """One chosen video -> cached analysis dict (never raises).
+    """One chosen video -> analysis dict (never raises).
 
     Cache hit by video id returns the stored analysis untouched, so a
-    video is processed once, ever.
+    video with real evidence is processed once, ever. An empty cached
+    analysis (e.g. the five poisoned entries from the first live run,
+    when yt-dlp was unreachable) is invalidated and re-analysed, and a
+    fresh empty result is not stored, so it retries next run instead
+    of being remembered as done.
     """
     cached = state["videos"].get(video["video_id"])
-    if cached:
+    if cached and not analysis_is_empty(cached):
         return {**cached, "cache_hit": True}
+    if cached:
+        logging.warning("Cached analysis for %s is empty (no transcript, "
+                        "no tagged frames); invalidating and retrying",
+                        video["video_id"])
+        del state["videos"][video["video_id"]]
     fetch_transcript_fn = fetch_transcript_fn or fetch_transcript
     fetch_frames_fn = fetch_frames_fn or fetch_frames
     analysis = {key: video.get(key) for key in
@@ -976,6 +1046,7 @@ def analyse_video(video, state, fetch_transcript_fn=None,
                  "published", "views", "chosen_because")}
     analysis["transcript"] = {"source": "none"}
     analysis["frames"] = []
+    analysis["frames_sampled"] = 0
     try:
         segments = fetch_transcript_fn(video["video_id"])
     except Exception as err:  # noqa: BLE001 - fail-soft
@@ -998,8 +1069,53 @@ def analyse_video(video, state, fetch_transcript_fn=None,
                 frames, describe=describe, model=model,
                 corrections=state.get("corrections") or [])
         analysis["frames_sampled"] = len(frames)
-    state["videos"][video["video_id"]] = analysis
+    if analysis_is_empty(analysis):
+        # Learned nothing (missing tool, blocked fetch, model down):
+        # do not cache as done. The recipe built from it this run is
+        # honestly empty, and the video retries on a later run.
+        analysis["empty"] = True
+        analysis["retry_next_run"] = True
+        logging.warning("Analysis for %s is empty (no transcript, no "
+                        "tagged frames); not caching, will retry",
+                        video["video_id"])
+        state["videos"].pop(video["video_id"], None)
+    else:
+        state["videos"][video["video_id"]] = analysis
     return analysis
+
+
+def run_status(analyses, tools, today, games_picked=0):
+    """Last-run health record: counts + degraded flag for the report.
+
+    Degraded means the run cannot be read as a good one: a tool was
+    missing, any chosen video came back empty, or no video produced
+    a transcript or a tagged frame at all.
+    """
+    transcripts = sum(
+        1 for a in analyses
+        if (a.get("transcript") or {}).get("source") not in (None, "none"))
+    frames_tagged = sum(len(a.get("frames") or []) for a in analyses)
+    status = {
+        "date": today,
+        "tools": tools,
+        "missing_tools": [name for name, present in tools.items()
+                          if not present],
+        "videos_chosen": len(analyses),
+        "cache_hits": sum(1 for a in analyses if a.get("cache_hit")),
+        "transcripts": transcripts,
+        "frames_sampled": sum(a.get("frames_sampled") or 0
+                              for a in analyses),
+        "frames_tagged": frames_tagged,
+        "empty_videos": sum(1 for a in analyses
+                            if analysis_is_empty(a)),
+    }
+    status["games_picked"] = games_picked
+    status["degraded"] = bool(
+        status["missing_tools"] or status["empty_videos"]
+        or (games_picked and not status["videos_chosen"])
+        or (status["videos_chosen"] and not transcripts
+            and not frames_tagged))
+    return status
 
 
 def report(state):
@@ -1011,6 +1127,33 @@ def report(state):
              "so maps stay varied.", ""]
     if state.get("last_run"):
         lines += [f"Last run: {state['last_run']}", ""]
+    status = state.get("last_run_status") or {}
+    if status:
+        lines += ["## Last run health", ""]
+        if status.get("degraded"):
+            lines.append(
+                "**DEGRADED RUN — little or nothing was learned.** "
+                f"Missing tools: {status.get('missing_tools') or 'none'}; "
+                f"{status.get('empty_videos', 0)} of "
+                f"{status.get('videos_chosen', 0)} videos came back "
+                "empty (no transcript, no tagged frames) and will "
+                "retry next run; empty recipes below are not evidence "
+                "about those games.")
+        else:
+            lines.append("Healthy run — tools present, every chosen "
+                         "video produced evidence.")
+        lines.append(
+            f"Tools: yt-dlp "
+            f"{'present' if (status.get('tools') or {}).get('yt_dlp') else 'MISSING'}, "
+            f"ffmpeg "
+            f"{'present' if (status.get('tools') or {}).get('ffmpeg') else 'MISSING'}. "
+            f"Videos chosen: {status.get('videos_chosen', 0)} "
+            f"({status.get('cache_hits', 0)} cache hits); transcripts: "
+            f"{status.get('transcripts', 0)}; frames sampled: "
+            f"{status.get('frames_sampled', 0)}, tagged: "
+            f"{status.get('frames_tagged', 0)}; empty videos: "
+            f"{status.get('empty_videos', 0)}.")
+        lines.append("")
     lines += ["## Games studied", ""]
     for uid, game in sorted(state["games"].items()):
         recipe = game.get("recipe") or {}
@@ -1040,7 +1183,7 @@ def report(state):
 
 def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
             fetch_frames_fn=None, generate=None, describe=None,
-            model=None, budget=TIME_BUDGET_SECONDS):
+            model=None, budget=TIME_BUDGET_SECONDS, tools=None):
     """Run one video-learning pass; never raises. Returns games studied.
 
     Opt-in: without COLLECTOR_VIDEO=1 (and no injected clients, which
@@ -1083,7 +1226,19 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
             generate = lambda prompt, model=None: vision.ollama_generate(  # noqa: E731
                 prompt, model=model or model_name(), timeout=300)
         picks = select_games(learning_state, state, today=today)
+        if tools is None:
+            # Injected fetch clients (tests) bypass the real tools;
+            # a live run probes what this interpreter can actually run.
+            tools = ({"yt_dlp": True, "ffmpeg": True}
+                     if fetch_transcript_fn is not None
+                     or fetch_frames_fn is not None else tool_status())
+        if not all(tools.values()):
+            logging.warning(
+                "Video learning DEGRADED: missing tools %s — transcripts/"
+                "frames will be empty and those videos will retry",
+                [name for name, present in tools.items() if not present])
         studied = 0
+        all_analyses = []
         for pick in picks:
             if time.monotonic() - started > budget:
                 logging.warning("Video learning time budget reached; "
@@ -1100,6 +1255,7 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
                         generate=generate, describe=describe, model=model,
                         budget_deadline=started + budget)
                     for video in videos]
+                all_analyses.extend(analyses)
                 recipe = build_recipe(
                     pick, analyses,
                     thumbnail_tags=(thumbnail_games.get(pick["uid"]) or {})
@@ -1116,13 +1272,24 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
                                    if p["role"] == "popular_benchmark"]}
         state["suggested_recipes"] = suggest_recipes(state, today)
         state["last_run"] = today
+        state["last_run_status"] = run_status(
+            all_analyses, tools, today, games_picked=len(picks))
         reports.mkdir(parents=True, exist_ok=True)
         (reports / STATE_NAME).write_text(
             json.dumps(state, indent=1, sort_keys=True) + "\n")
         (reports / REPORT_NAME).write_text(report(state))
-        logging.info("Video learning: %d games studied, %d videos cached, "
-                     "%d confirmed patterns", studied,
-                     len(state["videos"]), len(confirmed_patterns(state)))
+        status = state["last_run_status"]
+        log = logging.warning if status["degraded"] else logging.info
+        log("Video learning%s: %d games studied, %d videos chosen "
+            "(%d cache hits), %d transcripts, %d frames sampled, "
+            "%d tagged, %d empty (retry next run), missing tools %s, "
+            "%d videos cached, %d confirmed patterns",
+            " DEGRADED" if status["degraded"] else "", studied,
+            status["videos_chosen"], status["cache_hits"],
+            status["transcripts"], status["frames_sampled"],
+            status["frames_tagged"], status["empty_videos"],
+            status["missing_tools"] or "none", len(state["videos"]),
+            len(confirmed_patterns(state)))
         return studied
     except Exception:  # noqa: BLE001 - never break collection
         logging.exception("Video learning failed; collection continues")
