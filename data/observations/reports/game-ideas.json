@@ -121,19 +121,141 @@
         "rank_score": 0.8699,
         "source_health": {
           "avg_like_ratio": 0.8699,
-          "avg_visits_per_day": 5310832.46,
+          "avg_visits_per_day": 5316705.09,
           "sources_with_rates": 5
         },
         "evidence": {
-          "3508322461": "2026-12-14T22:30:51+00:00",
-          "7219654364": "2026-12-14T22:30:58+00:00",
-          "3808081382": "2026-12-14T22:30:54+00:00",
-          "10773149360": "2026-12-14T22:31:07+00:00",
-          "10764627709": "2026-12-14T22:31:04+00:00"
+          "3508322461": "2026-12-15T01:59:22+00:00",
+          "7219654364": "2026-12-15T01:59:29+00:00",
+          "3808081382": "2026-12-15T01:59:22+00:00",
+          "10773149360": "2026-12-15T01:59:41+00:00",
+          "10764627709": "2026-12-15T01:59:35+00:00"
         }
       }
     ],
     "Adventure": [
+      {
+        "id": "collecting",
+        "title": "Pocket Weather",
+        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
+        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
+        "source_universe_ids": [
+          7018190066
+        ],
+        "buildability": "game_builder",
+        "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
+        "design": {
+          "kind": "progression",
+          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
+          "return_hook": "Watch for different weather and fill missing display slots.",
+          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
+          "locations": [
+            "Launch Dock",
+            "Narrow Ridge",
+            "Drift Basin"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Catch a slow puff and bottle it at the dock.",
+              "expected": "The matching bottle appears in the display."
+            },
+            {
+              "id": "core-loop",
+              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+              "expected": "The spill can be recovered from and both bottle types remain on display."
+            },
+            {
+              "id": "location-1",
+              "location": "Launch Dock",
+              "action": "Travel from spawn to Launch Dock and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Narrow Ridge",
+              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Drift Basin",
+              "action": "Travel from spawn to Drift Basin and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "drift_basin",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
+            "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
+            "return_hook": "Watch for different weather and fill missing display slots.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Catch a slow puff and bottle it at the dock.",
+                "expected": "The matching bottle appears in the display."
+              },
+              {
+                "id": "core-loop",
+                "action": "Bottle a second weather type after spilling one puff, then rejoin.",
+                "expected": "The spill can be recovered from and both bottle types remain on display."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "drift_basin",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+            },
+            "locations": [
+              "Launch Dock",
+              "Narrow Ridge",
+              "Drift Basin"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Launch Dock",
+                "action": "Travel from spawn to Launch Dock and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Narrow Ridge",
+                "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Drift Basin",
+                "action": "Travel from spawn to Drift Basin and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.9253,
+        "source_health": {
+          "avg_like_ratio": 0.9253,
+          "avg_visits_per_day": 9430473.83,
+          "sources_with_rates": 1
+        },
+        "evidence": {
+          "7018190066": "2026-12-15T01:59:29+00:00"
+        }
+      },
       {
         "id": "exploring-survival",
         "title": "Whiteout Beacons",
@@ -141,6 +263,7 @@
         "design_focus": "Show signal direction and remaining warmth without requiring sound.",
         "source_universe_ids": [
           7018190066,
+          9297902951,
           10774617307
         ],
         "buildability": "shared",
@@ -247,139 +370,16 @@
             ]
           }
         },
-        "rank_score": 0.8984,
+        "rank_score": 0.8891,
         "source_health": {
-          "avg_like_ratio": 0.8984,
-          "avg_visits_per_day": 4907750.93,
-          "sources_with_rates": 2
+          "avg_like_ratio": 0.8891,
+          "avg_visits_per_day": 3302408.51,
+          "sources_with_rates": 3
         },
         "evidence": {
-          "7018190066": "2026-12-14T22:30:58+00:00",
-          "10774617307": "2026-12-14T22:31:11+00:00"
-        }
-      },
-      {
-        "id": "exploring-puzzles",
-        "title": "Echo Orchard Switches",
-        "player_action": "Find hidden trees with a handbell, then match their pitches on a small set of chimes.",
-        "design_focus": "Pair each pitch with a distinct shape and let players replay clues freely.",
-        "source_universe_ids": [
-          7018190066,
-          10780718533
-        ],
-        "buildability": "shared",
-        "build_note": "Orchard, grove and ridge are terrain; bell clues and chime panels are mechanics.",
-        "design": {
-          "kind": "progression",
-          "opening": "Use the bell to find one tree and copy its pitch and shape at a nearby chime stand.",
-          "systems": "Found trees reveal replayable clues. Chime panels check an ordered sequence and explain a mismatch without consuming clues.",
-          "release_content": "An orchard clearing, a grove and a ridge. Add one local sequence in each area plus a final panel combining clues from all three.",
-          "return_hook": "Return for alternate chime panels and discover shortcuts between areas.",
-          "playtest": "Find clues with sound muted, enter a wrong sequence and solve the final panel using clues found in all three areas.",
-          "locations": [
-            "Orchard Clearing",
-            "Chime Grove",
-            "Chime Ridge"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Mute sound, find a tree and copy the shape clue at the chime stand.",
-              "expected": "The clue can be used without sound and the panel accepts the matching input."
-            },
-            {
-              "id": "core-loop",
-              "action": "Enter a wrong sequence, then solve the final panel using clues from all three areas.",
-              "expected": "The game shows the mismatch, keeps the clues and accepts the combined sequence."
-            },
-            {
-              "id": "location-1",
-              "location": "Orchard Clearing",
-              "action": "Travel from spawn to Orchard Clearing and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Chime Grove",
-              "action": "Travel from spawn to Chime Grove and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Chime Ridge",
-              "action": "Travel from spawn to Chime Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "open_world",
-            "size_x": 384,
-            "size_z": 384,
-            "max_height_studs": 48,
-            "terrain": "An orchard clearing, a grove and a ridge, each with a chime stand."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "Use the bell to find one tree and copy its pitch and shape at a nearby chime stand.",
-            "systems": "Found trees reveal replayable clues. Chime panels check an ordered sequence and explain a mismatch without consuming clues.",
-            "return_hook": "Return for alternate chime panels and discover shortcuts between areas.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Mute sound, find a tree and copy the shape clue at the chime stand.",
-                "expected": "The clue can be used without sound and the panel accepts the matching input."
-              },
-              {
-                "id": "core-loop",
-                "action": "Enter a wrong sequence, then solve the final panel using clues from all three areas.",
-                "expected": "The game shows the mismatch, keeps the clues and accepts the combined sequence."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "open_world",
-              "size_x": 384,
-              "size_z": 384,
-              "max_height_studs": 48,
-              "terrain": "An orchard clearing, a grove and a ridge, each with a chime stand."
-            },
-            "locations": [
-              "Orchard Clearing",
-              "Chime Grove",
-              "Chime Ridge"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Orchard Clearing",
-                "action": "Travel from spawn to Orchard Clearing and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Chime Grove",
-                "action": "Travel from spawn to Chime Grove and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Chime Ridge",
-                "action": "Travel from spawn to Chime Ridge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.8118,
-        "source_health": {
-          "avg_like_ratio": 0.8118,
-          "avg_visits_per_day": 4848162.36,
-          "sources_with_rates": 2
-        },
-        "evidence": {
-          "7018190066": "2026-12-14T22:30:58+00:00",
-          "10780718533": "2026-12-14T22:31:17+00:00"
+          "7018190066": "2026-12-15T01:59:29+00:00",
+          "9297902951": "2026-12-15T01:59:32+00:00",
+          "10774617307": "2026-12-15T01:59:45+00:00"
         }
       }
     ],
@@ -390,9 +390,9 @@
         "player_action": "Cross an old printworks where rolling stamps briefly make safe platforms.",
         "design_focus": "Show the next stamp's footprint early and respawn close to missed jumps.",
         "source_universe_ids": [
-          703124385,
+          4227209361,
           3310460039,
-          597286316
+          703124385
         ],
         "buildability": "world_builder",
         "build_note": "The stamped course is the game; timing and split times are light game-builder mechanics.",
@@ -498,16 +498,16 @@
             ]
           }
         },
-        "rank_score": 0.6266,
+        "rank_score": 0.6532,
         "source_health": {
-          "avg_like_ratio": 0.6266,
-          "avg_visits_per_day": 4110749.73,
+          "avg_like_ratio": 0.6532,
+          "avg_visits_per_day": 4094968.48,
           "sources_with_rates": 3
         },
         "evidence": {
-          "703124385": "2026-12-14T22:30:48+00:00",
-          "3310460039": "2026-12-14T22:30:51+00:00",
-          "597286316": "2026-12-14T22:30:48+00:00"
+          "4227209361": "2026-12-15T01:59:22+00:00",
+          "3310460039": "2026-12-15T01:59:22+00:00",
+          "703124385": "2026-12-15T01:59:15+00:00"
         }
       }
     ],
@@ -520,8 +520,8 @@
         "source_universe_ids": [
           10777508357,
           2936053166,
-          2729513759,
-          10772740216
+          10772740216,
+          10774657974
         ],
         "buildability": "game_builder",
         "build_note": "Countdown, reveal, input and results are server-run; the boards are flat terrain.",
@@ -627,17 +627,17 @@
             ]
           }
         },
-        "rank_score": 0.8078,
+        "rank_score": 0.7946,
         "source_health": {
-          "avg_like_ratio": 0.8078,
-          "avg_visits_per_day": 790581.19,
+          "avg_like_ratio": 0.7946,
+          "avg_visits_per_day": 763750.03,
           "sources_with_rates": 4
         },
         "evidence": {
-          "10777508357": "2026-12-14T22:31:14+00:00",
-          "2936053166": "2026-12-14T22:30:51+00:00",
-          "2729513759": "2026-12-14T22:30:51+00:00",
-          "10772740216": "2026-12-14T22:31:07+00:00"
+          "10777508357": "2026-12-15T01:59:51+00:00",
+          "2936053166": "2026-12-15T01:59:19+00:00",
+          "10772740216": "2026-12-15T01:59:41+00:00",
+          "10774657974": "2026-12-15T01:59:45+00:00"
         }
       }
     ],
@@ -648,6 +648,7 @@
         "player_action": "Turn three shutters until their combined shadows match the postcard on the wall.",
         "design_focus": "Show each shadow move in real time and display the target next to the result.",
         "source_universe_ids": [
+          10421901778,
           10770449429,
           9948575164
         ],
@@ -755,15 +756,156 @@
             ]
           }
         },
-        "rank_score": 0.7372,
+        "rank_score": 0.8101,
         "source_health": {
-          "avg_like_ratio": 0.7372,
-          "avg_visits_per_day": 254650.59,
-          "sources_with_rates": 2
+          "avg_like_ratio": 0.8101,
+          "avg_visits_per_day": 267746.91,
+          "sources_with_rates": 3
         },
         "evidence": {
-          "10770449429": "2026-12-14T22:31:07+00:00",
-          "9948575164": "2026-12-14T22:31:01+00:00"
+          "10421901778": "2026-12-15T01:59:35+00:00",
+          "10770449429": "2026-12-15T01:59:38+00:00",
+          "9948575164": "2026-12-15T01:59:32+00:00"
+        }
+      },
+      {
+        "id": "puzzles-rounds",
+        "title": "Postcard Relay",
+        "player_action": "Rotate shutters to match a shadow in three short rounds with different starting angles.",
+        "design_focus": "Show the target beside the moving shadow and make restarts immediate.",
+        "source_universe_ids": [
+          9948575164,
+          10421901778,
+          10770449429
+        ],
+        "buildability": "game_builder",
+        "build_note": "Shutter rounds, timing and mismatch feedback are mechanics; the galleries are small terrain.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Match a sample shadow before joining the first scored shutter round.",
+          "systems": "Each round changes the starting angles and target. Server timing ties submitted silhouettes to the current round and provides clear mismatch feedback.",
+          "release_content": "Practice gallery plus easy, moving-light and overlap rounds. Include countdown, accessible targets, results and reset after all three rounds.",
+          "return_hook": "Replay to improve solve time across different starting arrangements.",
+          "playtest": "Solve all three rounds, allow one to time out in a second match and verify the next match resets shutters and score.",
+          "locations": [
+            "Practice Gallery",
+            "Easy Gallery",
+            "Moving Light Gallery",
+            "Overlap Gallery"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Match the sample shadow, then join a scored round.",
+              "expected": "The sample confirms success and the round shows its target."
+            },
+            {
+              "id": "core-loop",
+              "action": "Solve all three rounds, let a later round time out, then start a new match.",
+              "expected": "Results record the time-out and the new match starts with reset shutters and score."
+            },
+            {
+              "id": "location-1",
+              "location": "Practice Gallery",
+              "action": "Travel from spawn to Practice Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Easy Gallery",
+              "action": "Travel from spawn to Easy Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Moving Light Gallery",
+              "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-4",
+              "location": "Overlap Gallery",
+              "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "galleries",
+            "size_x": 256,
+            "size_z": 256,
+            "max_height_studs": 32,
+            "terrain": "A practice gallery plus easy, moving-light and overlap round galleries."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Match a sample shadow before joining the first scored shutter round.",
+            "systems": "Each round changes the starting angles and target. Server timing ties submitted silhouettes to the current round and provides clear mismatch feedback.",
+            "return_hook": "Replay to improve solve time across different starting arrangements.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Match the sample shadow, then join a scored round.",
+                "expected": "The sample confirms success and the round shows its target."
+              },
+              {
+                "id": "core-loop",
+                "action": "Solve all three rounds, let a later round time out, then start a new match.",
+                "expected": "Results record the time-out and the new match starts with reset shutters and score."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "galleries",
+              "size_x": 256,
+              "size_z": 256,
+              "max_height_studs": 32,
+              "terrain": "A practice gallery plus easy, moving-light and overlap round galleries."
+            },
+            "locations": [
+              "Practice Gallery",
+              "Easy Gallery",
+              "Moving Light Gallery",
+              "Overlap Gallery"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Practice Gallery",
+                "action": "Travel from spawn to Practice Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Easy Gallery",
+                "action": "Travel from spawn to Easy Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Moving Light Gallery",
+                "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-4",
+                "location": "Overlap Gallery",
+                "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.8101,
+        "source_health": {
+          "avg_like_ratio": 0.8101,
+          "avg_visits_per_day": 267746.91,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "9948575164": "2026-12-15T01:59:32+00:00",
+          "10421901778": "2026-12-15T01:59:35+00:00",
+          "10770449429": "2026-12-15T01:59:38+00:00"
         }
       }
     ],
@@ -887,15 +1029,15 @@
         "rank_score": 0.9391,
         "source_health": {
           "avg_like_ratio": 0.9391,
-          "avg_visits_per_day": 5845912.4,
+          "avg_visits_per_day": 5862400.98,
           "sources_with_rates": 5
         },
         "evidence": {
-          "10774764208": "2026-12-14T22:31:11+00:00",
-          "994732206": "2026-12-14T22:30:48+00:00",
-          "4658598196": "2026-12-14T22:30:54+00:00",
-          "8172250815": "2026-12-14T22:30:58+00:00",
-          "1451439645": "2026-12-14T22:30:51+00:00"
+          "10774764208": "2026-12-15T01:59:45+00:00",
+          "994732206": "2026-12-15T01:59:15+00:00",
+          "4658598196": "2026-12-15T01:59:22+00:00",
+          "8172250815": "2026-12-15T01:59:29+00:00",
+          "1451439645": "2026-12-15T01:59:19+00:00"
         }
       }
     ],
@@ -1017,13 +1159,13 @@
         "rank_score": 0.875,
         "source_health": {
           "avg_like_ratio": 0.875,
-          "avg_visits_per_day": 17420373.53,
+          "avg_visits_per_day": 17420542.4,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1686885941": "2026-12-14T22:30:51+00:00",
-          "5203828273": "2026-12-14T22:30:54+00:00",
-          "3240075297": "2026-12-14T22:30:51+00:00"
+          "1686885941": "2026-12-15T01:59:19+00:00",
+          "5203828273": "2026-12-15T01:59:25+00:00",
+          "3240075297": "2026-12-15T01:59:22+00:00"
         }
       },
       {
@@ -1158,14 +1300,14 @@
         "rank_score": 0.8724,
         "source_health": {
           "avg_like_ratio": 0.8724,
-          "avg_visits_per_day": 16395000.95,
+          "avg_visits_per_day": 16395285.83,
           "sources_with_rates": 4
         },
         "evidence": {
-          "1686885941": "2026-12-14T22:30:51+00:00",
-          "383310974": "2026-12-14T22:30:48+00:00",
-          "5203828273": "2026-12-14T22:30:54+00:00",
-          "3240075297": "2026-12-14T22:30:51+00:00"
+          "1686885941": "2026-12-15T01:59:19+00:00",
+          "383310974": "2026-12-15T01:59:15+00:00",
+          "5203828273": "2026-12-15T01:59:25+00:00",
+          "3240075297": "2026-12-15T01:59:22+00:00"
         }
       },
       {
@@ -1283,11 +1425,11 @@
         "rank_score": 0.8647,
         "source_health": {
           "avg_like_ratio": 0.8647,
-          "avg_visits_per_day": 13318883.2,
+          "avg_visits_per_day": 13319516.13,
           "sources_with_rates": 1
         },
         "evidence": {
-          "383310974": "2026-12-14T22:30:48+00:00"
+          "383310974": "2026-12-15T01:59:15+00:00"
         }
       }
     ],
@@ -1301,7 +1443,7 @@
           6035872082,
           10773416193,
           5995470825,
-          10776916779
+          9294074907
         ],
         "buildability": "game_builder",
         "build_note": "Bounce rules, targets and scoring are mechanics; the yards are flat terrain.",
@@ -1407,28 +1549,156 @@
             ]
           }
         },
-        "rank_score": 0.88,
+        "rank_score": 0.8956,
         "source_health": {
-          "avg_like_ratio": 0.88,
-          "avg_visits_per_day": 6213610.29,
+          "avg_like_ratio": 0.8956,
+          "avg_visits_per_day": 6569046.31,
           "sources_with_rates": 4
         },
         "evidence": {
-          "6035872082": "2026-12-14T22:30:54+00:00",
-          "10773416193": "2026-12-14T22:31:07+00:00",
-          "5995470825": "2026-12-14T22:30:54+00:00",
-          "10776916779": "2026-12-14T22:31:14+00:00"
+          "6035872082": "2026-12-15T01:59:25+00:00",
+          "10773416193": "2026-12-15T01:59:41+00:00",
+          "5995470825": "2026-12-15T01:59:25+00:00",
+          "9294074907": "2026-12-15T01:59:32+00:00"
         }
       }
     ],
     "Simulation": [
+      {
+        "id": "building",
+        "title": "Rainpipe Rooftops",
+        "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
+        "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
+        "source_universe_ids": [
+          10563114921,
+          10776692342,
+          10773618503,
+          7709344486
+        ],
+        "buildability": "shared",
+        "build_note": "Rooftops are terrain; snapping, flow preview and watering are mechanics.",
+        "design": {
+          "kind": "progression",
+          "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
+          "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
+          "release_content": "Three rooftops: one straight courtyard, one branching greenhouse and one roof with two competing planters. Add free rearrangement after completion.",
+          "return_hook": "Return to improve water distribution and find unused solutions.",
+          "playtest": "Build a working route on each roof, remove a piece and verify the preview and actual water flow agree.",
+          "locations": [
+            "Straight Courtyard",
+            "Branching Greenhouse",
+            "Two Planter Roof"
+          ],
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Place a straight gutter and run the first shower.",
+              "expected": "The preview and the water flow both show water reaching the planter."
+            },
+            {
+              "id": "core-loop",
+              "action": "Build a route on each roof and remove a gutter.",
+              "expected": "Both the flow preview and the shower reflect the changed route."
+            },
+            {
+              "id": "location-1",
+              "location": "Straight Courtyard",
+              "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-2",
+              "location": "Branching Greenhouse",
+              "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            },
+            {
+              "id": "location-3",
+              "location": "Two Planter Roof",
+              "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
+              "expected": "The location is reachable and its activity responds to the player."
+            }
+          ],
+          "world_shape": {
+            "shape": "rooftops",
+            "size_x": 256,
+            "size_z": 256,
+            "max_height_studs": 64,
+            "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
+            "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
+            "return_hook": "Return to improve water distribution and find unused solutions.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Place a straight gutter and run the first shower.",
+                "expected": "The preview and the water flow both show water reaching the planter."
+              },
+              {
+                "id": "core-loop",
+                "action": "Build a route on each roof and remove a gutter.",
+                "expected": "Both the flow preview and the shower reflect the changed route."
+              }
+            ]
+          },
+          "terrain": {
+            "world_shape": {
+              "shape": "rooftops",
+              "size_x": 256,
+              "size_z": 256,
+              "max_height_studs": 64,
+              "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
+            },
+            "locations": [
+              "Straight Courtyard",
+              "Branching Greenhouse",
+              "Two Planter Roof"
+            ],
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Straight Courtyard",
+                "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-2",
+                "location": "Branching Greenhouse",
+                "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              },
+              {
+                "id": "location-3",
+                "location": "Two Planter Roof",
+                "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
+                "expected": "The location is reachable and its activity responds to the player."
+              }
+            ]
+          }
+        },
+        "rank_score": 0.9094,
+        "source_health": {
+          "avg_like_ratio": 0.9094,
+          "avg_visits_per_day": 58212404.03,
+          "sources_with_rates": 4
+        },
+        "evidence": {
+          "10563114921": "2026-12-15T01:59:35+00:00",
+          "10776692342": "2026-12-15T01:59:48+00:00",
+          "10773618503": "2026-12-15T01:59:41+00:00",
+          "7709344486": "2026-12-15T01:59:29+00:00"
+        }
+      },
       {
         "id": "collecting-building",
         "title": "Cloudcatcher Roofs",
         "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
         "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
         "source_universe_ids": [
-          601130232,
+          7709344486,
           10563114921,
           10773618503,
           10776692342
@@ -1537,267 +1807,17 @@
             ]
           }
         },
-        "rank_score": 0.9357,
+        "rank_score": 0.9094,
         "source_health": {
-          "avg_like_ratio": 0.9357,
-          "avg_visits_per_day": 26197312.5,
+          "avg_like_ratio": 0.9094,
+          "avg_visits_per_day": 58212404.03,
           "sources_with_rates": 4
         },
         "evidence": {
-          "601130232": "2026-12-14T22:30:48+00:00",
-          "10563114921": "2026-12-14T22:31:04+00:00",
-          "10773618503": "2026-12-14T22:31:07+00:00",
-          "10776692342": "2026-12-14T22:31:14+00:00"
-        }
-      },
-      {
-        "id": "collecting",
-        "title": "Pocket Weather",
-        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
-        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
-        "source_universe_ids": [
-          10563114921,
-          601130232
-        ],
-        "buildability": "game_builder",
-        "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
-        "design": {
-          "kind": "progression",
-          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
-          "return_hook": "Watch for different weather and fill missing display slots.",
-          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
-          "locations": [
-            "Launch Dock",
-            "Narrow Ridge",
-            "Drift Basin"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Catch a slow puff and bottle it at the dock.",
-              "expected": "The matching bottle appears in the display."
-            },
-            {
-              "id": "core-loop",
-              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-              "expected": "The spill can be recovered from and both bottle types remain on display."
-            },
-            {
-              "id": "location-1",
-              "location": "Launch Dock",
-              "action": "Travel from spawn to Launch Dock and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Narrow Ridge",
-              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Drift Basin",
-              "action": "Travel from spawn to Drift Basin and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "drift_basin",
-            "size_x": 384,
-            "size_z": 384,
-            "max_height_studs": 48,
-            "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-            "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-            "return_hook": "Watch for different weather and fill missing display slots.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Catch a slow puff and bottle it at the dock.",
-                "expected": "The matching bottle appears in the display."
-              },
-              {
-                "id": "core-loop",
-                "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-                "expected": "The spill can be recovered from and both bottle types remain on display."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "drift_basin",
-              "size_x": 384,
-              "size_z": 384,
-              "max_height_studs": 48,
-              "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
-            },
-            "locations": [
-              "Launch Dock",
-              "Narrow Ridge",
-              "Drift Basin"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Launch Dock",
-                "action": "Travel from spawn to Launch Dock and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Narrow Ridge",
-                "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Drift Basin",
-                "action": "Travel from spawn to Drift Basin and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.9339,
-        "source_health": {
-          "avg_like_ratio": 0.9339,
-          "avg_visits_per_day": 47356408.31,
-          "sources_with_rates": 2
-        },
-        "evidence": {
-          "10563114921": "2026-12-14T22:31:04+00:00",
-          "601130232": "2026-12-14T22:30:48+00:00"
-        }
-      },
-      {
-        "id": "building",
-        "title": "Rainpipe Rooftops",
-        "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
-        "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
-        "source_universe_ids": [
-          10563114921,
-          10776692342,
-          10773618503
-        ],
-        "buildability": "shared",
-        "build_note": "Rooftops are terrain; snapping, flow preview and watering are mechanics.",
-        "design": {
-          "kind": "progression",
-          "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
-          "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
-          "release_content": "Three rooftops: one straight courtyard, one branching greenhouse and one roof with two competing planters. Add free rearrangement after completion.",
-          "return_hook": "Return to improve water distribution and find unused solutions.",
-          "playtest": "Build a working route on each roof, remove a piece and verify the preview and actual water flow agree.",
-          "locations": [
-            "Straight Courtyard",
-            "Branching Greenhouse",
-            "Two Planter Roof"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Place a straight gutter and run the first shower.",
-              "expected": "The preview and the water flow both show water reaching the planter."
-            },
-            {
-              "id": "core-loop",
-              "action": "Build a route on each roof and remove a gutter.",
-              "expected": "Both the flow preview and the shower reflect the changed route."
-            },
-            {
-              "id": "location-1",
-              "location": "Straight Courtyard",
-              "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Branching Greenhouse",
-              "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Two Planter Roof",
-              "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "rooftops",
-            "size_x": 256,
-            "size_z": 256,
-            "max_height_studs": 64,
-            "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
-            "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
-            "return_hook": "Return to improve water distribution and find unused solutions.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Place a straight gutter and run the first shower.",
-                "expected": "The preview and the water flow both show water reaching the planter."
-              },
-              {
-                "id": "core-loop",
-                "action": "Build a route on each roof and remove a gutter.",
-                "expected": "Both the flow preview and the shower reflect the changed route."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "rooftops",
-              "size_x": 256,
-              "size_z": 256,
-              "max_height_studs": 64,
-              "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
-            },
-            "locations": [
-              "Straight Courtyard",
-              "Branching Greenhouse",
-              "Two Planter Roof"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Straight Courtyard",
-                "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Branching Greenhouse",
-                "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Two Planter Roof",
-                "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.9289,
-        "source_health": {
-          "avg_like_ratio": 0.9289,
-          "avg_visits_per_day": 34429403.9,
-          "sources_with_rates": 3
-        },
-        "evidence": {
-          "10563114921": "2026-12-14T22:31:04+00:00",
-          "10776692342": "2026-12-14T22:31:14+00:00",
-          "10773618503": "2026-12-14T22:31:07+00:00"
+          "7709344486": "2026-12-15T01:59:29+00:00",
+          "10563114921": "2026-12-15T01:59:35+00:00",
+          "10773618503": "2026-12-15T01:59:41+00:00",
+          "10776692342": "2026-12-15T01:59:48+00:00"
         }
       }
     ],
@@ -1921,7 +1941,7 @@
           "sources_with_rates": 1
         },
         "evidence": {
-          "7430918530": "2026-12-14T22:30:58+00:00"
+          "7430918530": "2026-12-15T01:59:29+00:00"
         }
       }
     ],
@@ -1936,7 +1956,7 @@
           7529591378,
           10770730129,
           10155360168,
-          10767012496
+          184199275
         ],
         "buildability": "game_builder",
         "build_note": "Possession, score and the match clock are server-owned; the courts are flat terrain.",
@@ -2042,18 +2062,18 @@
             ]
           }
         },
-        "rank_score": 0.8916,
+        "rank_score": 0.8861,
         "source_health": {
-          "avg_like_ratio": 0.8916,
-          "avg_visits_per_day": 2952662.88,
+          "avg_like_ratio": 0.8861,
+          "avg_visits_per_day": 2277400.1,
           "sources_with_rates": 5
         },
         "evidence": {
-          "6931042565": "2026-12-14T22:30:58+00:00",
-          "7529591378": "2026-12-14T22:30:58+00:00",
-          "10770730129": "2026-12-14T22:31:07+00:00",
-          "10155360168": "2026-12-14T22:31:01+00:00",
-          "10767012496": "2026-12-14T22:31:04+00:00"
+          "6931042565": "2026-12-15T01:59:25+00:00",
+          "7529591378": "2026-12-15T01:59:29+00:00",
+          "10770730129": "2026-12-15T01:59:38+00:00",
+          "10155360168": "2026-12-15T01:59:32+00:00",
+          "184199275": "2026-12-15T01:59:15+00:00"
         }
       }
     ],
@@ -2175,13 +2195,13 @@
         "rank_score": 0.9693,
         "source_health": {
           "avg_like_ratio": 0.9693,
-          "avg_visits_per_day": 772729.41,
+          "avg_visits_per_day": 773459.91,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1176784616": "2026-12-14T22:30:48+00:00",
-          "7660436108": "2026-12-14T22:30:58+00:00",
-          "10776693015": "2026-12-14T22:31:14+00:00"
+          "1176784616": "2026-12-15T01:59:19+00:00",
+          "7660436108": "2026-12-15T01:59:29+00:00",
+          "10776693015": "2026-12-15T01:59:48+00:00"
         }
       },
       {
@@ -2303,153 +2323,15 @@
         "rank_score": 0.9394,
         "source_health": {
           "avg_like_ratio": 0.9394,
-          "avg_visits_per_day": 1766063.37,
+          "avg_visits_per_day": 1766694.72,
           "sources_with_rates": 5
         },
         "evidence": {
-          "3183403065": "2026-12-14T22:30:51+00:00",
-          "4778845442": "2026-12-14T22:30:54+00:00",
-          "7660436108": "2026-12-14T22:30:58+00:00",
-          "10776693015": "2026-12-14T22:31:14+00:00",
-          "1176784616": "2026-12-14T22:30:48+00:00"
-        }
-      },
-      {
-        "id": "puzzles-rounds",
-        "title": "Postcard Relay",
-        "player_action": "Rotate shutters to match a shadow in three short rounds with different starting angles.",
-        "design_focus": "Show the target beside the moving shadow and make restarts immediate.",
-        "source_universe_ids": [
-          3183403065,
-          4778845442
-        ],
-        "buildability": "game_builder",
-        "build_note": "Shutter rounds, timing and mismatch feedback are mechanics; the galleries are small terrain.",
-        "design": {
-          "kind": "rounds",
-          "opening": "Match a sample shadow before joining the first scored shutter round.",
-          "systems": "Each round changes the starting angles and target. Server timing ties submitted silhouettes to the current round and provides clear mismatch feedback.",
-          "release_content": "Practice gallery plus easy, moving-light and overlap rounds. Include countdown, accessible targets, results and reset after all three rounds.",
-          "return_hook": "Replay to improve solve time across different starting arrangements.",
-          "playtest": "Solve all three rounds, allow one to time out in a second match and verify the next match resets shutters and score.",
-          "locations": [
-            "Practice Gallery",
-            "Easy Gallery",
-            "Moving Light Gallery",
-            "Overlap Gallery"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Match the sample shadow, then join a scored round.",
-              "expected": "The sample confirms success and the round shows its target."
-            },
-            {
-              "id": "core-loop",
-              "action": "Solve all three rounds, let a later round time out, then start a new match.",
-              "expected": "Results record the time-out and the new match starts with reset shutters and score."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Gallery",
-              "action": "Travel from spawn to Practice Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Easy Gallery",
-              "action": "Travel from spawn to Easy Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Moving Light Gallery",
-              "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-4",
-              "location": "Overlap Gallery",
-              "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "galleries",
-            "size_x": 256,
-            "size_z": 256,
-            "max_height_studs": 32,
-            "terrain": "A practice gallery plus easy, moving-light and overlap round galleries."
-          },
-          "mechanics": {
-            "kind": "rounds",
-            "opening": "Match a sample shadow before joining the first scored shutter round.",
-            "systems": "Each round changes the starting angles and target. Server timing ties submitted silhouettes to the current round and provides clear mismatch feedback.",
-            "return_hook": "Replay to improve solve time across different starting arrangements.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Match the sample shadow, then join a scored round.",
-                "expected": "The sample confirms success and the round shows its target."
-              },
-              {
-                "id": "core-loop",
-                "action": "Solve all three rounds, let a later round time out, then start a new match.",
-                "expected": "Results record the time-out and the new match starts with reset shutters and score."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "galleries",
-              "size_x": 256,
-              "size_z": 256,
-              "max_height_studs": 32,
-              "terrain": "A practice gallery plus easy, moving-light and overlap round galleries."
-            },
-            "locations": [
-              "Practice Gallery",
-              "Easy Gallery",
-              "Moving Light Gallery",
-              "Overlap Gallery"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Practice Gallery",
-                "action": "Travel from spawn to Practice Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Easy Gallery",
-                "action": "Travel from spawn to Easy Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Moving Light Gallery",
-                "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-4",
-                "location": "Overlap Gallery",
-                "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.8945,
-        "source_health": {
-          "avg_like_ratio": 0.8945,
-          "avg_visits_per_day": 3256064.3,
-          "sources_with_rates": 2
-        },
-        "evidence": {
-          "3183403065": "2026-12-14T22:30:51+00:00",
-          "4778845442": "2026-12-14T22:30:54+00:00"
+          "3183403065": "2026-12-15T01:59:22+00:00",
+          "4778845442": "2026-12-15T01:59:22+00:00",
+          "7660436108": "2026-12-15T01:59:29+00:00",
+          "10776693015": "2026-12-15T01:59:48+00:00",
+          "1176784616": "2026-12-15T01:59:19+00:00"
         }
       }
     ],
@@ -2572,14 +2454,14 @@
         "rank_score": 0.8716,
         "source_health": {
           "avg_like_ratio": 0.8716,
-          "avg_visits_per_day": 6292086.06,
+          "avg_visits_per_day": 6299664.88,
           "sources_with_rates": 4
         },
         "evidence": {
-          "66654135": "2026-12-14T22:30:48+00:00",
-          "5569032992": "2026-12-14T22:30:54+00:00",
-          "6331902150": "2026-12-14T22:30:54+00:00",
-          "10777305926": "2026-12-14T22:31:14+00:00"
+          "66654135": "2026-12-15T01:59:15+00:00",
+          "5569032992": "2026-12-15T01:59:25+00:00",
+          "6331902150": "2026-12-15T01:59:25+00:00",
+          "10777305926": "2026-12-15T01:59:48+00:00"
         }
       }
     ]
