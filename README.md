@@ -26,8 +26,8 @@ scripts are private to each game's creator, and no public API exposes them.
   records `resume_after` in `data/observations/collection-state.json`
   and the next run resumes from its checkpoint instead of re-fetching.
 - All Roblox calls are public, keyless JSON APIs. Nothing downloads
-  place files or uses cookies. (The separate weekly video-learning job
-  below is the one exception to "no HTML": it reads public YouTube
+  place files or uses cookies. (The separate weekly video-learning run
+  on Kyle's PC, below, is the one exception to "no HTML": it reads public YouTube
   search pages, captions and storyboard sheets.) The social-links endpoint was
   withdrawn in Sep 2026 and now returns 404 for keyless callers — that
   is expected and non-fatal, and `social_links` stays blank.
@@ -83,9 +83,21 @@ readable — missing columns default to `""`).
 
 ### Video learning — `video_learning.py`
 
-Weekly job (`.github/workflows/video-learning.yml`, Mondays 05:23 UTC
-plus manual dispatch), separate from collection so YouTube blocking it
-can never break the 3-hourly run. Each run studies 2 breakout-watchlist
+Runs weekly on Kyle's PC, not in GitHub Actions: YouTube blocks
+Actions servers from fetching captions/storyboards (run #3,
+2026-12-15: HTTP 403/429 on all 80 fetch attempts across 4 player
+clients, 0 transcripts, 0 frames). Double-click
+`Run-Video-Learning-Local.bat` to run it now;
+`Install-Video-Learning-Schedule.bat` registers the "Collector Video
+Learning" Windows scheduled task (Mondays 09:00 local, catches up if
+the PC was off; `Remove-Video-Learning-Schedule.bat` removes it).
+The runner (`tools/local_video_learning.ps1`) installs missing tools
+via winget, pulls, runs with a local venv + Ollama, and commits/pushes
+only the two report files when they change. The GitHub workflow
+(`.github/workflows/video-learning.yml`) is manual/diagnostic only —
+no schedule. Either way it stays separate from collection so YouTube
+blocking it can never break the 3-hourly run. Each run studies
+2 breakout-watchlist
 games + 1 popular benchmark in the same category where possible
 (categories rotate between runs; each game's role is recorded). For
 each game it picks one gameplay and one review video (recent, captioned
@@ -116,13 +128,13 @@ new-combination slot, so maps stay varied. Only derived
 tags/summaries/recipes, video ids/links, evidence timestamps and
 scores are stored — never videos, frames or full transcripts.
 Everything is fail-soft: missing yt-dlp/ffmpeg/model or a YouTube block
-degrades to transcript-only or skips that video/game. The workflow
-installs yt-dlp into the same interpreter that runs the script
-(setup-python + `python -m pip`, with a `sys.executable -m yt_dlp`
-fallback in code), installs deno (the JS runtime yt-dlp enables by
-default for YouTube extraction; an existing node is passed via
-`--js-runtimes` instead), ensures ffmpeg, and verifies the tools in
-the log. Caption/storyboard fetches try the default YouTube player
+degrades to transcript-only or skips that video/game. Both runners
+install yt-dlp into the same interpreter that runs the script (local:
+`.venv-video`; workflow: setup-python + `python -m pip`; code also
+falls back to `sys.executable -m yt_dlp`), install deno (the JS
+runtime yt-dlp enables by default for YouTube extraction; an existing
+node is passed via `--js-runtimes` instead), ensure ffmpeg, and
+verify the tools in the log. Caption/storyboard fetches try the default YouTube player
 client first, then `tv`/`web_safari`/`mweb` fallbacks, stopping at
 the first success. Every failed yt-dlp attempt logs its returncode,
 player client, failure class (bot check, HTTP 403/429, PO token, no
