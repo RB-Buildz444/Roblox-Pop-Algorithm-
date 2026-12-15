@@ -15,6 +15,7 @@ import uuid
 import builder_research
 import game_ideas
 import learning
+import reddit_reviews
 import research
 import vision
 from datetime import datetime, timedelta, timezone
@@ -268,6 +269,10 @@ def update_reports(directory, now):
     # Thumbnail vision is opt-in (COLLECTOR_VISION, set by the workflow)
     # and fail-soft inside vision.refresh: it never blocks collection.
     vision.refresh(directory, read_rows)
+    # Reddit reviews trigger every run in the GitHub collect job and
+    # are fail-soft inside reddit_reviews.refresh: a Reddit/archive
+    # block labels the reviews run degraded, never collection.
+    reddit_reviews.refresh(directory, read_rows)
 
 
 def collect(output_dir, run_id):

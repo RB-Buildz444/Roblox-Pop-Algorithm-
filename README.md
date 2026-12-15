@@ -79,6 +79,7 @@ readable — missing columns default to `""`).
 | `builder-research.json` | `builder_research.report` | Games <1,000 typical players that are ≥20% above their 7-day baseline for 3 consecutive snapshots, with listing evidence and flat/declining peers. Includes `trend_summary` (up/down over 24 h and 7 d) and `games_excluded_abandoned`. |
 | `thumbnail-vision.json` | `vision.refresh` | Checklist tags (setting/layout/buildings/characters/ui/text) for top-game and breakout-riser thumbnails from a small CPU vision model in the collect job, cached by picture hash, fail-soft. |
 | `video-learning.json`, `video-learning.md` | `video_learning.refresh` | Map ideas learned from gameplay/review video transcripts (see below). |
+| `reddit-reviews.json`, `reddit-reviews.md` | `reddit_reviews.refresh` | What players are really saying on Reddit about checked games: rotating batch every run, praise/complaint/place notes with source links (see below). |
 | `game-ideas.json` (schema v4) | `game_ideas.publish` | Up to 5 original game briefs per genre (title, player action, design focus, source universe ids, rank score + source health, buildability tag, full release design + playtest checks), built from the top 5 games per genre by player count. Each idea appears in one home genre only, briefs are ranked by their sources' live like-ratio then visits/day, and every design carries a `world_shape` preset (shape, size, max height — all inside Roblox limits) plus a mechanics/terrain split. Abandoned games are never brief sources. |
 
 ### Transcript learning — `video_learning.py`
@@ -161,6 +162,35 @@ health is labelled in `video-learning.md` and the log: healthy
 (every chosen video produced a transcript), partial (some
 transcripts downloaded, some videos empty and retrying), or
 degraded (no transcripts at all).
+
+### Reddit reviews — `reddit_reviews.py`
+
+Written into the Collector and triggered on every collect run in
+GitHub Actions (Kyle, 2026-12-15: full-on reviews, what people are
+really saying, nothing to run on his computer). Each run checks a
+rotating batch of ~10 games — breakout watchlist first, then popular
+and tracked games, never-checked/stale first so the tracked list is
+covered over time — searching r/roblox and r/robloxgamedev posts and
+comments from the last year. Derived notes only (praise, complaints,
+places/gathering talk; mechanics separate) with source links, scores
+and short excerpts; posts/comments are cached by id and never
+re-read, and patterns confirmed across 2+ games are listed in
+`reddit-reviews.md`.
+
+Access route, verified 2026-12-15: reddit.com's unauthenticated JSON
+endpoints return HTTP 403 to server traffic and the Arctic Shift
+archive's keyword search times out on r/roblox, so the primary
+source is the Pullpush public Reddit archive (api.pullpush.io, no
+key, exact-phrase search), with direct reddit.com search as a
+fallback. Requests are paced (2s), capped (40/run) and
+time-budgeted (600s inside the 30-minute job). Everything is
+fail-soft: a block/429/timeout labels the reviews run degraded with
+the cause in the report and collection still finishes. The first
+live GitHub run is the verdict on archive access from Actions IPs.
+Enabled in the GitHub collect job or with
+`COLLECTOR_REDDIT_REVIEWS=1`; `=0` disables it. The local YouTube
+transcript tool above stays dormant/unused, and thumbnail vision is
+separate and unaffected.
 
 ### Retention
 
