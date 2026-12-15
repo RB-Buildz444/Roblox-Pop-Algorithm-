@@ -7,34 +7,124 @@
    "genre": "Simulation",
    "name": "Steal An Egg",
    "recipe": {
-    "avoid": [],
-    "backdrop": "sandbox",
-    "building_scale": [],
-    "colour_material_style": [],
-    "confidence": 0.0,
+    "avoid": [
+     "broken",
+     "low chance",
+     "expensive",
+     "hard to get"
+    ],
+    "backdrop": "indoor",
+    "building_scale": [
+     "none",
+     "structures",
+     "arena"
+    ],
+    "colour_material_style": [
+     "green",
+     "white",
+     "blue",
+     "red"
+    ],
+    "confidence": 1.0,
     "density": null,
     "districts": [
-     "sandbox",
-     "dinosaur",
-     "grass",
-     "blue sky"
+     "indoor",
+     "snowy",
+     "snow",
+     "arena"
     ],
     "evidence": [
      {
       "kind": "gameplay",
-      "timestamps": [],
-      "url": "https://www.youtube.com/watch?v=o6Tomxyf29I",
-      "video_id": "o6Tomxyf29I"
+      "timestamps": [
+       25,
+       55,
+       85,
+       120,
+       150,
+       185,
+       215,
+       250,
+       280,
+       315,
+       345,
+       380,
+       410,
+       445,
+       475,
+       510
+      ],
+      "url": "https://www.youtube.com/watch?v=_mU_qIEkWoU",
+      "video_id": "_mU_qIEkWoU"
+     },
+     {
+      "kind": "review",
+      "timestamps": [
+       25,
+       46,
+       55,
+       79,
+       84,
+       85,
+       115,
+       144,
+       145,
+       180,
+       191,
+       210,
+       240,
+       270,
+       287,
+       300,
+       311,
+       318,
+       335,
+       365
+      ],
+      "url": "https://www.youtube.com/watch?v=QfSuip85V60",
+      "video_id": "QfSuip85V60"
      }
     ],
     "genre": "Simulation",
-    "hub": null,
-    "landmarks_props": [],
-    "layout_type": [],
-    "mechanics_notes": [],
+    "hub": "static",
+    "landmarks_props": [
+     "christmas tree",
+     "arena",
+     "track",
+     "snowman",
+     "forest",
+     "cave"
+    ],
+    "layout_type": [
+     "static",
+     "open",
+     "track"
+    ],
+    "mechanics_notes": [
+     "unlock",
+     "trade",
+     "boss",
+     "mutation system",
+     "event-based",
+     "random chance",
+     "limited-time availability"
+    ],
     "name": "Steal An Egg",
-    "named_places": [],
-    "praise": [],
+    "named_places": [
+     "forest",
+     "cave",
+     "market",
+     "shop",
+     "base",
+     "dragon forge"
+    ],
+    "praise": [
+     "best",
+     "great",
+     "unique",
+     "rare",
+     "high reward"
+    ],
     "road_path_style": [],
     "role": "popular_benchmark",
     "spawn_gathering_flow": null,
@@ -42,6 +132,19 @@
    },
    "role": "popular_benchmark",
    "snapshots": [
+    {
+     "breakout_prediction": null,
+     "count": 449295,
+     "date": "2026-12-15",
+     "delta": -79384,
+     "like_ratio": 0.9114,
+     "role": "popular_benchmark",
+     "streak": 0,
+     "tags": [
+      "collecting",
+      "upgrades"
+     ]
+    },
     {
      "breakout_prediction": null,
      "count": 449295,
@@ -193,24 +296,64 @@
    "name": "Illegal Bugs",
    "recipe": {
     "avoid": [],
-    "backdrop": null,
-    "building_scale": [],
-    "colour_material_style": [],
-    "confidence": 0.0,
+    "backdrop": "indoor",
+    "building_scale": [
+     "none",
+     "cubes",
+     "blocks"
+    ],
+    "colour_material_style": [
+     "pink",
+     "blue",
+     "purple",
+     "white"
+    ],
+    "confidence": 1.0,
     "density": null,
-    "districts": [],
+    "districts": [
+     "indoor",
+     "game",
+     "arena",
+     "desert"
+    ],
     "evidence": [
      {
       "kind": "gameplay",
-      "timestamps": [],
+      "timestamps": [
+       25,
+       55,
+       90,
+       120,
+       155,
+       185,
+       220,
+       250,
+       285,
+       315,
+       350,
+       380,
+       415,
+       445,
+       480,
+       515
+      ],
       "url": "https://www.youtube.com/watch?v=eeE0TqqLu1M",
       "video_id": "eeE0TqqLu1M"
      }
     ],
     "genre": "Simulation",
-    "hub": null,
-    "landmarks_props": [],
-    "layout_type": [],
+    "hub": "grid",
+    "landmarks_props": [
+     "keyboard",
+     "candy",
+     "scoreboard",
+     "letters"
+    ],
+    "layout_type": [
+     "grid",
+     "maze",
+     "path"
+    ],
     "mechanics_notes": [],
     "name": "Illegal Bugs",
     "named_places": [],
@@ -222,6 +365,18 @@
    },
    "role": "breakout",
    "snapshots": [
+    {
+     "breakout_prediction": null,
+     "count": 152,
+     "date": "2026-12-15",
+     "delta": 14,
+     "like_ratio": 0.84,
+     "role": "breakout",
+     "streak": 3,
+     "tags": [
+      "rounds"
+     ]
+    },
     {
      "breakout_prediction": null,
      "count": 152,
@@ -305,24 +460,64 @@
    "name": "[UPDATE] Real Futsal",
    "recipe": {
     "avoid": [],
-    "backdrop": null,
-    "building_scale": [],
-    "colour_material_style": [],
-    "confidence": 0.0,
+    "backdrop": "soccer field",
+    "building_scale": [
+     "empty",
+     "empty stadium",
+     "empty seats"
+    ],
+    "colour_material_style": [
+     "green",
+     "white",
+     "red",
+     "black"
+    ],
+    "confidence": 1.0,
     "density": null,
-    "districts": [],
+    "districts": [
+     "soccer field",
+     "stadium",
+     "field",
+     "desert"
+    ],
     "evidence": [
      {
       "kind": "gameplay",
-      "timestamps": [],
+      "timestamps": [
+       40,
+       90,
+       140,
+       190,
+       240,
+       290,
+       340,
+       390,
+       440,
+       490,
+       540,
+       590,
+       640,
+       690,
+       740,
+       795
+      ],
       "url": "https://www.youtube.com/watch?v=0pV07Gp84kc",
       "video_id": "0pV07Gp84kc"
      }
     ],
     "genre": "Sports & Racing",
-    "hub": null,
-    "landmarks_props": [],
-    "layout_type": [],
+    "hub": "field",
+    "landmarks_props": [
+     "goal",
+     "soccer ball",
+     "scoreboard",
+     "soccer field"
+    ],
+    "layout_type": [
+     "field",
+     "stadium",
+     "empty"
+    ],
     "mechanics_notes": [],
     "name": "[UPDATE] Real Futsal",
     "named_places": [],
@@ -343,6 +538,16 @@
      "role": "breakout",
      "streak": 2,
      "tags": []
+    },
+    {
+     "breakout_prediction": null,
+     "count": 3,
+     "date": "2026-12-15",
+     "delta": 1,
+     "like_ratio": 0.7463,
+     "role": "breakout",
+     "streak": 2,
+     "tags": []
     }
    ]
   }
@@ -351,14 +556,16 @@
  "last_run_status": {
   "cache_hits": 0,
   "date": "2026-12-15",
-  "degraded": true,
-  "empty_videos": 5,
+  "degraded": false,
+  "empty_videos": 0,
   "failure_classes": {
-   "http_403": 17,
-   "http_429": 63
+   "format_unavailable": 4,
+   "http_429": 2,
+   "no_output": 4,
+   "po_token": 6
   },
-  "frames_sampled": 0,
-  "frames_tagged": 0,
+  "frames_sampled": 64,
+  "frames_tagged": 64,
   "games_picked": 3,
   "missing_tools": [],
   "tools": {
@@ -366,11 +573,73 @@
    "js_runtime": true,
    "yt_dlp": true
   },
-  "transcripts": 0,
-  "videos_chosen": 5,
-  "videos_with_fetch_failures": 5
+  "transcripts": 1,
+  "videos_chosen": 4,
+  "videos_with_fetch_failures": 3
  },
  "patterns": {
+  "avoid:broken": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "avoid:expensive": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "avoid:hard to get": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "avoid:low chance": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "backdrop:indoor": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818",
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1,
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
   "backdrop:sandbox": {
    "first_seen": "2026-12-15",
    "games": [
@@ -379,6 +648,223 @@
    "last_decay": "2026-12-15",
    "last_seen": "2026-12-15",
    "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "backdrop:soccer field": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "building_scale:arena": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "building_scale:blocks": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "building_scale:cubes": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "building_scale:empty": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "building_scale:empty seats": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "building_scale:empty stadium": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "building_scale:none": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818",
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1,
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "building_scale:structures": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "colour_material_style:black": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "colour_material_style:blue": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818",
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1,
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "colour_material_style:green": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085",
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1,
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "colour_material_style:pink": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "colour_material_style:purple": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "colour_material_style:red": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085",
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1,
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "colour_material_style:white": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818",
+    "7866265085",
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 2,
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "districts:arena": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818",
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1,
     "popular_benchmark": 1
    },
    "score": 0.25
@@ -395,6 +881,19 @@
    },
    "score": 0.25
   },
+  "districts:desert": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818",
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 2
+   },
+   "score": 0.0
+  },
   "districts:dinosaur": {
    "first_seen": "2026-12-15",
    "games": [
@@ -407,6 +906,30 @@
    },
    "score": 0.25
   },
+  "districts:field": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "districts:game": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
   "districts:grass": {
    "first_seen": "2026-12-15",
    "games": [
@@ -415,6 +938,20 @@
    "last_decay": "2026-12-15",
    "last_seen": "2026-12-15",
    "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "districts:indoor": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818",
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1,
     "popular_benchmark": 1
    },
    "score": 0.25
@@ -430,35 +967,1042 @@
     "popular_benchmark": 1
    },
    "score": 0.25
+  },
+  "districts:snow": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "districts:snowy": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "districts:soccer field": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "districts:stadium": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "hub:field": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "hub:grid": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "hub:static": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "landmarks_props:arena": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "landmarks_props:candy": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "landmarks_props:cave": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "landmarks_props:christmas tree": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "landmarks_props:forest": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "landmarks_props:goal": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "landmarks_props:keyboard": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "landmarks_props:letters": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "landmarks_props:scoreboard": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818",
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 2
+   },
+   "score": 0.0
+  },
+  "landmarks_props:snowman": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "landmarks_props:soccer ball": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "landmarks_props:soccer field": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "landmarks_props:track": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "layout_type:empty": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "layout_type:field": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "layout_type:grid": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "layout_type:maze": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "layout_type:open": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "layout_type:path": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "layout_type:stadium": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "layout_type:static": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "layout_type:track": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "named_places:base": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "named_places:cave": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "named_places:dragon forge": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "named_places:forest": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "named_places:market": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "named_places:shop": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
   }
  },
  "rotation": {
   "benchmark_uids": [
-   "3508322461"
+   "10563114921"
   ],
   "genres": [
-   "Action"
+   "Simulation",
+   "Sports & Racing"
   ]
  },
  "schema_version": 1,
  "suggested_recipes": [
   {
-   "backdrop": "sandbox",
-   "exploration": "backdrop:sandbox",
-   "generated_on": "2026-12-15"
+   "backdrop": "indoor",
+   "building_scale": "none",
+   "colour_material_style": "red",
+   "districts": "indoor",
+   "exploration": "landmarks_props:snowman",
+   "generated_on": "2026-12-15",
+   "landmarks_props": "snowman"
   },
   {
-   "districts": "blue sky",
-   "exploration": "districts:blue sky",
-   "generated_on": "2026-12-15"
+   "backdrop": "indoor",
+   "building_scale": "none",
+   "colour_material_style": "green",
+   "districts": "arena",
+   "exploration": "landmarks_props:soccer ball",
+   "generated_on": "2026-12-15",
+   "landmarks_props": "soccer ball"
   },
   {
-   "districts": "dinosaur",
-   "exploration": "districts:dinosaur",
-   "generated_on": "2026-12-15"
+   "backdrop": "indoor",
+   "building_scale": "none",
+   "colour_material_style": "blue",
+   "districts": "desert",
+   "exploration": "landmarks_props:soccer field",
+   "generated_on": "2026-12-15",
+   "landmarks_props": "soccer field"
   }
  ],
  "videos": {
+  "0pV07Gp84kc": {
+   "chosen_because": "title names the game; Roblox in title; gameplay wording: gameplay; published 1y ago; length 14:04",
+   "duration": "14:04",
+   "fetch_failures": [
+    {
+     "client": "default",
+     "error_class": "no_output",
+     "returncode": 0,
+     "stage": "transcript",
+     "video_id": "0pV07Gp84kc"
+    },
+    {
+     "client": "default",
+     "error_class": "no_output",
+     "returncode": 0,
+     "stage": "transcript",
+     "video_id": "0pV07Gp84kc"
+    },
+    {
+     "client": "tv",
+     "error_class": "format_unavailable",
+     "returncode": 1,
+     "stage": "transcript",
+     "video_id": "0pV07Gp84kc"
+    },
+    {
+     "client": "web_safari",
+     "error_class": "format_unavailable",
+     "returncode": 1,
+     "stage": "transcript",
+     "video_id": "0pV07Gp84kc"
+    },
+    {
+     "client": "mweb",
+     "error_class": "no_output",
+     "returncode": 0,
+     "stage": "transcript",
+     "video_id": "0pV07Gp84kc"
+    },
+    {
+     "client": "mweb",
+     "error_class": "no_output",
+     "returncode": 0,
+     "stage": "transcript",
+     "video_id": "0pV07Gp84kc"
+    }
+   ],
+   "frames": [
+    {
+     "tags": {
+      "buildings": [
+       "empty seats"
+      ],
+      "characters": [
+       "soccer players"
+      ],
+      "landmarks": [
+       "soccer ball"
+      ],
+      "layout": [
+       "stadium"
+      ],
+      "palette": [
+       "green",
+       "red",
+       "black"
+      ],
+      "setting": [
+       "soccer field"
+      ],
+      "text": [
+       "2-0",
+       "0"
+      ],
+      "ui": [
+       "scoreboard",
+       "menu"
+      ]
+     },
+     "timestamp": 40
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "player"
+      ],
+      "landmarks": [
+       "goal"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "red",
+       "white"
+      ],
+      "setting": [
+       "field"
+      ],
+      "text": [
+       "halaa_madrid"
+      ],
+      "ui": [
+       "scoreboard"
+      ]
+     },
+     "timestamp": 90
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty stadium"
+      ],
+      "characters": [
+       "soccer players"
+      ],
+      "landmarks": [
+       "goal"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "pink",
+       "white"
+      ],
+      "setting": [
+       "soccer field"
+      ],
+      "text": [
+       "mochaustro",
+       "1-0"
+      ],
+      "ui": [
+       "scoreboard",
+       "player stats"
+      ]
+     },
+     "timestamp": 140
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty"
+      ],
+      "characters": [
+       "mascot",
+       "player"
+      ],
+      "landmarks": [
+       "scoreboard"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "red",
+       "blue",
+       "white"
+      ],
+      "setting": [
+       "soccer field"
+      ],
+      "text": [
+       "away won!"
+      ],
+      "ui": [
+       "scoreboard",
+       "away won"
+      ]
+     },
+     "timestamp": 190
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty"
+      ],
+      "characters": [
+       "soccer player"
+      ],
+      "landmarks": [
+       "goal"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "white",
+       "red"
+      ],
+      "setting": [
+       "stadium"
+      ],
+      "text": [
+       "0-0"
+      ],
+      "ui": [
+       "scoreboard"
+      ]
+     },
+     "timestamp": 240
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty"
+      ],
+      "characters": [
+       "soccer player"
+      ],
+      "landmarks": [
+       "soccer field"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "white",
+       "red"
+      ],
+      "setting": [
+       "stadium"
+      ],
+      "text": [
+       "2-10"
+      ],
+      "ui": [
+       "scoreboard"
+      ]
+     },
+     "timestamp": 290
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty"
+      ],
+      "characters": [
+       "players"
+      ],
+      "landmarks": [
+       "goal"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "white",
+       "black"
+      ],
+      "setting": [
+       "stadium"
+      ],
+      "text": [
+       "0-0"
+      ],
+      "ui": [
+       "scoreboard"
+      ]
+     },
+     "timestamp": 340
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "soccer players"
+      ],
+      "landmarks": [
+       "soccer ball"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "white",
+       "pink",
+       "black"
+      ],
+      "setting": [
+       "soccer field"
+      ],
+      "text": [
+       "3-1",
+       "1-1"
+      ],
+      "ui": [
+       "scoreboard",
+       "stats"
+      ]
+     },
+     "timestamp": 390
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty"
+      ],
+      "characters": [
+       "players",
+       "referee"
+      ],
+      "landmarks": [
+       "soccer ball"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "red",
+       "white"
+      ],
+      "setting": [
+       "stadium"
+      ],
+      "text": [
+       "3-2",
+       "1st"
+      ],
+      "ui": [
+       "scoreboard"
+      ]
+     },
+     "timestamp": 440
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty stadium"
+      ],
+      "characters": [
+       "soccer players"
+      ],
+      "landmarks": [
+       "soccer ball"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "white",
+       "blue",
+       "red"
+      ],
+      "setting": [
+       "soccer field"
+      ],
+      "text": [
+       "0-0",
+       "0:00"
+      ],
+      "ui": [
+       "scoreboard",
+       "menu"
+      ]
+     },
+     "timestamp": 490
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty"
+      ],
+      "characters": [
+       "soccer players"
+      ],
+      "landmarks": [
+       "goal"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "white",
+       "black"
+      ],
+      "setting": [
+       "stadium"
+      ],
+      "text": [
+       "0-0"
+      ],
+      "ui": [
+       "scoreboard",
+       "menu"
+      ]
+     },
+     "timestamp": 540
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty stadium"
+      ],
+      "characters": [
+       "soccer player",
+       "assistant"
+      ],
+      "landmarks": [
+       "center circle"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "white",
+       "black"
+      ],
+      "setting": [
+       "soccer field"
+      ],
+      "text": [
+       "0-0"
+      ],
+      "ui": [
+       "scoreboard",
+       "menu"
+      ]
+     },
+     "timestamp": 590
+    },
+    {
+     "tags": {
+      "buildings": [
+       "stands"
+      ],
+      "characters": [
+       "player"
+      ],
+      "landmarks": [
+       "goal"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "red",
+       "white"
+      ],
+      "setting": [
+       "stadium"
+      ],
+      "text": [
+       "3-3"
+      ],
+      "ui": [
+       "scoreboard"
+      ]
+     },
+     "timestamp": 640
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [],
+      "landmarks": [],
+      "layout": [
+       "empty"
+      ],
+      "palette": [
+       "beige",
+       "white"
+      ],
+      "setting": [
+       "desert"
+      ],
+      "text": [
+       "the server is currently unavailable"
+      ],
+      "ui": [
+       "loading"
+      ]
+     },
+     "timestamp": 690
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty"
+      ],
+      "characters": [
+       "soccer player"
+      ],
+      "landmarks": [
+       "goal"
+      ],
+      "layout": [
+       "field"
+      ],
+      "palette": [
+       "green",
+       "red",
+       "white"
+      ],
+      "setting": [
+       "stadium"
+      ],
+      "text": [
+       "1-0",
+       "pm200112"
+      ],
+      "ui": [
+       "scoreboard",
+       "player name"
+      ]
+     },
+     "timestamp": 740
+    },
+    {
+     "tags": {
+      "buildings": [
+       "empty stadium"
+      ],
+      "characters": [
+       "soccer players"
+      ],
+      "landmarks": [
+       "soccer ball"
+      ],
+      "layout": [
+       "open field"
+      ],
+      "palette": [
+       "green",
+       "white",
+       "red"
+      ],
+      "setting": [
+       "soccer field"
+      ],
+      "text": [
+       "0-0",
+       "cth"
+      ],
+      "ui": [
+       "scoreboard",
+       "menu"
+      ]
+     },
+     "timestamp": 795
+    }
+   ],
+   "frames_sampled": 16,
+   "kind": "gameplay",
+   "published": "1y ago",
+   "title": "Real Futsal Gameplay Roblox",
+   "transcript": {
+    "complaints": [],
+    "evidence": {},
+    "layout": [],
+    "mechanics": [],
+    "places": [],
+    "praise": [],
+    "source": "none"
+   },
+   "url": "https://www.youtube.com/watch?v=0pV07Gp84kc",
+   "video_id": "0pV07Gp84kc",
+   "views": "142 views"
+  },
   "NbkLRK4tIpY": {
    "chosen_because": "title names the game; gameplay wording: playing; published 10mo ago; length 16:08",
    "duration": "16:08",
@@ -500,6 +2044,1884 @@
    "url": "https://www.youtube.com/watch?v=OmWGGZuHPXs",
    "video_id": "OmWGGZuHPXs",
    "views": "7,157 views"
+  },
+  "QfSuip85V60": {
+   "chosen_because": "title names the game; review wording: explained; published 1d ago; length 8:43",
+   "duration": "8:43",
+   "fetch_failures": [],
+   "frames": [
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [],
+      "landmarks": [
+       "rock",
+       "fire",
+       "rainbow"
+      ],
+      "layout": [
+       "grid"
+      ],
+      "palette": [
+       "gray",
+       "yellow",
+       "rainbow"
+      ],
+      "setting": [
+       "gameplay"
+      ],
+      "text": [
+       "x1.2",
+       "x2.5",
+       "x3.5"
+      ],
+      "ui": [
+       "quick math"
+      ]
+     },
+     "timestamp": 25
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [],
+      "landmarks": [
+       "sakura flower"
+      ],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "pink",
+       "yellow",
+       "black"
+      ],
+      "setting": [
+       "cherry blossom biome"
+      ],
+      "text": [
+       "sakura incubator",
+       "cherry blossom biome"
+      ],
+      "ui": [
+       "sakura incubator"
+      ]
+     },
+     "timestamp": 55
+    },
+    {
+     "tags": {
+      "buildings": [
+       "none"
+      ],
+      "characters": [
+       "dog"
+      ],
+      "landmarks": [
+       "question mark"
+      ],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "gray",
+       "red",
+       "yellow",
+       "black"
+      ],
+      "setting": [
+       "indoor"
+      ],
+      "text": [
+       "spirit bloom",
+       "secret shop"
+      ],
+      "ui": [
+       "secret shop"
+      ]
+     },
+     "timestamp": 85
+    },
+    {
+     "tags": {
+      "buildings": [
+       "house"
+      ],
+      "characters": [],
+      "landmarks": [
+       "treble clef"
+      ],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "white",
+       "black",
+       "green"
+      ],
+      "setting": [
+       "indoor"
+      ],
+      "text": [
+       "musical"
+      ],
+      "ui": [
+       "none"
+      ]
+     },
+     "timestamp": 115
+    },
+    {
+     "tags": {
+      "buildings": [
+       "none"
+      ],
+      "characters": [
+       "rick"
+      ],
+      "landmarks": [
+       "suitcase"
+      ],
+      "layout": [
+       "street"
+      ],
+      "palette": [
+       "dark",
+       "neon"
+      ],
+      "setting": [
+       "urban"
+      ],
+      "text": [
+       "slick rick",
+       "is coming"
+      ],
+      "ui": [
+       "blacklisted"
+      ]
+     },
+     "timestamp": 145
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [],
+      "landmarks": [
+       "dark matter icon"
+      ],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "purple",
+       "black",
+       "white",
+       "green"
+      ],
+      "setting": [
+       "space"
+      ],
+      "text": [
+       "dark matter",
+       "30%"
+      ],
+      "ui": [
+       "percentage"
+      ]
+     },
+     "timestamp": 180
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "scrambled"
+      ],
+      "landmarks": [
+       "scrambled"
+      ],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "green",
+       "red",
+       "black"
+      ],
+      "setting": [
+       "indoor"
+      ],
+      "text": [
+       "scrambled"
+      ],
+      "ui": []
+     },
+     "timestamp": 210
+    },
+    {
+     "tags": {
+      "buildings": [
+       "tomb"
+      ],
+      "characters": [],
+      "landmarks": [
+       "tomb"
+      ],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "dark",
+       "green",
+       "white"
+      ],
+      "setting": [
+       "graveyard"
+      ],
+      "text": [
+       "spectral",
+       "25%"
+      ],
+      "ui": [
+       "spectral",
+       "25%"
+      ]
+     },
+     "timestamp": 240
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [],
+      "landmarks": [
+       "gem",
+       "leaves"
+      ],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "green",
+       "white",
+       "pink",
+       "brown"
+      ],
+      "setting": [
+       "gameplay"
+      ],
+      "text": [
+       "best deal",
+       "enchanted"
+      ],
+      "ui": [
+       "enchant"
+      ]
+     },
+     "timestamp": 270
+    },
+    {
+     "tags": {
+      "buildings": [
+       "ice"
+      ],
+      "characters": [
+       "none"
+      ],
+      "landmarks": [
+       "ice structure"
+      ],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "blue",
+       "white"
+      ],
+      "setting": [
+       "indoor"
+      ],
+      "text": [
+       "thunderous",
+       "the coolest one"
+      ],
+      "ui": [
+       "none"
+      ]
+     },
+     "timestamp": 300
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [],
+      "landmarks": [
+       "crossed-out ice icon"
+      ],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "red",
+       "blue",
+       "white"
+      ],
+      "setting": [
+       "arctic"
+      ],
+      "text": [
+       "arctic",
+       "ended december 2"
+      ],
+      "ui": [
+       "crossed-out icon",
+       "text"
+      ]
+     },
+     "timestamp": 335
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [],
+      "landmarks": [
+       "bunker"
+      ],
+      "layout": [
+       "linear"
+      ],
+      "palette": [
+       "white",
+       "red",
+       "yellow",
+       "green"
+      ],
+      "setting": [
+       "snow"
+      ],
+      "text": [
+       "wanted",
+       "snowstorm!",
+       "1. follow signal",
+       "2. dig up bunker"
+      ],
+      "ui": [
+       "text"
+      ]
+     },
+     "timestamp": 365
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "wolf",
+       "spider"
+      ],
+      "landmarks": [
+       "spider"
+      ],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "gray",
+       "purple",
+       "green",
+       "white"
+      ],
+      "setting": [
+       "indoor"
+      ],
+      "text": [
+       "parasite",
+       "very lucky"
+      ],
+      "ui": [
+       "text"
+      ]
+     },
+     "timestamp": 395
+    },
+    {
+     "tags": {
+      "buildings": [
+       "christmas village"
+      ],
+      "characters": [],
+      "landmarks": [],
+      "layout": [
+       "grid"
+      ],
+      "palette": [
+       "yellow",
+       "pink",
+       "white"
+      ],
+      "setting": [
+       "christmas village"
+      ],
+      "text": [
+       "candycane",
+       "christmas mines",
+       "christmas village",
+       "2b speed"
+      ],
+      "ui": [
+       "candycane",
+       "christmas mines",
+       "christmas village",
+       "2b speed"
+      ]
+     },
+     "timestamp": 425
+    },
+    {
+     "tags": {
+      "buildings": [
+       "dragon forge"
+      ],
+      "characters": [],
+      "landmarks": [],
+      "layout": [
+       "empty"
+      ],
+      "palette": [
+       "white",
+       "yellow",
+       "black"
+      ],
+      "setting": [
+       "aurora"
+      ],
+      "text": [
+       "dragon forge",
+       "aurora"
+      ],
+      "ui": []
+     },
+     "timestamp": 455
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "wolf"
+      ],
+      "landmarks": [],
+      "layout": [
+       "static"
+      ],
+      "palette": [
+       "gray",
+       "black",
+       "yellow"
+      ],
+      "setting": [
+       "indoor"
+      ],
+      "text": [
+       "stacking mutations"
+      ],
+      "ui": []
+     },
+     "timestamp": 490
+    }
+   ],
+   "frames_sampled": 16,
+   "kind": "review",
+   "published": "1d ago",
+   "title": "All 22 Steal an Egg Mutations Explained in 8 minutes",
+   "transcript": {
+    "complaints": [
+     "broken",
+     "low chance",
+     "expensive",
+     "hard to get"
+    ],
+    "evidence": {
+     "base": 46,
+     "broken": 79,
+     "cave": 311,
+     "crowded": 191,
+     "forest": 287,
+     "market": 144,
+     "shop": 84,
+     "world": 318
+    },
+    "layout": [
+     "event-based",
+     "random",
+     "limited-time"
+    ],
+    "mechanics": [
+     "unlock",
+     "trade",
+     "boss",
+     "mutation system",
+     "event-based",
+     "random chance",
+     "limited-time availability"
+    ],
+    "places": [
+     "forest",
+     "cave",
+     "market",
+     "shop",
+     "base",
+     "dragon forge",
+     "christmas village",
+     "sakura incubator",
+     "secret shop"
+    ],
+    "praise": [
+     "best",
+     "great",
+     "unique",
+     "rare",
+     "high reward"
+    ],
+    "source": "lexicon+model"
+   },
+   "url": "https://www.youtube.com/watch?v=QfSuip85V60",
+   "video_id": "QfSuip85V60",
+   "views": "108,645 views"
+  },
+  "_mU_qIEkWoU": {
+   "chosen_because": "title names the game; Roblox in title; published 1d ago; length 16:43",
+   "duration": "16:43",
+   "fetch_failures": [
+    {
+     "client": "default",
+     "error_class": "http_429",
+     "returncode": 1,
+     "stage": "transcript",
+     "video_id": "_mU_qIEkWoU"
+    },
+    {
+     "client": "tv",
+     "error_class": "format_unavailable",
+     "returncode": 1,
+     "stage": "transcript",
+     "video_id": "_mU_qIEkWoU"
+    },
+    {
+     "client": "web_safari",
+     "error_class": "po_token",
+     "returncode": 1,
+     "stage": "transcript",
+     "video_id": "_mU_qIEkWoU"
+    },
+    {
+     "client": "mweb",
+     "error_class": "po_token",
+     "returncode": 0,
+     "stage": "transcript",
+     "video_id": "_mU_qIEkWoU"
+    },
+    {
+     "client": "mweb",
+     "error_class": "po_token",
+     "returncode": 0,
+     "stage": "transcript",
+     "video_id": "_mU_qIEkWoU"
+    }
+   ],
+   "frames": [
+    {
+     "tags": {
+      "buildings": [
+       "houses"
+      ],
+      "characters": [
+       "none"
+      ],
+      "landmarks": [
+       "houses",
+       "snow"
+      ],
+      "layout": [
+       "grid"
+      ],
+      "palette": [
+       "purple",
+       "blue",
+       "green",
+       "white"
+      ],
+      "setting": [
+       "snow",
+       "winter"
+      ],
+      "text": [
+       "pet index",
+       "unlocked: 111/167",
+       "claimed!",
+       "nutcracker conductor"
+      ],
+      "ui": [
+       "pet index",
+       "unlocked",
+       "claimed"
+      ]
+     },
+     "timestamp": 25
+    },
+    {
+     "tags": {
+      "buildings": [
+       "spaceship",
+       "structure"
+      ],
+      "characters": [
+       "sonic",
+       "robot"
+      ],
+      "landmarks": [
+       "octopus",
+       "platform"
+      ],
+      "layout": [
+       "track",
+       "arena"
+      ],
+      "palette": [
+       "blue",
+       "purple",
+       "red",
+       "white"
+      ],
+      "setting": [
+       "space",
+       "alien"
+      ],
+      "text": [
+       "sonic",
+       "104.9qa",
+       "in 4m 30s"
+      ],
+      "ui": [
+       "score",
+       "timer",
+       "boost"
+      ]
+     },
+     "timestamp": 55
+    },
+    {
+     "tags": {
+      "buildings": [
+       "structures"
+      ],
+      "characters": [
+       "player"
+      ],
+      "landmarks": [
+       "donuts"
+      ],
+      "layout": [
+       "open"
+      ],
+      "palette": [
+       "pink",
+       "blue",
+       "white",
+       "cyan"
+      ],
+      "setting": [
+       "snowy",
+       "futuristic"
+      ],
+      "text": [
+       "shop",
+       "index",
+       "$25.50a",
+       "friend boost: +30%"
+      ],
+      "ui": [
+       "shop",
+       "index",
+       "friend boost",
+       "in 3m 8s"
+      ]
+     },
+     "timestamp": 85
+    },
+    {
+     "tags": {
+      "buildings": [
+       "none"
+      ],
+      "characters": [
+       "character"
+      ],
+      "landmarks": [
+       "arena"
+      ],
+      "layout": [
+       "track"
+      ],
+      "palette": [
+       "blue",
+       "yellow",
+       "purple"
+      ],
+      "setting": [
+       "arena"
+      ],
+      "text": [
+       "run!!",
+       "drop"
+      ],
+      "ui": [
+       "run",
+       "drop"
+      ]
+     },
+     "timestamp": 120
+    },
+    {
+     "tags": {
+      "buildings": [
+       "arena"
+      ],
+      "characters": [
+       "robot",
+       "player"
+      ],
+      "landmarks": [
+       "track",
+       "arena"
+      ],
+      "layout": [
+       "track",
+       "arena"
+      ],
+      "palette": [
+       "purple",
+       "green",
+       "blue",
+       "gray"
+      ],
+      "setting": [
+       "indoor",
+       "arena"
+      ],
+      "text": [
+       "you earn $56qa/day offline!",
+       "ready!"
+      ],
+      "ui": [
+       "score",
+       "timer",
+       "boost",
+       "offline reward"
+      ]
+     },
+     "timestamp": 150
+    },
+    {
+     "tags": {
+      "buildings": [
+       "arena",
+       "fence"
+      ],
+      "characters": [
+       "player",
+       "avatar"
+      ],
+      "landmarks": [
+       "car",
+       "track"
+      ],
+      "layout": [
+       "open",
+       "track"
+      ],
+      "palette": [
+       "green",
+       "purple",
+       "brown"
+      ],
+      "setting": [
+       "indoor",
+       "arena"
+      ],
+      "text": [
+       "771-57",
+       "$732.10a",
+       "friend boost 030%"
+      ],
+      "ui": [
+       "score",
+       "index",
+       "friend boost"
+      ]
+     },
+     "timestamp": 185
+    },
+    {
+     "tags": {
+      "buildings": [
+       "fence",
+       "structures"
+      ],
+      "characters": [
+       "robots",
+       "figures"
+      ],
+      "landmarks": [
+       "target",
+       "lights",
+       "decorations"
+      ],
+      "layout": [
+       "enclosed",
+       "fenced"
+      ],
+      "palette": [
+       "green",
+       "blue",
+       "red",
+       "brown"
+      ],
+      "setting": [
+       "field",
+       "outdoor"
+      ],
+      "text": [
+       "shop",
+       "index",
+       "friend boost: +30%"
+      ],
+      "ui": [
+       "shop",
+       "index",
+       "friend boost"
+      ]
+     },
+     "timestamp": 215
+    },
+    {
+     "tags": {
+      "buildings": [
+       "tent"
+      ],
+      "characters": [
+       "sonic"
+      ],
+      "landmarks": [
+       "egg",
+       "paw print"
+      ],
+      "layout": [
+       "open"
+      ],
+      "palette": [
+       "green",
+       "blue",
+       "yellow",
+       "white"
+      ],
+      "setting": [
+       "outdoor",
+       "field"
+      ],
+      "text": [
+       "sell",
+       "total values",
+       "50",
+       "all egg reset"
+      ],
+      "ui": [
+       "inventory",
+       "sell"
+      ]
+     },
+     "timestamp": 250
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [],
+      "landmarks": [
+       "christmas wreath",
+       "snowman",
+       "christmas tree"
+      ],
+      "layout": [
+       "menu screen"
+      ],
+      "palette": [
+       "green",
+       "blue",
+       "purple",
+       "yellow"
+      ],
+      "setting": [
+       "game world"
+      ],
+      "text": [
+       "pet index",
+       "unlocked: 118/167",
+       "claimed!",
+       "world"
+      ],
+      "ui": [
+       "pet index",
+       "unlocked: 118/167",
+       "claimed",
+       "world"
+      ]
+     },
+     "timestamp": 280
+    },
+    {
+     "tags": {
+      "buildings": [
+       "cabin",
+       "house"
+      ],
+      "characters": [
+       "none"
+      ],
+      "landmarks": [
+       "sleigh",
+       "presents"
+      ],
+      "layout": [
+       "open"
+      ],
+      "palette": [
+       "white",
+       "brown",
+       "blue",
+       "green"
+      ],
+      "setting": [
+       "snowy",
+       "winter"
+      ],
+      "text": [
+       "$273.3qa",
+       "friend boost: +30%"
+      ],
+      "ui": [
+       "inventory",
+       "stats",
+       "friend boost"
+      ]
+     },
+     "timestamp": 315
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "snowman",
+       "reindeer"
+      ],
+      "landmarks": [
+       "christmas tree",
+       "snowman",
+       "reindeer"
+      ],
+      "layout": [
+       "ui"
+      ],
+      "palette": [
+       "green",
+       "red",
+       "gold",
+       "white"
+      ],
+      "setting": [
+       "christmas",
+       "field"
+      ],
+      "text": [
+       "christmas event",
+       "christmas egg",
+       "limited time",
+       "1,500"
+      ],
+      "ui": [
+       "christmas event",
+       "christmas egg",
+       "limited time",
+       "1,500"
+      ]
+     },
+     "timestamp": 345
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "dragon"
+      ],
+      "landmarks": [
+       "candy canes",
+       "candy"
+      ],
+      "layout": [
+       "shop",
+       "menu"
+      ],
+      "palette": [
+       "green",
+       "orange",
+       "red",
+       "white"
+      ],
+      "setting": [
+       "game",
+       "play"
+      ],
+      "text": [
+       "featured",
+       "gingerbread dragon",
+       "plushie",
+       "divine"
+      ],
+      "ui": [
+       "shop",
+       "featured",
+       "redeem"
+      ]
+     },
+     "timestamp": 380
+    },
+    {
+     "tags": {
+      "buildings": [
+       "carousel",
+       "tents"
+      ],
+      "characters": [
+       "player",
+       "other avatars"
+      ],
+      "landmarks": [
+       "carousel",
+       "tents",
+       "ferris wheel"
+      ],
+      "layout": [
+       "open field",
+       "pathway"
+      ],
+      "palette": [
+       "green",
+       "blue",
+       "red",
+       "brown"
+      ],
+      "setting": [
+       "fairground",
+       "carnival"
+      ],
+      "text": [
+       "shop",
+       "inventory",
+       "frisbee boost",
+       "in 22s"
+      ],
+      "ui": [
+       "shop",
+       "inventory",
+       "frisbee boost",
+       "in 22s"
+      ]
+     },
+     "timestamp": 410
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "cat",
+       "robot"
+      ],
+      "landmarks": [
+       "ice blocks",
+       "robot"
+      ],
+      "layout": [
+       "open"
+      ],
+      "palette": [
+       "blue",
+       "white",
+       "red",
+       "green"
+      ],
+      "setting": [
+       "ice",
+       "snow"
+      ],
+      "text": [
+       "show",
+       "index",
+       "3m 32s",
+       "friend boost: +30%"
+      ],
+      "ui": [
+       "score",
+       "time",
+       "friend boost"
+      ]
+     },
+     "timestamp": 445
+    },
+    {
+     "tags": {
+      "buildings": [
+       "candy-themed"
+      ],
+      "characters": [
+       "player"
+      ],
+      "landmarks": [
+       "candy canes",
+       "candy-themed structures"
+      ],
+      "layout": [
+       "open"
+      ],
+      "palette": [
+       "blue",
+       "white",
+       "red",
+       "green"
+      ],
+      "setting": [
+       "snowy",
+       "candy"
+      ],
+      "text": [
+       "shop",
+       "index",
+       "boost",
+       "in 1m 27s"
+      ],
+      "ui": [
+       "shop",
+       "index",
+       "boost",
+       "time"
+      ]
+     },
+     "timestamp": 475
+    },
+    {
+     "tags": {
+      "buildings": [
+       "christmas",
+       "store"
+      ],
+      "characters": [
+       "luffy",
+       "soldier"
+      ],
+      "landmarks": [
+       "christmas tree",
+       "lighthouse"
+      ],
+      "layout": [
+       "street",
+       "buildings"
+      ],
+      "palette": [
+       "blue",
+       "green",
+       "red",
+       "white"
+      ],
+      "setting": [
+       "snowy",
+       "city"
+      ],
+      "text": [
+       "map the",
+       "is real",
+       "luffy"
+      ],
+      "ui": [
+       "none"
+      ]
+     },
+     "timestamp": 510
+    }
+   ],
+   "frames_sampled": 16,
+   "kind": "gameplay",
+   "published": "1d ago",
+   "title": "I FINALLY COMPLETED THE STEAL AN EGG INDEX IN ROBLOX!!",
+   "transcript": {
+    "complaints": [],
+    "evidence": {},
+    "layout": [],
+    "mechanics": [],
+    "places": [],
+    "praise": [],
+    "source": "none"
+   },
+   "url": "https://www.youtube.com/watch?v=_mU_qIEkWoU",
+   "video_id": "_mU_qIEkWoU",
+   "views": "915,686 views"
+  },
+  "eeE0TqqLu1M": {
+   "chosen_because": "title names the game; Roblox in title; published 4mo ago; length 9:05",
+   "duration": "9:05",
+   "fetch_failures": [
+    {
+     "client": "default",
+     "error_class": "http_429",
+     "returncode": 1,
+     "stage": "transcript",
+     "video_id": "eeE0TqqLu1M"
+    },
+    {
+     "client": "tv",
+     "error_class": "format_unavailable",
+     "returncode": 1,
+     "stage": "transcript",
+     "video_id": "eeE0TqqLu1M"
+    },
+    {
+     "client": "web_safari",
+     "error_class": "po_token",
+     "returncode": 1,
+     "stage": "transcript",
+     "video_id": "eeE0TqqLu1M"
+    },
+    {
+     "client": "mweb",
+     "error_class": "po_token",
+     "returncode": 0,
+     "stage": "transcript",
+     "video_id": "eeE0TqqLu1M"
+    },
+    {
+     "client": "mweb",
+     "error_class": "po_token",
+     "returncode": 0,
+     "stage": "transcript",
+     "video_id": "eeE0TqqLu1M"
+    }
+   ],
+   "frames": [
+    {
+     "tags": {
+      "buildings": [
+       "none"
+      ],
+      "characters": [
+       "robot",
+       "player"
+      ],
+      "landmarks": [
+       "keyboard",
+       "candy"
+      ],
+      "layout": [
+       "grid",
+       "rows"
+      ],
+      "palette": [
+       "dark",
+       "metallic"
+      ],
+      "setting": [
+       "indoor",
+       "hallway"
+      ],
+      "text": [
+       "clicker clicker clicker"
+      ],
+      "ui": [
+       "text"
+      ]
+     },
+     "timestamp": 25
+    },
+    {
+     "tags": {
+      "buildings": [
+       "cubes",
+       "blocks"
+      ],
+      "characters": [
+       "none"
+      ],
+      "landmarks": [
+       "cubes",
+       "blocks"
+      ],
+      "layout": [
+       "grid",
+       "rows"
+      ],
+      "palette": [
+       "purple",
+       "blue",
+       "pink"
+      ],
+      "setting": [
+       "indoor",
+       "arena"
+      ],
+      "text": [
+       "nivel 295",
+       "59:27qi / 70.01qi"
+      ],
+      "ui": [
+       "score",
+       "level",
+       "timer"
+      ]
+     },
+     "timestamp": 55
+    },
+    {
+     "tags": {
+      "buildings": [
+       "none"
+      ],
+      "characters": [
+       "player",
+       "avatar"
+      ],
+      "landmarks": [
+       "donuts",
+       "shoes"
+      ],
+      "layout": [
+       "grid",
+       "platform"
+      ],
+      "palette": [
+       "purple",
+       "pink",
+       "blue",
+       "green"
+      ],
+      "setting": [
+       "indoor",
+       "game"
+      ],
+      "text": [
+       "+72b",
+       "tienda",
+       "nivel 295",
+       "59.27qi / 70.01qi"
+      ],
+      "ui": [
+       "score",
+       "level",
+       "items",
+       "stats"
+      ]
+     },
+     "timestamp": 90
+    },
+    {
+     "tags": {
+      "buildings": [
+       "none"
+      ],
+      "characters": [
+       "player",
+       "avatar"
+      ],
+      "landmarks": [
+       "dunes"
+      ],
+      "layout": [
+       "grid"
+      ],
+      "palette": [
+       "brown",
+       "pink",
+       "green",
+       "blue"
+      ],
+      "setting": [
+       "desert"
+      ],
+      "text": [
+       "nivel 295",
+       "59:26qi / 70.01qi",
+       "velocidad de qi",
+       "velocidad"
+      ],
+      "ui": [
+       "shop",
+       "stats",
+       "achievements"
+      ]
+     },
+     "timestamp": 120
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "player",
+       "avatar"
+      ],
+      "landmarks": [
+       "trophy",
+       "scoreboard"
+      ],
+      "layout": [
+       "path",
+       "maze"
+      ],
+      "palette": [
+       "pink",
+       "purple",
+       "blue",
+       "yellow"
+      ],
+      "setting": [
+       "game",
+       "arcade"
+      ],
+      "text": [
+       "+1.2b",
+       "record personal"
+      ],
+      "ui": [
+       "score",
+       "trophy"
+      ]
+     },
+     "timestamp": 155
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "player",
+       "avatar"
+      ],
+      "landmarks": [
+       "keys",
+       "platforms"
+      ],
+      "layout": [
+       "grid",
+       "platforms"
+      ],
+      "palette": [
+       "purple",
+       "pink",
+       "blue",
+       "white"
+      ],
+      "setting": [
+       "arena",
+       "game"
+      ],
+      "text": [
+       "velocidad",
+       "nivel",
+       "record personal",
+       "tienda"
+      ],
+      "ui": [
+       "score",
+       "level",
+       "stats",
+       "store"
+      ]
+     },
+     "timestamp": 185
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "player"
+      ],
+      "landmarks": [
+       "sand blocks",
+       "tiles"
+      ],
+      "layout": [
+       "sand"
+      ],
+      "palette": [
+       "brown",
+       "beige",
+       "tan"
+      ],
+      "setting": [
+       "desert"
+      ],
+      "text": [
+       "nivel 295",
+       "59.27qi / 70.01qi",
+       "+1.2b",
+       "tienda"
+      ],
+      "ui": [
+       "score",
+       "level",
+       "speed",
+       "record"
+      ]
+     },
+     "timestamp": 220
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "player",
+       "enemy"
+      ],
+      "landmarks": [
+       "keyboard",
+       "letters"
+      ],
+      "layout": [
+       "grid",
+       "maze"
+      ],
+      "palette": [
+       "purple",
+       "pink",
+       "blue",
+       "yellow"
+      ],
+      "setting": [
+       "indoor",
+       "game"
+      ],
+      "text": [
+       "jefe en camino",
+       "tienda",
+       "nivel 295",
+       "59.26qi / 70.01qi"
+      ],
+      "ui": [
+       "score",
+       "level",
+       "time",
+       "store"
+      ]
+     },
+     "timestamp": 250
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "player",
+       "enemy"
+      ],
+      "landmarks": [
+       "candy",
+       "clouds",
+       "sweets"
+      ],
+      "layout": [
+       "open",
+       "flat"
+      ],
+      "palette": [
+       "pink",
+       "purple",
+       "white",
+       "blue"
+      ],
+      "setting": [
+       "candy world",
+       "sweet",
+       "fantasy"
+      ],
+      "text": [
+       "tienda",
+       "nivel 295",
+       "59.27qi / 70.01qi",
+       "+20qa velocidad"
+      ],
+      "ui": [
+       "shop",
+       "stats",
+       "currency",
+       "level"
+      ]
+     },
+     "timestamp": 285
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "avatar",
+       "player"
+      ],
+      "landmarks": [
+       "green button",
+       "numbered blocks"
+      ],
+      "layout": [
+       "grid",
+       "path"
+      ],
+      "palette": [
+       "brown",
+       "purple",
+       "green"
+      ],
+      "setting": [
+       "indoor",
+       "maze"
+      ],
+      "text": [
+       "\u00a1ve al mundo 2!",
+       "record personal",
+       "wins"
+      ],
+      "ui": [
+       "score",
+       "record"
+      ]
+     },
+     "timestamp": 315
+    },
+    {
+     "tags": {
+      "buildings": [
+       "arena"
+      ],
+      "characters": [
+       "player"
+      ],
+      "landmarks": [
+       "cat icon",
+       "scoreboard"
+      ],
+      "layout": [
+       "open"
+      ],
+      "palette": [
+       "pink",
+       "brown",
+       "blue",
+       "white"
+      ],
+      "setting": [
+       "indoor",
+       "arena"
+      ],
+      "text": [
+       "etapa",
+       "tienda",
+       "2x velocidad",
+       "solo 3 q"
+      ],
+      "ui": [
+       "score",
+       "level",
+       "store",
+       "velocidad"
+      ]
+     },
+     "timestamp": 350
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "fish"
+      ],
+      "landmarks": [
+       "seashells",
+       "seaweed"
+      ],
+      "layout": [
+       "platform"
+      ],
+      "palette": [
+       "pink",
+       "blue",
+       "white"
+      ],
+      "setting": [
+       "underwater"
+      ],
+      "text": [
+       "record personal room"
+      ],
+      "ui": []
+     },
+     "timestamp": 380
+    },
+    {
+     "tags": {
+      "buildings": [
+       "none"
+      ],
+      "characters": [
+       "player"
+      ],
+      "landmarks": [
+       "keyboard",
+       "candy"
+      ],
+      "layout": [
+       "linear",
+       "path"
+      ],
+      "palette": [
+       "pink",
+       "purple",
+       "blue",
+       "white"
+      ],
+      "setting": [
+       "indoor",
+       "game"
+      ],
+      "text": [
+       "2.21",
+       "+240k/dm",
+       "+250k"
+      ],
+      "ui": [
+       "score",
+       "time"
+      ]
+     },
+     "timestamp": 415
+    },
+    {
+     "tags": {
+      "buildings": [
+       "cabinet",
+       "shelf"
+      ],
+      "characters": [
+       "player",
+       "avatar"
+      ],
+      "landmarks": [
+       "cabinet",
+       "shelf"
+      ],
+      "layout": [
+       "corridor",
+       "maze"
+      ],
+      "palette": [
+       "brown",
+       "pink",
+       "blue"
+      ],
+      "setting": [
+       "indoor",
+       "room"
+      ],
+      "text": [
+       "526.01 velocidad de",
+       "velocidad de"
+      ],
+      "ui": [
+       "score",
+       "speed"
+      ]
+     },
+     "timestamp": 445
+    },
+    {
+     "tags": {
+      "buildings": [
+       "none"
+      ],
+      "characters": [
+       "avatar"
+      ],
+      "landmarks": [
+       "keyboard"
+      ],
+      "layout": [
+       "maze"
+      ],
+      "palette": [
+       "pink",
+       "purple",
+       "white"
+      ],
+      "setting": [
+       "indoor"
+      ],
+      "text": [
+       "+1.2b",
+       "record personal"
+      ],
+      "ui": [
+       "score",
+       "wins",
+       "personal record"
+      ]
+     },
+     "timestamp": 480
+    },
+    {
+     "tags": {
+      "buildings": [],
+      "characters": [
+       "avatar",
+       "player"
+      ],
+      "landmarks": [
+       "keyboard",
+       "letters"
+      ],
+      "layout": [
+       "maze",
+       "grid"
+      ],
+      "palette": [
+       "pink",
+       "purple",
+       "black",
+       "white"
+      ],
+      "setting": [
+       "indoor",
+       "game"
+      ],
+      "text": [
+       "record"
+      ],
+      "ui": [
+       "record"
+      ]
+     },
+     "timestamp": 515
+    }
+   ],
+   "frames_sampled": 16,
+   "kind": "gameplay",
+   "published": "4mo ago",
+   "title": "I Tried the MOST ILLEGAL BUGS in Keyboard Escape on Roblox\ud83d\ude25",
+   "transcript": {
+    "complaints": [],
+    "evidence": {},
+    "layout": [],
+    "mechanics": [],
+    "places": [],
+    "praise": [],
+    "source": "none"
+   },
+   "url": "https://www.youtube.com/watch?v=eeE0TqqLu1M",
+   "video_id": "eeE0TqqLu1M",
+   "views": "480 views"
   }
  }
 }
