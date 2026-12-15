@@ -70,10 +70,16 @@ def daily_sample(rows, day):
         band = age_band(row.get("created_utc"), when)
         tags = feature_tags(row["name"], row["description"])
         count = int(row["player_count"])
+        updated_days = None
+        if row.get("updated_utc"):
+            try:
+                updated_days = max(0, (when - moment(row["updated_utc"])).days)
+            except (TypeError, ValueError):
+                updated_days = None
         sample[row["universe_id"]] = dict(
             name=row["name"], genre=row["genre"] or "Unknown", count=count,
             size=player_band(count), age=band, tags=tags.split("|") if tags else [],
-            seen=row["observed_at_utc"], cohort=cohort,
+            seen=row["observed_at_utc"], cohort=cohort, updated_days=updated_days,
             like_ratio=derived_rates(row, when)["like_ratio"],
             **evidence(row["description"]))
     return sample, dict(excluded)
@@ -99,6 +105,122 @@ def predict(game, totals):
     baseline = probability(totals, group, overall)
     estimates = [probability(totals, tag, baseline) for tag in tags]
     return (sum(estimates) / len(estimates) if estimates else baseline), baseline
+
+
+# Breakout forecast: for games under 1,000 players, will the count reach
+# 1,000 within 7 days? Same bucket-probability style as the next-day
+# forecast, but the model buckets use better inputs than description
+# words alone: recent momentum, update recency, like ratio, and the
+# advertised feature tags. The baseline stays genre + starting size
+# band, and both are scored honestly when each 7-day outcome matures.
+BREAKOUT_THRESHOLD = 1000
+BREAKOUT_HORIZON_DAYS = 7
+
+
+def breakout_state(state):
+    return state.setdefault("breakout", {
+        "totals": {}, "scores": {"count": 0, "model": 0., "baseline": 0.},
+        "crossed": 0, "history": {}, "watchlist": []})
+
+
+def momentum_band(game):
+    """Recent growth, from yesterday's comparable snapshot when known."""
+    start = game.get("start")
+    if not start:
+        return "unknown"
+    ratio = game["count"] / start
+    if ratio >= 1.5:
+        return "surging"
+    if ratio >= 1.1:
+        return "growing"
+    if ratio >= 0.9:
+        return "flat"
+    return "falling"
+
+
+def update_band(game):
+    days = game.get("updated_days")
+    if days is None:
+        return "unknown"
+    return "week" if days <= 7 else "month" if days <= 30 else "older"
+
+
+def rating_band(game):
+    ratio = game.get("like_ratio")
+    if ratio is None:
+        return "unknown"
+    return "liked" if ratio >= 0.8 else "mixed" if ratio >= 0.5 else "disliked"
+
+
+def proximity_band(game):
+    """Distance to the threshold: 900 needs a nudge, 90 needs a miracle."""
+    count = game["count"]
+    return "near" if count >= 500 else "mid" if count >= 100 else "far"
+
+
+def breakout_groups(game):
+    group = ("breakout", game["genre"], game["size"])
+    buckets = [key("breakout-proximity", proximity_band(game)),
+               key("breakout-momentum", momentum_band(game)),
+               key("breakout-update", update_band(game)),
+               key("breakout-rating", rating_band(game))]
+    buckets += [key("breakout-tag", tag) for tag in game["tags"]]
+    return key(*group), buckets
+
+
+def breakout_predict(game, totals):
+    group, buckets = breakout_groups(game)
+    overall = probability(totals, "breakout-all", 0.05)
+    baseline = probability(totals, group, overall)
+    estimates = [probability(totals, bucket, baseline) for bucket in buckets]
+    return sum(estimates) / len(estimates), baseline
+
+
+def advance_breakout(state, day, sample):
+    breakout = breakout_state(state)
+    history = breakout["history"]
+    totals, scores = breakout["totals"], breakout["scores"]
+    # Score predictions made one horizon ago before their outcomes
+    # enter training. A game missing from today's sample has no
+    # outcome yet; it is never counted as a failure to cross.
+    mature_day = (date.fromisoformat(day) - timedelta(days=BREAKOUT_HORIZON_DAYS)).isoformat()
+    for uid, old in history.get(mature_day, {}).items():
+        game = sample.get(uid)
+        if game is None:
+            continue
+        outcome = int(game["count"] >= BREAKOUT_THRESHOLD)
+        scores["count"] += 1
+        breakout["crossed"] += outcome
+        scores["model"] += (old["prediction"] - outcome) ** 2
+        scores["baseline"] += (old["baseline"] - outcome) ** 2
+        group, buckets = breakout_groups(old)
+        for bucket in ["breakout-all", group, *buckets]:
+            pair = totals.setdefault(bucket, [0, 0])
+            pair[0] += outcome
+            pair[1] += 1
+    # Record today's eligible games with fresh predictions. Momentum
+    # (start/delta/streak) was filled in by advance() from yesterday.
+    today = {}
+    for uid, game in sample.items():
+        if 0 < game["count"] < BREAKOUT_THRESHOLD:
+            prediction, baseline = breakout_predict(game, totals)
+            today[uid] = dict(
+                name=game["name"], genre=game["genre"], count=game["count"],
+                size=game["size"], tags=game["tags"], cohort=game["cohort"],
+                like_ratio=game.get("like_ratio"), updated_days=game.get("updated_days"),
+                start=game.get("start"), delta=game.get("delta"),
+                streak=game.get("streak", 0),
+                prediction=prediction, baseline=baseline)
+    history[day] = today
+    # Keep only what future scoring still needs.
+    cutoff = (date.fromisoformat(day) - timedelta(days=BREAKOUT_HORIZON_DAYS)).isoformat()
+    for old_day in [d for d in history if d < cutoff]:
+        del history[old_day]
+    breakout["watchlist"] = [
+        dict(uid=uid, **{field: game[field] for field in
+                         ("name", "genre", "count", "delta", "streak", "prediction")})
+        for uid, game in sorted(today.items(),
+                                key=lambda item: (-item[1]["prediction"], item[0]))[:10]]
 
 
 def advance(state, day, sample):
@@ -130,6 +252,7 @@ def advance(state, day, sample):
             pair[1] += 1
     for game in sample.values():
         game["prediction"], game["baseline"] = predict(game, totals)
+    advance_breakout(state, day, sample)
     state.update(day=day, pending=sample)
 
 
@@ -156,6 +279,30 @@ def report(state):
         lines.append(f"Average squared probability error (lower is better): "
                      f"{scores['model']/n:.4f} with advertised features, "
                      f"{scores['baseline']/n:.4f} using only genre and starting player band.")
+    breakout = state.get("breakout") or {}
+    bscores = breakout.get("scores") or {"count": 0}
+    lines += ["", "## Breakout watchlist", "",
+              f"Forecast question: for games under {BREAKOUT_THRESHOLD:,} players, "
+              f"will the count reach {BREAKOUT_THRESHOLD:,} within {BREAKOUT_HORIZON_DAYS} days? "
+              "Inputs: recent momentum, update recency, like ratio, genre, advertised features.", "",
+              f"Breakout forecasts checked: {bscores['count']:,} game-weeks"
+              + (f", {breakout.get('crossed', 0):,} crossed." if bscores["count"] else ".")]
+    if bscores["count"]:
+        n = bscores["count"]
+        lines.append(f"Average squared probability error (lower is better): "
+                     f"{bscores['model']/n:.4f} with momentum/update/rating/features, "
+                     f"{bscores['baseline']/n:.4f} using only genre and starting player band.")
+    watchlist = breakout.get("watchlist") or []
+    if watchlist:
+        lines.append("")
+        for game in watchlist:
+            momentum = (f", {game['delta']:+,} yesterday" if game.get("delta") is not None else "")
+            lines.append(f"- **{clean(game['name'])}** ({game['uid']}, {clean(game['genre'])}): "
+                         f"{game['count']:,} players{momentum}; "
+                         f"{game['prediction']:.0%} chance to cross {BREAKOUT_THRESHOLD:,} "
+                         f"within {BREAKOUT_HORIZON_DAYS} days.")
+    else:
+        lines.append("No games under the threshold in the latest sample.")
     lines += ["", "## Smaller games gaining players", "",
               "Up to three per genre with a starting count of 1–999 and at least two consecutive daily gains. "
               "Ranked by latest absolute gain. Quotes are hints from the public description. "

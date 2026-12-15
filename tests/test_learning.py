@@ -73,6 +73,50 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(excluded, {"abandoned": 1})
         self.assertEqual(sample["2"]["cohort"], "new")
 
+    def test_breakout_forecast_scores_after_seven_days_and_watchlist(self):
+        start = moment("2026-12-01T19:10:00Z")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def add(offset, counts):
+                now = start + timedelta(days=offset)
+                rows = [{"run_id": now.isoformat(), "universe_id": uid, "name": f"Game {uid}",
+                         "genre": "Sim", "description": "Collect eggs to unlock a habitat.",
+                         "player_count": count, "created_utc": "2025-01-01T00:00:00Z",
+                         "updated_utc": "2026-11-30T00:00:00Z",
+                         "observed_at_utc": now.isoformat()} for uid, count in enumerate(counts)]
+                collector.write_rows(root / f"{now.date()}.csv", rows)
+            # Game 0 climbs 500 -> 1,200 by day 7; game 1 stays small.
+            for offset, counts in enumerate(
+                    [[500, 100], [600, 100], [700, 100], [800, 100],
+                     [900, 100], [950, 100], [990, 100], [1200, 100]]):
+                add(offset, counts)
+            learning.refresh(root, collector.read_rows)
+            state = json.loads((root / "reports/learning-state.json").read_text())
+            breakout = state["breakout"]
+            # Day-0 predictions mature on day 7: both games scored, one crossed.
+            self.assertEqual(breakout["scores"]["count"], 2)
+            self.assertEqual(breakout["crossed"], 1)
+            self.assertGreater(breakout["scores"]["model"], 0)
+            # Watchlist holds only games still under 1,000.
+            self.assertEqual([g["uid"] for g in breakout["watchlist"]], ["1"])
+            report = learning.report(state)
+            self.assertIn("## Breakout watchlist", report)
+            self.assertIn("Breakout forecasts checked: 2 game-weeks, 1 crossed.", report)
+            # Re-running refresh is a no-op (no double scoring).
+            learning.refresh(root, collector.read_rows)
+            again = json.loads((root / "reports/learning-state.json").read_text())
+            self.assertEqual(again["breakout"]["scores"], breakout["scores"])
+
+    def test_breakout_momentum_bucket_beats_baseline_after_training(self):
+        game = {"genre": "Sim", "size": 3, "tags": [], "count": 900, "start": 500,
+                "updated_days": 2, "like_ratio": 0.9}
+        group, buckets = learning.breakout_groups(game)
+        totals = {"breakout-all": [10, 100], group: [2, 20]}
+        for bucket in buckets:
+            totals[bucket] = [8, 10]
+        model, baseline = learning.breakout_predict(game, totals)
+        self.assertGreater(model, baseline)
+
     def test_experienced_tag_changes_forecast_and_unknown_text_is_blank(self):
         game = {"genre": "Sim", "size": 2, "tags": ["collecting"]}
         group, tags = learning.groups(game)
