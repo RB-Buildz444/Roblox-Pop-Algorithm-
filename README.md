@@ -93,7 +93,9 @@ Learning" Windows scheduled task (Mondays 09:00 local, catches up if
 the PC was off; `Remove-Video-Learning-Schedule.bat` removes it).
 The runner (`tools/local_video_learning.ps1`) installs missing tools
 via winget, pulls, runs with a local venv + Ollama, and commits/pushes
-only the two report files when they change. The GitHub workflow
+only the two report files when they change. Locally it uses the
+`qwen2.5vl:7b` vision model on Kyle's GPU (the 3b default below is
+for GitHub's CPU); the runner exports it as `COLLECTOR_VIDEO_MODEL`. The GitHub workflow
 (`.github/workflows/video-learning.yml`) is manual/diagnostic only —
 no schedule. Either way it stays separate from collection so YouTube
 blocking it can never break the 3-hourly run. Each run studies

@@ -297,10 +297,10 @@ if (-not (Test-Ollama)) {
 }
 $Model = $env:COLLECTOR_VIDEO_MODEL
 if (-not $Model) { $Model = $env:COLLECTOR_VISION_MODEL }
-if (-not $Model) { $Model = 'qwen2.5vl:3b' }
+if (-not $Model) { $Model = 'qwen2.5vl:7b' }
 $modelList = & ollama list 2>&1 | Out-String
 if ($modelList -notmatch [regex]::Escape($Model)) {
-    Write-Host "Downloading the vision model $Model (about 3 GB, first run only)..."
+    Write-Host "Downloading the vision model $Model (about 6 GB for the 7b, first run only)..."
     & ollama pull $Model
     $modelList = & ollama list 2>&1 | Out-String
     if ($modelList -notmatch [regex]::Escape($Model)) {
@@ -315,6 +315,7 @@ Say 'Learning from gameplay and review videos'
 Write-Host 'This studies 2 breakout games + 1 popular benchmark. It can take'
 Write-Host 'several minutes. Leave this window open.'
 $env:COLLECTOR_VIDEO = '1'
+$env:COLLECTOR_VIDEO_MODEL = $Model
 & $VenvPython (Join-Path $Repo 'video_learning.py')
 $runCode = $LASTEXITCODE
 if ($runCode -ne 0) {
