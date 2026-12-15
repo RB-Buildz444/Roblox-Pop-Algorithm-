@@ -16,13 +16,30 @@ jobs:
   collect:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
+      # Thumbnail vision (opt-in in collector.py): small CPU model,
+      # cached between runs. Every step is continue-on-error and the
+      # code is fail-soft, so vision can never block collection.
+      - name: Cache vision model
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-qwen2.5vl-3b
+      - name: Install Ollama and vision model
+        continue-on-error: true
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:11434/api/version && break || sleep 2; done
+          ollama pull qwen2.5vl:3b
       - name: Collect observations
         env:
+          COLLECTOR_VISION: "1"
           # Item 12: enable the opt-in omni-search keyword discovery for
           # genres the charts under-serve. It stays off in unit tests.
           COLLECTOR_KEYWORD_SEARCH: "1"
