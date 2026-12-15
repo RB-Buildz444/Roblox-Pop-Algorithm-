@@ -169,34 +169,58 @@
     "backdrop": null,
     "building_scale": [],
     "colour_material_style": [],
-    "confidence": 0.0,
+    "confidence": 0.5,
     "density": null,
     "districts": [],
     "evidence": [
      {
       "kind": "gameplay",
       "timestamps": [],
-      "url": "https://www.youtube.com/watch?v=ExDfqnFMMy8",
-      "video_id": "ExDfqnFMMy8"
+      "url": "https://www.youtube.com/watch?v=EDMS8l321UU",
+      "video_id": "EDMS8l321UU"
      },
      {
       "kind": "review",
-      "timestamps": [],
+      "timestamps": [
+       41,
+       48,
+       77,
+       252,
+       461,
+       582
+      ],
       "url": "https://www.youtube.com/watch?v=A7j4xNucVC0",
       "video_id": "A7j4xNucVC0"
      }
     ],
     "genre": "Action",
-    "hub": null,
-    "landmarks_props": [],
-    "layout_type": [],
-    "mechanics_notes": [],
+    "hub": "lobby",
+    "landmarks_props": [
+     "desert",
+     "shop",
+     "tower"
+    ],
+    "layout_type": [
+     "lobby"
+    ],
+    "mechanics_notes": [
+     "upgrade",
+     "team"
+    ],
     "name": "[ UPDATE 1.0 ] Anime Genesis",
-    "named_places": [],
-    "praise": [],
+    "named_places": [
+     "desert",
+     "shop",
+     "tower"
+    ],
+    "praise": [
+     "love",
+     "best",
+     "great"
+    ],
     "road_path_style": [],
     "role": "breakout",
-    "spawn_gathering_flow": null,
+    "spawn_gathering_flow": "spawn at lobby, gather around desert",
     "uid": "10769536915"
    },
    "role": "breakout",
@@ -222,6 +246,19 @@
      "like_ratio": 0.7586,
      "role": "breakout",
      "streak": 3,
+     "tags": [
+      "building",
+      "boss fights"
+     ]
+    },
+    {
+     "breakout_prediction": 0.05,
+     "count": 70,
+     "date": "2026-12-15",
+     "delta": 15,
+     "like_ratio": 0.7586,
+     "role": "breakout",
+     "streak": 4,
      "tags": [
       "building",
       "boss fights"
@@ -286,6 +323,49 @@
      "streak": 6,
      "tags": [
       "rounds"
+     ]
+    }
+   ]
+  },
+  "10778905805": {
+   "analysed_at": "2026-12-15",
+   "genre": "Entertainment",
+   "name": "[\ud83c\udf84] krillion but anime \ud83e\udd8a [NEW: 2V2, 3V3 MODE]",
+   "recipe": {
+    "avoid": [],
+    "backdrop": null,
+    "building_scale": [],
+    "colour_material_style": [],
+    "confidence": 0.0,
+    "density": null,
+    "districts": [],
+    "evidence": [],
+    "genre": "Entertainment",
+    "hub": null,
+    "landmarks_props": [],
+    "layout_type": [],
+    "mechanics_notes": [],
+    "name": "[\ud83c\udf84] krillion but anime \ud83e\udd8a [NEW: 2V2, 3V3 MODE]",
+    "named_places": [],
+    "praise": [],
+    "road_path_style": [],
+    "role": "breakout",
+    "spawn_gathering_flow": null,
+    "uid": "10778905805"
+   },
+   "role": "breakout",
+   "snapshots": [
+    {
+     "breakout_prediction": 0.05,
+     "count": 493,
+     "date": "2026-12-15",
+     "delta": 48,
+     "like_ratio": 0.7485,
+     "role": "breakout",
+     "streak": 1,
+     "tags": [
+      "trading",
+      "collecting"
      ]
     }
    ]
@@ -396,19 +476,26 @@
    "genre": "Action",
    "name": "Jujutsu Shenanigans",
    "recipe": {
-    "avoid": [],
+    "avoid": [
+     "dead"
+    ],
     "backdrop": null,
     "building_scale": [],
     "colour_material_style": [],
-    "confidence": 0.0,
+    "confidence": 0.5,
     "density": null,
     "districts": [],
     "evidence": [
      {
       "kind": "gameplay",
-      "timestamps": [],
-      "url": "https://www.youtube.com/watch?v=zYHgSrUlHGA",
-      "video_id": "zYHgSrUlHGA"
+      "timestamps": [
+       47,
+       60,
+       120,
+       224
+      ],
+      "url": "https://www.youtube.com/watch?v=NbkLRK4tIpY",
+      "video_id": "NbkLRK4tIpY"
      },
      {
       "kind": "review",
@@ -419,12 +506,22 @@
     ],
     "genre": "Action",
     "hub": null,
-    "landmarks_props": [],
+    "landmarks_props": [
+     "building"
+    ],
     "layout_type": [],
-    "mechanics_notes": [],
+    "mechanics_notes": [
+     "fight",
+     "race"
+    ],
     "name": "Jujutsu Shenanigans",
-    "named_places": [],
-    "praise": [],
+    "named_places": [
+     "building"
+    ],
+    "praise": [
+     "fun",
+     "alive"
+    ],
     "road_path_style": [],
     "role": "popular_benchmark",
     "spawn_gathering_flow": null,
@@ -447,6 +544,16 @@
      "count": 103874,
      "date": "2026-12-15",
      "delta": -50738,
+     "like_ratio": 0.8624,
+     "role": "popular_benchmark",
+     "streak": 0,
+     "tags": []
+    },
+    {
+     "breakout_prediction": null,
+     "count": 102173,
+     "date": "2026-12-15",
+     "delta": -1701,
      "like_ratio": 0.8624,
      "role": "popular_benchmark",
      "streak": 0,
@@ -555,17 +662,49 @@
  "last_run": "2026-12-15",
  "last_run_status": {
   "cache_hits": 0,
+  "caption_availability": {
+   "checked": 4,
+   "per_game": [
+    {
+     "checked": 2,
+     "empty_slots": [],
+     "name": "[ UPDATE 1.0 ] Anime Genesis",
+     "uid": "10769536915",
+     "unknown": 0,
+     "with_captions": 2
+    },
+    {
+     "checked": 0,
+     "empty_slots": [
+      "review",
+      "gameplay"
+     ],
+     "name": "[\ud83c\udf84] krillion but anime \ud83e\udd8a [NEW: 2V2, 3V3 MODE]",
+     "uid": "10778905805",
+     "unknown": 0,
+     "with_captions": 0
+    },
+    {
+     "checked": 2,
+     "empty_slots": [],
+     "name": "Jujutsu Shenanigans",
+     "uid": "3508322461",
+     "unknown": 0,
+     "with_captions": 2
+    }
+   ],
+   "unknown": 0,
+   "with_captions": 4
+  },
   "date": "2026-12-15",
-  "degraded": false,
-  "empty_videos": 0,
+  "degraded": true,
+  "empty_videos": 2,
   "failure_classes": {
    "format_unavailable": 4,
-   "http_429": 2,
-   "no_output": 4,
-   "po_token": 6
+   "http_429": 4
   },
-  "frames_sampled": 64,
-  "frames_tagged": 64,
+  "frames_sampled": 0,
+  "frames_tagged": 0,
   "games_picked": 3,
   "missing_tools": [],
   "tools": {
@@ -573,15 +712,28 @@
    "js_runtime": true,
    "yt_dlp": true
   },
-  "transcripts": 1,
+  "transcripts": 2,
   "videos_chosen": 4,
-  "videos_with_fetch_failures": 3
+  "videos_with_fetch_failures": 2,
+  "vision": false
  },
  "patterns": {
   "avoid:broken": {
    "first_seen": "2026-12-15",
    "games": [
     "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "avoid:dead": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "3508322461"
    ],
    "last_decay": "2026-12-15",
    "last_seen": "2026-12-15",
@@ -1040,6 +1192,18 @@
    },
    "score": 0.0
   },
+  "hub:lobby": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10769536915"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
   "hub:static": {
    "first_seen": "2026-12-15",
    "games": [
@@ -1056,6 +1220,18 @@
    "first_seen": "2026-12-15",
    "games": [
     "10563114921"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
+  "landmarks_props:building": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "3508322461"
    ],
    "last_decay": "2026-12-15",
    "last_seen": "2026-12-15",
@@ -1099,6 +1275,18 @@
     "popular_benchmark": 1
    },
    "score": 0.25
+  },
+  "landmarks_props:desert": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10769536915"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
   },
   "landmarks_props:forest": {
    "first_seen": "2026-12-15",
@@ -1161,6 +1349,18 @@
    },
    "score": 0.0
   },
+  "landmarks_props:shop": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10769536915"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
   "landmarks_props:snowman": {
    "first_seen": "2026-12-15",
    "games": [
@@ -1189,6 +1389,18 @@
    "first_seen": "2026-12-15",
    "games": [
     "7866265085"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "landmarks_props:tower": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10769536915"
    ],
    "last_decay": "2026-12-15",
    "last_seen": "2026-12-15",
@@ -1237,6 +1449,18 @@
    "first_seen": "2026-12-15",
    "games": [
     "10780040818"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "layout_type:lobby": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10769536915"
    ],
    "last_decay": "2026-12-15",
    "last_seen": "2026-12-15",
@@ -1329,6 +1553,18 @@
    },
    "score": 0.25
   },
+  "named_places:building": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "3508322461"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "popular_benchmark": 1
+   },
+   "score": 0.25
+  },
   "named_places:cave": {
    "first_seen": "2026-12-15",
    "games": [
@@ -1340,6 +1576,18 @@
     "popular_benchmark": 1
    },
    "score": 0.25
+  },
+  "named_places:desert": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10769536915"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
   },
   "named_places:dragon forge": {
    "first_seen": "2026-12-15",
@@ -1380,53 +1628,76 @@
   "named_places:shop": {
    "first_seen": "2026-12-15",
    "games": [
-    "10563114921"
+    "10563114921",
+    "10769536915"
    ],
    "last_decay": "2026-12-15",
    "last_seen": "2026-12-15",
    "roles": {
+    "breakout": 1,
     "popular_benchmark": 1
    },
    "score": 0.25
+  },
+  "named_places:tower": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10769536915"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
+  },
+  "spawn_gathering_flow:spawn at lobby, gather around desert": {
+   "first_seen": "2026-12-15",
+   "games": [
+    "10769536915"
+   ],
+   "last_decay": "2026-12-15",
+   "last_seen": "2026-12-15",
+   "roles": {
+    "breakout": 1
+   },
+   "score": 0.0
   }
  },
  "rotation": {
   "benchmark_uids": [
-   "10563114921"
+   "3508322461"
   ],
   "genres": [
-   "Simulation",
-   "Sports & Racing"
+   "Action",
+   "Entertainment"
   ]
  },
  "schema_version": 1,
  "suggested_recipes": [
   {
-   "backdrop": "indoor",
-   "building_scale": "none",
-   "colour_material_style": "red",
-   "districts": "indoor",
-   "exploration": "landmarks_props:snowman",
+   "anchor_game": "Dodge the Bull \ud83d\udc02",
+   "anchor_genre": "Action",
+   "exploration": "layout_type:lobby",
    "generated_on": "2026-12-15",
-   "landmarks_props": "snowman"
+   "layout_type": "lobby"
   },
   {
-   "backdrop": "indoor",
-   "building_scale": "none",
-   "colour_material_style": "green",
-   "districts": "arena",
-   "exploration": "landmarks_props:soccer ball",
-   "generated_on": "2026-12-15",
-   "landmarks_props": "soccer ball"
+   "anchor_game": "[\ud83c\udf84] krillion but anime \ud83e\udd8a [NEW: 2V2, 3V3 MODE]",
+   "anchor_genre": "Entertainment",
+   "exploration": null,
+   "generated_on": "2026-12-15"
   },
   {
+   "anchor_game": "Illegal Bugs",
+   "anchor_genre": "Simulation",
    "backdrop": "indoor",
    "building_scale": "none",
    "colour_material_style": "blue",
-   "districts": "desert",
-   "exploration": "landmarks_props:soccer field",
+   "districts": "indoor",
+   "exploration": "landmarks_props:christmas tree",
    "generated_on": "2026-12-15",
-   "landmarks_props": "soccer field"
+   "landmarks_props": "christmas tree"
   }
  ],
  "videos": {
@@ -2003,26 +2274,88 @@
    "video_id": "0pV07Gp84kc",
    "views": "142 views"
   },
+  "A7j4xNucVC0": {
+   "chosen_because": "title names the game; Roblox in title; review wording: better than; published 11mo ago; length 11:37; captions listed",
+   "duration": "11:37",
+   "fetch_failures": [],
+   "frames": [],
+   "frames_sampled": 0,
+   "kind": "review",
+   "published": "11mo ago",
+   "title": "This New Roblox Anime Game Is WAY Better Than Expected! | Anime Genesis",
+   "transcript": {
+    "complaints": [],
+    "evidence": {
+     "area": 77,
+     "desert": 461,
+     "lobby": 48,
+     "map": 582,
+     "shop": 252,
+     "tower": 41
+    },
+    "gathering": [
+     "afk area"
+    ],
+    "layout": [
+     "lobby"
+    ],
+    "mechanics": [
+     "upgrade",
+     "team"
+    ],
+    "places": [
+     "desert",
+     "shop",
+     "tower"
+    ],
+    "praise": [
+     "love",
+     "best",
+     "great"
+    ],
+    "source": "lexicon"
+   },
+   "url": "https://www.youtube.com/watch?v=A7j4xNucVC0",
+   "video_id": "A7j4xNucVC0",
+   "views": "4,355 views"
+  },
   "NbkLRK4tIpY": {
-   "chosen_because": "title names the game; gameplay wording: playing; published 10mo ago; length 16:08",
+   "chosen_because": "title names the game; gameplay wording: playing; published 10mo ago; length 16:08; captions listed",
    "duration": "16:08",
+   "fetch_failures": [],
    "frames": [],
    "frames_sampled": 0,
    "kind": "gameplay",
    "published": "10mo ago",
    "title": "Playing Jujutsu Shenanigans for the FIRST TIME...",
    "transcript": {
-    "complaints": [],
-    "evidence": {},
+    "complaints": [
+     "dead"
+    ],
+    "evidence": {
+     "building": 120,
+     "dead": 224,
+     "map": 47,
+     "world": 60
+    },
+    "gathering": [],
     "layout": [],
-    "mechanics": [],
-    "places": [],
-    "praise": [],
-    "source": "none"
+    "mechanics": [
+     "fight",
+     "race"
+    ],
+    "places": [
+     "building"
+    ],
+    "praise": [
+     "fun",
+     "alive"
+    ],
+    "source": "lexicon"
    },
    "url": "https://www.youtube.com/watch?v=NbkLRK4tIpY",
    "video_id": "NbkLRK4tIpY",
-   "views": "153,603 views"
+   "views": "153,620 views"
   },
   "OmWGGZuHPXs": {
    "chosen_because": "title names the game; Roblox in title; published 10mo ago; length 16:29",
