@@ -151,6 +151,34 @@
     ]
    }
   },
+  "1cfde24388982056c560bd1549509dd5cf3b2b7a06286ebeb4b31eeabcf5824f": {
+   "first_seen": "2026-12-16T07:20:07Z",
+   "model": "qwen2.5vl:3b",
+   "tags": {
+    "buildings": [
+     "wooden dock"
+    ],
+    "characters": [
+     "person fishing",
+     "large fish"
+    ],
+    "layout": [
+     "wooden dock",
+     "fish in water",
+     "coral reef"
+    ],
+    "setting": [
+     "ocean",
+     "beach",
+     "reef"
+    ],
+    "text": [],
+    "ui": [
+     "fishing rod",
+     "water"
+    ]
+   }
+  },
   "23851e590b31be205003723013c4e126d3a47bf80fc93698c6ea4fc4e4982f2f": {
    "first_seen": "2026-12-15T14:02:12Z",
    "model": "qwen2.5vl:3b",
@@ -834,6 +862,36 @@
     ]
    }
   },
+  "73d8496b82ec9263eea793789f629646ec4d72e5f288605f7ae8cfc73c5a603a": {
+   "first_seen": "2026-12-16T07:20:07Z",
+   "model": "qwen2.5vl:3b",
+   "tags": {
+    "buildings": [
+     "fishing pier",
+     "city buildings"
+    ],
+    "characters": [
+     "fisherman"
+    ],
+    "layout": [
+     "fishing",
+     "action"
+    ],
+    "setting": [
+     "winter",
+     "lake",
+     "city"
+    ],
+    "text": [
+     "fisch"
+    ],
+    "ui": [
+     "fishing rod",
+     "fishing line",
+     "fishing reel"
+    ]
+   }
+  },
   "74b3d58a04e22144f8c581d8ddda5884d8cd86767c23e159843c5ef6c119590a": {
    "first_seen": "2026-12-16T01:00:44Z",
    "model": "qwen2.5vl:3b",
@@ -1103,6 +1161,30 @@
     "ui": [
      "arrow"
     ]
+   }
+  },
+  "94e2730862b61865954164135b0ad55f51083c8c21bb9926a3e7d689d0f91d3d": {
+   "first_seen": "2026-12-16T07:20:07Z",
+   "model": "qwen2.5vl:3b",
+   "tags": {
+    "buildings": [],
+    "characters": [
+     "man",
+     "fish",
+     "christmas"
+    ],
+    "layout": [
+     "fishing",
+     "ice",
+     "snow"
+    ],
+    "setting": [
+     "winter",
+     "ice",
+     "fishing"
+    ],
+    "text": [],
+    "ui": []
    }
   },
   "95b8aa3baa34c0334ad546aafa98034e0f814cdf2fad934a95d44d02ddd692be": {
@@ -1385,6 +1467,34 @@
     "ui": [
      "logo",
      "title"
+    ]
+   }
+  },
+  "be165a98d9eff2a8bd70cb52f59a357c863921c5c7db7dfba966eb73bc6b9890": {
+   "first_seen": "2026-12-16T07:20:07Z",
+   "model": "qwen2.5vl:3b",
+   "tags": {
+    "buildings": [
+     "none"
+    ],
+    "characters": [
+     "various",
+     "cartoon",
+     "abstract"
+    ],
+    "layout": [
+     "random",
+     "jumbled"
+    ],
+    "setting": [
+     "colorful",
+     "abstract"
+    ],
+    "text": [
+     "bee"
+    ],
+    "ui": [
+     "none"
     ]
    }
   },
@@ -2110,8 +2220,8 @@
   },
   "5569032992": {
    "hashes": [
-    "ebb6be285d5c4ccd1b6057be8d00bcbd25911afd8d46bd65d4c2282566321e20",
-    "9c00b9af057f8cf010476fc67f16a505be9933baa26ce453f49864fa4cb33aee"
+    "3f6a2c998c913864702f9525a1a49ee64ae8b7ea9885dd29bd983c237fa36b0c",
+    "2b78de925f3883a5a7a7903847d8b40f49d81a2affd51febeecc49860e0bc8f0"
    ],
    "name": "\ud83c\udf81 Dandy's World [Christmas]",
    "tags": {
@@ -2175,13 +2285,16 @@
   },
   "5750914919": {
    "hashes": [
-    "dd47761ecaae249291a0ee7858105f52ff63d6697be39b295991f1f9ac3a30df"
+    "dd47761ecaae249291a0ee7858105f52ff63d6697be39b295991f1f9ac3a30df",
+    "73d8496b82ec9263eea793789f629646ec4d72e5f288605f7ae8cfc73c5a603a"
    ],
    "name": "Fisch\ud83c\udf84[FISCHMAS]",
    "tags": {
     "buildings": [
      "fishing boat",
-     "house"
+     "house",
+     "fishing pier",
+     "city buildings"
     ],
     "characters": [
      "fisherman",
@@ -2189,11 +2302,15 @@
     ],
     "layout": [
      "left",
-     "right"
+     "right",
+     "fishing",
+     "action"
     ],
     "setting": [
      "winter",
-     "fishing"
+     "fishing",
+     "lake",
+     "city"
     ],
     "text": [
      "fisch"
@@ -2201,14 +2318,47 @@
     "ui": [
      "dice",
      "christmas hat",
-     "gift"
+     "gift",
+     "fishing rod",
+     "fishing line",
+     "fishing reel"
+    ]
+   }
+  },
+  "601130232": {
+   "hashes": [
+    "be165a98d9eff2a8bd70cb52f59a357c863921c5c7db7dfba966eb73bc6b9890"
+   ],
+   "name": "Bee Swarm Simulator",
+   "tags": {
+    "buildings": [
+     "none"
+    ],
+    "characters": [
+     "various",
+     "cartoon",
+     "abstract"
+    ],
+    "layout": [
+     "random",
+     "jumbled"
+    ],
+    "setting": [
+     "colorful",
+     "abstract"
+    ],
+    "text": [
+     "bee"
+    ],
+    "ui": [
+     "none"
     ]
    }
   },
   "6035872082": {
    "hashes": [
-    "51ceffa0414c7b7b96e1b1c1693f3c27cbc93c772ae64ea57244952480c34c38",
-    "4a09e09919bbafd8ef03cf577e9b41d3337c53f83a057256ac7eec4028ba8982"
+    "9a20e66b67693e693b9d9b870065a497a2315f7e8bee999286b38f8ee9bb2936",
+    "9df642806b865c7f9129dcb707875988b522d643bf14505692e3e8cc43d3a314"
    ],
    "name": "[\ud83c\udf84] RIVALS",
    "tags": {
@@ -2217,11 +2367,11 @@
      "ice floor",
      "ice ceiling",
      "metal",
-     "grid"
+     "concrete"
     ],
     "characters": [
      "red figure",
-     "gun",
+     "red figure holding gun",
      "red",
      "outline"
     ],
@@ -2230,7 +2380,7 @@
      "symmetrical",
      "diagonal",
      "action",
-     "gunfight"
+     "combat"
     ],
     "setting": [
      "cyberpunk",
@@ -2242,7 +2392,7 @@
     "text": [],
     "ui": [
      "gun",
-     "ice",
+     "gun trigger",
      "fire"
     ]
    }
@@ -2279,6 +2429,46 @@
     "ui": [
      "logo",
      "arrow"
+    ]
+   }
+  },
+  "6701277882": {
+   "hashes": [
+    "94e2730862b61865954164135b0ad55f51083c8c21bb9926a3e7d689d0f91d3d",
+    "1cfde24388982056c560bd1549509dd5cf3b2b7a06286ebeb4b31eeabcf5824f"
+   ],
+   "name": "[\ud83c\udf84UPD] Fish It! \ud83d\udc1f",
+   "tags": {
+    "buildings": [
+     "wooden dock"
+    ],
+    "characters": [
+     "man",
+     "fish",
+     "christmas",
+     "person fishing",
+     "large fish"
+    ],
+    "layout": [
+     "fishing",
+     "ice",
+     "snow",
+     "wooden dock",
+     "fish in water",
+     "coral reef"
+    ],
+    "setting": [
+     "winter",
+     "ice",
+     "fishing",
+     "ocean",
+     "beach",
+     "reef"
+    ],
+    "text": [],
+    "ui": [
+     "fishing rod",
+     "water"
     ]
    }
   },
@@ -2459,6 +2649,10 @@
    "day": "2026-12-16",
    "hash": "dd47761ecaae249291a0ee7858105f52ff63d6697be39b295991f1f9ac3a30df"
   },
+  "https://tr.rbxcdn.com/180DAY-315e29556054777604420711cb64f0b6/768/432/Image/Png/noFilter": {
+   "day": "2026-12-16",
+   "hash": "be165a98d9eff2a8bd70cb52f59a357c863921c5c7db7dfba966eb73bc6b9890"
+  },
   "https://tr.rbxcdn.com/180DAY-340c29cd00647d07c4d0c25b78bd135c/768/432/Image/Png/noFilter": {
    "day": "2026-12-16",
    "hash": "f9a0cab43af350d19670fee31cb345efff4e16746eb39582d181c7a3829ad5d3"
@@ -2466,6 +2660,10 @@
   "https://tr.rbxcdn.com/180DAY-40ed95a20769d9b28afd991ae12c9962/768/432/Image/Png/noFilter": {
    "day": "2026-12-16",
    "hash": "23851e590b31be205003723013c4e126d3a47bf80fc93698c6ea4fc4e4982f2f"
+  },
+  "https://tr.rbxcdn.com/180DAY-46823b4ca7bde0bcfe656b947d4fe6d3/768/432/Image/Png/noFilter": {
+   "day": "2026-12-16",
+   "hash": "3f6a2c998c913864702f9525a1a49ee64ae8b7ea9885dd29bd983c237fa36b0c"
   },
   "https://tr.rbxcdn.com/180DAY-49addac0a3f82b45e2b27705a214bd86/768/432/Image/Png/noFilter": {
    "day": "2026-12-16",
@@ -2486,6 +2684,10 @@
   "https://tr.rbxcdn.com/180DAY-5e3172b43b2736321a6580c053f70e0a/768/432/Image/Png/noFilter": {
    "day": "2026-12-16",
    "hash": "5babfcfd929628a8c0e18e1d869b9e9a956e0728655c462cbb0da38f36027cb5"
+  },
+  "https://tr.rbxcdn.com/180DAY-62fa03d6928282f22d0699a2043f38d2/768/432/Image/Png/noFilter": {
+   "day": "2026-12-16",
+   "hash": "9a20e66b67693e693b9d9b870065a497a2315f7e8bee999286b38f8ee9bb2936"
   },
   "https://tr.rbxcdn.com/180DAY-655325de43b0460b5d4dcfd1fe6cb6ab/768/432/Image/Png/noFilter": {
    "day": "2026-12-16",
@@ -2519,9 +2721,17 @@
    "day": "2026-12-16",
    "hash": "2526816ad641d1d4e1cbbab052fddd045e8f7b47b179d768f9bd5416a67cfe62"
   },
+  "https://tr.rbxcdn.com/180DAY-a033b2c17e19e1f2c4ca00d21999d865/768/432/Image/Png/noFilter": {
+   "day": "2026-12-16",
+   "hash": "94e2730862b61865954164135b0ad55f51083c8c21bb9926a3e7d689d0f91d3d"
+  },
   "https://tr.rbxcdn.com/180DAY-ab9f692b471064f0ffae94b626b179fb/768/432/Image/Png/noFilter": {
    "day": "2026-12-16",
    "hash": "8f3c5f587701953fb64db6b379eb6df78527aa274d25977cb3ef98b15fec40c4"
+  },
+  "https://tr.rbxcdn.com/180DAY-b35259f15664bee4a082ef02ff246847/768/432/Image/Png/noFilter": {
+   "day": "2026-12-16",
+   "hash": "2b78de925f3883a5a7a7903847d8b40f49d81a2affd51febeecc49860e0bc8f0"
   },
   "https://tr.rbxcdn.com/180DAY-baa0d02aed93e5e1f52b510facee274e/768/432/Image/Png/noFilter": {
    "day": "2026-12-16",
@@ -2555,6 +2765,14 @@
    "day": "2026-12-16",
    "hash": "37390d2dce3c95dbcab695f4307a37bf6a5cf421b2c986fe0277bdd14aa11444"
   },
+  "https://tr.rbxcdn.com/180DAY-ede99c05fa6370567ab41be6780b8bdd/768/432/Image/Png/noFilter": {
+   "day": "2026-12-16",
+   "hash": "1cfde24388982056c560bd1549509dd5cf3b2b7a06286ebeb4b31eeabcf5824f"
+  },
+  "https://tr.rbxcdn.com/180DAY-ee76e7590f8a474ef14a34dda55c4528/768/432/Image/Png/noFilter": {
+   "day": "2026-12-16",
+   "hash": "73d8496b82ec9263eea793789f629646ec4d72e5f288605f7ae8cfc73c5a603a"
+  },
   "https://tr.rbxcdn.com/180DAY-ee923b1e9ac5564624ee9c484006166c/768/432/Image/Png/noFilter": {
    "day": "2026-12-16",
    "hash": "ab800afdd189c8fd66f160fd847dc1bfe3794edad428948dcb30ed6913e0a6be"
@@ -2570,6 +2788,10 @@
   "https://tr.rbxcdn.com/180DAY-f8f685d2818d4635f62ecc9f7c6f8128/768/432/Image/Png/noFilter": {
    "day": "2026-12-16",
    "hash": "dae96c7568c105ed65d710c1e8c938d62b77cac4de205c9644e5b499ae8a9013"
+  },
+  "https://tr.rbxcdn.com/180DAY-fb02f48458ff689309df8d52bf516d04/768/432/Image/Png/noFilter": {
+   "day": "2026-12-16",
+   "hash": "9df642806b865c7f9129dcb707875988b522d643bf14505692e3e8cc43d3a314"
   },
   "https://tr.rbxcdn.com/180DAY-fe7335c3ad752e84323cd81ae38de69a/768/432/Image/Png/noFilter": {
    "day": "2026-12-16",
