@@ -2,9 +2,9 @@
 
 What players are really saying on Reddit about the games the Collector checks. A rotating batch is checked every Collector run; derived praise/complaint/place notes only, with source links — no full post text stored.
 
-Last run: 2026-12-15
+Last run: 2026-12-16
 
-Checked 10 games; 0 posts/comments read (0 new) via archive.
+**Degraded run — reviews source blocked/unavailable (api.pullpush.io: HTTP 403).** Collection itself was unaffected; the next run retries.
 
 ## Games checked
 

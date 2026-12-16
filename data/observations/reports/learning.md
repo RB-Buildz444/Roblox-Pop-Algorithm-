@@ -2,7 +2,7 @@
 
 Daily sample for 2026-12-15 UTC · 471 games with player counts.
 
-Quality filter (item 10): excluded from the learning sample — 22 abandoned. 0-player games stay in the separate "new" cohort, not the established one.
+Quality filter (item 10): excluded from the learning sample — 22 abandoned.
 
 Forecast question: will this game have more concurrent players in tomorrow’s comparable snapshot?
 
@@ -13,18 +13,20 @@ Average squared probability error (lower is better): 0.2495 with advertised feat
 
 Forecast question: for games under 1,000 players, will the count reach 1,000 within 7 days? Inputs: recent momentum, update recency, like ratio, genre, advertised features.
 
-Breakout forecasts checked: 0 game-weeks.
+Breakout forecasts checked: 390 game-weeks, 35 crossed.
+Uses the next seven daily samples. A single observed crossing counts. Incomplete windows without a confirmed crossing excluded: 21.
+Average squared probability error (lower is better): 0.0833 with momentum/update/rating/features, 0.0833 using only genre and starting player band.
 
-- **+1 Speed Death RNG** (10262021332, Simulation): 13 players, +1 yesterday; 5% chance to cross 1,000 within 7 days.
-- **House Tower Defense 2** (10463578886, Strategy): 311 players, -24 yesterday; 5% chance to cross 1,000 within 7 days.
-- **Engine Sandbox SIM (BETA)** (10763724737, Entertainment): 91 players, -28 yesterday; 5% chance to cross 1,000 within 7 days.
-- **🌙 Jump Rope to the Moon!** (10765197069, Simulation): 16 players, +7 yesterday; 5% chance to cross 1,000 within 7 days.
-- **\[ UPDATE 1.0 \] Anime Genesis** (10769536915, Action): 70 players, +15 yesterday; 5% chance to cross 1,000 within 7 days.
-- **Anime Ball Fights!** (10772349425, Party & Casual): 1 players, +1 yesterday; 5% chance to cross 1,000 within 7 days.
-- **❄️ Shovel the Snow** (10774468452, Simulation): 902 players, -183 yesterday; 5% chance to cross 1,000 within 7 days.
-- **BedWars PVP** (10777842166, Action): 394 players, -82 yesterday; 5% chance to cross 1,000 within 7 days.
-- **Slime for Animals** (10778737952, Simulation): 1 players, +0 yesterday; 5% chance to cross 1,000 within 7 days.
-- **\[🎄\] krillion but anime 🦊 \[NEW: 2V2, 3V3 MODE\]** (10778905805, Entertainment): 493 players, +48 yesterday; 5% chance to cross 1,000 within 7 days.
+- **\[Update\]🔍CSAT Proctor: Finding AI Devices** (10777507700, Adventure): 815 players, -78 yesterday; 23% chance to cross 1,000 within 7 days.
+- **(PRE-RELEASE 15) Strange Bathtub War** (5599532653, Roleplay & Avatar Sim): 663 players, -62 yesterday; 22% chance to cross 1,000 within 7 days.
+- **\[🍲\] Karinderya!** (10648820673, Simulation): 875 players, -20 yesterday; 22% chance to cross 1,000 within 7 days.
+- **PHIGHTING! \[BETA\]** (2765784373, Action): 998 players, +17 yesterday; 22% chance to cross 1,000 within 7 days.
+- **Entry Point: Freelancer's Cut** (324740367, Shooter): 517 players, -6 yesterday; 21% chance to cross 1,000 within 7 days.
+- **\[❄️\] Naramo Nuclear Plant** (7101140819, Action): 559 players, +19 yesterday; 21% chance to cross 1,000 within 7 days.
+- **\[🎄\] Getaway Crew** (10772661560, Shooter): 518 players, -57 yesterday; 21% chance to cross 1,000 within 7 days.
+- **MORPH WORLD! 🏆 \[INFECTED MONSTER TRUCK\]** (4497460596, Adventure): 914 players, +80 yesterday; 21% chance to cross 1,000 within 7 days.
+- **\[❄️\] Rogue Lineage** (1087859240, RPG): 935 players, +33 yesterday; 21% chance to cross 1,000 within 7 days.
+- **TELEKINETIC (BETA)** (10777154054, Action): 797 players, +64 yesterday; 20% chance to cross 1,000 within 7 days.
 
 ## Smaller games gaining players
 
