@@ -117,8 +117,23 @@ source count, growth and watchlist activity. It checks the result independently.
 It compares normalized titles, actions and gameplay word fingerprints
 against the previous pool, the original catalog and earlier well-formed
 drafts, including losing entries. A matching title, a matching action or
-at least 62% Dice similarity in gameplay terms blocks a repeat. This
-heuristic can miss paraphrases or reject similar but distinct concepts.
+at least 62% Dice similarity in gameplay terms blocks a repeat.
+
+The Collector also compares subjects from titles, actions and rules with
+settings from terrain and location names. It groups related terms such
+as rain and drizzle. Two shared topic groups, or one topic plus two
+other matching subject words, flag a repeated concept. It also flags a
+matching subject in a matching setting. Each match needs a recognized
+group or two shared words. A setting alone is allowed. These word-based
+checks can miss paraphrases or reject distinct concepts.
+
+Within a batch, higher-scoring eligible ideas take precedence over
+similar ones. Building proposals use street, open field and rooftop
+layouts in that order. Other mechanics keep their existing presets.
+The next eligible batch rebuilds these features from the catalog and
+saved briefs. Older drafts available only as hashes retain their
+original title, action and gameplay checks. No extra model call is needed
+for the comparison.
 
 | Criterion | Weight |
 |---|---:|

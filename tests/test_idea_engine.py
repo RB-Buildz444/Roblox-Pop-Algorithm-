@@ -46,9 +46,15 @@ class CompetitionTests(unittest.TestCase):
              "downvotes": "5", "observed_at_utc": self.now.isoformat()}
             for uid, genre, desc in [(1, "Simulation", "Collect gems"),
                                      (2, "Strategy", "Build a tower")]]
-        self.drafts = [proposal(), proposal(title="Dull Orchard", replay="New currents change the return trip.",
-                            action="Collect berries to build a raft.", social="Solo", cosmetic="None"),
-                       proposal(title="Broken", locations=["One"])]
+        self.raft = proposal(title="Berry Barges", action="Collect berries to build a raft.",
+                             opening="Pick a berry from the muddy riverbank.",
+                             systems="Balance cargo as currents push the hull downstream.",
+                             feedback="The hull turns green when the cargo balances.",
+                             progression="Unlock wider hulls by delivering fragile fruit.",
+                             replay="New currents change the return trip.",
+                             terrain="A winding river empties into a rocky delta.",
+                             locations=["Riverbank", "Rapids", "Delta"], social="Solo", cosmetic="None")
+        self.drafts = [proposal(), self.raft, proposal(title="Broken", locations=["One"])]
 
     def run_batch(self, batch=None):
         self.generate = Mock(return_value=json.dumps({"ideas": batch or self.drafts}))
@@ -66,7 +72,7 @@ class CompetitionTests(unittest.TestCase):
         self.assertEqual(winner["crossover"]["genre"], "Strategy")
         self.assertEqual(set(winner["scores"]), set(engine.WEIGHTS))
         self.assertGreaterEqual(winner["rank_score"], 0.70)
-        self.assertNotIn("Dull Orchard", self.path.read_text() + self.memory.read_text())
+        self.assertNotIn("Berry Barges", self.path.read_text() + self.memory.read_text())
         self.assertEqual(json.loads(self.memory.read_text())["last_batch"]["qualified"], 2)
         brief, status = builder_bridge.pick_brief_by_genre(self.path, "simulation")
         self.assertEqual(status, "ok")
@@ -75,6 +81,70 @@ class CompetitionTests(unittest.TestCase):
         self.assertEqual(len(terrain["playtest_checks"]), 3)
         self.assertEqual(terrain["locations"], winner["design"]["locations"])
         self.assertEqual(len(json.loads(self.path.read_text())["genres"]["Simulation"]), 1)
+
+    def test_same_batch_keeps_strongest_duplicate_even_when_last(self):
+        weaker = proposal(title="Dull Orchard", action="Collect berries to build a raft.",
+                          social="Solo", cosmetic="None")
+        winner = self.run_batch([weaker, self.drafts[2], proposal()])
+        self.assertEqual(winner["title"], "Orchard Exchange")
+        batch = json.loads(self.memory.read_text())["last_batch"]
+        self.assertEqual(batch["qualified"], 1)
+        self.assertIn("Repeated theme", str(batch["attempts"][0]["proposals"][0]["reasons"]))
+
+    def test_catalog_concepts_with_different_mechanics_and_shared_setting_control(self):
+        history = engine.initial_memory({})["history"]
+        weather, clouds, gutters = [history[engine.digest(title)] for title in
+                                    ("Pocket Weather", "Cloudcatcher Roofs", "Rainpipe Rooftops")]
+        self.assertTrue(engine.concept_overlap(weather, clouds))
+        self.assertTrue(engine.concept_overlap(clouds, gutters))
+        self.assertLess(engine.similarity(clouds, gutters), 0.62)
+        for action, expected in [
+            ("Route drizzle to crops by rotating brass valves.", True),
+            ("Organize a concert and mix songs for a crowd.", False),
+        ]:
+            mark = engine.fingerprint("High Notes", action, "Adjust each dial before sunset.",
+                                      "Gardens on highrises joined by bridges.")
+            self.assertEqual(bool(engine.concept_overlap(mark, clouds)), expected)
+
+    def test_world_terms_can_match_without_predefined_tags(self):
+        a = engine.fingerprint("Amber", "Restore amber mosaics.", "Polish edges.",
+                               "A sunken palace.", ["Coral Arch"])
+        b = engine.fingerprint("Mirrors", "Trade amber mosaics.", "Swap panels.",
+                               "A hidden palace.", ["Coral Hall"])
+        self.assertTrue(engine.concept_overlap(a, b))
+        self.assertFalse(engine.concept_overlap(a, engine.fingerprint(
+            "Mirrors", "Trade amber mosaics.", "Swap panels.", "Frozen valley.")))
+
+    def test_old_memory_upgrades_and_retry_receives_concept_rejection(self):
+        self.run_batch()
+        old = json.loads(self.memory.read_text())
+        old.pop("concept_version")
+        for mark in old["history"].values():
+            mark.pop("themes")
+            mark.pop("places")
+        self.memory.write_text(json.dumps(old))
+        before = self.path.read_bytes()
+        self.advance()
+        repeat = proposal(title="Sky Sprouts", action="Build sprinklers to irrigate crops.",
+                          systems="Collect tokens to rotate brass valves.",
+                          terrain="Ladders join three towering skyscrapers.")
+        self.assertIsNone(self.run_batch([repeat] * 3))
+        self.assertIn("Repeated theme and setting", self.generate.call_args.args[0])
+        self.assertEqual(before, self.path.read_bytes())
+        saved = json.loads(self.memory.read_text())
+        self.assertTrue(old["history"].keys() <= saved["history"].keys())
+        self.assertIn("places", saved["history"][engine.digest("Orchard Exchange")])
+        self.assertNotIn("Sky Sprouts", self.memory.read_text())
+        self.assertEqual(saved["turns"], {"Simulation": 1, "Strategy": 1})
+
+    def test_building_prompt_and_export_use_corresponding_layouts(self):
+        self.rows = self.rows[1:]
+        second = proposal(hybrid=False, terrain="A grassy field surrounds the nursery.")
+        invalid = self.drafts[2]
+        winner = self.run_batch([invalid, second, invalid])
+        self.assertIn("street, open_field, rooftops", self.generate.call_args.args[0])
+        self.assertEqual(winner["design"]["world_shape"]["shape"], "open_field")
+        self.assertEqual(winner["design"]["terrain"]["world_shape"]["terrain"], second["terrain"])
 
     def test_skip_same_snapshot_and_rotate_next_time(self):
         self.run_batch()

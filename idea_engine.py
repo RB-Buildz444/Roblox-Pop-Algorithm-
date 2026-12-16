@@ -10,7 +10,7 @@ from datetime import timedelta
 from http.client import HTTPException
 
 import vision
-from game_designs import DESIGNS, WORLD_LIMITS, WORLD_SHAPES
+from game_designs import DESIGNS, RELEASE_LOCATIONS, WORLD_LIMITS, WORLD_SHAPES
 from game_ideas import COMBINATIONS, GENRE_ACTIONS, PATTERNS, _source_health
 from learning import replace_text
 from research import moment
@@ -138,7 +138,14 @@ def summarize(entries):
     return result
 
 
+def layouts(key):
+    # Keep proposal order consistent across the prompt, retry and exported brief.
+    keys = ("creating", "cooperation", "building") if key == "building" else (key,) * 3
+    return [WORLD_SHAPES[k] for k in keys]
+
+
 def prompt(primary, partner, evidence, previous):
+    shapes = ", ".join(shape["shape"] for shape in layouts(primary[1]))
     genre, key = primary
     mix = (f"Make one pure and two hybrid ideas. In hybrids weave {partner[1]} from "
            f"{partner[0]} into the main action, explaining how it changes a choice."
@@ -148,12 +155,14 @@ Each must explicitly use {key} in action or systems. {mix}
 No existing games, characters, brands, scripts, paid advantages or loot boxes.
 Use these aggregate signals, video notes and visual tags only as inspiration.
 {json.dumps(evidence)}
+Give each proposal a different theme, setting and player goal.
+Use these layouts for proposals 1, 2 and 3 respectively: {shapes}.
 Avoid repeating these titles or their concepts: {json.dumps(previous)}.
 Return JSON with ideas, an array of three objects. Each has these fields:
 title (2-5 words), action (player choice), opening (first input), systems (rule
 and consequence), feedback (visible success), progression (earned changes),
 replay (what varies), social (optional player interaction), cosmetic (optional
-visual item), terrain (layout for {WORLD_SHAPES[key]['shape']}), locations
+visual item), terrain (describe the assigned layout), locations
 (three distinct short place names), hybrid (boolean). Use one specific sentence of
 6-14 words per descriptive field. Ensure three reachable spaces, solo play and
 a testable result. Keep roleplay freeform. Give rounds a reset."""
@@ -173,12 +182,79 @@ def normalized(text):
     return " ".join(re.findall(r"[a-z0-9]+", text.casefold()))
 
 
-def fingerprint(title, action, systems):
-    # Ignore names, cosmetics and scenery. Keep only hashes of the gameplay.
+# Match common paraphrases across different mechanics. Keep other content words
+# too, so new subjects and places can match without an entry in this table.
+THEMES = {
+    "weather": "weather rain rainfall shower drizzle cloud storm thunderstorm downpour rainstorm",
+    "gardening": "garden gardening planter plant crop flower seedling watering irrigate irrigation",
+    "plumbing": "gutter drain pipe pipeline downspout rainpipe aqueduct",
+    "fishing": "fish fishing angling angler bait",
+    "cooking": "cook cooking chef recipe baking bake bakery",
+    "animals": "pet puppy kitten dog cat animal",
+    "mining": "mine mining miner ore gemstone",
+    "music": "song tune music melody rhythm musical",
+    "delivery": "deliver delivery courier parcel shipment",
+    "space": "space cosmic galactic galaxy spaceship starship astronaut",
+    "fossils": "fossil dinosaur archaeology excavation",
+}
+PLACES = {
+    "rooftop": "roof rooftop highrise skyscraper",
+    "ocean": "ocean sea underwater undersea seabed reef",
+    "forest": "forest woodland jungle rainforest",
+    "desert": "desert dune sandscape",
+    "city": "urban city downtown metropolis",
+    "cavern": "cave cavern underground grotto",
+    "farm": "farm farmland ranch homestead",
+    "harbor": "harbor harbour marina port dock",
+    "spaceport": "spaceport starbase spacestation",
+}
+ALIASES = {word: name for name, group in (THEMES | PLACES).items()
+           for word in group.split()}
+TOPICS = {digest(name) for name in THEMES}
+SETTINGS = {digest(name) for name in PLACES}
+COMMON = set("""with from into that their they them your each when then three first next through
+    across around player collect gather catch build place unlock earn turn make move play
+    reach area zone route path link connect between different small large level round point
+    score change start finish open practice find platform challenge""".split())
+
+
+def concept_words(text):
+    words = set()
+    for word in normalized(text).split():
+        if word not in ALIASES and len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+            word = word[:-1]
+        if word in ALIASES or (len(word) >= 4 and word not in COMMON):
+            words.add(digest(ALIASES.get(word, word)))
+    return words
+
+
+def concept_overlap(a, b):
+    """Require corroboration. A shared layout or one broad theme is insufficient."""
+    themes = set(a.get("themes", ())) & set(b.get("themes", ()))
+    places = set(a.get("places", ())) & set(b.get("places", ()))
+    if len(themes & TOPICS) >= 2 or (themes & TOPICS and len(themes) >= 3):
+        return "Repeated theme combination. Choose a new subject and goal"
+    if (themes & TOPICS or len(themes) >= 2) and (places & SETTINGS or len(places) >= 2):
+        return "Repeated theme and setting. Change the subject or environment"
+    return None
+
+
+def fingerprint(title, action, systems, terrain="", locations=()):
+    # Store hashed features only. Keep the original gameplay comparison intact.
     words = normalized(action + " " + systems).split()
     skip = set("the and for with into that they can from you your players player their then each".split())
     tokens = sorted({digest(word[:5])[:8] for word in words if len(word) > 2 and word not in skip})
-    return {"title": digest(normalized(title)), "action": digest(normalized(action)), "tokens": tokens}
+    subject = concept_words(" ".join((title, action, systems)))
+    world = concept_words(" ".join((terrain, *locations)))
+    return {"title": digest(normalized(title)), "action": digest(normalized(action)), "tokens": tokens,
+            "themes": sorted(subject - SETTINGS),
+            "places": sorted(world | (subject & SETTINGS))}
+
+
+def brief_mark(item):
+    design = item["design"]
+    return fingerprint(item["title"], item["player_action"], design["systems"],
+                       design["world_shape"]["terrain"], design["locations"])
 
 
 def similarity(mark, prior):
@@ -190,15 +266,15 @@ def similarity(mark, prior):
 
 def initial_memory(pool):
     seen = {}
-    for key, (_, title, action, _) in PATTERNS.items():
-        seen[digest(title)] = fingerprint(title, action, DESIGNS[key]["systems"])
-    for pair, (title, action, _) in COMBINATIONS.items():
-        seen[digest(title)] = fingerprint(title, action, DESIGNS["-".join(pair)]["systems"])
+    catalog = {k: v[1:] for k, v in PATTERNS.items()}
+    catalog.update({"-".join(pair): v for pair, v in COMBINATIONS.items()})
+    for key, (title, action, _) in catalog.items():
+        seen[digest(title)] = fingerprint(title, action, DESIGNS[key]["systems"],
+                                          WORLD_SHAPES[key]["terrain"], RELEASE_LOCATIONS[key])
     for field in ("genres", "reserves"):
         for bucket in pool.get(field, {}).values():
             for item in bucket:
-                seen[digest(item["title"])] = fingerprint(
-                    item["title"], item["player_action"], item["design"]["systems"])
+                seen[digest(item["title"])] = brief_mark(item)
     return {"turns": {}, "history": seen}
 
 
@@ -323,7 +399,7 @@ def request_ideas(generate, text):
 def evaluate(ideas, primary, partner, options, latest, now, history, new_marks, attempt):
     genre, key = primary
     names = {normalized(row["name"]) for _, row in latest.values()}
-    results, qualified, summaries = [], [], []
+    results, candidates, summaries = [], [], []
     for index, item in enumerate(ideas, 1):
         reasons = []
         result = {"proposal": index, "reasons": reasons}
@@ -334,11 +410,11 @@ def evaluate(ideas, primary, partner, options, latest, now, history, new_marks, 
             summaries.append(None)
             continue
         summaries.append({k: c[k][:100] for k in ("title", "action", "systems")} | {"hybrid": c["hybrid"]})
-        mark = fingerprint(c["title"], c["action"], c["systems"])
+        mark = fingerprint(c["title"], c["action"], c["systems"], c["terrain"], c["locations"])
         # Keep distinct gameplay variants even when a revision retains the title and action.
         mark_id = digest(mark["title"] + mark["action"])
         if any(mark_id in seen and seen[mark_id] != mark for seen in (history, new_marks)):
-            mark_id = digest(mark_id + "".join(mark["tokens"]))
+            mark_id = digest(json.dumps(mark, sort_keys=True))
         new_marks[mark_id] = mark
         nearest = max((similarity(mark, other) for other in history.values()), default=0)
         if nearest >= 0.62:
@@ -348,6 +424,12 @@ def evaluate(ideas, primary, partner, options, latest, now, history, new_marks, 
                 reasons.append("Action matches an earlier idea")
             else:
                 reasons.append(f"Gameplay overlap {nearest:.1%} reaches the 62% limit")
+        else:
+            for other in history.values():
+                overlap = concept_overlap(mark, other)
+                if overlap:
+                    reasons.append(overlap)
+                    break
         if normalized(c["title"]) in names:
             reasons.append("Title matches an existing Roblox game")
         loop = c["action"] + " " + c["systems"]
@@ -363,15 +445,26 @@ def evaluate(ideas, primary, partner, options, latest, now, history, new_marks, 
         c["sources"] = sorted({r["uid"] for r in rows})
         health = _source_health(c["sources"], latest, now)
         evidence = summarize(rows)
-        shape = WORLD_SHAPES[key]
+        shape = layouts(key)[index - 1]
         rating, failures = score(c, 1 - nearest, health, evidence, shape)
         reasons.extend(failures)
         if rating:
             result.update(scores=rating[0], rank_score=rating[1])
         if not reasons:
             brief = make_brief(c, primary, partner, shape, health, evidence, latest, *rating, now)
-            result["id"] = brief["id"]
+            candidates.append((brief, mark, result))
+    # Compare qualifying siblings strongest first so draft order cannot veto a winner.
+    qualified, accepted = [], []
+    for brief, mark, result in sorted(candidates, key=lambda row: -row[0]["rank_score"]):
+        for other in accepted:
+            overlap = concept_overlap(mark, other)
+            if overlap or similarity(mark, other) >= 0.62:
+                result["reasons"].append(overlap or "Duplicates a higher-ranked proposal")
+                break
+        else:
+            accepted.append(mark)
             qualified.append(brief)
+            result["id"] = brief["id"]
     for result in results:
         outcome = " / ".join(result["reasons"]) or "qualified"
         if "rank_score" in result:
@@ -399,18 +492,28 @@ def compete(folder, now, grouped, latest, generate=None):
     pool = load(path, {"schema_version": 4, "genres": {}, "reserves": {}})
     if pool.get("schema_version") != 4:
         raise ValueError("Unknown idea pool format")
-    state = load(memory_path) if memory_path.exists() else initial_memory(pool)
+    state = load(memory_path, {"turns": {}, "history": {}})
     snapshot = max(when for when, _ in latest.values()).isoformat()
     if state.get("snapshot") and moment(state["snapshot"]) >= moment(snapshot):
         return
     history, turns = state["history"], state["turns"]
+    if state.get("concept_version") != 1:
+        # Older hashes cannot be reversed. Rebuild what is still available.
+        history.update(initial_memory(pool)["history"])
+        state["concept_version"] = 1
     primary, partner = choose(options, turns)
     genre = primary[0]
     prior = pool["genres"].get(genre, [])
     context = {"primary": summarize(options[primary])}
     if partner:
         context["partner"] = summarize(options[partner])
-    text = prompt(primary, partner, context, [item["title"] for item in prior])
+    previous = []
+    for item in prior[:5]:
+        mark = brief_mark(item)
+        tags = [name for name in THEMES if digest(name) in mark.get("themes", ())]
+        tags.extend(name for name in PLACES if digest(name) in mark.get("places", ()))
+        previous.append([item["title"], *tags[:5]])
+    text = prompt(primary, partner, context, previous)
     generate_fn = generate or generate_batch
     new_marks, attempts, qualified = {}, [], []
     # Check both passes against prior snapshots. A revision may keep its own
