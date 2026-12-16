@@ -15,7 +15,6 @@ import uuid
 import builder_research
 import game_ideas
 import learning
-import reddit_reviews
 import research
 import vision
 from datetime import datetime, timedelta, timezone
@@ -241,11 +240,7 @@ def update_reports(directory, now, *, cooldown=False):
     # and fail-soft inside vision.refresh: it never blocks collection.
     if not cooldown:
         vision.refresh(directory, read_rows)
-    # Reddit reviews trigger every run in the GitHub collect job and
-    # are fail-soft inside reddit_reviews.refresh: a Reddit/archive
-    # block labels the reviews run degraded, never collection.
-    reddit_reviews.refresh(directory, read_rows)
-    # Reserve time for the model timeout and the workflow's final push.
+    # Reserve time for both model calls and the workflow's final push.
     if os.getenv("GITHUB_ACTIONS") and time.monotonic() - PROCESS_STARTED > 20 * 60:
         logging.warning("Deferring idea generation after a long collection")
         return

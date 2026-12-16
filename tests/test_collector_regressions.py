@@ -8,7 +8,6 @@ from urllib.error import HTTPError
 
 import collector
 import learning
-import reddit_reviews as reviews
 import research
 import video_learning as video
 import vision
@@ -22,8 +21,7 @@ class CollectorRegressions(unittest.TestCase):
         self.reports = self.root / "reports"
         self.reports.mkdir()
         self.learning_path = self.reports / "learning-state.json"
-        env = patch.dict("os.environ", {"COLLECTOR_REDDIT_REVIEWS": "0",
-                                      "COLLECTOR_VISION": "0",
+        env = patch.dict("os.environ", {"COLLECTOR_VISION": "0",
                                       "COLLECTOR_KEYWORD_SEARCH": "0"})
         env.start()
         self.addCleanup(env.stop)
@@ -58,24 +56,6 @@ class CollectorRegressions(unittest.TestCase):
             learning.advance_breakout(state, f"2026-12-{day:02d}", {"1": game})
         self.assertEqual(state["breakout"]["incomplete"], 1)
         self.assertEqual(state["breakout"]["crossed"], 1)
-
-    def test_reddit_rotation_full_watchlist(self):
-        sample = {"pending": {str(i): {"count": 2000 if i >= 20 else 100, "name": f"Game {i}"}
-                              for i in range(30)},
-                  "breakout": {"watchlist": [{"uid": str(i)} for i in range(10)]}}
-        batch = reviews.select_batch(sample, {})
-        self.assertEqual(len(batch), 10)
-        self.assertEqual({x["role"] for x in batch}, {"breakout", "popular", "tracked"})
-        checked = {g["uid"]: {"checked_at_utc": "2026-12-15T12:00:00Z"} for g in batch}
-        second = reviews.select_batch(sample, {"games": checked})
-        self.assertFalse(set(checked).intersection(g["uid"] for g in second))
-
-    def test_reddit_negation_and_word_boundaries(self):
-        tags = reviews.analyse_text("I don't recommend this. Not fun. The flag isn't broken.")
-        self.assertEqual(tags["praise"], [])
-        self.assertEqual(tags["complaints"], ["not fun", "not recommend"])
-        self.assertFalse(reviews._relevant("Larger games", "Game"))
-        self.assertEqual(reviews.analyse_text("I recommend this!")["praise"], ["recommend"])
 
     def test_optional_sources_stop_after_one_429(self):
         for func in [research.enrich_creators, research.enrich_badges, research.enrich_gamepasses,

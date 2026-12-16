@@ -99,22 +99,21 @@ readable — missing columns default to `""`).
 | `builder-research.json` | `builder_research.report` | Games <1,000 typical players that are ≥20% above their 7-day baseline for 3 consecutive snapshots, with listing evidence and flat/declining peers. Includes `trend_summary` (up/down/flat/unknown over 24 h and 7 d) and `games_excluded_abandoned`. |
 | `thumbnail-vision.json` | `vision.refresh` | Checklist tags (setting/layout/buildings/characters/ui/text) for top-game and breakout-riser thumbnails from a small CPU vision model in the collect job, cached by picture hash, fail-soft. |
 | `video-learning.json`, `video-learning.md` | `video_learning.refresh` | Map ideas learned from gameplay/review video transcripts (see below). |
-| `reddit-reviews.json`, `reddit-reviews.md` | `reddit_reviews.refresh` | What players are really saying on Reddit about checked games: rotating batch every run, praise/complaint/place notes with source links (see below). |
 | `game-ideas.json` (schema v4) | `game_ideas.publish` | Up to five briefs per genre. Each has source IDs, ratings, a bounded world shape, a gameplay and terrain split and playtest checks. |
 | `idea-memory.json` | `idea_engine.compete` | Genre rotation, last snapshot, batch outcome and gameplay fingerprints. Rejected drafts stay out of the public shortlist. |
 
 ### How the Collector chooses a new idea
 
 The scheduled job reuses the Ollama model already running on the GitHub
-runner. It makes one structured request for three proposals per new
+runner. It requests three proposals for each new
 snapshot, rotating among genres with evidence from the last 48 hours.
 It looks at the leading five games and adds smaller games with sustained
-growth, watchlist activity, reviews or transcript evidence. A crossover
+growth, watchlist activity or transcript evidence. A crossover
 must use a compatible mechanic observed in another genre.
 
-The model receives aggregate signals, including Reddit praise, complaints
-and explicit requests, video notes and thumbnail tags. Missing feedback
-contributes no bonus. The Collector checks the result independently.
+The model receives aggregate growth, watchlist, video and thumbnail
+signals. The Collector calculates demand from Roblox like ratios,
+source count, growth and watchlist activity. It checks the result independently.
 It compares normalized titles, actions and gameplay word fingerprints
 against the previous pool, the original catalog and earlier well-formed
 drafts, including losing entries. A matching title, a matching action or
@@ -139,9 +138,21 @@ reason to replay or progress. Four previous winners under 14 days old
 can remain as alternatives. Other genres stay intact until they have a
 winner. An empty result, timeout or invalid reply preserves the pool.
 
+If all three proposals fail, the model gets one revision pass in the
+same genre. It sees the reasons for each rejection and a short summary
+of each valid draft. Invalid drafts are replaced. Both passes use the
+same checks against history from before the batch. The Collector saves
+fingerprints from both passes and advances the genre once. A qualifying
+first pass skips revision.
+
+Check the run log or `last_batch.attempts` in `idea-memory.json` for
+each proposal number, rejection reasons and scores when available.
+A failed revision preserves the first pass diagnostics and the previous
+shortlist. Rejected draft text stays out of the reports.
+
 `COLLECTOR_IDEAS` defaults to `COLLECTOR_VISION` (1 on the scheduled job).
 Use `COLLECTOR_IDEAS=1` locally with Ollama running to enable the same
-path. The model request has a 135-second timeout. GitHub runs defer it
+path. Each call has a 135-second timeout. GitHub runs defer generation
 after 20 minutes of collection. Offline runs without an existing memory
 use the original catalog for compatibility. Once memory exists, disabling
 generation leaves the shortlist alone. A generator value of `provided`
@@ -227,36 +238,6 @@ health is labelled in `video-learning.md` and the log: healthy
 (every chosen video produced a transcript), partial (some
 transcripts downloaded, some videos empty and retrying), or
 degraded (no transcripts at all).
-
-### Reddit reviews — `reddit_reviews.py`
-
-Written into the Collector and triggered on every collect run in
-GitHub Actions (Kyle, 2026-12-15: full-on reviews, what people are
-really saying, nothing to run on his computer). Each run checks a
-rotating batch of 10 games. Four slots go to the breakout watchlist,
-three to popular games and three to other tracked games. Each group
-prioritizes games never checked and then the oldest check. Unused slots
-return to the overall pool. The Collector searches r/roblox and r/robloxgamedev posts and
-comments from the last year. Derived notes only (praise, complaints,
-places/gathering talk; mechanics separate) with source links, scores
-and short excerpts. Items are deduplicated by ID. Whole-word matching
-and basic negation checks reduce false positives. Treat sentiment as a
-heuristic. Patterns seen across two or more games are listed in
-`reddit-reviews.md`.
-
-Access route, verified 2026-12-15: reddit.com's unauthenticated JSON
-endpoints return HTTP 403 to server traffic and the Arctic Shift
-archive's keyword search times out on r/roblox, so the primary
-source is the Pullpush public Reddit archive (api.pullpush.io, no
-key, exact-phrase search), with direct reddit.com search as a
-fallback. Requests are paced (2s), capped (40/run) and
-time-budgeted (600s inside the 30-minute job). Everything is
-fail-soft: a block/429/timeout labels the reviews run degraded with
-the cause in the report and collection still finishes. Zero matches alone do not imply that a game has no player feedback.
-Enabled in the GitHub collect job or with
-`COLLECTOR_REDDIT_REVIEWS=1`; `=0` disables it. The local YouTube
-transcript tool above stays dormant/unused, and thumbnail vision is
-separate and unaffected.
 
 ### Retention
 
