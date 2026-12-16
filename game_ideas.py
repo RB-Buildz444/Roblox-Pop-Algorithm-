@@ -1,6 +1,7 @@
 """Build original game briefs from up to five observed games per genre."""
 
 import json
+import os
 import re
 from collections import defaultdict
 from datetime import timedelta
@@ -160,7 +161,7 @@ def brief(identity, design, sources, health=None):
     return result
 
 
-def publish(directory, now, read_rows):
+def publish(directory, now, read_rows, *, generate=None):
     cutoff = now - timedelta(days=7)
     latest = {}
     for path in sorted(directory.glob("????-??-??.csv")):
@@ -185,6 +186,14 @@ def publish(directory, now, read_rows):
         if genre.casefold() not in {"", "unknown", "all", "na", "n/a", "none"}:
             grouped[genre].append(row)
 
+    folder = directory / "reports"
+    folder.mkdir(parents=True, exist_ok=True)
+    # The scheduled job already starts Ollama and sets COLLECTOR_VISION.
+    if generate or os.getenv("COLLECTOR_IDEAS", os.getenv("COLLECTOR_VISION")) == "1":
+        from idea_engine import compete
+        return compete(folder, now, grouped, latest, generate)
+    if (folder / "idea-memory.json").exists():
+        return  # An offline run must never overwrite the AI shortlist.
     all_candidates = []
     for genre, rows in sorted(grouped.items()):
         sample = sorted(rows, key=lambda row: (-int(row["player_count"]), int(row["universe_id"])))[:5]
@@ -241,7 +250,5 @@ def publish(directory, now, read_rows):
             reserves[genre] = bucket[5:]
         genres[genre] = bucket[:5]
 
-    folder = directory / "reports"
-    folder.mkdir(exist_ok=True)
     replace_text(folder / "game-ideas.json",
                  json.dumps({"schema_version": 4, "genres": genres, "reserves": reserves}, ensure_ascii=False, indent=2) + "\n")

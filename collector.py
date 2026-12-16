@@ -25,6 +25,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+PROCESS_STARTED = time.monotonic()
 EXPLORE = "https://apis.roblox.com/explore-api/v1/get-sorts"
 GAMES = "https://games.roblox.com/v1/games"
 TOP_CHART = "top-playing-now"
@@ -236,10 +237,6 @@ def update_reports(directory, now, *, cooldown=False):
         builder_research.report(directory, now, read_rows)
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         logging.exception("Builder research report could not refresh; will retry next run")
-    try:
-        game_ideas.publish(directory, now, read_rows)
-    except (OSError, ValueError, KeyError, TypeError, csv.Error):
-        logging.exception("Game idea pool could not refresh; will retry next run")
     # Thumbnail vision is opt-in (COLLECTOR_VISION, set by the workflow)
     # and fail-soft inside vision.refresh: it never blocks collection.
     if not cooldown:
@@ -248,6 +245,14 @@ def update_reports(directory, now, *, cooldown=False):
     # are fail-soft inside reddit_reviews.refresh: a Reddit/archive
     # block labels the reviews run degraded, never collection.
     reddit_reviews.refresh(directory, read_rows)
+    # Reserve time for the model timeout and the workflow's final push.
+    if os.getenv("GITHUB_ACTIONS") and time.monotonic() - PROCESS_STARTED > 20 * 60:
+        logging.warning("Deferring idea generation after a long collection")
+        return
+    try:
+        game_ideas.publish(directory, now, read_rows)
+    except Exception:  # Optional model or malformed report must not lose observations.
+        logging.exception("Game idea pool could not refresh; will retry next run")
 
 
 def collect(output_dir, run_id):

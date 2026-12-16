@@ -9,8 +9,8 @@ Contract (documented in README.md, section "Downstream contract"):
   size_x, size_z, max_height_studs — all inside Roblox limits), plus a
   split: ``design["mechanics"]`` for the game builder and
   ``design["terrain"]`` for the world builder. Each idea appears in one
-  home genre only, and briefs are ranked by their sources' live
-  performance (like-ratio, then visits/day). The game-builder takes a
+  home genre only. The latest qualified winner leads its genre.
+  The game-builder takes a
   brief for a genre and builds that game; ``split_brief`` hands each
   builder its half.
 - ``builder-research.json``: ``{"genres": {genre: [entry, ...]}, "status",

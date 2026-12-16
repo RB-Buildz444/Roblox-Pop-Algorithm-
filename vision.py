@@ -56,7 +56,7 @@ def _download(url):
         return response.read(2_000_001)
 
 
-def ollama_generate(prompt, model=DEFAULT_MODEL, timeout=180, images=None):
+def ollama_generate(prompt, model=DEFAULT_MODEL, timeout=180, images=None, *, schema=None, options=None):
     """One prompt (optionally with pictures) -> raw model text.
 
     Raises on any failure (caller catches).
@@ -65,8 +65,8 @@ def ollama_generate(prompt, model=DEFAULT_MODEL, timeout=180, images=None):
         "model": model,
         "prompt": prompt,
         "stream": False,
-        "format": "json",
-        "options": {"temperature": 0},
+        "format": schema or "json",
+        "options": {"temperature": 0, **(options or {})},
     }
     if images:
         body["images"] = [base64.b64encode(data).decode() for data in images]

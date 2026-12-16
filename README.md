@@ -100,7 +100,52 @@ readable — missing columns default to `""`).
 | `thumbnail-vision.json` | `vision.refresh` | Checklist tags (setting/layout/buildings/characters/ui/text) for top-game and breakout-riser thumbnails from a small CPU vision model in the collect job, cached by picture hash, fail-soft. |
 | `video-learning.json`, `video-learning.md` | `video_learning.refresh` | Map ideas learned from gameplay/review video transcripts (see below). |
 | `reddit-reviews.json`, `reddit-reviews.md` | `reddit_reviews.refresh` | What players are really saying on Reddit about checked games: rotating batch every run, praise/complaint/place notes with source links (see below). |
-| `game-ideas.json` (schema v4) | `game_ideas.publish` | Up to 5 original game briefs per genre (title, player action, design focus, source universe ids, rank score + source health, buildability tag, full release design + playtest checks), built from the top 5 games per genre by player count. Each idea appears in one home genre only, briefs are ranked by their sources' live like-ratio then visits/day, and every design carries a `world_shape` preset (shape, size, max height — all inside Roblox limits) plus a mechanics/terrain split. Abandoned games are never brief sources. |
+| `game-ideas.json` (schema v4) | `game_ideas.publish` | Up to five briefs per genre. Each has source IDs, ratings, a bounded world shape, a gameplay and terrain split and playtest checks. |
+| `idea-memory.json` | `idea_engine.compete` | Genre rotation, last snapshot, batch outcome and gameplay fingerprints. Rejected drafts stay out of the public shortlist. |
+
+### How the Collector chooses a new idea
+
+The scheduled job reuses the Ollama model already running on the GitHub
+runner. It makes one structured request for three proposals per new
+snapshot, rotating among genres with evidence from the last 48 hours.
+It looks at the leading five games and adds smaller games with sustained
+growth, watchlist activity, reviews or transcript evidence. A crossover
+must use a compatible mechanic observed in another genre.
+
+The model receives aggregate signals, including Reddit praise, complaints
+and explicit requests, video notes and thumbnail tags. Missing feedback
+contributes no bonus. The Collector checks the result independently.
+It compares normalized titles, actions and gameplay word fingerprints
+against the previous pool, the original catalog and earlier well-formed
+drafts, including losing entries. A matching title, a matching action or
+at least 62% Dice similarity in gameplay terms blocks a repeat. This
+heuristic can miss paraphrases or reject similar but distinct concepts.
+
+| Criterion | Weight |
+|---|---:|
+| Originality | 22% |
+| Player demand | 20% |
+| Replayability | 16% |
+| Progression | 14% |
+| Social interaction | 8% |
+| Cosmetic monetization options | 5% |
+| Buildability | 15% |
+
+These scores are estimates based on observed signals and wording.
+They cannot establish profitability or playability. Only the highest
+qualifying proposal can lead its genre. It needs 70/100 overall,
+30/100 demand, a visible response, a supported scope, and a concrete
+reason to replay or progress. Four previous winners under 14 days old
+can remain as alternatives. Other genres stay intact until they have a
+winner. An empty result, timeout or invalid reply preserves the pool.
+
+`COLLECTOR_IDEAS` defaults to `COLLECTOR_VISION` (1 on the scheduled job).
+Use `COLLECTOR_IDEAS=1` locally with Ollama running to enable the same
+path. The model request has a 135-second timeout. GitHub runs defer it
+after 20 minutes of collection. Offline runs without an existing memory
+use the original catalog for compatibility. Once memory exists, disabling
+generation leaves the shortlist alone. A generator value of `provided`
+identifies a supplied batch, including the initial AI-assisted example.
 
 ### Transcript learning — `video_learning.py`
 

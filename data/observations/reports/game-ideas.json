@@ -3,134 +3,161 @@
   "genres": {
     "Action": [
       {
-        "id": "combat",
-        "title": "Bell Foundry",
-        "player_action": "Deflect telegraphed pulses back into resonating targets with a timed shield.",
-        "design_focus": "Give every pulse a distinct windup and a clear hit response.",
-        "source_universe_ids": [
-          3508322461,
-          7219654364,
-          3808081382,
-          10773149360,
-          10764627709
-        ],
-        "buildability": "game_builder",
-        "build_note": "Shield timing, pulse waves and scoring are mechanics; the arenas are flat terrain.",
+        "id": "idea-f9f63fb34825d979",
+        "title": "Fold Frenzy",
+        "player_action": "Duel a paper rival by folding floor tiles into moving ramps.",
+        "design_focus": "The folded corner turns gold and an origami bird marks your point.",
         "design": {
           "kind": "rounds",
-          "opening": "Practice one shield deflection against a slow sparring target.",
-          "systems": "A shield press has a readable timing window. Server-owned targets react differently to direct versus banked pulses.",
-          "release_content": "Practice lane plus two arenas, one with cover and one with crossing lanes. Implement countdown, timed pulse waves, score and reset.",
-          "return_hook": "Improve timing and score on both arena layouts.",
-          "playtest": "Deflect a pulse, miss one, finish both arenas and verify score and target state reset for another round.",
-          "locations": [
-            "Practice Lane",
-            "Cover Arena",
-            "Crossing Arena"
-          ],
+          "opening": "Swipe across a dotted seam to raise a practice ramp.",
+          "systems": "Catch the rival on a rising fold to flip them out of the ring. Master diagonal folds to unlock angled practice challenges. Invite a friend to replace the paper rival. Reset scores, player state and timers before the next round.",
+          "return_hook": "Alternate paper creases change which corners can move each round.",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Block one practice pulse with the shield, then press too early on the next pulse.",
-              "expected": "The well-timed shield deflects the pulse and the early press visibly misses."
+              "action": "Swipe across a dotted seam to raise a practice ramp.",
+              "expected": "The folded corner turns gold and an origami bird marks your point."
             },
             {
               "id": "core-loop",
-              "action": "Finish a round in both arenas and replay.",
-              "expected": "The next round starts with reset targets and score."
+              "action": "Duel a paper rival by folding floor tiles into moving ramps.",
+              "expected": "Catch the rival on a rising fold to flip them out of the ring."
             },
             {
               "id": "location-1",
-              "location": "Practice Lane",
-              "action": "Travel from spawn to Practice Lane and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Crease Hall",
+              "action": "Travel from spawn to Crease Hall and try the main activity.",
+              "expected": "Crease Hall is reachable. The folded corner turns gold and an origami bird marks your point."
             },
             {
               "id": "location-2",
-              "location": "Cover Arena",
-              "action": "Travel from spawn to Cover Arena and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Fan Court",
+              "action": "Travel from spawn to Fan Court and try the main activity.",
+              "expected": "Fan Court is reachable. The folded corner turns gold and an origami bird marks your point."
             },
             {
               "id": "location-3",
-              "location": "Crossing Arena",
-              "action": "Travel from spawn to Crossing Arena and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Paper Plaza",
+              "action": "Travel from spawn to Paper Plaza and try the main activity.",
+              "expected": "Paper Plaza is reachable. The folded corner turns gold and an origami bird marks your point."
             }
+          ],
+          "locations": [
+            "Crease Hall",
+            "Fan Court",
+            "Paper Plaza"
           ],
           "world_shape": {
             "shape": "arena",
             "size_x": 192,
             "size_z": 192,
             "max_height_studs": 16,
-            "terrain": "A flat practice lane plus two flat arenas, one with cover and one with crossing lanes."
+            "terrain": "Three folding squares share a flat central practice lane."
           },
           "mechanics": {
             "kind": "rounds",
-            "opening": "Practice one shield deflection against a slow sparring target.",
-            "systems": "A shield press has a readable timing window. Server-owned targets react differently to direct versus banked pulses.",
-            "return_hook": "Improve timing and score on both arena layouts.",
+            "opening": "Swipe across a dotted seam to raise a practice ramp.",
+            "systems": "Catch the rival on a rising fold to flip them out of the ring. Master diagonal folds to unlock angled practice challenges. Invite a friend to replace the paper rival. Reset scores, player state and timers before the next round.",
+            "return_hook": "Alternate paper creases change which corners can move each round.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Block one practice pulse with the shield, then press too early on the next pulse.",
-                "expected": "The well-timed shield deflects the pulse and the early press visibly misses."
+                "action": "Swipe across a dotted seam to raise a practice ramp.",
+                "expected": "The folded corner turns gold and an origami bird marks your point."
               },
               {
                 "id": "core-loop",
-                "action": "Finish a round in both arenas and replay.",
-                "expected": "The next round starts with reset targets and score."
+                "action": "Duel a paper rival by folding floor tiles into moving ramps.",
+                "expected": "Catch the rival on a rising fold to flip them out of the ring."
               }
             ]
           },
           "terrain": {
+            "locations": [
+              "Crease Hall",
+              "Fan Court",
+              "Paper Plaza"
+            ],
             "world_shape": {
               "shape": "arena",
               "size_x": 192,
               "size_z": 192,
               "max_height_studs": 16,
-              "terrain": "A flat practice lane plus two flat arenas, one with cover and one with crossing lanes."
+              "terrain": "Three folding squares share a flat central practice lane."
             },
-            "locations": [
-              "Practice Lane",
-              "Cover Arena",
-              "Crossing Arena"
-            ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Practice Lane",
-                "action": "Travel from spawn to Practice Lane and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Crease Hall",
+                "action": "Travel from spawn to Crease Hall and try the main activity.",
+                "expected": "Crease Hall is reachable. The folded corner turns gold and an origami bird marks your point."
               },
               {
                 "id": "location-2",
-                "location": "Cover Arena",
-                "action": "Travel from spawn to Cover Arena and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Fan Court",
+                "action": "Travel from spawn to Fan Court and try the main activity.",
+                "expected": "Fan Court is reachable. The folded corner turns gold and an origami bird marks your point."
               },
               {
                 "id": "location-3",
-                "location": "Crossing Arena",
-                "action": "Travel from spawn to Crossing Arena and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Paper Plaza",
+                "action": "Travel from spawn to Paper Plaza and try the main activity.",
+                "expected": "Paper Plaza is reachable. The folded corner turns gold and an origami bird marks your point."
               }
             ]
-          }
+          },
+          "release_content": "Crease Hall, Fan Court, Paper Plaza. Three folding squares share a flat central practice lane.",
+          "playtest": "Swipe across a dotted seam to raise a practice ramp. Duel a paper rival by folding floor tiles into moving ramps. The folded corner turns gold and an origami bird marks your point. Alternate paper creases change which corners can move each round."
         },
-        "rank_score": 0.8699,
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          3508322461,
+          3808081382,
+          7219654364,
+          10769536915,
+          10777842166
+        ],
         "source_health": {
-          "avg_like_ratio": 0.8699,
-          "avg_visits_per_day": 5322824.06,
+          "avg_like_ratio": 0.8024,
+          "avg_visits_per_day": 4125961.76,
           "sources_with_rates": 5
         },
         "evidence": {
           "3508322461": "2026-12-15T22:37:34+00:00",
-          "7219654364": "2026-12-15T22:37:37+00:00",
           "3808081382": "2026-12-15T22:37:34+00:00",
-          "10773149360": "2026-12-15T22:37:48+00:00",
-          "10764627709": "2026-12-15T22:37:44+00:00"
-        }
+          "7219654364": "2026-12-15T22:37:37+00:00",
+          "10769536915": "2026-12-15T22:37:48+00:00",
+          "10777842166": "2026-12-15T22:37:58+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 2,
+          "video": {
+            "lobby": 1,
+            "upgrade": 1,
+            "team": 1,
+            "fight": 1
+          },
+          "video_avoid": {
+            "dead": 1
+          }
+        },
+        "primary_mechanic": "combat",
+        "crossover": null,
+        "cosmetic_option": "Printed paper designs for the arena.",
+        "scores": {
+          "originality": 90,
+          "player_demand": 72,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.8765,
+        "generated_at_utc": "2026-12-16T00:49:11+00:00",
+        "generator": "provided"
       }
     ],
     "Adventure": [

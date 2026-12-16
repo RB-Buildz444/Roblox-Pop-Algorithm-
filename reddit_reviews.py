@@ -154,7 +154,23 @@ def analyse_text(text):
                         complaints.add("not " + term)
                     continue
                 target.add(term)
+    # Keep only topic labels from explicit requests, never arbitrary user text.
+    wishes = set()
+    topics = {"cooperation": r"co-?op|teamwork|multiplayer|friends",
+              "customization": r"customi[sz]\w*|decorat\w*|skins?|outfits?",
+              "exploration": r"maps?|areas?|districts?|explor\w*",
+              "progression": r"levels?|progression|upgrades?|unlocks?",
+              "building": r"build\w*|housing|houses?",
+              "trading": r"trad(?:e|ing)", "variety": r"variety|modes?|events?"}
+    for clause in re.split(r"[.!?;\n]", low):
+        request = re.search(r"\b(?:i wish|i want|we want|we need|please add|should add|would love|needs? more)\b", clause)
+        if request:
+            tail = clause[request.end():][:85]
+            if not re.search(r"\b(?:no|not|less|remove|stop|without|fewer|hate|nerf)\b|n't", tail):
+                wishes.update(key for key, pattern in topics.items()
+                              if re.search(rf"\b(?:{pattern})\b", tail))
     return {
+        "wishes": sorted(wishes),
         "praise": sorted(praise),
         "complaints": sorted(complaints),
         "places": hits(t for group in ("hub", "buildings", "landmarks", "gathering")
@@ -297,7 +313,7 @@ def load_state(path):
 
 
 def game_themes(items):
-    themes = {"praise": {}, "complaints": {}, "places": {}, "mechanics": {}}
+    themes = {"praise": {}, "complaints": {}, "wishes": {}, "places": {}, "mechanics": {}}
     for item in items:
         for field in themes:
             for term in item.get(field) or []:
