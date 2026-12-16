@@ -412,130 +412,150 @@
     ],
     "Obby & Platformer": [
       {
-        "id": "obstacles",
-        "title": "Printworks Run",
-        "player_action": "Cross an old printworks where rolling stamps briefly make safe platforms.",
-        "design_focus": "Show the next stamp's footprint early and respawn close to missed jumps.",
-        "source_universe_ids": [
-          4227209361,
-          703124385,
-          3310460039
-        ],
-        "buildability": "world_builder",
-        "build_note": "The stamped course is the game; timing and split times are light game-builder mechanics.",
+        "id": "idea-aa31e7eca3bfeeab",
+        "title": "Obstacle Rush",
+        "player_action": "Race through the obstacle course",
+        "design_focus": "A green light changes to red when the player passes an obstacle",
         "design": {
           "kind": "progression",
-          "opening": "Show a stamp cycle safely at spawn, then let players cross one stamped gap without a timer.",
-          "systems": "Marks telegraph temporary platforms. Stage checkpoints preserve progress on a miss. Later sections combine timing and route choice.",
-          "release_content": "Three courses: proofing floor, rolling press and drying rafters. Use wide slow platforms, staggered crossings and two route options respectively.",
-          "return_hook": "Replay completed stages for cleaner routes and personal times.",
-          "playtest": "Complete all three courses on touch or desktop. Miss a jump mid-course and verify respawn at the latest checkpoint.",
-          "locations": [
-            "Proofing Floor",
-            "Rolling Press",
-            "Drying Rafters"
-          ],
+          "opening": "Start racing in a linear course filled with moving obstacles",
+          "systems": "Obstacles require precise timing and skill Points for each obstacle cleared Race against AI opponents or other players",
+          "return_hook": "The layout changes periodically with new obstacles",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Cross the untimed stamped gap.",
-              "expected": "The stamp marks show when the platform will be safe to cross."
+              "action": "Start racing in a linear course filled with moving obstacles",
+              "expected": "A green light changes to red when the player passes an obstacle"
             },
             {
               "id": "core-loop",
-              "action": "Reach a checkpoint and miss a jump.",
-              "expected": "The player respawns at the latest checkpoint and can keep going."
+              "action": "Race through the obstacle course",
+              "expected": "Obstacles require precise timing and skill"
             },
             {
               "id": "location-1",
-              "location": "Proofing Floor",
-              "action": "Travel from spawn to Proofing Floor and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Meadow Track",
+              "action": "Travel from spawn to Meadow Track and try the main activity.",
+              "expected": "Meadow Track is reachable. A green light changes to red when the player passes an obstacle"
             },
             {
               "id": "location-2",
-              "location": "Rolling Press",
-              "action": "Travel from spawn to Rolling Press and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Skate Park",
+              "action": "Travel from spawn to Skate Park and try the main activity.",
+              "expected": "Skate Park is reachable. A green light changes to red when the player passes an obstacle"
             },
             {
               "id": "location-3",
-              "location": "Drying Rafters",
-              "action": "Travel from spawn to Drying Rafters and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Wasteland Raceway",
+              "action": "Travel from spawn to Wasteland Raceway and try the main activity.",
+              "expected": "Wasteland Raceway is reachable. A green light changes to red when the player passes an obstacle"
             }
+          ],
+          "locations": [
+            "Meadow Track",
+            "Skate Park",
+            "Wasteland Raceway"
           ],
           "world_shape": {
             "shape": "linear_course",
             "size_x": 480,
             "size_z": 64,
             "max_height_studs": 48,
-            "terrain": "A straight stamped course in three stages, wide enough for two route options."
+            "terrain": "Linear course with moving obstacles and changing terrain"
           },
           "mechanics": {
             "kind": "progression",
-            "opening": "Show a stamp cycle safely at spawn, then let players cross one stamped gap without a timer.",
-            "systems": "Marks telegraph temporary platforms. Stage checkpoints preserve progress on a miss. Later sections combine timing and route choice.",
-            "return_hook": "Replay completed stages for cleaner routes and personal times.",
+            "opening": "Start racing in a linear course filled with moving obstacles",
+            "systems": "Obstacles require precise timing and skill Points for each obstacle cleared Race against AI opponents or other players",
+            "return_hook": "The layout changes periodically with new obstacles",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Cross the untimed stamped gap.",
-                "expected": "The stamp marks show when the platform will be safe to cross."
+                "action": "Start racing in a linear course filled with moving obstacles",
+                "expected": "A green light changes to red when the player passes an obstacle"
               },
               {
                 "id": "core-loop",
-                "action": "Reach a checkpoint and miss a jump.",
-                "expected": "The player respawns at the latest checkpoint and can keep going."
+                "action": "Race through the obstacle course",
+                "expected": "Obstacles require precise timing and skill"
               }
             ]
           },
           "terrain": {
+            "locations": [
+              "Meadow Track",
+              "Skate Park",
+              "Wasteland Raceway"
+            ],
             "world_shape": {
               "shape": "linear_course",
               "size_x": 480,
               "size_z": 64,
               "max_height_studs": 48,
-              "terrain": "A straight stamped course in three stages, wide enough for two route options."
+              "terrain": "Linear course with moving obstacles and changing terrain"
             },
-            "locations": [
-              "Proofing Floor",
-              "Rolling Press",
-              "Drying Rafters"
-            ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Proofing Floor",
-                "action": "Travel from spawn to Proofing Floor and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Meadow Track",
+                "action": "Travel from spawn to Meadow Track and try the main activity.",
+                "expected": "Meadow Track is reachable. A green light changes to red when the player passes an obstacle"
               },
               {
                 "id": "location-2",
-                "location": "Rolling Press",
-                "action": "Travel from spawn to Rolling Press and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Skate Park",
+                "action": "Travel from spawn to Skate Park and try the main activity.",
+                "expected": "Skate Park is reachable. A green light changes to red when the player passes an obstacle"
               },
               {
                 "id": "location-3",
-                "location": "Drying Rafters",
-                "action": "Travel from spawn to Drying Rafters and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Wasteland Raceway",
+                "action": "Travel from spawn to Wasteland Raceway and try the main activity.",
+                "expected": "Wasteland Raceway is reachable. A green light changes to red when the player passes an obstacle"
               }
             ]
-          }
+          },
+          "release_content": "Meadow Track, Skate Park, Wasteland Raceway. Linear course with moving obstacles and changing terrain",
+          "playtest": "Start racing in a linear course filled with moving obstacles Race through the obstacle course A green light changes to red when the player passes an obstacle The layout changes periodically with new obstacles"
         },
-        "rank_score": 0.6532,
+        "buildability": "shared",
+        "build_note": "Use the linear_course preset and three locations.",
+        "source_universe_ids": [
+          703124385,
+          3310460039,
+          4227209361,
+          10743152171
+        ],
         "source_health": {
-          "avg_like_ratio": 0.6532,
-          "avg_visits_per_day": 4095000.96,
-          "sources_with_rates": 3
+          "avg_like_ratio": 0.7043,
+          "avg_visits_per_day": 3079800.94,
+          "sources_with_rates": 4
         },
         "evidence": {
-          "4227209361": "2026-12-15T22:37:34+00:00",
-          "703124385": "2026-12-15T22:37:27+00:00",
-          "3310460039": "2026-12-15T22:37:30+00:00"
-        }
+          "703124385": "2026-12-16T03:59:26+00:00",
+          "3310460039": "2026-12-16T03:59:30+00:00",
+          "4227209361": "2026-12-16T03:59:33+00:00",
+          "10743152171": "2026-12-16T03:59:43+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "obstacles",
+        "crossover": null,
+        "cosmetic_option": "Collectible hats for overcoming obstacles",
+        "scores": {
+          "originality": 81,
+          "player_demand": 62,
+          "replayability": 90,
+          "progression": 35,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.7597,
+        "generated_at_utc": "2026-12-16T04:00:00+00:00",
+        "generator": "qwen2.5vl:3b"
       }
     ],
     "Party & Casual": [
