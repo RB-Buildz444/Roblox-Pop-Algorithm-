@@ -35,6 +35,16 @@ scripts are private to each game's creator, and no public API exposes them.
   produces no enrichment values is retried on the next run instead of
   being marked done.
 
+## Saving concurrent updates
+
+The observation and transcript jobs each commit their own files. If another
+update arrives first, the publishing step fetches the branch and replays
+the local commit on top, with up to three push attempts. No force push or
+second collection is needed. If the edits conflict or retries run out,
+the job fails and requests a seven-day recovery artifact containing the
+unpublished commit as a patch. Check the failed run before applying a
+patch and reconcile any conflicting records with the latest branch.
+
 ## Forecasting and evidence
 
 The breakout watchlist uses the first eligible sample each day between
@@ -43,6 +53,19 @@ in any of the next seven daily samples. A drop after crossing does not
 erase that result. An incomplete week without a confirmed crossing is
 reported separately and excluded from training. A game can contribute
 multiple forecast windows. Short peaks between samples can go undetected.
+
+The breakout estimate gives 75% weight to observed crossing rates by
+starting count and 25% to the earlier feature model. Six count bands use
+the wider groups as a fallback when data is sparse. Before a wider group
+has a completed week, observed crossings from shorter windows provide a
+temporary estimate weighted by elapsed days. This can underestimate the
+full seven-day probability. Gaps exclude a window from that temporary
+estimate. Only mature outcomes enter the scores and permanent totals.
+
+The report scores the distance model, previous model and genre/size
+baseline on the same eligible forecasts issued since the change. Existing
+predictions remain under their original scores. The first paired results
+need at least seven days. The separate next-day model is unchanged.
 
 When upgrading from day-seven-only scoring, the Collector rebuilds the
 breakout model once from available daily files in date order. It keeps the

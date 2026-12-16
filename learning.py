@@ -163,12 +163,65 @@ def breakout_groups(game):
     return key(*group), buckets
 
 
-def breakout_predict(game, totals):
+def _previous_breakout_predict(game, totals):
     group, buckets = breakout_groups(game)
     overall = probability(totals, "breakout-all", 0.05)
     baseline = probability(totals, group, overall)
     estimates = [probability(totals, bucket, baseline) for bucket in buckets]
     return sum(estimates) / len(estimates), baseline
+
+
+def _distance_group(game):
+    # Split the broad 100-499 and 500-999 groups, pooling across genres.
+    # Keep the existing coarse buckets so old training data remains useful.
+    band = sum(game["count"] >= boundary for boundary in (100, 250, 500, 750, 900))
+    return key("breakout-distance", band)
+
+
+def _warmup_counts(history, day):
+    """Provisional crossings over elapsed days, never stored as outcomes.
+
+    Use one record per open forecast with every elapsed day present.
+    A short window can undercount eventual hits. Give it less weight
+    than a full window and stop using it as soon as that group matures.
+    """
+    counts = {}
+    now = date.fromisoformat(day)
+    for origin, games in history.items():
+        elapsed = (now - date.fromisoformat(origin)).days
+        if not 0 < elapsed < BREAKOUT_HORIZON_DAYS:
+            continue
+        for old in games.values():
+            if old.get("observations", 0) != elapsed:
+                continue
+            weight = elapsed / BREAKOUT_HORIZON_DAYS
+            for group in (proximity_band(old), _distance_group(old)):
+                pair = counts.setdefault(group, [0., 0.])
+                pair[0] += weight * int(old.get("hit", False))
+                pair[1] += weight
+    return counts
+
+
+def _breakout_forecasts(game, totals, warmup):
+    previous, baseline = _previous_breakout_predict(game, totals)
+    # Distance drives the estimate. Shrink a sparse sub-band towards
+    # its wider band, and keep a quarter of the previous feature model.
+    warmup = warmup or {}
+    band = proximity_band(game)
+    coarse = key("breakout-proximity", band)
+    fine = _distance_group(game)
+    if totals.get(coarse, (0, 0))[1]:
+        estimate = probability(totals, coarse, baseline)
+        estimate = probability(totals, fine, estimate)
+    else:
+        estimate = probability(warmup, band, baseline)
+        estimate = probability(warmup, fine, estimate)
+    return (3 * estimate + previous) / 4, previous, baseline
+
+
+def breakout_predict(game, totals, warmup=None):
+    prediction, _, baseline = _breakout_forecasts(game, totals, warmup)
+    return prediction, baseline
 
 
 def advance_breakout(state, day, sample):
@@ -197,8 +250,17 @@ def advance_breakout(state, day, sample):
             breakout["crossed"] += outcome
             scores["model"] += (old["prediction"] - outcome) ** 2
             scores["baseline"] += (old["baseline"] - outcome) ** 2
+            # Pending predictions from the previous version keep their
+            # original scores and never enter the new paired comparison.
+            if "previous_prediction" in old:
+                paired = breakout.setdefault("paired_scores", {
+                    "count": 0, "model": 0., "previous": 0., "baseline": 0.})
+                paired["count"] += 1
+                for field, label in (("prediction", "model"), ("previous_prediction", "previous"),
+                                     ("baseline", "baseline")):
+                    paired[label] += (old[field] - outcome) ** 2
             group, buckets = breakout_groups(old)
-            for bucket in ["breakout-all", group, *buckets]:
+            for bucket in ["breakout-all", group, *buckets, _distance_group(old)]:
                 pair = totals.setdefault(bucket, [0, 0])
                 pair[0] += outcome
                 pair[1] += 1
@@ -206,17 +268,18 @@ def advance_breakout(state, day, sample):
             del history[origin]
     # Record today's eligible games with fresh predictions. Momentum
     # (start/delta/streak) was filled in by advance() from yesterday.
+    warmup = _warmup_counts(history, day)
     today = {}
     for uid, game in sample.items():
         if 0 < game["count"] < BREAKOUT_THRESHOLD:
-            prediction, baseline = breakout_predict(game, totals)
+            prediction, previous, baseline = _breakout_forecasts(game, totals, warmup)
             today[uid] = dict(
                 name=game["name"], genre=game["genre"], count=game["count"],
                 size=game["size"], tags=game["tags"], cohort=game["cohort"],
                 like_ratio=game.get("like_ratio"), updated_days=game.get("updated_days"),
                 start=game.get("start"), delta=game.get("delta"),
                 streak=game.get("streak", 0),
-                prediction=prediction, baseline=baseline)
+                prediction=prediction, baseline=baseline, previous_prediction=previous)
     history[day] = today
     breakout["watchlist"] = [
         dict(uid=uid, **{field: game[field] for field in
@@ -288,7 +351,7 @@ def report(state):
     lines += ["", "## Breakout watchlist", "",
               f"Forecast question: for games under {BREAKOUT_THRESHOLD:,} players, "
               f"will the count reach {BREAKOUT_THRESHOLD:,} within {BREAKOUT_HORIZON_DAYS} days? "
-              "Inputs: recent momentum, update recency, like ratio, genre, advertised features.", "",
+              "Uses distance to 1,000, recent momentum, update recency, like ratio, genre and advertised features.", "",
               f"Breakout forecasts checked: {bscores['count']:,} game-weeks"
               + (f", {breakout.get('crossed', 0):,} crossed." if bscores["count"] else ".")]
     lines.append("Uses the next seven daily samples. A single observed crossing counts. "
@@ -296,8 +359,18 @@ def report(state):
     if bscores["count"]:
         n = bscores["count"]
         lines.append(f"Average squared probability error (lower is better): "
-                     f"{bscores['model']/n:.4f} with momentum/update/rating/features, "
+                     f"{bscores['model']/n:.4f} for forecasts as issued, "
                      f"{bscores['baseline']/n:.4f} using only genre and starting player band.")
+    paired = breakout.get("paired_scores", {})
+    if paired.get("count"):
+        n = paired["count"]
+        lines.append(f"Same {n:,} completed forecasts since the update, lower error is better. "
+                     f"Distance model {paired['model']/n:.5f}, "
+                     f"previous model {paired['previous']/n:.5f}, "
+                     f"genre and size baseline {paired['baseline']/n:.5f}.")
+    else:
+        lines.append("Waiting for the first completed seven-day forecast with the distance model. "
+                     "Earlier results are excluded from the comparison.")
     watchlist = breakout.get("watchlist") or []
     if watchlist:
         lines.append("")

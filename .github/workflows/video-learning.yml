@@ -84,4 +84,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Transcript learning update (run ${GITHUB_RUN_ID})"
-          git push origin "HEAD:refs/heads/${DEFAULT_BRANCH}"
+          bash tools/publish-observations.sh
+      - name: Preserve the unpublished snapshot if saving failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: observations-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/observations.patch
+          if-no-files-found: ignore
+          retention-days: 7
