@@ -1340,132 +1340,158 @@
     ],
     "Shooter": [
       {
-        "id": "aiming",
-        "title": "Ricochet Relay",
-        "player_action": "Bounce foam shots around a training yard to light moving targets.",
-        "design_focus": "Draw the first bounce preview and make the hit obvious with light and sound.",
-        "source_universe_ids": [
-          6035872082,
-          10773416193,
-          5995470825,
-          10776916779
-        ],
-        "buildability": "game_builder",
-        "build_note": "Bounce rules, targets and scoring are mechanics; the yards are flat terrain.",
+        "id": "idea-58677397b33f90c2",
+        "title": "Apex Arena",
+        "player_action": "Aiming to defeat rivals",
+        "design_focus": "A red hit marker appears as you shoot.",
         "design": {
           "kind": "rounds",
-          "opening": "At a practice wall, line up one bank shot using a short first-bounce guide.",
-          "systems": "Shots have a fixed bounce limit. The server tracks targets hit; the preview helps players learn wall angles.",
-          "release_content": "Practice bay plus a tight corner yard and an open yard with moving targets. Each yard has a complete round and results screen.",
-          "return_hook": "Replay for better accuracy and find alternate bounce routes.",
-          "playtest": "Hit a target on both yards, let the timer expire and verify targets, timer and score reset before the next round.",
-          "locations": [
-            "Practice Bay",
-            "Corner Yard",
-            "Moving Target Yard"
-          ],
+          "opening": "Choose your initial position in the arena.",
+          "systems": "Use the targeting scope to aim and shoot at your opponent. Level up your weapon and gain new abilities. Compete against friends or join a battle for honor. Reset scores, player state and timers before the next round.",
+          "return_hook": "You can change your stance and move around to adjust your aiming.",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Use the first-bounce guide to hit a practice target.",
-              "expected": "The preview matches the bounce and the target reacts."
+              "action": "Choose your initial position in the arena.",
+              "expected": "A red hit marker appears as you shoot."
             },
             {
               "id": "core-loop",
-              "action": "Hit a target in both yards, let the timer expire and start another round.",
-              "expected": "Both hits count and the new round resets targets, timer and score."
+              "action": "Aiming to defeat rivals",
+              "expected": "Use the targeting scope to aim and shoot at your opponent."
             },
             {
               "id": "location-1",
-              "location": "Practice Bay",
-              "action": "Travel from spawn to Practice Bay and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Victory Arena",
+              "action": "Travel from spawn to Victory Arena and try the main activity.",
+              "expected": "Victory Arena is reachable. A red hit marker appears as you shoot."
             },
             {
               "id": "location-2",
-              "location": "Corner Yard",
-              "action": "Travel from spawn to Corner Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Elite Arena",
+              "action": "Travel from spawn to Elite Arena and try the main activity.",
+              "expected": "Elite Arena is reachable. A red hit marker appears as you shoot."
             },
             {
               "id": "location-3",
-              "location": "Moving Target Yard",
-              "action": "Travel from spawn to Moving Target Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Championship Arena",
+              "action": "Travel from spawn to Championship Arena and try the main activity.",
+              "expected": "Championship Arena is reachable. A red hit marker appears as you shoot."
             }
+          ],
+          "locations": [
+            "Victory Arena",
+            "Elite Arena",
+            "Championship Arena"
           ],
           "world_shape": {
             "shape": "arena",
             "size_x": 192,
             "size_z": 128,
             "max_height_studs": 16,
-            "terrain": "A flat practice bay plus a tight corner yard and an open yard."
+            "terrain": "Modern arena with high ceilings and sharp angles."
           },
           "mechanics": {
             "kind": "rounds",
-            "opening": "At a practice wall, line up one bank shot using a short first-bounce guide.",
-            "systems": "Shots have a fixed bounce limit. The server tracks targets hit; the preview helps players learn wall angles.",
-            "return_hook": "Replay for better accuracy and find alternate bounce routes.",
+            "opening": "Choose your initial position in the arena.",
+            "systems": "Use the targeting scope to aim and shoot at your opponent. Level up your weapon and gain new abilities. Compete against friends or join a battle for honor. Reset scores, player state and timers before the next round.",
+            "return_hook": "You can change your stance and move around to adjust your aiming.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Use the first-bounce guide to hit a practice target.",
-                "expected": "The preview matches the bounce and the target reacts."
+                "action": "Choose your initial position in the arena.",
+                "expected": "A red hit marker appears as you shoot."
               },
               {
                 "id": "core-loop",
-                "action": "Hit a target in both yards, let the timer expire and start another round.",
-                "expected": "Both hits count and the new round resets targets, timer and score."
+                "action": "Aiming to defeat rivals",
+                "expected": "Use the targeting scope to aim and shoot at your opponent."
               }
             ]
           },
           "terrain": {
+            "locations": [
+              "Victory Arena",
+              "Elite Arena",
+              "Championship Arena"
+            ],
             "world_shape": {
               "shape": "arena",
               "size_x": 192,
               "size_z": 128,
               "max_height_studs": 16,
-              "terrain": "A flat practice bay plus a tight corner yard and an open yard."
+              "terrain": "Modern arena with high ceilings and sharp angles."
             },
-            "locations": [
-              "Practice Bay",
-              "Corner Yard",
-              "Moving Target Yard"
-            ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Practice Bay",
-                "action": "Travel from spawn to Practice Bay and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Victory Arena",
+                "action": "Travel from spawn to Victory Arena and try the main activity.",
+                "expected": "Victory Arena is reachable. A red hit marker appears as you shoot."
               },
               {
                 "id": "location-2",
-                "location": "Corner Yard",
-                "action": "Travel from spawn to Corner Yard and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Elite Arena",
+                "action": "Travel from spawn to Elite Arena and try the main activity.",
+                "expected": "Elite Arena is reachable. A red hit marker appears as you shoot."
               },
               {
                 "id": "location-3",
-                "location": "Moving Target Yard",
-                "action": "Travel from spawn to Moving Target Yard and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Championship Arena",
+                "action": "Travel from spawn to Championship Arena and try the main activity.",
+                "expected": "Championship Arena is reachable. A red hit marker appears as you shoot."
               }
             ]
-          }
+          },
+          "release_content": "Victory Arena, Elite Arena, Championship Arena. Modern arena with high ceilings and sharp angles.",
+          "playtest": "Choose your initial position in the arena. Aiming to defeat rivals A red hit marker appears as you shoot. You can change your stance and move around to adjust your aiming."
         },
-        "rank_score": 0.88,
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          324740367,
+          6035872082,
+          9294074907,
+          10772661560,
+          10773416193
+        ],
         "source_health": {
-          "avg_like_ratio": 0.88,
-          "avg_visits_per_day": 6225705.86,
-          "sources_with_rates": 4
+          "avg_like_ratio": 0.8826,
+          "avg_visits_per_day": 4984637.13,
+          "sources_with_rates": 5
         },
         "evidence": {
-          "6035872082": "2026-12-15T22:37:34+00:00",
-          "10773416193": "2026-12-15T22:37:48+00:00",
-          "5995470825": "2026-12-15T22:37:34+00:00",
-          "10776916779": "2026-12-15T22:37:55+00:00"
-        }
+          "324740367": "2026-12-16T15:56:32+00:00",
+          "6035872082": "2026-12-16T15:56:38+00:00",
+          "9294074907": "2026-12-16T15:56:45+00:00",
+          "10772661560": "2026-12-16T15:56:51+00:00",
+          "10773416193": "2026-12-16T15:56:51+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 2,
+          "visual": {
+            "urban": 2,
+            "blueprints": 1,
+            "winter": 1,
+            "highway": 1
+          }
+        },
+        "primary_mechanic": "aiming",
+        "crossover": null,
+        "cosmetic_option": "Unlock a special weapon with unique effects.",
+        "scores": {
+          "originality": 88,
+          "player_demand": 64,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.8211,
+        "generated_at_utc": "2026-12-16T15:57:04+00:00",
+        "generator": "qwen2.5vl:3b"
       }
     ],
     "Simulation": [
