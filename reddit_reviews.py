@@ -98,7 +98,9 @@ def _archive_search(kind, query, subreddit, size, after):
     }
     payload = _get_json(f"{ARCHIVE_BASE}/{kind}/?" + urllib.parse.urlencode(params))
     rows = payload.get("data") if isinstance(payload, dict) else None
-    return rows if isinstance(rows, list) else []
+    if not isinstance(rows, list):
+        raise ValueError("Archive did not return a results list")
+    return rows
 
 
 def _reddit_search(query, subreddit, size):
@@ -115,10 +117,10 @@ def _relevant(text, query):
     """Exact game name (or all its significant words) must appear."""
     haystack = " ".join((text or "").lower().split())
     needle = " ".join(query.lower().split())
-    if needle in haystack:
+    if re.search(rf"(?<!\w){re.escape(needle)}(?!\w)", haystack):
         return True
     words = [w for w in re.findall(r"[a-z0-9]+", needle) if len(w) > 2]
-    return bool(words) and all(w in haystack for w in words)
+    return bool(words) and all(re.search(rf"\b{w}\b", haystack) for w in words)
 
 
 def _excerpt(text):
@@ -127,26 +129,36 @@ def _excerpt(text):
 
 def analyse_text(text):
     """Derived notes from one post/comment via the shared lexicon."""
-    low = " " + " ".join((text or "").lower().split()) + " "
+    low = (text or "").casefold().replace("’", "'")
     extra_praise = ("recommend", "worth playing", "addictive", "hooked",
                     "masterpiece", "underrated", "keep playing", "come back")
     extra_complaints = ("scam", "cash grab", "p2w", "pay2win", "quit",
                         "uninstall", "ruined", "worse", "hate", "awful",
                         "terrible", "waste of time", "money grab",
-                        "predatory", "gambling", "rng", "copy", "clone")
+                        "predatory", "gambling", "copy", "clone")
+
+    def matches(term):
+        return re.finditer(rf"(?<!\w){re.escape(term)}(?!\w)", low)
 
     def hits(terms):
-        return sorted({t for t in terms if t in low})
+        return sorted({t for t in terms if any(matches(t))})
 
-    places = sorted({
-        term
-        for group in ("hub", "buildings", "landmarks", "gathering")
-        for term in video_learning.WORLD_TERMS[group] if term in low
-    })
+    praise, complaints = set(), set()
+    for terms, target in ((video_learning.PRAISE_TERMS + extra_praise, praise),
+                          (video_learning.COMPLAINT_TERMS + extra_complaints, complaints)):
+        for term in terms:
+            for found in matches(term):
+                prefix = low[:found.start()]
+                if re.search(r"(?:\b(?:not|never|no|hardly)|n't)\s+(?:(?:really|very|that|so|even)\s+)?$", prefix):
+                    if target is praise:
+                        complaints.add("not " + term)
+                    continue
+                target.add(term)
     return {
-        "praise": hits(video_learning.PRAISE_TERMS + extra_praise),
-        "complaints": hits(video_learning.COMPLAINT_TERMS + extra_complaints),
-        "places": places,
+        "praise": sorted(praise),
+        "complaints": sorted(complaints),
+        "places": hits(t for group in ("hub", "buildings", "landmarks", "gathering")
+                       for t in video_learning.WORLD_TERMS[group]),
         "mechanics": hits(video_learning.MECHANIC_TERMS),
     }
 
@@ -202,6 +214,8 @@ def fetch_game_reviews(game_name, fetch=None, pause=time.sleep,
     def collect(rows, kind):
         cap = MAX_POSTS_PER_GAME if kind == "post" else MAX_COMMENTS_PER_GAME
         for raw in rows:
+            if not isinstance(raw, dict):
+                continue
             if sum(1 for i in items if i["kind"] == kind) >= cap:
                 break
             item = _item(raw, kind, query)
@@ -236,31 +250,33 @@ def fetch_game_reviews(game_name, fetch=None, pause=time.sleep,
 
 
 def select_batch(learning_state, state, count=GAMES_PER_RUN):
-    """Rotating batch: watchlist first, then popular, stale first."""
+    """Balance watchlist, popular and other games. Prefer unused slots first."""
     pending = learning_state.get("pending") or {}
-    watchlist = (learning_state.get("breakout") or {}).get("watchlist") or []
     checked = state.get("games") or {}
-    picks, seen = [], set()
+    watch = {str(e.get("uid") or e.get("universe_id"))
+             for e in (learning_state.get("breakout") or {}).get("watchlist", [])}
+    pools = {"breakout": [], "popular": [], "tracked": []}
+    for uid, game in pending.items():
+        if not video_learning.clean_game_name(game.get("name")):
+            continue
+        players = int(video_learning._num(game.get("count")))
+        role = "breakout" if uid in watch else "popular" if players >= 1000 else "tracked"
+        pools[role].append({"uid": uid, "role": role, "count": players,
+                            "name": game["name"], "genre": game.get("genre") or "Unknown"})
 
-    def add(uid, role):
-        game = pending.get(str(uid))
-        if game and str(uid) not in seen and len(picks) < count:
-            seen.add(str(uid))
-            picks.append({"uid": str(uid), "name": game.get("name", ""),
-                          "genre": game.get("genre") or "Unknown",
-                          "role": role,
-                          "count": int(video_learning._num(game.get("count")))})
+    def priority(game):
+        prior = checked.get(game["uid"]) or {}
+        return (prior.get("checked_at_utc") or prior.get("last_checked") or "",
+                -game["count"], game["uid"])
 
-    for entry in watchlist:
-        add(entry.get("uid") or entry.get("universe_id"), "breakout")
-    rest = [(uid, game) for uid, game in pending.items() if uid not in seen]
-    rest.sort(key=lambda item: (
-        (checked.get(item[0]) or {}).get("last_checked") or "",
-        -video_learning._num(item[1].get("count")), item[0]))
-    for uid, game in rest:
-        role = "popular" if video_learning._num(game.get("count")) >= 1000 else "tracked"
-        add(uid, role)
-    return picks
+    picks, spare = [], []
+    for role, games in pools.items():
+        games.sort(key=priority)
+        quota = (count + 2) // 3 if role == "breakout" else count // 3
+        picks.extend(games[:quota])
+        spare.extend(games[quota:])
+    picks.extend(sorted(spare, key=priority)[:max(0, count - len(picks))])
+    return picks[:count]
 
 
 def empty_state():
@@ -374,6 +390,8 @@ def refresh(directory, read_rows=None, fetch=None, pause=time.sleep,
                 logging.warning("Reddit reviews budget reached; "
                                 "remaining games catch up next run")
                 break
+            if status["games_checked"]:
+                pause(REQUEST_PAUSE_SECONDS)
             items, source, used = fetch_game_reviews(
                 pick["name"], fetch=fetch, pause=pause,
                 request_budget=requests_left, now=now)
@@ -398,6 +416,7 @@ def refresh(directory, read_rows=None, fetch=None, pause=time.sleep,
                             reverse=True)[:MAX_POSTS_PER_GAME + MAX_COMMENTS_PER_GAME]
             state["games"][pick["uid"]] = {
                 **pick, "last_checked": now.date().isoformat(),
+                "checked_at_utc": now.isoformat(timespec="seconds"),
                 "items": len(detail), "items_detail": detail,
                 "themes": game_themes(detail),
             }

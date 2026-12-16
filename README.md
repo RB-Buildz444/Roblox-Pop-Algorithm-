@@ -11,7 +11,7 @@ scripts are private to each game's creator, and no public API exposes them.
 ## How it runs
 
 - GitHub Actions, `.github/workflows/collect.yml`: cron `17 */3 * * *`
-  (every 3 hours, minute :17 UTC), 15-minute job timeout. Manual
+  (every 3 hours, minute :17 UTC), 30-minute job timeout. Manual
   `workflow_dispatch` also works. `python3 collector.py` with no
   dependencies beyond the standard library.
 - Each run fetches the explore-api charts, the top 25 of Top Playing Now,
@@ -29,12 +29,32 @@ scripts are private to each game's creator, and no public API exposes them.
   place files or uses cookies. (The separate weekly transcript-learning
   run on Kyle's PC, below, is the one exception to "no HTML": it reads
   public YouTube search pages and captions.) The social-links endpoint was
-  withdrawn in Sep 2026 and now returns 404 for keyless callers — that
-  is expected and non-fatal, and `social_links` stays blank.
-- Weekly sampled enrichment (badges, gamepasses, social/media, creator
+  retired. The Collector skips it and preserves any historical values.
+- Weekly sampled enrichment (badges, gamepasses, media, creator
   size, thumbnails) is carried forward into later rows, and a week that
   produces no enrichment values is retried on the next run instead of
   being marked done.
+
+## Forecasting and evidence
+
+The breakout watchlist uses the first eligible sample each day between
+17:00 and 20:00 UTC. A forecast succeeds if a game reaches 1,000 players
+in any of the next seven daily samples. A drop after crossing does not
+erase that result. An incomplete week without a confirmed crossing is
+reported separately and excluded from training. A game can contribute
+multiple forecast windows. Short peaks between samples can go undetected.
+
+When upgrading from day-seven-only scoring, the Collector rebuilds the
+breakout model once from available daily files in date order. It keeps the
+next-day scores and raw snapshots. Repeated runs on the same day do not
+train twice. Compare forecast error with the baseline before relying on
+the model. Historical replay is a backtest.
+
+The weekly report computes each set of related genres once per run.
+Trend counts distinguish flat, rising, declining and unknown values for
+each interval. The combined unknown count covers both intervals.
+Thumbnail analysis alternates watchlist and top games and reuses URL
+hashes for a UTC day. An interrupted model run saves completed tags.
 
 ## Data
 
@@ -66,7 +86,7 @@ readable — missing columns default to `""`).
 | `like_ratio`, `visits_per_day`, `favorites_per_day`, `days_since_update` | Derived rates: `up/(up+down)`, visits/favourites per day since creation, days since last update. `None` (blank) when inputs are missing | derived |
 | `badge_count`, `top_badges` | Badge count + top 5 badge names by awarded count (weekly, top 25 sampled) | badges API |
 | `gamepass_count`, `gamepass_min_price`, `gamepass_max_price`, `gamepass_names` | Gamepass count, cheapest/most-expensive Robux price, names (weekly, top 25 sampled) | game-passes API (live shape `{"gamePasses": [...]}`) |
-| `social_links`, `has_video` | Social links as JSON `{title: url}`; whether the game has a video in its media (weekly, top 25 sampled) | social-links / media APIs |
+| `social_links`, `has_video` | Legacy social links as JSON `{title: url}`; whether the game has a video in its media (weekly, top 25 sampled) | social-links / media APIs |
 | `quality_cohort` | `established`, `new` (created ≤30 days), `low_rated` (like-ratio < 0.5), or `abandoned` (0 players + no update in >1 year) | derived |
 | `schema_version` | CSV schema version (`2`) | collector |
 
@@ -76,7 +96,7 @@ readable — missing columns default to `""`).
 |---|---|---|
 | `YYYY-Www.md` | `research.weekly_report` | Per-genre player ranges, week-over-week matches (matched by **calendar day**, not clock time), a "Prototype to test" suggestion when ≥3 matched games advertise a feature and grow faster than peers, and 7-day follow-ups on observed changes. |
 | `learning-state.json`, `learning.md` | `learning.refresh` | Next-day "will this game have more players tomorrow?" forecast per game (daily sample = first run starting 17:00–20:00 UTC, the slot the cron actually hits), squared-error scores vs a genre+size baseline, and smaller games (1–999 players) with ≥2 consecutive daily gains. Abandoned games are excluded from the sample and counted in the report. |
-| `builder-research.json` | `builder_research.report` | Games <1,000 typical players that are ≥20% above their 7-day baseline for 3 consecutive snapshots, with listing evidence and flat/declining peers. Includes `trend_summary` (up/down over 24 h and 7 d) and `games_excluded_abandoned`. |
+| `builder-research.json` | `builder_research.report` | Games <1,000 typical players that are ≥20% above their 7-day baseline for 3 consecutive snapshots, with listing evidence and flat/declining peers. Includes `trend_summary` (up/down/flat/unknown over 24 h and 7 d) and `games_excluded_abandoned`. |
 | `thumbnail-vision.json` | `vision.refresh` | Checklist tags (setting/layout/buildings/characters/ui/text) for top-game and breakout-riser thumbnails from a small CPU vision model in the collect job, cached by picture hash, fail-soft. |
 | `video-learning.json`, `video-learning.md` | `video_learning.refresh` | Map ideas learned from gameplay/review video transcripts (see below). |
 | `reddit-reviews.json`, `reddit-reviews.md` | `reddit_reviews.refresh` | What players are really saying on Reddit about checked games: rotating batch every run, praise/complaint/place notes with source links (see below). |
@@ -168,13 +188,15 @@ degraded (no transcripts at all).
 Written into the Collector and triggered on every collect run in
 GitHub Actions (Kyle, 2026-12-15: full-on reviews, what people are
 really saying, nothing to run on his computer). Each run checks a
-rotating batch of ~10 games — breakout watchlist first, then popular
-and tracked games, never-checked/stale first so the tracked list is
-covered over time — searching r/roblox and r/robloxgamedev posts and
+rotating batch of 10 games. Four slots go to the breakout watchlist,
+three to popular games and three to other tracked games. Each group
+prioritizes games never checked and then the oldest check. Unused slots
+return to the overall pool. The Collector searches r/roblox and r/robloxgamedev posts and
 comments from the last year. Derived notes only (praise, complaints,
 places/gathering talk; mechanics separate) with source links, scores
-and short excerpts; posts/comments are cached by id and never
-re-read, and patterns confirmed across 2+ games are listed in
+and short excerpts. Items are deduplicated by ID. Whole-word matching
+and basic negation checks reduce false positives. Treat sentiment as a
+heuristic. Patterns seen across two or more games are listed in
 `reddit-reviews.md`.
 
 Access route, verified 2026-12-15: reddit.com's unauthenticated JSON
@@ -185,8 +207,7 @@ key, exact-phrase search), with direct reddit.com search as a
 fallback. Requests are paced (2s), capped (40/run) and
 time-budgeted (600s inside the 30-minute job). Everything is
 fail-soft: a block/429/timeout labels the reviews run degraded with
-the cause in the report and collection still finishes. The first
-live GitHub run is the verdict on archive access from Actions IPs.
+the cause in the report and collection still finishes. Zero matches alone do not imply that a game has no player feedback.
 Enabled in the GitHub collect job or with
 `COLLECTOR_REDDIT_REVIEWS=1`; `=0` disables it. The local YouTube
 transcript tool above stays dormant/unused, and thumbnail vision is

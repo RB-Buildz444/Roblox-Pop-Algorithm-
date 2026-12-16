@@ -9,10 +9,7 @@ from research import age_band, derived_rates, feature_tags, moment, player_band,
 
 # Use the first eligible run starting in this UTC window. This avoids giving games
 # sampled more often extra weight. Missing days never become zero-player days.
-# Item 3: the cron fires at minute :17 every 3 hours (17, 20, 23, 02, 05, 08,
-# 11, 14 UTC), so the window must contain a :17 slot. 17:00-20:00 contains
-# the 17:17 slot; the old 18:30-20:00 window contained none, so a daily
-# sample only existed by accident.
+# The 18:17 UTC cron slot falls in this window.
 WINDOW = ("17:00", "20:00")
 ACTION = r"\b(catch|cast|feed|raise|fish|grow|build|decorate|explore|race|solve|fight|trade|collect|craft|survive|compete|defend|drive|jump)\b"
 REWARD = r"\b(earn|unlock|gain|obtain|win|rewarded with|rewards? include)\b"
@@ -40,10 +37,7 @@ def daily_sample(rows, day):
     ``github-half-hour-``. That exclusion is removed: half-hourly runs
     were real snapshots, and on 2026-12-05 they were most of the day's
     data. All runs are now eligible; the window does the sampling.
-    Item 10: abandoned games (0 players, no update in over a year) are
-    excluded from the learning sample and counted separately, and
-    0-player games are kept in the "new" cohort (see quality_cohort)
-    rather than mixed into the established cohort.
+    Exclude abandoned games and classify new games by creation date.
     Returns (sample, excluded_counts) so callers can report filtered
     vs unfiltered counts. ``sample`` keeps the old shape plus
     "cohort" and "like_ratio" per game.
@@ -119,6 +113,7 @@ BREAKOUT_HORIZON_DAYS = 7
 
 def breakout_state(state):
     return state.setdefault("breakout", {
+        "version": 2, "incomplete": 0,
         "totals": {}, "scores": {"count": 0, "model": 0., "baseline": 0.},
         "crossed": 0, "history": {}, "watchlist": []})
 
@@ -180,24 +175,35 @@ def advance_breakout(state, day, sample):
     breakout = breakout_state(state)
     history = breakout["history"]
     totals, scores = breakout["totals"], breakout["scores"]
-    # Score predictions made one horizon ago before their outcomes
-    # enter training. A game missing from today's sample has no
-    # outcome yet; it is never counted as a failure to cross.
+    # Each forecast follows seven comparable daily samples. A confirmed hit
+    # survives a later dip or missing day. Gaps alone never imply failure.
     mature_day = (date.fromisoformat(day) - timedelta(days=BREAKOUT_HORIZON_DAYS)).isoformat()
-    for uid, old in history.get(mature_day, {}).items():
-        game = sample.get(uid)
-        if game is None:
+    for origin in sorted(list(history)):
+        if origin >= day:
             continue
-        outcome = int(game["count"] >= BREAKOUT_THRESHOLD)
-        scores["count"] += 1
-        breakout["crossed"] += outcome
-        scores["model"] += (old["prediction"] - outcome) ** 2
-        scores["baseline"] += (old["baseline"] - outcome) ** 2
-        group, buckets = breakout_groups(old)
-        for bucket in ["breakout-all", group, *buckets]:
-            pair = totals.setdefault(bucket, [0, 0])
-            pair[0] += outcome
-            pair[1] += 1
+        forecasts = history[origin]
+        for uid, old in forecasts.items():
+            if origin >= mature_day and uid in sample:
+                old["observations"] = old.get("observations", 0) + 1
+                if sample[uid]["count"] >= BREAKOUT_THRESHOLD:
+                    old["hit"] = True
+            if origin > mature_day:
+                continue
+            outcome = int(old.get("hit", False))
+            if not outcome and old.get("observations", 0) < BREAKOUT_HORIZON_DAYS:
+                breakout["incomplete"] += 1
+                continue
+            scores["count"] += 1
+            breakout["crossed"] += outcome
+            scores["model"] += (old["prediction"] - outcome) ** 2
+            scores["baseline"] += (old["baseline"] - outcome) ** 2
+            group, buckets = breakout_groups(old)
+            for bucket in ["breakout-all", group, *buckets]:
+                pair = totals.setdefault(bucket, [0, 0])
+                pair[0] += outcome
+                pair[1] += 1
+        if origin <= mature_day:
+            del history[origin]
     # Record today's eligible games with fresh predictions. Momentum
     # (start/delta/streak) was filled in by advance() from yesterday.
     today = {}
@@ -212,15 +218,13 @@ def advance_breakout(state, day, sample):
                 streak=game.get("streak", 0),
                 prediction=prediction, baseline=baseline)
     history[day] = today
-    # Keep only what future scoring still needs.
-    cutoff = (date.fromisoformat(day) - timedelta(days=BREAKOUT_HORIZON_DAYS)).isoformat()
-    for old_day in [d for d in history if d < cutoff]:
-        del history[old_day]
     breakout["watchlist"] = [
         dict(uid=uid, **{field: game[field] for field in
                          ("name", "genre", "count", "delta", "streak", "prediction")})
         for uid, game in sorted(today.items(),
-                                key=lambda item: (-item[1]["prediction"], item[0]))[:10]]
+                                key=lambda item: (-round(item[1]["prediction"], 10),
+                                                  -item[1]["streak"], -(item[1]["delta"] or 0),
+                                                  -item[1]["count"], item[0]))[:10]]
 
 
 def advance(state, day, sample):
@@ -269,7 +273,7 @@ def report(state):
     if excluded:
         lines.append("Quality filter (item 10): excluded from the learning sample — " +
                      ", ".join(f"{count} {cohort}" for cohort, count in sorted(excluded.items())) +
-                     ". 0-player games stay in the separate \"new\" cohort, not the established one.")
+                     ".")
         lines.append("")
     lines += [
              "Forecast question: will this game have more concurrent players in tomorrow’s comparable snapshot?", "",
@@ -287,6 +291,8 @@ def report(state):
               "Inputs: recent momentum, update recency, like ratio, genre, advertised features.", "",
               f"Breakout forecasts checked: {bscores['count']:,} game-weeks"
               + (f", {breakout.get('crossed', 0):,} crossed." if bscores["count"] else ".")]
+    lines.append("Uses the next seven daily samples. A single observed crossing counts. "
+                 f"Incomplete windows without a confirmed crossing excluded: {breakout.get('incomplete', 0):,}.")
     if bscores["count"]:
         n = bscores["count"]
         lines.append(f"Average squared probability error (lower is better): "
@@ -346,14 +352,33 @@ def refresh(directory, read_rows):
     path = folder / "learning-state.json"
     state = json.loads(path.read_text()) if path.exists() else {
         "day": "", "pending": {}, "totals": {}, "scores": {"count": 0, "model": 0., "baseline": 0.}}
-    for file in sorted(directory.glob("????-??-??.csv")):
+    files = sorted(directory.glob("????-??-??.csv"))
+    # Migrate only breakout learning. Keep existing next-day scores and
+    # other state, and never replay future rows into an earlier prediction.
+    changed = False
+    if state["day"] and state.get("breakout", {}).get("version") != 2:
+        replay = {"day": "", "pending": {}, "totals": {},
+                  "scores": {"count": 0, "model": 0., "baseline": 0.}}
+        for file in files:
+            if file.stem <= state["day"]:
+                sample, _ = daily_sample(read_rows(file), file.stem)
+                if sample:
+                    advance(replay, file.stem, sample)
+        if replay["day"] == state["day"]:
+            state["breakout"] = replay["breakout"]
+            changed = True
+        else:
+            raise ValueError("Cannot reconstruct breakout history through the latest saved day")
+    for file in files:
         if file.stem <= state["day"]:
             continue
         sample, excluded = daily_sample(read_rows(file), file.stem)
         if sample:
             advance(state, file.stem, sample)
             state["excluded"] = excluded
-            replace_text(path, json.dumps(state, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
+            changed = True
+    if changed:
+        replace_text(path, json.dumps(state, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
     if state["day"]:
         replace_text(folder / "learning.md", report(state))
 

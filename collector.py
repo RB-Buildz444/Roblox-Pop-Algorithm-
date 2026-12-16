@@ -19,7 +19,7 @@ import reddit_reviews
 import research
 import vision
 from datetime import datetime, timedelta, timezone
-from email.utils import parsedate_to_datetime
+from research import RateLimited, rate_limit, retry_delay
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -57,28 +57,6 @@ SAMPLED_ENRICHMENT_FIELDS = (
     "thumbnail_brightness", "thumbnail_dominant_color",
 )
 ENRICHMENT_FIELDS = ("upvotes", "downvotes", "icon_url", "thumbnail_urls") + SAMPLED_ENRICHMENT_FIELDS
-RATE_LIMIT_HEADERS = ("Retry-After", "x-ratelimit-limit", "x-ratelimit-remaining", "x-ratelimit-reset")
-
-
-class RateLimited(Exception):
-    def __init__(self, endpoint, wait_seconds):
-        super().__init__(f"{endpoint} returned HTTP 429. Wait at least {wait_seconds:.0f}s.")
-        self.wait_seconds = wait_seconds
-
-
-def retry_delay(error, attempt):
-    delay = 2 ** (attempt + 1)
-    header = (error.headers or {}).get("Retry-After") if isinstance(error, HTTPError) else None
-    if header:
-        try:
-            seconds = int(header) if header.isdigit() else (
-                parsedate_to_datetime(header) - datetime.now(timezone.utc)
-            ).total_seconds()
-            delay = max(delay, seconds)
-        except (ValueError, TypeError, OverflowError):
-            pass
-    return delay
-
 
 def get_json(endpoint, **params):
     request = Request(
@@ -93,14 +71,7 @@ def get_json(endpoint, **params):
         except (URLError, TimeoutError) as error:
             if isinstance(error, HTTPError):
                 if error.code == 429:
-                    response_headers = error.headers or {}
-                    headers = {name: response_headers[name] for name in RATE_LIMIT_HEADERS if name in response_headers}
-                    logging.warning("Roblox rate limit at %s. Headers: %s", endpoint, headers)
-                    reset = headers.get("x-ratelimit-reset", "")
-                    wait = max(retry_delay(error, attempt), int(reset) if reset.isdigit() else 0)
-                    if "Retry-After" not in headers and not reset.isdigit():
-                        wait = max(wait, 15 * 60)
-                    raise RateLimited(endpoint, wait) from error
+                    raise rate_limit(endpoint, error, attempt) from error
                 if error.code not in {500, 502, 503, 504}:
                     raise
             if attempt == 3:
@@ -251,8 +222,11 @@ def write_rows(path, rows):
             temporary.unlink(missing_ok=True)
 
 
-def update_reports(directory, now):
-    research.weekly_report(directory, now, read_rows)
+def update_reports(directory, now, *, cooldown=False):
+    try:
+        research.weekly_report(directory, now, read_rows)
+    except (OSError, ValueError, KeyError, TypeError, csv.Error):
+        logging.exception("Weekly report could not refresh; will retry next run")
     try:
         learning.refresh(directory, read_rows)
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
@@ -268,7 +242,8 @@ def update_reports(directory, now):
         logging.exception("Game idea pool could not refresh; will retry next run")
     # Thumbnail vision is opt-in (COLLECTOR_VISION, set by the workflow)
     # and fail-soft inside vision.refresh: it never blocks collection.
-    vision.refresh(directory, read_rows)
+    if not cooldown:
+        vision.refresh(directory, read_rows)
     # Reddit reviews trigger every run in the GitHub collect job and
     # are fail-soft inside reddit_reviews.refresh: a Reddit/archive
     # block labels the reviews run degraded, never collection.
@@ -282,6 +257,11 @@ def collect(output_dir, run_id):
         tracked = {}
         previous = {}
         files = sorted(output_dir.glob("????-??-??.csv"), reverse=True)
+        state_path = output_dir / "collection-state.json"
+        state = json.loads(state_path.read_text()) if state_path.exists() else {}
+        if state.get("resume_after") and research.moment(utc_now()) < research.moment(state["resume_after"]):
+            report_pause(f"Roblox rate limit. Collection can resume after {state['resume_after']}.")
+            return []
         for index, path in enumerate(files):
             for row in read_rows(path):
                 if row["run_id"] == run_id:
@@ -301,7 +281,7 @@ def collect(output_dir, run_id):
                         field: row[field] for field in SELECTION_FIELDS
                     })
 
-        return collect_snapshot(output_dir, run_id, tracked, previous)
+        return collect_snapshot(output_dir, run_id, tracked, previous, state)
 
 
 def discovery_charts():
@@ -354,18 +334,13 @@ def checkpoint_details(ids, pending, save):
     return details
 
 
-def collect_snapshot(directory, run_id, tracked, previous):
+def collect_snapshot(directory, run_id, tracked, previous, state):
     state_path = directory / "collection-state.json"
-    state = json.loads(state_path.read_text()) if state_path.exists() else {}
 
     def save():
         learning.replace_text(state_path, json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
 
-    now = research.moment(utc_now())
-    if state.get("resume_after") and now < research.moment(state["resume_after"]):
-        report_pause(f"Roblox rate limit. Collection can resume after {state['resume_after']}.")
-        return []
-
+    state.pop("resume_after", None)
     pending = state.get("pending")
     if pending:
         # Recover if the process stopped after the CSV write but before clearing the checkpoint.
@@ -383,7 +358,7 @@ def collect_snapshot(directory, run_id, tracked, previous):
     day = research.moment(started_at).date()
     discover = not tracked or state.get("last_discovery") != day.isoformat()
     research_week = day.strftime("%G-W%V")
-    research_due = discover and state.get("last_research_week") != research_week
+    research_due = state.get("last_research_week") != research_week
     original_ids = set(tracked)
 
     try:
@@ -407,16 +382,19 @@ def collect_snapshot(directory, run_id, tracked, previous):
             # Item 12: keyword discovery for genres the charts under-serve.
             # Opt-in via COLLECTOR_KEYWORD_SEARCH (set in collect.yml);
             # it is a separate POST path, so it stays off in unit tests.
-            if os.environ.get(KEYWORD_SEARCH_ENV):
+            if os.environ.get(KEYWORD_SEARCH_ENV) == "1":
                 try:
                     for uid, source in research.keyword_search(KEYWORD_GENRES).items():
                         sources.setdefault(uid, (source, None))
                     # Fetch details for the keyword-discovered games so
                     # broaden() can actually select from them this run.
                     details.update(checkpoint_details(set(sources) - set(details), pending, save))
+                except RateLimited as error:
+                    record_cooldown(state, error)
+                    report_pause(f"{error} Keyword discovery deferred. Saving core observations.")
                 except Exception as err:  # noqa: BLE001 - optional source
                     logging.warning("Optional keyword discovery unavailable: %s", err)
-        if research_due:
+        if discover and research_due and not state.get("resume_after"):
             try:
                 if "creator_sources" not in pending:
                     pending["creator_sources"] = research.creator_games(details, pending["run_id"], get_json)
@@ -438,14 +416,10 @@ def collect_snapshot(directory, run_id, tracked, previous):
         report_pause(f"{error} Saved {len(pending['details'])} game records. The next eligible run will resume.")
         return []
 
-    # Votes and artwork come from separate APIs. Keep the last known values
-    # through regular snapshots and refresh them on discovery runs when due.
-    for uid, game in details.items():
-        for field in ENRICHMENT_FIELDS:
-            if previous.get(uid, {}).get(field):
-                game.setdefault(field, previous[uid][field])
+    # Only fresh API responses can satisfy the weekly refresh. Merge
+    # previous enrichment after the success check, including on cooldown.
     enrichment_ids = set(tracked) if research_due else tracked.keys() - original_ids
-    if not state.get("resume_after") or research.moment(utc_now()) >= research.moment(state["resume_after"]):
+    if not state.get("resume_after"):
         try:
             if enrichment_ids:
                 research.enrich({uid: tracked[uid] for uid in enrichment_ids}, details, get_json)
@@ -456,10 +430,10 @@ def collect_snapshot(directory, run_id, tracked, previous):
                 # Sample only tracked games: details also holds untracked
                 # creator-catalog games whose values would be discarded
                 # when rows are built.
-                sample = [uid for uid in research.top_sample_ids(details) if uid in tracked]
+                sample = research.top_sample_ids({uid: details[uid] for uid in tracked if uid in details})
                 research.enrich_badges(details, get_json, sample)
                 research.enrich_gamepasses(details, get_json, sample)
-                research.enrich_social_media(details, get_json, sample)
+                research.enrich_media(details, get_json, sample)
                 research.enrich_creators(details, get_json, sample)
                 research.analyze_thumbnails(details, sample_ids=sample)
                 populated = {
@@ -467,12 +441,7 @@ def collect_snapshot(directory, run_id, tracked, previous):
                                if details.get(uid, {}).get(field) not in (None, ""))
                     for field in SAMPLED_ENRICHMENT_FIELDS
                 }
-                # has_video is written as False when the media endpoint
-                # fails (optional_rows returns []), so it cannot prove a
-                # helper ran: only fields written on genuine success
-                # count towards the week. badge_count/gamepass_count are
-                # written for every sampled game on success (0 when the
-                # game has none), so a missing one is a failed call.
+                # A sampled count of zero is valid, an absent field is not.
                 succeeded = any(
                     populated[field] > 0
                     for field in SAMPLED_ENRICHMENT_FIELDS if field != "has_video")
@@ -494,6 +463,13 @@ def collect_snapshot(directory, run_id, tracked, previous):
             record_cooldown(state, error)
             report_pause(f"{error} Core observations are complete. Optional research was deferred.")
 
+    for uid, game in details.items():
+        fresh_passes = "gamepass_count" in game
+        for field in ENRICHMENT_FIELDS:
+            if fresh_passes and field.startswith("gamepass_"):
+                continue
+            if previous.get(uid, {}).get(field):
+                game.setdefault(field, previous[uid][field])
     missing = tracked.keys() - details.keys()
     if missing:
         logging.warning("Roblox omitted details for %d tracked games: %s", len(missing), sorted(missing))
@@ -520,10 +496,8 @@ def collect_snapshot(directory, run_id, tracked, previous):
     if discover:
         state["last_discovery"] = day.isoformat()
     del state["pending"]
-    if state.get("resume_after") and research.moment(utc_now()) >= research.moment(state["resume_after"]):
-        del state["resume_after"]
     save()
-    update_reports(directory, research.moment(utc_now()))
+    update_reports(directory, research.moment(utc_now()), cooldown=bool(state.get("resume_after")))
     archive_old_files(directory, day)
     logging.info("Saved %d observations (%d with game details) in %s", len(rows), len(rows) - len(missing), path)
     return rows

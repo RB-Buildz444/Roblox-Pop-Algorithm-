@@ -120,10 +120,9 @@ COMBINATIONS = {
 
 def _source_health(uids, latest, now):
     """Live performance of a brief's source games from already-stored
-    fields: mean like-ratio and mean visits/day. A brief with no usable
-    rates scores a neutral 0.5, so thin evidence never outranks proven
-    games on missing data alone."""
+    fields: mean like-ratio and mean visits/day. A missing rating defaults to 0.5."""
     rates = [derived_rates(latest[str(uid)][1], now) for uid in uids if str(uid) in latest]
+    rates = [rate for rate in rates if rate["like_ratio"] is not None or rate["visits_per_day"] is not None]
     likes = [rate["like_ratio"] for rate in rates if rate["like_ratio"] is not None]
     per_day = [rate["visits_per_day"] for rate in rates if rate["visits_per_day"] is not None]
     avg_like = round(sum(likes) / len(likes), 4) if likes else None

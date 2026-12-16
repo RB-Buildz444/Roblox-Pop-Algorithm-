@@ -165,7 +165,7 @@ class ResearchTests(unittest.TestCase):
                                        {"name": "2x Speed", "price": 25}],
                         "nextPageToken": ""}
             if "social-links" in url:
-                return {"data": [{"title": "Discord", "url": "https://discord.gg/x"}]}
+                self.fail("The retired endpoint must never be requested")
             if url.endswith("/media"):
                 # Live shape: assetType is the string "Video"/"Image".
                 return {"data": [{"assetType": "Video", "videoHash": "abc"}]}
@@ -180,14 +180,14 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(details[1]["gamepass_count"], 2)
         self.assertEqual(details[1]["gamepass_min_price"], 25)
         self.assertEqual(details[1]["gamepass_max_price"], 100)
-        research.enrich_social_media(details, get, [1])
-        self.assertIn("Discord", details[1]["social_links"])
+        research.enrich_media(details, get, [1])
+        self.assertNotIn("social_links", details[1])
         self.assertIs(details[1]["has_video"], True)
         research.enrich_creators(details, get)
         self.assertEqual(details[1]["creator_member_count"], 1234)
         # Image-only media means no video.
         image_only = {1: {"player_count": 100}}
-        research.enrich_social_media(
+        research.enrich_media(
             image_only, lambda u, **p: {"data": [{"assetType": "Image"}]}, [1])
         self.assertIs(image_only[1]["has_video"], False)
         # The old {"data": [...]} game-passes shape still works as a fallback.

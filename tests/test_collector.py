@@ -266,11 +266,25 @@ class CollectorTests(unittest.TestCase):
         self.assertNotIn("badge_count", rows[0])
         self.assertNotIn("gamepass_count", rows[0])
         self.assertNotIn("creator_member_count", rows[0])
-        # has_video is still written as False when the media endpoint
-        # fails (optional_rows returns []), which is why the retry guard
-        # must not count it as a successful enrichment value.
-        self.assertIs(rows[0]["has_video"], False)
+        self.assertNotIn("has_video", rows[0])  # unavailable is not a confirmed absence
         self.assertNotIn("last_research_week", self.state())
+
+    @patch("research.analyze_thumbnails")
+    @patch("collector.get_json")
+    def test_old_counts_do_not_mark_failed_refresh_complete(self, get_json, analyze):
+        get_json.side_effect = self.enrichment_get()
+        with patch("collector.utc_now", return_value="2026-12-07T01:00:00Z"):
+            collector.collect(self.output, "first")
+        get_json.side_effect = self.enrichment_get(fail_sampled=True)
+        with patch("collector.utc_now", return_value="2026-12-14T01:00:00Z"):
+            rows = collector.collect(self.output, "second")
+        self.assertEqual(rows[0]["badge_count"], "1")
+        self.assertEqual(rows[0]["has_video"], "True")
+        self.assertEqual(self.state()["last_research_week"], "2026-W50")
+        get_json.side_effect = self.enrichment_get()
+        with patch("collector.utc_now", return_value="2026-12-14T04:00:00Z"):
+            collector.collect(self.output, "third")
+        self.assertEqual(self.state()["last_research_week"], "2026-W51")
 
     @patch("collector.get_json")
     def test_sampled_enrichment_survives_into_next_days_rows(self, get_json):

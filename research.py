@@ -2,9 +2,7 @@
 
 All Roblox calls here are public, keyless JSON GETs (plus one POST to the
 official omni-search API for keyword discovery). Anything Roblox has
-withdrawn (notably social links, since Sep 2026 — the endpoint now
-returns 404) is treated as optional: a failure only logs a warning and
-leaves the field blank. Nothing here scrapes HTML, downloads place files,
+withdrawn (such as the social links endpoint) is skipped. Nothing here scrapes HTML, downloads place files,
 or uses cookies.
 """
 import hashlib
@@ -15,9 +13,10 @@ import struct
 import zlib
 from bisect import bisect_left
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from statistics import median
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen as _urlopen
 
 # CSV schema version. Rows written by this code carry schema_version "2";
@@ -26,7 +25,6 @@ from urllib.request import urlopen as _urlopen
 SCHEMA_VERSION = 2
 BADGES_URL = "https://badges.roblox.com/v1/universes/{id}/badges"
 GAMEPASSES_URL = "https://apis.roblox.com/game-passes/v1/universes/{id}/game-passes"
-SOCIAL_LINKS_URL = "https://games.roblox.com/v1/games/{id}/social-links"
 MEDIA_URL = "https://games.roblox.com/v1/games/{id}/media"
 OMNI_SEARCH_URL = "https://apis.roblox.com/search-api/omni-search"
 # Weekly sampled enrichment is capped so it cannot 429 the whole run.
@@ -68,6 +66,40 @@ NEW_FIELDS = (
 )
 
 
+RATE_LIMIT_HEADERS = ("Retry-After", "x-ratelimit-limit", "x-ratelimit-remaining", "x-ratelimit-reset")
+
+
+class RateLimited(Exception):
+    def __init__(self, endpoint, wait_seconds):
+        super().__init__(f"{endpoint} returned HTTP 429. Wait at least {wait_seconds:.0f}s.")
+        self.wait_seconds = wait_seconds
+
+
+def retry_delay(error, attempt):
+    delay = 2 ** (attempt + 1)
+    header = (error.headers or {}).get("Retry-After") if isinstance(error, HTTPError) else None
+    if header:
+        try:
+            seconds = int(header) if header.isdigit() else (
+                parsedate_to_datetime(header) - datetime.now(timezone.utc)
+            ).total_seconds()
+            delay = max(delay, seconds)
+        except (ValueError, TypeError, OverflowError):
+            pass
+    return delay
+
+
+def rate_limit(endpoint, error, attempt=0):
+    response = error.headers or {}
+    headers = {k: response[k] for k in RATE_LIMIT_HEADERS if k in response}
+    logging.warning("Roblox rate limit at %s. Headers: %s", endpoint, headers)
+    reset = headers.get("x-ratelimit-reset", "")
+    wait = max(retry_delay(error, attempt), int(reset) if reset.isdigit() else 0)
+    if "Retry-After" not in headers and not reset.isdigit():
+        wait = max(wait, 900)
+    return RateLimited(endpoint, wait)
+
+
 def moment(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
@@ -102,13 +134,6 @@ def _to_int(value):
         return None
 
 
-def _to_float(value):
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        return None
-
-
 def derived_rates(game, now=None):
     """Item 2: rates computed from already-stored fields; no new endpoint.
 
@@ -116,7 +141,7 @@ def derived_rates(game, now=None):
     denominator is zero. ``now`` defaults to the game's updated time's
     date context — callers should pass the observation time.
     """
-    now = now or datetime.now()
+    now = now or datetime.now(timezone.utc)
     up, down = _to_int(game.get("upvotes")), _to_int(game.get("downvotes"))
     like_ratio = None
     if up is not None and down is not None and up + down > 0:
@@ -151,13 +176,12 @@ def derived_rates(game, now=None):
 def quality_cohort(game, now=None):
     """Item 10: which cohort a game belongs in.
 
-    "abandoned" — 0 players and no update in over a year (kept out of
-    learning; "new" — created within 30 days (0-player games live here,
-    not mixed into the established cohort); "low_rated" — like-ratio
+    "abandoned" — 0 players and no update in over a year (excluded from
+    learning). "new" means created within 30 days. "low_rated" — like-ratio
     below 0.5; otherwise "established". Missing data never yields
     "abandoned": a game is only abandoned on positive evidence.
     """
-    now = now or datetime.now()
+    now = now or datetime.now(timezone.utc)
     rates = derived_rates(game, now)
     count = _to_int(game.get("player_count"))
     created = game.get("created_utc")
@@ -176,7 +200,7 @@ def quality_cohort(game, now=None):
     return "established"
 
 
-def optional_rows(get, url, **params):
+def optional_rows(get, url, *, missing=(), **params):
     try:
         rows = get(url, **params)["data"]
         if not isinstance(rows, list):
@@ -184,7 +208,7 @@ def optional_rows(get, url, **params):
         return rows
     except (URLError, TimeoutError, KeyError, TypeError, ValueError, RuntimeError) as err:
         logging.warning("Optional source %s unavailable: %s", url, err)
-        return []
+        return missing
 
 
 def creator_games(details, run_id, get):
@@ -205,6 +229,8 @@ def creator_games(details, run_id, get):
                 params["cursor"] = cursor
             try:
                 payload = get("https://games.roblox.com/v2/" + route, **params)
+            except RateLimited:
+                raise
             except Exception as err:  # noqa: BLE001 - optional source, never fatal
                 logging.warning("Optional creator catalog %s unavailable: %s", route, err)
                 break
@@ -248,6 +274,8 @@ def enrich_creators(details, get, sample_ids=None):
         # These endpoints return a single object, not a "data" list.
         try:
             info = get(url)
+        except RateLimited:
+            raise
         except Exception as err:  # noqa: BLE001 - optional source, never fatal
             logging.warning("Optional creator info %s unavailable: %s", url, err)
             continue
@@ -261,7 +289,7 @@ def enrich_creators(details, get, sample_ids=None):
                     created = info.get("created")
                     if created:
                         try:
-                            game["creator_age_days"] = (datetime.now() - moment(created)).days
+                            game["creator_age_days"] = (datetime.now(timezone.utc) - moment(created)).days
                         except (TypeError, ValueError):
                             pass
                     if info.get("hasVerifiedBadge") is not None:
@@ -290,8 +318,13 @@ def _post_json(url, payload):
         url, data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json", "Accept": "application/json",
                  "User-Agent": "RobloxPopularityResearch/1.0"}, method="POST")
-    with _urlopen(request, timeout=25) as response:
-        return json.load(response)
+    try:
+        with _urlopen(request, timeout=25) as response:
+            return json.load(response)
+    except HTTPError as error:
+        if error.code == 429:
+            raise rate_limit(url, error) from error
+        raise
 
 
 def keyword_search(keywords, post=_post_json, limit=10):
@@ -310,6 +343,8 @@ def keyword_search(keywords, post=_post_json, limit=10):
     for keyword in keywords:
         try:
             payload = post(OMNI_SEARCH_URL, {"searchQuery": keyword, "searchType": "Games"})
+        except RateLimited:
+            raise
         except Exception as err:  # noqa: BLE001 - optional source, never fatal
             logging.warning("Optional keyword search %r unavailable: %s", keyword, err)
             continue
@@ -389,7 +424,7 @@ def enrich_badges(details, get, sample_ids=None):
     badges per game. Stores badge_count and top_badges (top 5 by
     awardedCount, as a JSON list of names).
     """
-    for uid in sample_ids or top_sample_ids(details):
+    for uid in top_sample_ids(details) if sample_ids is None else sample_ids:
         game = details.get(uid)
         if game is None:
             continue
@@ -402,11 +437,13 @@ def enrich_badges(details, get, sample_ids=None):
                 payload = get(BADGES_URL.format(id=uid), **params)
                 rows = payload.get("data") if isinstance(payload, dict) else None
                 if not isinstance(rows, list):
-                    break
+                    raise ValueError("Invalid badges response")
                 badges.extend(rows)
                 cursor = payload.get("nextPageCursor") or ""
                 if not cursor or not rows:
                     break
+        except RateLimited:
+            raise
         except Exception as err:  # noqa: BLE001 - optional source, never fatal
             logging.warning("Optional badges for universe %s unavailable: %s", uid, err)
             continue
@@ -428,7 +465,7 @@ def enrich_gamepasses(details, get, sample_ids=None):
     gamepass_count, cheapest/most-expensive Robux price, and pass names
     (JSON list).
     """
-    for uid in sample_ids or top_sample_ids(details):
+    for uid in top_sample_ids(details) if sample_ids is None else sample_ids:
         game = details.get(uid)
         if game is None:
             continue
@@ -443,11 +480,13 @@ def enrich_gamepasses(details, get, sample_ids=None):
                 if rows is None:
                     rows = payload.get("data") if isinstance(payload, dict) else None
                 if not isinstance(rows, list):
-                    break
+                    raise ValueError("Invalid passes response")
                 passes.extend(rows)
                 token = payload.get("nextPageToken") or ""
                 if not token or not rows:
                     break
+        except RateLimited:
+            raise
         except Exception as err:  # noqa: BLE001 - optional source, never fatal
             logging.warning("Optional gamepasses for universe %s unavailable: %s", uid, err)
             continue
@@ -460,35 +499,16 @@ def enrich_gamepasses(details, get, sample_ids=None):
             [p.get("name") for p in passes if p.get("name")][:20], separators=(",", ":"))
 
 
-def enrich_social_media(details, get, sample_ids=None):
-    """Item 7: social links + game media, weekly and sampled.
-
-    Note: Roblox withdrew the social-links endpoint in Sep 2026; it
-    now returns 404 for keyless callers. That is expected and non-fatal:
-    the field is simply left blank. ``has_video`` comes from the media
-    endpoint, which remains public.
-    """
-    for uid in sample_ids or top_sample_ids(details):
-        game = details.get(uid)
-        if game is None:
+def enrich_media(details, get, sample_ids=None):
+    """Keep legacy social_links columns but skip the retired endpoint."""
+    for uid in top_sample_ids(details) if sample_ids is None else sample_ids:
+        if uid not in details:
             continue
-        try:
-            rows = optional_rows(get, SOCIAL_LINKS_URL.format(id=uid))
-            if rows:
-                game["social_links"] = json.dumps(
-                    {row.get("title") or row.get("type") or "link": row.get("url")
-                     for row in rows if row.get("url")}, separators=(",", ":"))
-        except Exception as err:  # noqa: BLE001 - optional source, never fatal
-            logging.warning("Optional social links for universe %s unavailable: %s", uid, err)
-        try:
-            rows = optional_rows(get, MEDIA_URL.format(id=uid))
-            # The live media endpoint returns assetType as a string
-            # ("Video"/"Image"), not an object with a "name" key.
-            game["has_video"] = any(
+        rows = optional_rows(get, MEDIA_URL.format(id=uid), missing=None)
+        if rows is not None:
+            details[uid]["has_video"] = any(
                 row.get("assetType") == "Video" or row.get("videoHash")
-                for row in rows)
-        except Exception as err:  # noqa: BLE001 - optional source, never fatal
-            logging.warning("Optional media for universe %s unavailable: %s", uid, err)
+                for row in rows if isinstance(row, dict))
 
 
 def _png_pixels(data):
@@ -626,7 +646,7 @@ def analyze_thumbnails(details, download=None, sample_ids=None):
     is an injectable ``url -> bytes`` callable (tests pass a fake).
     """
     download = download or (lambda url: _urlopen(url, timeout=10).read(THUMBNAIL_MAX_BYTES + 1))
-    for uid in sample_ids or top_sample_ids(details):
+    for uid in top_sample_ids(details) if sample_ids is None else sample_ids:
         game = details.get(uid)
         if game is None:
             continue
@@ -641,6 +661,13 @@ def analyze_thumbnails(details, download=None, sample_ids=None):
         for url in urls[:4]:
             try:
                 data = download(url)
+            except RateLimited:
+                raise
+            except HTTPError as err:
+                if err.code == 429:
+                    raise rate_limit(url, err) from err
+                logging.warning("Thumbnail download %s unavailable: %s", url, err)
+                continue
             except Exception as err:  # noqa: BLE001 - optional, never fatal
                 logging.warning("Thumbnail download %s unavailable: %s", url, err)
                 continue
@@ -920,23 +947,22 @@ def weekly_report(directory, now, read_rows):
                   "Games per discovery chart: " +
                   (", ".join(f"{chart}: {chart_counts[chart]}" for chart in sorted(chart_counts))
                    or "none recorded") + ".", ""])
+    suggestions = {}
     for genre, games in sorted(categories.items()):
         counts = current_counts.get(genre, [])
         if not counts:
             continue  # pairs only from an earlier genre label; no current games
         # The suggestion pools this genre's related genres; the match
         # count below is this genre's own distinct matched games.
-        pooled = []
-        for pooled_genre in sorted(related_genres(genre)):
-            pooled.extend(categories.get(pooled_genre, []))
-        pooled_genres = sorted({e.get("genre") or b.get("genre")
-                                for b, e in pooled if e.get("genre") or b.get("genre")})
+        group = related_genres(genre)
+        if group not in suggestions:
+            pooled = [pair for name in sorted(group) for pair in categories.get(name, [])]
+            suggestions[group] = category_idea(pooled)
         matched_games = len({b.get("universe_id") for b, _e in games})
         lines.extend([f"## {genre}", "", f"Games observed: {len(counts)}. Concurrent player counts "
                       f"range from {min(counts):,} to {max(counts):,}. "
                       f"Games with a week-over-week match: {matched_games}.", "",
-                      category_idea(pooled, source_genres=pooled_genres,
-                                    window_label=_window_label(pooled)), ""])
+                      suggestions[group], ""])
         if followups[genre]:
             lines.extend(["Observed changes with a seven-day follow-up", "", *followups[genre], ""])
     folder = directory / "reports"
