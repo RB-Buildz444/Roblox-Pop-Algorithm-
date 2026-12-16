@@ -51,7 +51,9 @@ class BuilderResearchTests(unittest.TestCase):
         self.assertEqual([p["universe_id"] for p in growing["flat_or_declining_comparisons"]], [2])
         self.assertEqual(growing["listing_evidence"]["earn"], "Sell fish for coins.")
         self.assertEqual(growing["listing_evidence"]["unlock"], "Spend coins to unlock new tanks.")
-        self.assertIn("trend_summary", result)
+        self.assertEqual(result["trend_summary"]["flat_24h"], 3)
+        self.assertEqual(result["trend_summary"]["down_24h"], 0)
+        self.assertEqual(result["trend_summary"]["unknown_7d"], 4)
         self.assertIn("games_excluded_abandoned", result)
         self.assertIn("trend", growing)
 

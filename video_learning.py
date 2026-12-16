@@ -67,7 +67,6 @@ VIDEO_ENV = "COLLECTOR_VIDEO"
 CAPTION_CHECK_LIMIT = 6
 CAPTION_CHECK_SLEEP_SECONDS = 2
 MAX_BREAKOUT_GAMES = 2
-MAX_BENCHMARK_GAMES = 1
 MAX_VIDEOS_PER_GAME = 2
 TIME_BUDGET_SECONDS = 2400
 # yt-dlp extraction clients. Only clients that can actually serve
@@ -301,7 +300,7 @@ def duration_seconds(text):
 
 def _age_days(published):
     match = re.search(
-        r"(\d+)\s*(hour|day|week|month|year|mo|w|d|y|h)\b",
+        r"(\d+)\s*(hour|day|week|month|year|mo|w|d|y|h)s?\b",
         (published or "").lower())
     if not match:
         return 3650
@@ -721,7 +720,7 @@ def fetch_transcript(video_id, runner=None, which=shutil.which,
                 files = sorted(Path(tmp).glob(f"{stem}*.json3"))
                 if result.returncode == 0 and files:
                     segments = parse_json3(
-                        files[0].read_text(errors="ignore"))
+                        files[0].read_text(encoding="utf-8", errors="ignore"))
                     if segments:
                         return segments
                     last_class = _record_fetch_failure(
@@ -942,7 +941,7 @@ def empty_state():
 
 def load_state(path):
     try:
-        state = json.loads(Path(path).read_text())
+        state = json.loads(Path(path).read_text(encoding="utf-8"))
         if isinstance(state, dict):
             base = empty_state()
             base.update(state)
@@ -956,22 +955,25 @@ def record_game(state, pick, recipe, today):
     """Save analysis + stats snapshot; register its patterns."""
     uid = pick["uid"]
     game = state["games"].setdefault(uid, {"snapshots": []})
+    if game.get("recipe", {}).get("confidence") and not recipe.get("confidence"):
+        return game
     game.update({"name": pick["name"], "genre": pick["genre"],
                  "role": pick["role"], "recipe": recipe,
                  "analysed_at": today})
-    game["snapshots"].append({"date": today, "role": pick["role"],
-                              **pick["stats"]})
+    if not game["snapshots"] or game["snapshots"][-1]["date"] != today:
+        game["snapshots"].append({"date": today, "role": pick["role"],
+                                  **pick["stats"]})
     game["snapshots"] = game["snapshots"][-12:]
     for pattern in recipe_patterns(recipe):
         entry = state["patterns"].setdefault(pattern, {
             "games": [], "roles": {}, "score": 0.0,
             "first_seen": today, "last_seen": today,
             "last_decay": today})
-        if uid not in entry["games"]:
-            entry["games"].append(uid)
-        entry["roles"][pick["role"]] = entry["roles"].get(
-            pick["role"], 0) + 1
         entry["last_seen"] = today
+        if uid in entry["games"]:
+            continue
+        entry["games"].append(uid)
+        entry["roles"][pick["role"]] = entry["roles"].get(pick["role"], 0) + 1
         # A popular benchmark is the proven standard: small baseline
         # credit. Breakout patterns earn their score from later growth.
         if pick["role"] == "popular_benchmark":
@@ -1011,7 +1013,9 @@ def update_scores_from_growth(state, pending, today):
         if not current or not snapshots:
             continue
         snapshot = snapshots[-1]
-        if snapshot.get("date") == today:
+        # Do not score the same baseline twice, or compare it with stale data.
+        observed = (current.get("seen") or today)[:10]
+        if snapshot.get("scored_on") or observed <= snapshot.get("date", ""):
             continue
         start = _num(snapshot.get("count"))
         now = _num(current.get("count"))
@@ -1378,7 +1382,7 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
         learning_state = {}
         try:
             learning_state = json.loads(
-                (reports / "learning-state.json").read_text())
+                (reports / "learning-state.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             pass
         state = load_state(reports / STATE_NAME)
@@ -1386,7 +1390,7 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
         update_scores_from_growth(
             state, learning_state.get("pending") or {}, today)
         try:
-            feedback = json.loads((reports / FEEDBACK_NAME).read_text())
+            feedback = json.loads((reports / FEEDBACK_NAME).read_text(encoding="utf-8"))
             apply_feedback(state, feedback if isinstance(feedback, list)
                            else feedback.get("entries") or [])
         except (OSError, ValueError):
@@ -1394,7 +1398,7 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
         thumbnail_games = {}
         try:
             cache = json.loads(
-                (reports / "thumbnail-vision.json").read_text())
+                (reports / "thumbnail-vision.json").read_text(encoding="utf-8"))
             thumbnail_games = cache.get("games") or {}
         except (OSError, ValueError):
             pass
@@ -1535,8 +1539,8 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
             caption_availability=caption_totals)
         reports.mkdir(parents=True, exist_ok=True)
         (reports / STATE_NAME).write_text(
-            json.dumps(state, indent=1, sort_keys=True) + "\n")
-        (reports / REPORT_NAME).write_text(report(state))
+            json.dumps(state, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        (reports / REPORT_NAME).write_text(report(state), encoding="utf-8")
         status = state["last_run_status"]
         log = (logging.warning if status["health"] != "healthy"
                else logging.info)

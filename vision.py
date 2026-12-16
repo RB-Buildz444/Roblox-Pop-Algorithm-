@@ -25,6 +25,9 @@ import os
 import time
 import urllib.request
 from pathlib import Path
+from itertools import zip_longest
+
+from learning import replace_text
 
 VISION_ENV = "COLLECTOR_VISION"
 MODEL_ENV = "COLLECTOR_VISION_MODEL"
@@ -56,9 +59,7 @@ def _download(url):
 def ollama_generate(prompt, model=DEFAULT_MODEL, timeout=180, images=None):
     """One prompt (optionally with pictures) -> raw model text.
 
-    Raises on any failure (caller catches). Shared with video_learning,
-    which reuses the same swappable model for frame tags and transcript
-    summaries.
+    Raises on any failure (caller catches).
     """
     body = {
         "model": model,
@@ -125,11 +126,12 @@ def select_sample(rows, watchlist_ids=(), top_limit=TOP_LIMIT):
     for row in ranked[:top_limit]:
         sample.append(row)
         seen.add(int(row["universe_id"]))
+    risers = []
     for uid in watchlist_ids:
         if uid in latest and uid not in seen:
-            sample.append(latest[uid])
+            risers.append(latest[uid])
             seen.add(uid)
-    return sample
+    return [row for pair in zip_longest(risers, sample) for row in pair if row is not None]
 
 
 def picture_urls(row):
@@ -160,9 +162,10 @@ def refresh(directory, read_rows, describe=None, download=None,
 
     Returns the number of pictures newly described this run.
     """
-    if not os.environ.get(VISION_ENV) and describe is None:
+    if os.environ.get(VISION_ENV) != "1" and describe is None:
         return 0
-    describe = describe or (lambda data: ollama_describe(data, model or DEFAULT_MODEL))
+    model = model or os.environ.get(MODEL_ENV) or DEFAULT_MODEL
+    describe = describe or (lambda data: ollama_describe(data, model))
     download = download or _download
     directory = Path(directory)
     reports = directory / "reports"
@@ -176,61 +179,77 @@ def refresh(directory, read_rows, describe=None, download=None,
         watchlist_ids = []
         try:
             state = json.loads((reports / "learning-state.json").read_text())
-            watchlist_ids = [int(g["universe_id"])
-                             for g in state.get("breakout", {}).get("watchlist", [])]
+            for game in state.get("breakout", {}).get("watchlist", []):
+                uid = game.get("uid") or game.get("universe_id")
+                if str(uid).isdecimal():
+                    watchlist_ids.append(int(uid))
         except (OSError, ValueError, KeyError, TypeError):
             pass
         cache = load_cache(cache_path)
-        for row in select_sample(rows, watchlist_ids):
+        # Reuse URL hashes within a UTC day, revalidate later in case the
+        # content at a stable URL changes. Only retain current sample URLs.
+        sample = select_sample(rows, watchlist_ids)
+        stamp = str(now or max((r["observed_at_utc"] for r in rows), default=""))
+        current_urls = {url for row in sample for url in picture_urls(row)}
+        urls = {u: info for u, info in cache.get("urls", {}).items() if u in current_urls}
+        cache["urls"] = urls
+        stopped = False
+        for row in sample:
             uid = str(int(row["universe_id"]))
             hashes = []
             for url in picture_urls(row):
-                if described >= MAX_PICTURES_PER_RUN:
+                saved = urls.get(url) or {}
+                digest = saved.get("hash") if saved.get("day") == stamp[:10] else None
+                if digest in cache["entries"]:
+                    hashes.append(digest)
+                    continue
+                if stopped or described >= MAX_PICTURES_PER_RUN:
                     break
-                if time.monotonic() - started > budget:
-                    logging.warning("Thumbnail vision time budget reached; "
-                                    "remaining pictures catch up next run")
+                if time.monotonic() - started >= budget:
+                    logging.warning("Thumbnail vision time budget reached")
+                    stopped = True
                     break
                 try:
                     data = download(url)
-                except Exception as err:  # noqa: BLE001 - fail-soft
-                    logging.warning("Vision thumbnail %s unavailable: %s", url, err)
+                except Exception as err:
+                    logging.warning("Vision thumbnail unavailable: %s", err)
+                    if getattr(err, "code", None) == 429:
+                        stopped = True
+                        break
                     continue
                 if not data or len(data) > 2_000_000:
                     continue
                 digest = hashlib.sha256(data).hexdigest()
+                if digest not in cache["entries"]:
+                    try:
+                        tags = parse_tags(describe(data))
+                    except Exception as err:
+                        logging.warning("Thumbnail vision unavailable (%s), saving progress", err)
+                        stopped = True
+                        break
+                    if tags is None:
+                        continue
+                    cache["entries"][digest] = {
+                        "tags": tags, "model": model, "first_seen": stamp,
+                    }
+                    described += 1
+                urls[url] = {"hash": digest, "day": stamp[:10]}
                 hashes.append(digest)
-                if digest in cache["entries"]:
-                    continue
-                try:
-                    tags = parse_tags(describe(data))
-                except Exception as err:  # noqa: BLE001 - fail-soft
-                    logging.warning("Thumbnail vision unavailable (%s); "
-                                    "collection continues, retry next run", err)
-                    return described
-                if tags is None:
-                    logging.warning("Thumbnail vision reply unusable for %s; skipping", uid)
-                    continue
-                cache["entries"][digest] = {
-                    "tags": tags, "model": model or DEFAULT_MODEL,
-                    "first_seen": now or row.get("observed_at_utc", ""),
-                }
-                described += 1
             if hashes:
                 merged = {key: [] for key in CHECKLIST}
                 for digest in hashes:
-                    entry = cache["entries"].get(digest)
-                    if entry:
-                        for key in CHECKLIST:
-                            for tag in entry["tags"].get(key, []):
-                                if tag not in merged[key]:
-                                    merged[key].append(tag)
+                    for key in CHECKLIST:
+                        for tag in cache["entries"][digest]["tags"].get(key, []):
+                            if tag not in merged[key]:
+                                merged[key].append(tag)
                 cache["games"][uid] = {
                     "name": row.get("name", ""), "hashes": hashes, "tags": merged,
                 }
+            if stopped or described >= MAX_PICTURES_PER_RUN:
+                break
         if described or cache_path.exists():
             reports.mkdir(parents=True, exist_ok=True)
-            cache_path.write_text(json.dumps(cache, indent=1, sort_keys=True))
+            replace_text(cache_path, json.dumps(cache, indent=1, sort_keys=True))
         logging.info("Thumbnail vision: %d new pictures described, %d cached total",
                      described, len(cache["entries"]))
     except Exception:  # noqa: BLE001 - vision must never break collection

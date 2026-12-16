@@ -191,17 +191,18 @@ def report(directory, now, read_rows):
             by_genre[row["genre"]].append((gain, entry))
 
     # Item 9: how many evaluated games are up/down over 24 h and 7 d.
-    trend_summary = {"up_24h": 0, "down_24h": 0, "up_7d": 0, "down_7d": 0, "unknown": 0}
-    for item in evaluated:
-        trend = item.get("trend") or {}
-        for key, pct_key in (("up_24h", "change_24h_pct"), ("up_7d", "change_7d_pct")):
-            value = trend.get(pct_key)
+    trend_summary = {"unknown": 0}
+    for period in ("24h", "7d"):
+        for direction in ("up", "flat", "down", "unknown"):
+            trend_summary[f"{direction}_{period}"] = 0
+        for item in evaluated:
+            value = item["trend"].get(f"change_{period}_pct")
             if value is None:
+                direction = "unknown"
                 trend_summary["unknown"] += 1
-            elif value > 0:
-                trend_summary[key] += 1
             else:
-                trend_summary["down_24h" if key == "up_24h" else "down_7d"] += 1
+                direction = "up" if value > 0 else "down" if value < 0 else "flat"
+            trend_summary[f"{direction}_{period}"] += 1
     result = {
         "updated_at_utc": now.isoformat(timespec="seconds"),
         "games_evaluated": len(evaluated),
