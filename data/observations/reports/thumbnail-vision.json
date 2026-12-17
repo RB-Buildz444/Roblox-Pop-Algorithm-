@@ -2322,6 +2322,63 @@
     "ui": []
    }
   },
+  "69da7f36d9d985a06b2b1cf579eb14ce3070fe4725c0a44320269e810dd2c2ec": {
+   "analyzed_at": "2026-12-17T19:23:07Z",
+   "first_seen": "2026-12-17T19:23:07Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "cartoon",
+     "flat"
+    ],
+    "buildings": [
+     "none"
+    ],
+    "characters": [
+     "animals",
+     "kittens",
+     "cute",
+     "various"
+    ],
+    "colors": [
+     "bright",
+     "vibrant",
+     "primary"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "centered",
+     "grouped",
+     "varied"
+    ],
+    "lighting": [
+     "daytime",
+     "bright",
+     "happy"
+    ],
+    "setting": [
+     "cartoon",
+     "colorful",
+     "fun"
+    ],
+    "terrain": [
+     "flat",
+     "blue sky"
+    ],
+    "text": [
+     "none"
+    ],
+    "ui": [
+     "none"
+    ]
+   }
+  },
   "6dce0208a92585a754d5aed44fb46b66c9254adb0ad7ab727028bb86ff49cd1b": {
    "analyzed_at": "2026-12-17T17:36:14Z",
    "first_seen": "2026-12-17T17:36:14Z",
@@ -3585,9 +3642,19 @@
    }
   },
   "9d36c0b65e95bcca94aa4da7d3c949c5f5ada5a53f73f9b0fb9c3b4f381057b2": {
+   "analyzed_at": "2026-12-17T19:23:07Z",
    "first_seen": "2026-12-16T13:18:11Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "mechanical",
+     "blocky"
+    ],
+    "art_style": [
+     "3d",
+     "blocky"
+    ],
     "buildings": [
      "christmas tree",
      "house"
@@ -3596,15 +3663,29 @@
      "robot",
      "mechanical"
     ],
+    "colors": [
+     "orange",
+     "blue",
+     "white"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
      "centered",
-     "foreground",
      "action"
+    ],
+    "lighting": [
+     "dusk",
+     "sunset"
     ],
     "setting": [
      "winter",
-     "mountain",
-     "snow"
+     "mountainous"
+    ],
+    "terrain": [
+     "snow",
+     "mountains"
     ],
     "text": [],
     "ui": [
@@ -4345,16 +4426,41 @@
    }
   },
   "b7d14bf77b55140af3cf5a5cc38865f060cb7aab4a8a4bba0e9eb2a68ed16585": {
+   "analyzed_at": "2026-12-17T19:23:07Z",
    "first_seen": "2026-12-16T21:56:07Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
-    "buildings": [],
-    "characters": [],
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "flat"
+    ],
+    "buildings": [
+     "none"
+    ],
+    "characters": [
+     "none"
+    ],
+    "colors": [
+     "blue",
+     "red"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
     "layout": [
      "split"
     ],
+    "lighting": [
+     "neutral"
+    ],
     "setting": [
-     "colorful"
+     "urban"
+    ],
+    "terrain": [
+     "flat"
     ],
     "text": [
      "vs"
@@ -4681,33 +4787,63 @@
    }
   },
   "c9cf80f226ff5f79cf01c414e3d771ab3d1073048229a7bd545ef3bd9a37c3fc": {
+   "analyzed_at": "2026-12-17T19:23:07Z",
    "first_seen": "2026-12-16T13:18:11Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
-    "buildings": [
+    "architecture": [
      "buildings",
-     "architectural",
-     "architecture"
+     "trees",
+     "street"
+    ],
+    "art_style": [
+     "steampunk",
+     "3d",
+     "cartoon"
+    ],
+    "buildings": [
+     "snowy",
+     "christmas",
+     "decorated"
     ],
     "characters": [
-     "robot",
+     "golden",
      "mechanical",
-     "golden"
+     "clock"
+    ],
+    "colors": [
+     "gold",
+     "blue",
+     "green",
+     "red"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "central",
      "front",
      "frontal"
     ],
+    "lighting": [
+     "evening",
+     "snowfall",
+     "mood"
+    ],
     "setting": [
      "winter",
      "city"
     ],
+    "terrain": [
+     "snow",
+     "grass",
+     "water"
+    ],
     "text": [],
     "ui": [
      "hourglass",
-     "gear",
-     "clock"
+     "gear"
     ]
    }
   },
@@ -4738,6 +4874,55 @@
      "price",
      "currency"
     ]
+   }
+  },
+  "cb876443dbb5eccca3f3acee97c1bfc0343997c319a890224e3ab21931a01a66": {
+   "analyzed_at": "2026-12-17T19:23:07Z",
+   "first_seen": "2026-12-17T19:23:07Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [],
+    "art_style": [
+     "cartoon",
+     "3d",
+     "glowing"
+    ],
+    "buildings": [],
+    "characters": [
+     "robot",
+     "alien",
+     "space creature"
+    ],
+    "colors": [
+     "blue",
+     "teal",
+     "gold",
+     "white"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
+    "layout": [
+     "centered",
+     "symmetrical"
+    ],
+    "lighting": [
+     "bright",
+     "glowing",
+     "sparkling"
+    ],
+    "setting": [
+     "space",
+     "cosmic",
+     "galactic"
+    ],
+    "terrain": [
+     "space",
+     "cosmic"
+    ],
+    "text": [],
+    "ui": []
    }
   },
   "cbc3f7ab12969d175fb33f7820b0132b792694b341c5586ce9ba1725febbbdd8": {
@@ -6438,7 +6623,6 @@
   "10775691788": {
    "hashes": [
     "f9d249c3e11b9a1ff22e6ec82a88dcfd726ec476d127043844d39d7adf433a84",
-    "32b8f4e03e1c0298b73d5b6f79f4a2b565c4b7992aa963f3fa6f12fcecfcda6d",
     "5cde89a46a527333f117b81921f3033c25886ed6f39ee4c36df6e21406ae6225"
    ],
    "name": "Throw An Egg Into Space",
@@ -7249,35 +7433,81 @@
   "3317771874": {
    "hashes": [
     "f3d0e599ae8dced6d101274b7b79eb467f589d7f11efbaf310769dcd217fb085",
-    "8007f0d3b1cd6969626be47f93df14a28f915f61bc564fbf9679181b79cf720e"
+    "cb876443dbb5eccca3f3acee97c1bfc0343997c319a890224e3ab21931a01a66",
+    "8007f0d3b1cd6969626be47f93df14a28f915f61bc564fbf9679181b79cf720e",
+    "69da7f36d9d985a06b2b1cf579eb14ce3070fe4725c0a44320269e810dd2c2ec"
    ],
    "name": "\ud83c\udf84 [RNG] Pet Simulator 99! \ud83c\udfb2",
    "tags": {
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "cartoon",
+     "3d",
+     "glowing",
+     "flat"
+    ],
     "buildings": [
      "none"
     ],
     "characters": [
      "robot",
      "alien",
+     "space creature",
      "cat",
      "dragon",
      "rabbit",
-     "fox"
+     "fox",
+     "animals",
+     "kittens",
+     "cute",
+     "various"
+    ],
+    "colors": [
+     "blue",
+     "teal",
+     "gold",
+     "white",
+     "bright",
+     "vibrant",
+     "primary"
+    ],
+    "environmental_density": [
+     "sparse",
+     "moderate"
     ],
     "layout": [
      "centered",
      "symmetrical",
      "surrounded",
-     "varied"
+     "varied",
+     "grouped"
+    ],
+    "lighting": [
+     "bright",
+     "glowing",
+     "sparkling",
+     "daytime",
+     "happy"
     ],
     "setting": [
      "space",
      "cosmic",
+     "galactic",
      "cartoon",
      "colorful",
      "fun"
     ],
-    "text": [],
+    "terrain": [
+     "space",
+     "cosmic",
+     "flat",
+     "blue sky"
+    ],
+    "text": [
+     "none"
+    ],
     "ui": [
      "star",
      "snowflake",
@@ -7608,44 +7838,73 @@
    ],
    "name": "[\ud83d\udd25EP 82] Toilet Tower Defense",
    "tags": {
-    "architecture": [],
-    "art_style": [],
+    "architecture": [
+     "mechanical",
+     "blocky",
+     "buildings",
+     "trees",
+     "street"
+    ],
+    "art_style": [
+     "3d",
+     "blocky",
+     "steampunk",
+     "cartoon"
+    ],
     "buildings": [
      "christmas tree",
      "house",
-     "buildings",
-     "architectural",
-     "architecture"
+     "snowy",
+     "christmas",
+     "decorated"
     ],
     "characters": [
      "robot",
      "mechanical",
-     "golden"
+     "golden",
+     "clock"
     ],
-    "colors": [],
-    "environmental_density": [],
+    "colors": [
+     "orange",
+     "blue",
+     "white",
+     "gold",
+     "green",
+     "red"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
      "centered",
-     "foreground",
      "action",
      "central",
      "front",
      "frontal"
     ],
-    "lighting": [],
+    "lighting": [
+     "dusk",
+     "sunset",
+     "evening",
+     "snowfall",
+     "mood"
+    ],
     "setting": [
      "winter",
-     "mountain",
-     "snow",
+     "mountainous",
      "city"
     ],
-    "terrain": [],
+    "terrain": [
+     "snow",
+     "mountains",
+     "grass",
+     "water"
+    ],
     "text": [],
     "ui": [
      "none",
      "hourglass",
-     "gear",
-     "clock"
+     "gear"
     ]
    }
   },
@@ -8199,13 +8458,36 @@
    ],
    "name": "\u2744\ufe0f[DUELS] Murderers VS Sheriffs",
    "tags": {
-    "buildings": [],
-    "characters": [],
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "flat"
+    ],
+    "buildings": [
+     "none"
+    ],
+    "characters": [
+     "none"
+    ],
+    "colors": [
+     "blue",
+     "red"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
     "layout": [
      "split"
     ],
+    "lighting": [
+     "neutral"
+    ],
     "setting": [
-     "colorful"
+     "urban"
+    ],
+    "terrain": [
+     "flat"
     ],
     "text": [
      "vs"
@@ -8537,7 +8819,7 @@
  "urls": {
   "https://tr.rbxcdn.com/180DAY-041733941646f5c3d260dab45f0f7f0a/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "8007f0d3b1cd6969626be47f93df14a28f915f61bc564fbf9679181b79cf720e"
+   "hash": "69da7f36d9d985a06b2b1cf579eb14ce3070fe4725c0a44320269e810dd2c2ec"
   },
   "https://tr.rbxcdn.com/180DAY-056f93db7c4a7322de8e868eef992b82/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -8591,10 +8873,6 @@
    "day": "2026-12-17",
    "hash": "23851e590b31be205003723013c4e126d3a47bf80fc93698c6ea4fc4e4982f2f"
   },
-  "https://tr.rbxcdn.com/180DAY-4371bb12b5f9a7f3a017d6d72fdd2d1b/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "b2e759cbcfaf37196fa4ff9366f2b85dac09daaba9803bb51c595211cbec3cd2"
-  },
   "https://tr.rbxcdn.com/180DAY-46823b4ca7bde0bcfe656b947d4fe6d3/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "ebb6be285d5c4ccd1b6057be8d00bcbd25911afd8d46bd65d4c2282566321e20"
@@ -8639,6 +8917,10 @@
    "day": "2026-12-17",
    "hash": "c9cf80f226ff5f79cf01c414e3d771ab3d1073048229a7bd545ef3bd9a37c3fc"
   },
+  "https://tr.rbxcdn.com/180DAY-72ca132d7d76c81fcce50d8fba46343b/768/432/Image/Png/noFilter": {
+   "day": "2026-12-17",
+   "hash": "b7d14bf77b55140af3cf5a5cc38865f060cb7aab4a8a4bba0e9eb2a68ed16585"
+  },
   "https://tr.rbxcdn.com/180DAY-73ca3c01406304e9ca62bfeaff3dde99/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "a0a7054cb7170fbc16de1fc55b3b25c93383b3b9aa04d33235c6a663ad40ea4e"
@@ -8657,7 +8939,7 @@
   },
   "https://tr.rbxcdn.com/180DAY-7c62234709840e45d5b324fe4d782f1c/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "f3d0e599ae8dced6d101274b7b79eb467f589d7f11efbaf310769dcd217fb085"
+   "hash": "cb876443dbb5eccca3f3acee97c1bfc0343997c319a890224e3ab21931a01a66"
   },
   "https://tr.rbxcdn.com/180DAY-7d0412f49932fe3f66d6fbaeb8872d66/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -8694,10 +8976,6 @@
   "https://tr.rbxcdn.com/180DAY-aa965ad99d15f7f6f1e8d550d737ab3a/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "8a3d260689433d33d339371e59b4f503ea0abe93dfbdc3eaeb3dbe89fd326a3f"
-  },
-  "https://tr.rbxcdn.com/180DAY-ae3d28fddbec9c4347a89c59895b2d52/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "2fd5dd2dc1c966556643f2e09bff0ebd9f6dfe980c9a3b19a05f14738976dd46"
   },
   "https://tr.rbxcdn.com/180DAY-af708c97f3a93eb000db41bbd85f299d/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
