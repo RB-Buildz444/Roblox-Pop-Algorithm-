@@ -196,31 +196,55 @@
    }
   },
   "0bcfd7d6c928efe950af08ead8de7dd7e855d4ec878a082500ae896fec9e79c5": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
    "first_seen": "2026-12-16T19:01:05Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "pizza shop"
+    ],
+    "art_style": [
+     "cartoon"
+    ],
     "buildings": [
      "pizza shop"
     ],
     "characters": [
-     "freddy",
      "fazbear",
-     "springtrap",
-     "candy"
+     "bear",
+     "raccoon"
+    ],
+    "colors": [
+     "pink",
+     "orange",
+     "yellow",
+     "red"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "centered"
     ],
+    "lighting": [
+     "bright",
+     "colorful"
+    ],
     "setting": [
      "restaurant"
+    ],
+    "terrain": [
+     "ground",
+     "floor"
     ],
     "text": [
      "freddy fazbear's pizzeria",
      "fnaf 2 map revamp!"
     ],
     "ui": [
-     "pizza slices",
-     "menu items"
+     "logo",
+     "text"
     ]
    }
   },
@@ -458,20 +482,49 @@
    }
   },
   "19e2ddbfc859c266cfe8bb21a0e7bfd72bf53924f8a4c082c3036e48b1e29ffe": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
    "first_seen": "2026-12-16T19:01:05Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "cartoon",
+     "digital"
+    ],
     "buildings": [
      "none"
     ],
     "characters": [
-     "cartoon"
+     "cartoon",
+     "villains",
+     "monsters"
+    ],
+    "colors": [
+     "purple",
+     "green",
+     "red",
+     "yellow"
+    ],
+    "environmental_density": [
+     "dense"
     ],
     "layout": [
-     "centered"
+     "crowded",
+     "collage"
+    ],
+    "lighting": [
+     "neon",
+     "glowing"
     ],
     "setting": [
-     "fancy"
+     "futuristic",
+     "cyberpunk"
+    ],
+    "terrain": [
+     "none"
     ],
     "text": [
      "the pizzeria roleplay remastered",
@@ -967,9 +1020,19 @@
    }
   },
   "36ebc52851290fc943e718b87afa06424e06f76a63db0a6c7921b9a9a5a01f95": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
    "first_seen": "2026-12-16T01:00:44Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "wooden",
+     "fence"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "doghouse",
      "fence"
@@ -979,22 +1042,35 @@
      "dragon",
      "animals"
     ],
+    "colors": [
+     "pastel",
+     "bright"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
      "centered",
-     "vertical",
-     "dynamic"
+     "grouped"
+    ],
+    "lighting": [
+     "daytime",
+     "clear"
     ],
     "setting": [
      "village",
-     "lawn",
-     "trees"
+     "cartoon"
+    ],
+    "terrain": [
+     "grass",
+     "flowers"
     ],
     "text": [
      "adopt me!"
     ],
     "ui": [
-     "adoption",
-     "adoption prompt"
+     "logo",
+     "text"
     ]
    }
   },
@@ -1283,6 +1359,60 @@
     ]
    }
   },
+  "442572f9d01e420c9e694a3e6ef905b0258246639f145aa0299002e881045a4d": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
+   "first_seen": "2026-12-17T13:58:44Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "modern",
+     "urban"
+    ],
+    "art_style": [
+     "cartoon",
+     "3d"
+    ],
+    "buildings": [
+     "storefronts",
+     "buildings"
+    ],
+    "characters": [
+     "animals",
+     "kawaii"
+    ],
+    "colors": [
+     "pastel",
+     "bright"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "centered",
+     "grouped"
+    ],
+    "lighting": [
+     "daylight",
+     "clear"
+    ],
+    "setting": [
+     "city",
+     "urban"
+    ],
+    "terrain": [
+     "ground",
+     "water"
+    ],
+    "text": [
+     "adopt me!"
+    ],
+    "ui": [
+     "adoption",
+     "stats"
+    ]
+   }
+  },
   "446b6759dab16fcad1533b87cccb0ca61a40462d0f87f04de7ea733bf4d8cc21": {
    "first_seen": "2026-12-16T19:01:05Z",
    "model": "qwen2.5vl:3b",
@@ -1409,22 +1539,46 @@
    }
   },
   "4ad4f3dd7ba9b89c8be63d3f0b71bde2e8781a136db05d4eb31cf4e467c9ebf7": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
    "first_seen": "2026-12-16T19:01:05Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "industrial",
+     "cylindrical"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "reactor",
-     "towers",
-     "tower"
+     "towers"
     ],
     "characters": [],
+    "colors": [
+     "blue",
+     "green",
+     "purple"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
      "central",
      "symmetrical"
     ],
+    "lighting": [
+     "even"
+    ],
     "setting": [
-     "night",
+     "city",
      "industrial"
+    ],
+    "terrain": [
+     "flat",
+     "open"
     ],
     "text": [
      "4"
@@ -2149,6 +2303,59 @@
     "ui": []
    }
   },
+  "8a3d260689433d33d339371e59b4f503ea0abe93dfbdc3eaeb3dbe89fd326a3f": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
+   "first_seen": "2026-12-17T13:58:44Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "cafeteria"
+    ],
+    "art_style": [
+     "cartoon",
+     "anime"
+    ],
+    "buildings": [
+     "cafeteria"
+    ],
+    "characters": [
+     "boy",
+     "cat",
+     "girls"
+    ],
+    "colors": [
+     "orange",
+     "pink",
+     "blue"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "table",
+     "seated"
+    ],
+    "lighting": [
+     "natural",
+     "indoor"
+    ],
+    "setting": [
+     "cafeteria"
+    ],
+    "terrain": [
+     "wooden",
+     "floor"
+    ],
+    "text": [
+     "kurogane"
+    ],
+    "ui": [
+     "phone",
+     "beverage"
+    ]
+   }
+  },
   "8ae950033440e153e0f13d93f7091d19df835b20c254b98f238ccfbb7e9046c6": {
    "first_seen": "2026-12-15T19:47:37Z",
    "model": "qwen2.5vl:3b",
@@ -2671,25 +2878,52 @@
    }
   },
   "a0a7054cb7170fbc16de1fc55b3b25c93383b3b9aa04d33235c6a663ad40ea4e": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
    "first_seen": "2026-12-16T01:00:44Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "storefront",
+     "daycare"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "daycare",
      "storefront"
     ],
     "characters": [
      "female",
-     "emotional",
-     "hugging"
+     "cat ears",
+     "cry"
+    ],
+    "colors": [
+     "pink",
+     "blue",
+     "white"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "open",
-     "doorway"
+     "front",
+     "daycare"
+    ],
+    "lighting": [
+     "daytime",
+     "clear"
     ],
     "setting": [
      "urban",
      "residential"
+    ],
+    "terrain": [
+     "sidewalk",
+     "ground"
     ],
     "text": [
      "brookhaven",
@@ -2818,6 +3052,64 @@
     "ui": []
    }
   },
+  "ac0893bd885ca4a86ece9b64d1c49df813107c1d9acb445cf602fe649031a2ce": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
+   "first_seen": "2026-12-17T13:58:44Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "houses"
+    ],
+    "art_style": [
+     "cartoon",
+     "flat"
+    ],
+    "buildings": [
+     "houses"
+    ],
+    "characters": [
+     "people",
+     "children",
+     "adults"
+    ],
+    "colors": [
+     "christmas colors",
+     "pastel"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "road",
+     "trees",
+     "houses"
+    ],
+    "lighting": [
+     "daylight",
+     "evening"
+    ],
+    "setting": [
+     "urban",
+     "suburban"
+    ],
+    "terrain": [
+     "road",
+     "grass",
+     "trees"
+    ],
+    "text": [
+     "dont let sheldon be late",
+     "new christmas update",
+     "sheldon lee cooper you dog",
+     "oh heavens"
+    ],
+    "ui": [
+     "christmas decorations",
+     "christmas trees"
+    ]
+   }
+  },
   "aeed2870a2b6155e84f75275351a8837375119e32fc0dec0bc2378da97127813": {
    "first_seen": "2026-12-15T14:01:49Z",
    "model": "qwen2.5vl:3b",
@@ -2899,30 +3191,55 @@
    }
   },
   "b09b48d641c1e77ccc352c50b3da24925ec304c21c9447949bcdc1fa579b380f": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
    "first_seen": "2026-12-15T22:37:27Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "cartoon",
+     "animated"
+    ],
     "buildings": [
      "none"
     ],
     "characters": [
-     "fiend",
+     "fiery",
+     "demon",
      "hero"
     ],
+    "colors": [
+     "orange",
+     "red",
+     "yellow",
+     "black"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
     "layout": [
-     "centered",
-     "flames"
+     "central",
+     "action"
+    ],
+    "lighting": [
+     "intense",
+     "fiery"
     ],
     "setting": [
      "night",
+     "dark"
+    ],
+    "terrain": [
      "fire"
     ],
     "text": [
      "blox fruits"
     ],
     "ui": [
-     "logo",
-     "text"
+     "logo"
     ]
    }
   },
@@ -3227,20 +3544,42 @@
    }
   },
   "c7db03524e60a8aa32b0e581eb52a8e5b08c5e49992df7e0edf550785fca2564": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
    "first_seen": "2026-12-17T01:21:14Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "storefront"
+    ],
+    "art_style": [
+     "3d"
+    ],
     "buildings": [
-     "store"
+     "storefront"
     ],
     "characters": [
-     "store worker"
+     "robotic"
+    ],
+    "colors": [
+     "green",
+     "white",
+     "red"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "open"
     ],
+    "lighting": [
+     "daylight"
+    ],
     "setting": [
      "urban"
+    ],
+    "terrain": [
+     "ground"
     ],
     "text": [
      "brookhaven",
@@ -3577,24 +3916,52 @@
    }
   },
   "ebbc64711bd68658251410d1eba15505c95be566d759c3d5c58a1f383493c209": {
+   "analyzed_at": "2026-12-17T13:58:44Z",
    "first_seen": "2026-12-17T01:21:14Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "houses",
+     "road"
+    ],
+    "art_style": [
+     "cartoon",
+     "digital"
+    ],
     "buildings": [
-     "houses"
+     "houses",
+     "road"
     ],
     "characters": [
-     "boy",
-     "woman"
+     "children",
+     "adults"
+    ],
+    "colors": [
+     "blue",
+     "green",
+     "yellow",
+     "pink"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
-     "road",
-     "trees",
-     "houses"
+     "central",
+     "vertical"
+    ],
+    "lighting": [
+     "daytime",
+     "clear"
     ],
     "setting": [
      "rural",
      "suburban"
+    ],
+    "terrain": [
+     "grass",
+     "road",
+     "sky"
     ],
     "text": [
      "dont let sheldon be late!!!",
@@ -3915,7 +4282,6 @@
   "10394873066": {
    "hashes": [
     "0528f144aba0daff8eaf0dd0da3f433374e8d9a6055513373d0baac080b341bf",
-    "45b15b49b7d71d00e5541952b1580d70dd0439816ac99088fe4ea79e58021afa",
     "3ef69c61aad2b70f791652abe76414cd390d3bcde78e8f5a996087459764f81c"
    ],
    "name": "[LAG FIXED\ud83d\udd25] Westville Florida",
@@ -3928,8 +4294,6 @@
      "high detail"
     ],
     "buildings": [
-     "house",
-     "electric poles",
      "house in distance"
     ],
     "characters": [],
@@ -3947,10 +4311,6 @@
     "layout": [
      "central",
      "front",
-     "roadside",
-     "truck",
-     "trees",
-     "water",
      "truck parked on muddy road",
      "trees lining road"
     ],
@@ -3983,7 +4343,6 @@
   "10563114921": {
    "hashes": [
     "5f724241c1b7df8697d779fa73079388b2e4fe0bc56fc3ae3666bcaa6d4ac076",
-    "edf990b0a5f465fae3f7938e2d35f22995d8e98759e3b4064f2b8b14d7561322",
     "89c2f01932c5754b077e14b3e4d3ab372174f75500114a08c4a208e9e3432375"
    ],
    "name": "Steal An Egg",
@@ -3997,9 +4356,8 @@
     "characters": [
      "dinosaur",
      "person",
-     "snake",
-     "character",
-     "character holding egg"
+     "character holding egg",
+     "snake"
     ],
     "colors": [
      "orange",
@@ -4014,8 +4372,6 @@
     "layout": [
      "left",
      "right",
-     "snake in grass",
-     "character in grass",
      "snake in front of character"
     ],
     "lighting": [
@@ -4041,10 +4397,7 @@
     ],
     "ui": [
      "price",
-     "currency",
-     "exclamation mark",
-     "arrow",
-     "speech bubble"
+     "currency"
     ]
    }
   },
@@ -4091,31 +4444,29 @@
   },
   "10772636982": {
    "hashes": [
-    "75af407fd479e7dcde37b3cca359133e8b6755e89ecb415291d2ff99ad588f92",
     "0c955c93d9b1a2355dcf98c27092294d4a623126aa79e7c48246261ccf3a7c1e",
-    "a17c2f570295a4441d971977366dfb3e663ed1dfc955eb594f2ae7e71260ac94"
+    "a17c2f570295a4441d971977366dfb3e663ed1dfc955eb594f2ae7e71260ac94",
+    "8a3d260689433d33d339371e59b4f503ea0abe93dfbdc3eaeb3dbe89fd326a3f"
    ],
    "name": "Kurogane \u9ad8\u6821",
    "tags": {
     "architecture": [
      "fence",
-     "gate"
+     "gate",
+     "cafeteria"
     ],
     "art_style": [
      "cartoon",
-     "3d"
+     "3d",
+     "anime"
     ],
     "buildings": [
      "fence",
-     "building",
      "gate",
      "cafeteria"
     ],
     "characters": [
      "man",
-     "woman",
-     "hero",
-     "villain",
      "monster",
      "boy",
      "cat",
@@ -4124,15 +4475,14 @@
     "colors": [
      "orange",
      "purple",
-     "pink"
+     "pink",
+     "blue"
     ],
     "environmental_density": [
      "moderate"
     ],
     "layout": [
      "action",
-     "dynamic",
-     "violent",
      "combat",
      "table",
      "seated",
@@ -4140,26 +4490,29 @@
     ],
     "lighting": [
      "dramatic",
-     "intense"
+     "intense",
+     "natural",
+     "indoor"
     ],
     "setting": [
      "city",
-     "street",
-     "fall",
      "park",
      "cafeteria"
     ],
     "terrain": [
      "ground",
-     "fire"
+     "fire",
+     "wooden",
+     "floor"
     ],
     "text": [
      "kurogane"
     ],
     "ui": [
      "logo",
-     "title",
-     "text"
+     "text",
+     "phone",
+     "beverage"
     ]
    }
   },
@@ -4320,9 +4673,7 @@
   },
   "10774764208": {
    "hashes": [
-    "2b648952ef84e26c9b6f79a0284741d79c2bafccc757da237f2f2bb0033f4bcf",
     "0885a4adbf0aa155d4592bea96c8a0aaa09ce82f2377cfa4b91d6e275fdf6ef7",
-    "8ae950033440e153e0f13d93f7091d19df835b20c254b98f238ccfbb7e9046c6",
     "23851e590b31be205003723013c4e126d3a47bf80fc93698c6ea4fc4e4982f2f"
    ],
    "name": "Anime Pixel Legends",
@@ -4340,7 +4691,6 @@
     "buildings": [
      "skyscrapers",
      "monument",
-     "gate",
      "pyramid"
     ],
     "characters": [
@@ -4368,9 +4718,7 @@
      "dramatic"
     ],
     "setting": [
-     "city",
      "cityscape",
-     "dystopian",
      "urban"
     ],
     "terrain": [
@@ -4379,46 +4727,76 @@
      "sky"
     ],
     "text": [
-     "awaken",
-     "your",
-     "power!",
      "awaken your power! anime pixel legends",
      "unlock secrets",
      "anime pixel legends"
     ],
     "ui": [
-     "power-up",
-     "legendary",
      "logo",
-     "question mark",
-     "fire"
+     "question mark"
     ]
    }
   },
   "10774789440": {
    "hashes": [
     "b4133354b1e0645b025e465e8afa67d5571f677e319949185bf6540dc8c383dc",
+    "ac0893bd885ca4a86ece9b64d1c49df813107c1d9acb445cf602fe649031a2ce",
     "ebbc64711bd68658251410d1eba15505c95be566d759c3d5c58a1f383493c209"
    ],
    "name": "[\ud83c\udf84]Don't Let Sheldon Be Late",
    "tags": {
+    "architecture": [
+     "houses",
+     "road"
+    ],
+    "art_style": [
+     "cartoon",
+     "flat",
+     "digital"
+    ],
     "buildings": [
-     "houses"
+     "houses",
+     "road"
     ],
     "characters": [
      "people",
-     "boy",
-     "woman"
+     "children",
+     "adults"
+    ],
+    "colors": [
+     "christmas colors",
+     "pastel",
+     "blue",
+     "green",
+     "yellow",
+     "pink"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "road",
      "trees",
-     "houses"
+     "houses",
+     "central",
+     "vertical"
+    ],
+    "lighting": [
+     "daylight",
+     "evening",
+     "daytime",
+     "clear"
     ],
     "setting": [
      "urban",
-     "rural",
-     "suburban"
+     "suburban",
+     "rural"
+    ],
+    "terrain": [
+     "road",
+     "grass",
+     "trees",
+     "sky"
     ],
     "text": [
      "dont let sheldon be late",
@@ -4433,6 +4811,7 @@
     "ui": [
      "christmas trees",
      "christmas lights",
+     "christmas decorations",
      "text"
     ]
    }
@@ -4477,22 +4856,44 @@
    ],
    "name": "\u2622\ufe0f [TIER 4] Meltdown Tycoon",
    "tags": {
+    "architecture": [
+     "industrial",
+     "cylindrical"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "reactor",
      "towers",
-     "tower",
      "power plant"
     ],
     "characters": [
      "construction workers"
     ],
+    "colors": [
+     "blue",
+     "green",
+     "purple"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
      "central",
      "symmetrical"
     ],
+    "lighting": [
+     "even"
+    ],
     "setting": [
-     "night",
+     "city",
      "industrial"
+    ],
+    "terrain": [
+     "flat",
+     "open"
     ],
     "text": [
      "4",
@@ -4740,39 +5141,76 @@
   "140733710": {
    "hashes": [
     "211577d2a346d6eb1cc5b0e32b3751f667351807e170c7cdf77e5b2f0624433f",
+    "19e2ddbfc859c266cfe8bb21a0e7bfd72bf53924f8a4c082c3036e48b1e29ffe",
     "0bcfd7d6c928efe950af08ead8de7dd7e855d4ec878a082500ae896fec9e79c5"
    ],
    "name": "[UPDATE] FNAF RP - TPRR",
    "tags": {
+    "architecture": [
+     "none",
+     "pizza shop"
+    ],
+    "art_style": [
+     "cartoon",
+     "digital"
+    ],
     "buildings": [
      "none",
      "pizza shop"
     ],
     "characters": [
      "cartoon",
-     "freddy",
+     "villains",
+     "monsters",
      "fazbear",
-     "springtrap",
-     "candy"
+     "bear",
+     "raccoon"
+    ],
+    "colors": [
+     "purple",
+     "green",
+     "red",
+     "yellow",
+     "pink",
+     "orange"
+    ],
+    "environmental_density": [
+     "dense",
+     "moderate"
     ],
     "layout": [
      "crowded",
+     "collage",
      "centered"
+    ],
+    "lighting": [
+     "neon",
+     "glowing",
+     "bright",
+     "colorful"
     ],
     "setting": [
      "funky",
+     "futuristic",
+     "cyberpunk",
      "restaurant"
+    ],
+    "terrain": [
+     "none",
+     "ground",
+     "floor"
     ],
     "text": [
      "pizzeria roleplay remastered",
      "new event!",
+     "the pizzeria roleplay remastered",
      "freddy fazbear's pizzeria",
      "fnaf 2 map revamp!"
     ],
     "ui": [
      "none",
-     "pizza slices",
-     "menu items"
+     "logo",
+     "text"
     ]
    }
   },
@@ -4783,24 +5221,51 @@
    ],
    "name": "Brookhaven \ud83c\udfe1RP",
    "tags": {
+    "architecture": [
+     "storefront",
+     "daycare"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "daycare",
-     "storefront",
-     "store"
+     "storefront"
     ],
     "characters": [
      "female",
-     "emotional",
-     "hugging",
-     "store worker"
+     "cat ears",
+     "cry",
+     "robotic"
+    ],
+    "colors": [
+     "pink",
+     "blue",
+     "white",
+     "green",
+     "red"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "open",
-     "doorway"
+     "front",
+     "daycare"
+    ],
+    "lighting": [
+     "daytime",
+     "clear",
+     "daylight"
     ],
     "setting": [
      "urban",
      "residential"
+    ],
+    "terrain": [
+     "sidewalk",
+     "ground"
     ],
     "text": [
      "brookhaven",
@@ -5115,38 +5580,77 @@
   "383310974": {
    "hashes": [
     "37390d2dce3c95dbcab695f4307a37bf6a5cf421b2c986fe0277bdd14aa11444",
-    "3d81edbf9afcfc2518b580d5c809230dddbdb15f403aa9a59f69712ce2087a4c"
+    "442572f9d01e420c9e694a3e6ef905b0258246639f145aa0299002e881045a4d",
+    "3d81edbf9afcfc2518b580d5c809230dddbdb15f403aa9a59f69712ce2087a4c",
+    "36ebc52851290fc943e718b87afa06424e06f76a63db0a6c7921b9a9a5a01f95"
    ],
    "name": "[DAY 16 \ud83c\udf81] Adopt Me!",
    "tags": {
+    "architecture": [
+     "modern",
+     "urban",
+     "wooden",
+     "fence"
+    ],
+    "art_style": [
+     "cartoon",
+     "3d"
+    ],
     "buildings": [
      "store",
+     "storefronts",
+     "buildings",
      "doghouse",
      "fence"
     ],
     "characters": [
      "animals",
+     "kawaii",
      "girl",
      "dragon"
+    ],
+    "colors": [
+     "pastel",
+     "bright"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "front",
      "centered",
+     "grouped",
      "vertical",
      "dynamic"
     ],
+    "lighting": [
+     "daylight",
+     "clear",
+     "daytime"
+    ],
     "setting": [
      "city",
+     "urban",
      "village",
      "lawn",
-     "trees"
+     "trees",
+     "cartoon"
+    ],
+    "terrain": [
+     "ground",
+     "water",
+     "grass",
+     "flowers"
     ],
     "text": [
      "adopt me!"
     ],
     "ui": [
      "adoption",
-     "adoption prompt"
+     "stats",
+     "adoption prompt",
+     "logo",
+     "text"
     ]
    }
   },
@@ -5744,23 +6248,52 @@
   "994732206": {
    "hashes": [
     "aeed2870a2b6155e84f75275351a8837375119e32fc0dec0bc2378da97127813",
-    "aeed2870a2b6155e84f75275351a8837375119e32fc0dec0bc2378da97127813"
+    "b09b48d641c1e77ccc352c50b3da24925ec304c21c9447949bcdc1fa579b380f",
+    "b09b48d641c1e77ccc352c50b3da24925ec304c21c9447949bcdc1fa579b380f"
    ],
    "name": "Blox Fruits",
    "tags": {
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "cartoon",
+     "animated"
+    ],
     "buildings": [
      "none"
     ],
     "characters": [
      "fiend",
-     "hero"
+     "hero",
+     "fiery",
+     "demon"
+    ],
+    "colors": [
+     "orange",
+     "red",
+     "yellow",
+     "black"
+    ],
+    "environmental_density": [
+     "sparse"
     ],
     "layout": [
      "centered",
-     "flames"
+     "flames",
+     "central",
+     "action"
+    ],
+    "lighting": [
+     "intense",
+     "fiery"
     ],
     "setting": [
      "night",
+     "fire",
+     "dark"
+    ],
+    "terrain": [
      "fire"
     ],
     "text": [
@@ -5915,7 +6448,7 @@
   },
   "https://tr.rbxcdn.com/180DAY-77b3430ced16006f6da18d6a77b95ea0/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "aeed2870a2b6155e84f75275351a8837375119e32fc0dec0bc2378da97127813"
+   "hash": "b09b48d641c1e77ccc352c50b3da24925ec304c21c9447949bcdc1fa579b380f"
   },
   "https://tr.rbxcdn.com/180DAY-77fbc13317bffbd53bca574d6e0ad42f/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -5963,7 +6496,7 @@
   },
   "https://tr.rbxcdn.com/180DAY-aa965ad99d15f7f6f1e8d550d737ab3a/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "a17c2f570295a4441d971977366dfb3e663ed1dfc955eb594f2ae7e71260ac94"
+   "hash": "8a3d260689433d33d339371e59b4f503ea0abe93dfbdc3eaeb3dbe89fd326a3f"
   },
   "https://tr.rbxcdn.com/180DAY-ae3d28fddbec9c4347a89c59895b2d52/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -6007,7 +6540,7 @@
   },
   "https://tr.rbxcdn.com/180DAY-d1a07dd2f951bf6f0271cf1823a3a703/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "b4133354b1e0645b025e465e8afa67d5571f677e319949185bf6540dc8c383dc"
+   "hash": "ac0893bd885ca4a86ece9b64d1c49df813107c1d9acb445cf602fe649031a2ce"
   },
   "https://tr.rbxcdn.com/180DAY-d65ce5b2c22a7f55acedc3254a9c68e0/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -6019,7 +6552,7 @@
   },
   "https://tr.rbxcdn.com/180DAY-e0bc6f18130a3fef8e5007c555fa5af7/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "211577d2a346d6eb1cc5b0e32b3751f667351807e170c7cdf77e5b2f0624433f"
+   "hash": "19e2ddbfc859c266cfe8bb21a0e7bfd72bf53924f8a4c082c3036e48b1e29ffe"
   },
   "https://tr.rbxcdn.com/180DAY-e1dc11c77c3077ec91b991e2f250f41c/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -6027,11 +6560,11 @@
   },
   "https://tr.rbxcdn.com/180DAY-e2356d2a6e3f4f54ebe357a482be2ee8/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "3d81edbf9afcfc2518b580d5c809230dddbdb15f403aa9a59f69712ce2087a4c"
+   "hash": "36ebc52851290fc943e718b87afa06424e06f76a63db0a6c7921b9a9a5a01f95"
   },
   "https://tr.rbxcdn.com/180DAY-ec5afc8de520df59d0229ef8c22d0c0c/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "37390d2dce3c95dbcab695f4307a37bf6a5cf421b2c986fe0277bdd14aa11444"
+   "hash": "442572f9d01e420c9e694a3e6ef905b0258246639f145aa0299002e881045a4d"
   },
   "https://tr.rbxcdn.com/180DAY-ede99c05fa6370567ab41be6780b8bdd/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
