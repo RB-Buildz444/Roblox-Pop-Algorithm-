@@ -50,6 +50,28 @@
     "ui": []
    }
   },
+  "05f6009a0ac5e33e5e474371107d3bb35edc14b0062ac9236ea2c337101af192": {
+   "first_seen": "2026-12-17T07:20:32Z",
+   "model": "qwen2.5vl:3b",
+   "tags": {
+    "buildings": [],
+    "characters": [
+     "robot"
+    ],
+    "layout": [
+     "centered"
+    ],
+    "setting": [
+     "virtual"
+    ],
+    "text": [
+     "equip"
+    ],
+    "ui": [
+     "equip"
+    ]
+   }
+  },
   "06d9e4cdc47475ef26635d24bbcb8ba676090c4a72d537a05536cc93c94a71c2": {
    "first_seen": "2026-12-15T22:37:27Z",
    "model": "qwen2.5vl:3b",
@@ -1512,6 +1534,35 @@
     ]
    }
   },
+  "5f7e8067a42bcc271825c3dfe334954bf533912e6534dd250ed8b11992847bf7": {
+   "first_seen": "2026-12-17T07:20:32Z",
+   "model": "qwen2.5vl:3b",
+   "tags": {
+    "buildings": [
+     "none"
+    ],
+    "characters": [
+     "hero",
+     "male",
+     "heroic",
+     "demon"
+    ],
+    "layout": [
+     "central",
+     "action",
+     "dynamic"
+    ],
+    "setting": [
+     "desert",
+     "open",
+     "arid"
+    ],
+    "text": [],
+    "ui": [
+     "none"
+    ]
+   }
+  },
   "6181256e0dde26b416cb2a868c686cd34a8ab64ead61feacdeb960d4f2fcc55b": {
    "first_seen": "2026-12-16T04:00:00Z",
    "model": "qwen2.5vl:3b",
@@ -1760,6 +1811,31 @@
     ]
    }
   },
+  "7705eef0ca1d774b539f39075777a0f5dcc44ef277d500d78a2ff7269000f46b": {
+   "first_seen": "2026-12-17T07:20:32Z",
+   "model": "qwen2.5vl:3b",
+   "tags": {
+    "buildings": [],
+    "characters": [
+     "player",
+     "dragon"
+    ],
+    "layout": [
+     "central"
+    ],
+    "setting": [
+     "winter"
+    ],
+    "text": [
+     "you!",
+     "your pet!"
+    ],
+    "ui": [
+     "arrows",
+     "speech bubbles"
+    ]
+   }
+  },
   "7ff5599c07b43c4e8c699676b4b90ae4e3e8286a71cbf23c6e3bd3837a282167": {
    "first_seen": "2026-12-15T16:55:00Z",
    "model": "qwen2.5vl:3b",
@@ -1806,6 +1882,32 @@
      "cartoon",
      "colorful",
      "fun"
+    ],
+    "text": [],
+    "ui": [
+     "none"
+    ]
+   }
+  },
+  "809b88803c1e2eddea48549a5b0414f970e5020d4bbd07840932466d5fcf5f50": {
+   "first_seen": "2026-12-17T07:20:32Z",
+   "model": "qwen2.5vl:3b",
+   "tags": {
+    "buildings": [
+     "large",
+     "dark"
+    ],
+    "characters": [
+     "figure",
+     "standing"
+    ],
+    "layout": [
+     "open",
+     "empty"
+    ],
+    "setting": [
+     "desolate",
+     "abandoned"
     ],
     "text": [],
     "ui": [
@@ -2974,6 +3076,32 @@
     ]
    }
   },
+  "cbc3f7ab12969d175fb33f7820b0132b792694b341c5586ce9ba1725febbbdd8": {
+   "first_seen": "2026-12-17T07:20:32Z",
+   "model": "qwen2.5vl:3b",
+   "tags": {
+    "buildings": [],
+    "characters": [
+     "avatar"
+    ],
+    "layout": [
+     "grid"
+    ],
+    "setting": [
+     "virtual"
+    ],
+    "text": [
+     "featured",
+     "hair",
+     "clothing",
+     "animation packs"
+    ],
+    "ui": [
+     "icons",
+     "text"
+    ]
+   }
+  },
   "cef0bdc1e24afc40efc83fbdd3d7443b392664cb66f6c8994fa77a9d0539959d": {
    "first_seen": "2026-12-17T03:59:15Z",
    "model": "qwen2.5vl:3b",
@@ -3781,7 +3909,8 @@
   },
   "10774649708": {
    "hashes": [
-    "a54dc7476f32283f75da0e0b034141cfc939484ebab40c0f8b881bb859caeea1"
+    "a54dc7476f32283f75da0e0b034141cfc939484ebab40c0f8b881bb859caeea1",
+    "7705eef0ca1d774b539f39075777a0f5dcc44ef277d500d78a2ff7269000f46b"
    ],
    "name": " Chop a Tree and Grow an Egg [\ud83c\udf84]",
    "tags": {
@@ -3789,24 +3918,32 @@
      "tree"
     ],
     "characters": [
-     "person holding apple"
+     "person holding apple",
+     "player",
+     "dragon"
     ],
     "layout": [
      "centered",
-     "balanced"
+     "balanced",
+     "central"
     ],
     "setting": [
      "sandbox",
      "flat",
-     "open"
+     "open",
+     "winter"
     ],
     "text": [
      "giant apple",
-     "$89,121 sp/s"
+     "$89,121 sp/s",
+     "you!",
+     "your pet!"
     ],
     "ui": [
      "price",
-     "currency"
+     "currency",
+     "arrows",
+     "speech bubbles"
     ]
    }
   },
@@ -4274,25 +4411,22 @@
   },
   "2711375305": {
    "hashes": [
-    "3b253827f6f3c3b0d5e4b735b87c4815e845a190fb193f1e1f27b6e00d3b6b06",
-    "35b9d615ca08d2280fa5ad9e678ab8fe1e021b5ea902bc1b7c3ce76392b2101d"
+    "cbc3f7ab12969d175fb33f7820b0132b792694b341c5586ce9ba1725febbbdd8",
+    "05f6009a0ac5e33e5e474371107d3bb35edc14b0062ac9236ea2c337101af192"
    ],
    "name": "Catalog Avatar Creator",
    "tags": {
     "buildings": [],
     "characters": [
      "avatar",
-     "monster",
      "robot"
     ],
     "layout": [
      "grid",
-     "vertical",
-     "central"
+     "centered"
     ],
     "setting": [
-     "virtual",
-     "game"
+     "virtual"
     ],
     "text": [
      "featured",
@@ -4303,7 +4437,6 @@
     ],
     "ui": [
      "icons",
-     "buttons",
      "text",
      "equip"
     ]
@@ -4497,29 +4630,37 @@
   },
   "3808081382": {
    "hashes": [
-    "fd793956be31a9fb38d4d57a9d2b9fd1655742402cbf33135be0fd212ffc8f44"
+    "809b88803c1e2eddea48549a5b0414f970e5020d4bbd07840932466d5fcf5f50",
+    "5f7e8067a42bcc271825c3dfe334954bf533912e6534dd250ed8b11992847bf7"
    ],
    "name": "The Strongest Battlegrounds",
    "tags": {
     "buildings": [
      "large",
-     "stone",
-     "abandoned"
+     "dark",
+     "none"
     ],
     "characters": [
      "figure",
      "standing",
-     "small"
+     "hero",
+     "male",
+     "heroic",
+     "demon"
     ],
     "layout": [
-     "random",
-     "scattered",
-     "disorderly"
+     "open",
+     "empty",
+     "central",
+     "action",
+     "dynamic"
     ],
     "setting": [
+     "desolate",
+     "abandoned",
      "desert",
      "open",
-     "abandoned"
+     "arid"
     ],
     "text": [],
     "ui": [
@@ -5209,7 +5350,7 @@
  "schema_version": 1,
  "urls": {
   "https://tr.rbxcdn.com/180DAY-041733941646f5c3d260dab45f0f7f0a/768/432/Image/Png/noFilter": {
-   "day": "2026-12-16",
+   "day": "2026-12-17",
    "hash": "8007f0d3b1cd6969626be47f93df14a28f915f61bc564fbf9679181b79cf720e"
   },
   "https://tr.rbxcdn.com/180DAY-0a5d0d27fd60272237a869af29cbccb1/768/432/Image/Png/noFilter": {
@@ -5217,20 +5358,24 @@
    "hash": "0f9d144420d2f8f1e9bf20d82054cc724894dda9fde153148ada0fca7aca86e0"
   },
   "https://tr.rbxcdn.com/180DAY-0b2bba3dd60f1bebd75dceb4fd61b007/768/432/Image/Png/noFilter": {
-   "day": "2026-12-16",
+   "day": "2026-12-17",
    "hash": "085e776c068d47e8497a35e4ba16bd2262fb82c647132850a1a987d0b4a09c1c"
   },
   "https://tr.rbxcdn.com/180DAY-18462450b355c7b7bb060ffc71f3bc7e/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "45b15b49b7d71d00e5541952b1580d70dd0439816ac99088fe4ea79e58021afa"
   },
+  "https://tr.rbxcdn.com/180DAY-1b3446ef8e961f072c1c317cc35df8b9/768/432/Image/Png/noFilter": {
+   "day": "2026-12-17",
+   "hash": "9d36c0b65e95bcca94aa4da7d3c949c5f5ada5a53f73f9b0fb9c3b4f381057b2"
+  },
   "https://tr.rbxcdn.com/180DAY-1f7f991c26c263b72aec82ef29ad48ea/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "3351c12efdf7b1df4da545d26e283cb2b7e2eb165976bd1fb3b37e74ae71bf46"
   },
   "https://tr.rbxcdn.com/180DAY-22c1dc925ae96a79a1b1e242c6b0d0fe/768/432/Image/Png/noFilter": {
-   "day": "2026-12-16",
-   "hash": "3b253827f6f3c3b0d5e4b735b87c4815e845a190fb193f1e1f27b6e00d3b6b06"
+   "day": "2026-12-17",
+   "hash": "cbc3f7ab12969d175fb33f7820b0132b792694b341c5586ce9ba1725febbbdd8"
   },
   "https://tr.rbxcdn.com/180DAY-27abc9b5312dd3548cb4789b22d71b0e/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -5281,8 +5426,8 @@
    "hash": "0528f144aba0daff8eaf0dd0da3f433374e8d9a6055513373d0baac080b341bf"
   },
   "https://tr.rbxcdn.com/180DAY-55fb9f666897e36369d4f95722ac5167/768/432/Image/Png/noFilter": {
-   "day": "2026-12-16",
-   "hash": "35b9d615ca08d2280fa5ad9e678ab8fe1e021b5ea902bc1b7c3ce76392b2101d"
+   "day": "2026-12-17",
+   "hash": "05f6009a0ac5e33e5e474371107d3bb35edc14b0062ac9236ea2c337101af192"
   },
   "https://tr.rbxcdn.com/180DAY-5aef48540ad485c8193476bed98d1570/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -5304,9 +5449,9 @@
    "day": "2026-12-17",
    "hash": "fd3846b0fe7c860dcd1778e76afc246fd8bf9cc54b4ffcc235ff63368fdedfda"
   },
-  "https://tr.rbxcdn.com/180DAY-72ca132d7d76c81fcce50d8fba46343b/768/432/Image/Png/noFilter": {
-   "day": "2026-12-16",
-   "hash": "b7d14bf77b55140af3cf5a5cc38865f060cb7aab4a8a4bba0e9eb2a68ed16585"
+  "https://tr.rbxcdn.com/180DAY-6b9f1ce9de99f43e9573da40ec973ca0/768/432/Image/Png/noFilter": {
+   "day": "2026-12-17",
+   "hash": "c9cf80f226ff5f79cf01c414e3d771ab3d1073048229a7bd545ef3bd9a37c3fc"
   },
   "https://tr.rbxcdn.com/180DAY-73ca3c01406304e9ca62bfeaff3dde99/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -5325,12 +5470,12 @@
    "hash": "edf990b0a5f465fae3f7938e2d35f22995d8e98759e3b4064f2b8b14d7561322"
   },
   "https://tr.rbxcdn.com/180DAY-7c62234709840e45d5b324fe4d782f1c/768/432/Image/Png/noFilter": {
-   "day": "2026-12-16",
+   "day": "2026-12-17",
    "hash": "f3d0e599ae8dced6d101274b7b79eb467f589d7f11efbaf310769dcd217fb085"
   },
   "https://tr.rbxcdn.com/180DAY-7d0412f49932fe3f66d6fbaeb8872d66/768/432/Image/Png/noFilter": {
-   "day": "2026-12-16",
-   "hash": "9ebc41c3c8124c43ceb548ef87699439117f61d21fbd8eb6a3877b6a29215bc4"
+   "day": "2026-12-17",
+   "hash": "7705eef0ca1d774b539f39075777a0f5dcc44ef277d500d78a2ff7269000f46b"
   },
   "https://tr.rbxcdn.com/180DAY-8320db34570938077d9013777b341046/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -5355,6 +5500,10 @@
   "https://tr.rbxcdn.com/180DAY-a5bbf4567b37cb71e11567aa7f5bc092/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "afd339e116cba520004c9b9ddb17409245743be9fae40a6b2093797d4fa11347"
+  },
+  "https://tr.rbxcdn.com/180DAY-a65199acc4245274be48753c7872dd2b/768/432/Image/Png/noFilter": {
+   "day": "2026-12-17",
+   "hash": "5f7e8067a42bcc271825c3dfe334954bf533912e6534dd250ed8b11992847bf7"
   },
   "https://tr.rbxcdn.com/180DAY-aa965ad99d15f7f6f1e8d550d737ab3a/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -5381,7 +5530,7 @@
    "hash": "48ee6fa50d734253f9204695a6ae99bf0ca4146e01e1882aded2d806d41f2ac9"
   },
   "https://tr.rbxcdn.com/180DAY-bf5a4f4843329351a933dea1dec1031f/768/432/Image/Png/noFilter": {
-   "day": "2026-12-16",
+   "day": "2026-12-17",
    "hash": "af4643d2ebd29744bc2a4c04a17a05bb0b3ea6f82ebb9fb2eb917a7a64c225b3"
   },
   "https://tr.rbxcdn.com/180DAY-c5215eabc21f46723f0084f99bb7622c/768/432/Image/Png/noFilter": {
@@ -5391,6 +5540,10 @@
   "https://tr.rbxcdn.com/180DAY-c5c9170c51126dc09d6c7034ed40a1d9/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "32b8f4e03e1c0298b73d5b6f79f4a2b565c4b7992aa963f3fa6f12fcecfcda6d"
+  },
+  "https://tr.rbxcdn.com/180DAY-c947df5b221c30672c3591247a8c6495/768/432/Image/Png/noFilter": {
+   "day": "2026-12-17",
+   "hash": "809b88803c1e2eddea48549a5b0414f970e5020d4bbd07840932466d5fcf5f50"
   },
   "https://tr.rbxcdn.com/180DAY-c9926599a70b0e7e3a8ea6e7bc5d3e93/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
