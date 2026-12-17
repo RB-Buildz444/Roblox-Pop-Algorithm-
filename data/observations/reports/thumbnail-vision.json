@@ -451,9 +451,19 @@
    }
   },
   "191276b7e3e3aca38ea0624dd898d781b4eafab0ff4a680cddc7507e1056d08b": {
+   "analyzed_at": "2026-12-17T14:51:36Z",
    "first_seen": "2026-12-17T03:59:15Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "modern",
+     "rectangular"
+    ],
+    "art_style": [
+     "cartoon",
+     "3d"
+    ],
     "buildings": [
      "blue",
      "rectangular",
@@ -461,23 +471,39 @@
     ],
     "characters": [
      "man",
-     "driving",
-     "cart"
+     "orange hair",
+     "glasses"
+    ],
+    "colors": [
+     "blue",
+     "yellow",
+     "red",
+     "white"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "front",
      "snow",
-     "road"
+     "machine"
+    ],
+    "lighting": [
+     "daytime",
+     "clear sky"
     ],
     "setting": [
      "winter",
      "city"
     ],
+    "terrain": [
+     "snow",
+     "ground"
+    ],
     "text": [],
     "ui": [
-     "lights",
      "snow",
-     "snowball"
+     "machine"
     ]
    }
   },
@@ -859,9 +885,19 @@
    }
   },
   "2e4c5b89b53af0996196ebbdeacb4b0c6f93ba6c2cdf9d6307c710c42dab0197": {
+   "analyzed_at": "2026-12-17T14:51:36Z",
    "first_seen": "2026-12-15T14:02:15Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "blocky",
+     "clouds"
+    ],
+    "art_style": [
+     "pixel art",
+     "cartoon"
+    ],
     "buildings": [
      "platforms",
      "trees",
@@ -871,13 +907,30 @@
      "man",
      "dragon"
     ],
+    "colors": [
+     "blue",
+     "green",
+     "orange",
+     "purple"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
      "horizontal",
      "vertical"
     ],
+    "lighting": [
+     "daytime",
+     "clear"
+    ],
     "setting": [
      "sky",
      "clouds"
+    ],
+    "terrain": [
+     "land",
+     "water"
     ],
     "text": [
      "cloud dragon",
@@ -1512,30 +1565,53 @@
    }
   },
   "4a09e09919bbafd8ef03cf577e9b41d3337c53f83a057256ac7eec4028ba8982": {
+   "analyzed_at": "2026-12-17T14:51:36Z",
    "first_seen": "2026-12-15T19:47:19Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "metal",
+     "industrial"
+    ],
+    "art_style": [
+     "cartoon",
+     "3d"
+    ],
     "buildings": [
      "metal",
-     "grid"
+     "industrial"
     ],
     "characters": [
      "red",
-     "outline"
+     "abstract"
+    ],
+    "colors": [
+     "red",
+     "gold",
+     "blue"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
-     "action",
-     "gunfight"
+     "central",
+     "action"
+    ],
+    "lighting": [
+     "bright",
+     "dynamic"
     ],
     "setting": [
      "city",
      "industrial"
     ],
+    "terrain": [
+     "flat",
+     "industrial"
+    ],
     "text": [],
-    "ui": [
-     "gun",
-     "fire"
-    ]
+    "ui": []
    }
   },
   "4ad4f3dd7ba9b89c8be63d3f0b71bde2e8781a136db05d4eb31cf4e467c9ebf7": {
@@ -1675,30 +1751,53 @@
    }
   },
   "580290ba0d478bc4417f0ffa04090406c670104f1ec97fd4c2409e9c5078cff1": {
+   "analyzed_at": "2026-12-17T14:51:36Z",
    "first_seen": "2026-12-16T04:00:00Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
-    "buildings": [],
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "cartoon",
+     "3d"
+    ],
+    "buildings": [
+     "none"
+    ],
     "characters": [
+     "red figure",
+     "holding gun"
+    ],
+    "colors": [
      "red",
-     "animal",
-     "bird"
+     "green",
+     "blue"
+    ],
+    "environmental_density": [
+     "sparse"
     ],
     "layout": [
-     "laying",
-     "aiming",
-     "zooming"
+     "landscape",
+     "horizontal"
+    ],
+    "lighting": [
+     "daytime",
+     "clear"
     ],
     "setting": [
+     "field",
+     "open"
+    ],
+    "terrain": [
      "grass",
-     "sky",
-     "clouds"
+     "sky"
     ],
     "text": [],
     "ui": [
      "scope",
-     "target",
-     "aim"
+     "target"
     ]
    }
   },
@@ -2712,32 +2811,55 @@
    }
   },
   "9a20e66b67693e693b9d9b870065a497a2315f7e8bee999286b38f8ee9bb2936": {
+   "analyzed_at": "2026-12-17T14:51:36Z",
    "first_seen": "2026-12-15T16:55:07Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "icy",
+     "corridor"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "ice wall",
-     "ice floor",
-     "ice ceiling"
+     "ice floor"
     ],
     "characters": [
      "red figure",
-     "red figure holding gun"
+     "gun-wielding figure"
+    ],
+    "colors": [
+     "red",
+     "blue",
+     "white"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "central",
-     "symmetrical",
-     "diagonal"
+     "symmetrical"
+    ],
+    "lighting": [
+     "cold",
+     "frosty"
     ],
     "setting": [
      "cyberpunk",
      "corridor",
      "ice"
     ],
+    "terrain": [
+     "ice",
+     "blue ground"
+    ],
     "text": [],
     "ui": [
-     "gun",
-     "gun trigger"
+     "gun icon"
     ]
    }
   },
@@ -3760,31 +3882,49 @@
    }
   },
   "d6d4831a23045fcb0def9f0a9f1ad94dc66c70d31fd3c2a8f9acc89d41af7a62": {
+   "analyzed_at": "2026-12-17T14:51:36Z",
    "first_seen": "2026-12-16T19:01:05Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "industrial"
+    ],
+    "art_style": [
+     "blocky"
+    ],
     "buildings": [
-     "power plant",
-     "office building"
+     "power plant"
     ],
     "characters": [
-     "construction workers",
-     "money characters"
+     "construction workers"
+    ],
+    "colors": [
+     "green",
+     "blue",
+     "orange"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
-     "central",
-     "vertical"
+     "central"
+    ],
+    "lighting": [
+     "daytime"
     ],
     "setting": [
-     "city",
      "industrial"
+    ],
+    "terrain": [
+     "grass",
+     "soil"
     ],
     "text": [
      "+$405/s"
     ],
     "ui": [
-     "money",
-     "text"
+     "money"
     ]
    }
   },
@@ -4102,26 +4242,50 @@
    }
   },
   "f7fb72eb15f3c4fd03a51d0bf145b34599c3cd3d23cb180f22db16864a709e76": {
+   "analyzed_at": "2026-12-17T14:51:36Z",
    "first_seen": "2026-12-16T19:01:05Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "house",
+     "garage"
+    ],
+    "art_style": [
+     "cartoon",
+     "3d"
+    ],
     "buildings": [
      "house",
-     "garage",
-     "store"
+     "garage"
     ],
     "characters": [
      "man",
-     "shovel"
+     "cartoon"
+    ],
+    "colors": [
+     "orange",
+     "blue",
+     "white"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "front",
-     "snow",
-     "road"
+     "center"
+    ],
+    "lighting": [
+     "day",
+     "clear"
     ],
     "setting": [
      "winter",
-     "city"
+     "snowy"
+    ],
+    "terrain": [
+     "snow",
+     "ground"
     ],
     "text": [
      "$1"
@@ -4186,31 +4350,52 @@
    }
   },
   "fd3846b0fe7c860dcd1778e76afc246fd8bf9cc54b4ffcc235ff63368fdedfda": {
+   "analyzed_at": "2026-12-17T14:51:36Z",
    "first_seen": "2026-12-17T03:59:15Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "furnace"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
-     "fireplace",
-     "television"
+     "fireplace"
     ],
     "characters": [
-     "old man",
-     "character"
+     "old man"
+    ],
+    "colors": [
+     "purple",
+     "brown",
+     "orange"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
-     "cozy",
-     "relaxed"
+     "central",
+     "focal point"
+    ],
+    "lighting": [
+     "warm",
+     "cozy"
     ],
     "setting": [
      "indoor",
      "living room"
     ],
+    "terrain": [
+     "floor"
+    ],
     "text": [
      "play"
     ],
     "ui": [
-     "play button",
-     "text"
+     "play button"
     ]
    }
   },
@@ -4445,7 +4630,6 @@
   "10772636982": {
    "hashes": [
     "0c955c93d9b1a2355dcf98c27092294d4a623126aa79e7c48246261ccf3a7c1e",
-    "a17c2f570295a4441d971977366dfb3e663ed1dfc955eb594f2ae7e71260ac94",
     "8a3d260689433d33d339371e59b4f503ea0abe93dfbdc3eaeb3dbe89fd326a3f"
    ],
    "name": "Kurogane \u9ad8\u6821",
@@ -4485,8 +4669,7 @@
      "action",
      "combat",
      "table",
-     "seated",
-     "standing"
+     "seated"
     ],
     "lighting": [
      "dramatic",
@@ -4592,10 +4775,21 @@
   "10774468452": {
    "hashes": [
     "191276b7e3e3aca38ea0624dd898d781b4eafab0ff4a680cddc7507e1056d08b",
-    "8cb2a8b05cb351e6370ff5046d2e566a813d28b0fae894396aa3c62bf6c258f3"
+    "8cb2a8b05cb351e6370ff5046d2e566a813d28b0fae894396aa3c62bf6c258f3",
+    "f7fb72eb15f3c4fd03a51d0bf145b34599c3cd3d23cb180f22db16864a709e76"
    ],
    "name": "\u2744\ufe0f Shovel the Snow",
    "tags": {
+    "architecture": [
+     "modern",
+     "rectangular",
+     "house",
+     "garage"
+    ],
+    "art_style": [
+     "cartoon",
+     "3d"
+    ],
     "buildings": [
      "blue",
      "rectangular",
@@ -4606,26 +4800,49 @@
     ],
     "characters": [
      "man",
-     "driving",
-     "cart",
-     "shovel"
+     "orange hair",
+     "glasses",
+     "shovel",
+     "cartoon"
+    ],
+    "colors": [
+     "blue",
+     "yellow",
+     "red",
+     "white",
+     "orange"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "front",
      "snow",
-     "road"
+     "machine",
+     "road",
+     "center"
+    ],
+    "lighting": [
+     "daytime",
+     "clear sky",
+     "day",
+     "clear"
     ],
     "setting": [
      "winter",
-     "city"
+     "city",
+     "snowy"
+    ],
+    "terrain": [
+     "snow",
+     "ground"
     ],
     "text": [
      "$1"
     ],
     "ui": [
-     "lights",
      "snow",
-     "snowball",
+     "machine",
      "money",
      "sign"
     ]
@@ -4739,7 +4956,6 @@
   },
   "10774789440": {
    "hashes": [
-    "b4133354b1e0645b025e465e8afa67d5571f677e319949185bf6540dc8c383dc",
     "ac0893bd885ca4a86ece9b64d1c49df813107c1d9acb445cf602fe649031a2ce",
     "ebbc64711bd68658251410d1eba15505c95be566d759c3d5c58a1f383493c209"
    ],
@@ -4809,9 +5025,8 @@
      "oh heavens!"
     ],
     "ui": [
-     "christmas trees",
-     "christmas lights",
      "christmas decorations",
+     "christmas trees",
      "text"
     ]
    }
@@ -4852,7 +5067,8 @@
   "10776349250": {
    "hashes": [
     "4ad4f3dd7ba9b89c8be63d3f0b71bde2e8781a136db05d4eb31cf4e467c9ebf7",
-    "b8b6a61e1c55882c943f488ee99a5ad8feb1a8be427d356ae9c01bcff3cfcbd5"
+    "b8b6a61e1c55882c943f488ee99a5ad8feb1a8be427d356ae9c01bcff3cfcbd5",
+    "d6d4831a23045fcb0def9f0a9f1ad94dc66c70d31fd3c2a8f9acc89d41af7a62"
    ],
    "name": "\u2622\ufe0f [TIER 4] Meltdown Tycoon",
    "tags": {
@@ -4862,7 +5078,8 @@
     ],
     "art_style": [
      "3d",
-     "cartoon"
+     "cartoon",
+     "blocky"
     ],
     "buildings": [
      "reactor",
@@ -4875,7 +5092,8 @@
     "colors": [
      "blue",
      "green",
-     "purple"
+     "purple",
+     "orange"
     ],
     "environmental_density": [
      "moderate"
@@ -4885,7 +5103,8 @@
      "symmetrical"
     ],
     "lighting": [
-     "even"
+     "even",
+     "daytime"
     ],
     "setting": [
      "city",
@@ -4893,7 +5112,9 @@
     ],
     "terrain": [
      "flat",
-     "open"
+     "open",
+     "grass",
+     "soil"
     ],
     "text": [
      "4",
@@ -4955,29 +5176,59 @@
    ],
    "name": "Snipe For Animals",
    "tags": {
+    "architecture": [
+     "none",
+     "blocky",
+     "clouds"
+    ],
+    "art_style": [
+     "cartoon",
+     "3d",
+     "pixel art"
+    ],
     "buildings": [
+     "none",
      "platforms",
      "trees",
      "cacti"
     ],
     "characters": [
-     "red",
-     "animal",
-     "bird",
+     "red figure",
+     "holding gun",
      "man",
      "dragon"
     ],
+    "colors": [
+     "red",
+     "green",
+     "blue",
+     "orange",
+     "purple"
+    ],
+    "environmental_density": [
+     "sparse",
+     "moderate"
+    ],
     "layout": [
-     "laying",
-     "aiming",
-     "zooming",
+     "landscape",
      "horizontal",
      "vertical"
     ],
+    "lighting": [
+     "daytime",
+     "clear"
+    ],
     "setting": [
-     "grass",
+     "field",
+     "open",
      "sky",
      "clouds"
+    ],
+    "terrain": [
+     "grass",
+     "sky",
+     "land",
+     "water"
     ],
     "text": [
      "cloud dragon",
@@ -4986,7 +5237,6 @@
     "ui": [
      "scope",
      "target",
-     "aim",
      "score",
      "currency"
     ]
@@ -5140,7 +5390,6 @@
   },
   "140733710": {
    "hashes": [
-    "211577d2a346d6eb1cc5b0e32b3751f667351807e170c7cdf77e5b2f0624433f",
     "19e2ddbfc859c266cfe8bb21a0e7bfd72bf53924f8a4c082c3036e48b1e29ffe",
     "0bcfd7d6c928efe950af08ead8de7dd7e855d4ec878a082500ae896fec9e79c5"
    ],
@@ -5190,7 +5439,6 @@
      "colorful"
     ],
     "setting": [
-     "funky",
      "futuristic",
      "cyberpunk",
      "restaurant"
@@ -5201,9 +5449,8 @@
      "floor"
     ],
     "text": [
-     "pizzeria roleplay remastered",
-     "new event!",
      "the pizzeria roleplay remastered",
+     "new event!",
      "freddy fazbear's pizzeria",
      "fnaf 2 map revamp!"
     ],
@@ -5444,28 +5691,47 @@
    ],
    "name": "GRUMPY GRAN! (SCARY OBBY)",
    "tags": {
+    "architecture": [
+     "furnace"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
-     "fireplace",
-     "television"
+     "fireplace"
     ],
     "characters": [
-     "old man",
-     "character"
+     "old man"
+    ],
+    "colors": [
+     "purple",
+     "brown",
+     "orange"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
-     "cozy",
-     "relaxed"
+     "central",
+     "focal point"
+    ],
+    "lighting": [
+     "warm",
+     "cozy"
     ],
     "setting": [
      "indoor",
      "living room"
     ],
+    "terrain": [
+     "floor"
+    ],
     "text": [
      "play"
     ],
     "ui": [
-     "play button",
-     "text"
+     "play button"
     ]
    }
   },
@@ -5579,9 +5845,7 @@
   },
   "383310974": {
    "hashes": [
-    "37390d2dce3c95dbcab695f4307a37bf6a5cf421b2c986fe0277bdd14aa11444",
     "442572f9d01e420c9e694a3e6ef905b0258246639f145aa0299002e881045a4d",
-    "3d81edbf9afcfc2518b580d5c809230dddbdb15f403aa9a59f69712ce2087a4c",
     "36ebc52851290fc943e718b87afa06424e06f76a63db0a6c7921b9a9a5a01f95"
    ],
    "name": "[DAY 16 \ud83c\udf81] Adopt Me!",
@@ -5597,7 +5861,6 @@
      "3d"
     ],
     "buildings": [
-     "store",
      "storefronts",
      "buildings",
      "doghouse",
@@ -5617,11 +5880,8 @@
      "moderate"
     ],
     "layout": [
-     "front",
      "centered",
-     "grouped",
-     "vertical",
-     "dynamic"
+     "grouped"
     ],
     "lighting": [
      "daylight",
@@ -5632,8 +5892,6 @@
      "city",
      "urban",
      "village",
-     "lawn",
-     "trees",
      "cartoon"
     ],
     "terrain": [
@@ -5648,7 +5906,6 @@
     "ui": [
      "adoption",
      "stats",
-     "adoption prompt",
      "logo",
      "text"
     ]
@@ -5928,29 +6185,55 @@
   "6035872082": {
    "hashes": [
     "9a20e66b67693e693b9d9b870065a497a2315f7e8bee999286b38f8ee9bb2936",
-    "9df642806b865c7f9129dcb707875988b522d643bf14505692e3e8cc43d3a314"
+    "9df642806b865c7f9129dcb707875988b522d643bf14505692e3e8cc43d3a314",
+    "4a09e09919bbafd8ef03cf577e9b41d3337c53f83a057256ac7eec4028ba8982"
    ],
    "name": "[\ud83c\udfc6] RIVALS",
    "tags": {
+    "architecture": [
+     "icy",
+     "corridor",
+     "metal",
+     "industrial"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "ice wall",
      "ice floor",
-     "ice ceiling",
      "metal",
-     "concrete"
+     "concrete",
+     "industrial"
     ],
     "characters": [
      "red figure",
-     "red figure holding gun",
+     "gun-wielding figure",
      "red",
-     "outline"
+     "outline",
+     "abstract"
+    ],
+    "colors": [
+     "red",
+     "blue",
+     "white",
+     "gold"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "central",
      "symmetrical",
-     "diagonal",
      "action",
      "combat"
+    ],
+    "lighting": [
+     "cold",
+     "frosty",
+     "bright",
+     "dynamic"
     ],
     "setting": [
      "cyberpunk",
@@ -5959,10 +6242,16 @@
      "city",
      "industrial"
     ],
+    "terrain": [
+     "ice",
+     "blue ground",
+     "flat",
+     "industrial"
+    ],
     "text": [],
     "ui": [
+     "gun icon",
      "gun",
-     "gun trigger",
      "fire"
     ]
    }
@@ -5974,6 +6263,8 @@
    ],
    "name": "Murder Mystery 2",
    "tags": {
+    "architecture": [],
+    "art_style": [],
     "buildings": [
      "none"
     ],
@@ -5984,15 +6275,19 @@
      "cartoon",
      "humor"
     ],
+    "colors": [],
+    "environmental_density": [],
     "layout": [
      "three",
      "central",
      "vertical"
     ],
+    "lighting": [],
     "setting": [
      "dark",
      "mystery"
     ],
+    "terrain": [],
     "text": [
      "roblox",
      "murder",
@@ -6247,7 +6542,6 @@
   },
   "994732206": {
    "hashes": [
-    "aeed2870a2b6155e84f75275351a8837375119e32fc0dec0bc2378da97127813",
     "b09b48d641c1e77ccc352c50b3da24925ec304c21c9447949bcdc1fa579b380f",
     "b09b48d641c1e77ccc352c50b3da24925ec304c21c9447949bcdc1fa579b380f"
    ],
@@ -6264,10 +6558,9 @@
      "none"
     ],
     "characters": [
-     "fiend",
-     "hero",
      "fiery",
-     "demon"
+     "demon",
+     "hero"
     ],
     "colors": [
      "orange",
@@ -6279,8 +6572,6 @@
      "sparse"
     ],
     "layout": [
-     "centered",
-     "flames",
      "central",
      "action"
     ],
@@ -6290,7 +6581,6 @@
     ],
     "setting": [
      "night",
-     "fire",
      "dark"
     ],
     "terrain": [
@@ -6300,8 +6590,7 @@
      "blox fruits"
     ],
     "ui": [
-     "logo",
-     "text"
+     "logo"
     ]
    }
   },
@@ -6476,7 +6765,7 @@
   },
   "https://tr.rbxcdn.com/180DAY-9731ff3f619b7ce7548bd4b6b89ec358/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "8cb2a8b05cb351e6370ff5046d2e566a813d28b0fae894396aa3c62bf6c258f3"
+   "hash": "f7fb72eb15f3c4fd03a51d0bf145b34599c3cd3d23cb180f22db16864a709e76"
   },
   "https://tr.rbxcdn.com/180DAY-a033b2c17e19e1f2c4ca00d21999d865/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -6580,7 +6869,7 @@
   },
   "https://tr.rbxcdn.com/180DAY-eff5ace65f24a11308f7ac0037e41e36/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "b8b6a61e1c55882c943f488ee99a5ad8feb1a8be427d356ae9c01bcff3cfcbd5"
+   "hash": "d6d4831a23045fcb0def9f0a9f1ad94dc66c70d31fd3c2a8f9acc89d41af7a62"
   },
   "https://tr.rbxcdn.com/180DAY-f28de37692e8a164d1b5fc63c382f7a4/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -6596,7 +6885,7 @@
   },
   "https://tr.rbxcdn.com/180DAY-fb02f48458ff689309df8d52bf516d04/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "9df642806b865c7f9129dcb707875988b522d643bf14505692e3e8cc43d3a314"
+   "hash": "4a09e09919bbafd8ef03cf577e9b41d3337c53f83a057256ac7eec4028ba8982"
   },
   "https://tr.rbxcdn.com/180DAY-fb28fe260e4903cf386361285169c97d/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
