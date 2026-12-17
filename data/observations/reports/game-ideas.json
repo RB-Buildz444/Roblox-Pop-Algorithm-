@@ -2749,6 +2749,148 @@
         "generated_at_utc": "2026-12-17T12:57:50+00:00",
         "generator": "qwen2.5vl:3b"
       }
+    ],
+    "FPS": [
+      {
+        "id": "idea-7afdc27617ac4337",
+        "title": "Aerial Assault",
+        "player_action": "Defend or attack with precision",
+        "design_focus": "Your shots illuminate the sky with bright flashes.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Select your target zone.",
+          "systems": "Shoot down enemy aircraft, aim to avoid player damage. Upgrade your weapon, unlock new weapons. Engage in friendly fire, or coordinate with allies. Reset scores, player state and timers before the next round.",
+          "return_hook": "Change your aiming stance or weapon type.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Select your target zone.",
+              "expected": "Your shots illuminate the sky with bright flashes."
+            },
+            {
+              "id": "core-loop",
+              "action": "Defend or attack with precision",
+              "expected": "Shoot down enemy aircraft, aim to avoid player damage."
+            },
+            {
+              "id": "location-1",
+              "location": "High Above the Clouds",
+              "action": "Travel from spawn to High Above the Clouds and try the main activity.",
+              "expected": "High Above the Clouds is reachable. Your shots illuminate the sky with bright flashes."
+            },
+            {
+              "id": "location-2",
+              "location": "Over the City",
+              "action": "Travel from spawn to Over the City and try the main activity.",
+              "expected": "Over the City is reachable. Your shots illuminate the sky with bright flashes."
+            },
+            {
+              "id": "location-3",
+              "location": "In the Desert",
+              "action": "Travel from spawn to In the Desert and try the main activity.",
+              "expected": "In the Desert is reachable. Your shots illuminate the sky with bright flashes."
+            }
+          ],
+          "locations": [
+            "High Above the Clouds",
+            "Over the City",
+            "In the Desert"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 192,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "A wide-open sky, with mountains, a cityscape, and a desert island."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Select your target zone.",
+            "systems": "Shoot down enemy aircraft, aim to avoid player damage. Upgrade your weapon, unlock new weapons. Engage in friendly fire, or coordinate with allies. Reset scores, player state and timers before the next round.",
+            "return_hook": "Change your aiming stance or weapon type.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Select your target zone.",
+                "expected": "Your shots illuminate the sky with bright flashes."
+              },
+              {
+                "id": "core-loop",
+                "action": "Defend or attack with precision",
+                "expected": "Shoot down enemy aircraft, aim to avoid player damage."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "High Above the Clouds",
+              "Over the City",
+              "In the Desert"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 192,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "A wide-open sky, with mountains, a cityscape, and a desert island."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "High Above the Clouds",
+                "action": "Travel from spawn to High Above the Clouds and try the main activity.",
+                "expected": "High Above the Clouds is reachable. Your shots illuminate the sky with bright flashes."
+              },
+              {
+                "id": "location-2",
+                "location": "Over the City",
+                "action": "Travel from spawn to Over the City and try the main activity.",
+                "expected": "Over the City is reachable. Your shots illuminate the sky with bright flashes."
+              },
+              {
+                "id": "location-3",
+                "location": "In the Desert",
+                "action": "Travel from spawn to In the Desert and try the main activity.",
+                "expected": "In the Desert is reachable. Your shots illuminate the sky with bright flashes."
+              }
+            ]
+          },
+          "release_content": "High Above the Clouds, Over the City, In the Desert. A wide-open sky, with mountains, a cityscape, and a desert island.",
+          "playtest": "Select your target zone. Defend or attack with precision Your shots illuminate the sky with bright flashes. Change your aiming stance or weapon type."
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          1457889951
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.6958,
+          "avg_visits_per_day": 9757.77,
+          "sources_with_rates": 1
+        },
+        "evidence": {
+          "1457889951": "2026-12-17T22:38:05+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "aiming",
+        "crossover": null,
+        "cosmetic_option": "Customize your aircraft with decals.",
+        "scores": {
+          "originality": 71,
+          "player_demand": 40,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.7707,
+        "generated_at_utc": "2026-12-17T22:38:34+00:00",
+        "generator": "qwen2.5vl:3b"
+      }
     ]
   },
   "reserves": {}
