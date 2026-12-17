@@ -2655,6 +2655,154 @@
           "10777305926": "2026-12-15T22:37:55+00:00"
         }
       }
+    ],
+    "Entertainment": [
+      {
+        "id": "idea-526ad1e682a4f9f0",
+        "title": "Innovation Workshop",
+        "player_action": "Design a new tech invention",
+        "design_focus": "A light changes color when a new invention is completed.",
+        "design": {
+          "kind": "open_ended",
+          "opening": "Collect components from the workshop.",
+          "systems": "Your invention uses the latest technological advancements and requires a prototype for testing. Earns credits for innovation, which can be used for more advanced inventions. Collaborate with friends to design and test new inventions. Keep all spaces freely accessible. Participation is optional.",
+          "return_hook": "Experiment with different components and designs.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Collect components from the workshop.",
+              "expected": "A light changes color when a new invention is completed."
+            },
+            {
+              "id": "core-loop",
+              "action": "Design a new tech invention",
+              "expected": "Your invention uses the latest technological advancements and requires a prototype for testing."
+            },
+            {
+              "id": "location-1",
+              "location": "Rustic Workshop",
+              "action": "Travel from spawn to Rustic Workshop and try the main activity.",
+              "expected": "Rustic Workshop is reachable. A light changes color when a new invention is completed."
+            },
+            {
+              "id": "location-2",
+              "location": "Tech Hub",
+              "action": "Travel from spawn to Tech Hub and try the main activity.",
+              "expected": "Tech Hub is reachable. A light changes color when a new invention is completed."
+            },
+            {
+              "id": "location-3",
+              "location": "Creative Cave",
+              "action": "Travel from spawn to Creative Cave and try the main activity.",
+              "expected": "Creative Cave is reachable. A light changes color when a new invention is completed."
+            }
+          ],
+          "locations": [
+            "Rustic Workshop",
+            "Tech Hub",
+            "Creative Cave"
+          ],
+          "world_shape": {
+            "shape": "street",
+            "size_x": 512,
+            "size_z": 512,
+            "max_height_studs": 48,
+            "terrain": "The workshop is equipped with tools and materials."
+          },
+          "mechanics": {
+            "kind": "open_ended",
+            "opening": "Collect components from the workshop.",
+            "systems": "Your invention uses the latest technological advancements and requires a prototype for testing. Earns credits for innovation, which can be used for more advanced inventions. Collaborate with friends to design and test new inventions. Keep all spaces freely accessible. Participation is optional.",
+            "return_hook": "Experiment with different components and designs.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Collect components from the workshop.",
+                "expected": "A light changes color when a new invention is completed."
+              },
+              {
+                "id": "core-loop",
+                "action": "Design a new tech invention",
+                "expected": "Your invention uses the latest technological advancements and requires a prototype for testing."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Rustic Workshop",
+              "Tech Hub",
+              "Creative Cave"
+            ],
+            "world_shape": {
+              "shape": "street",
+              "size_x": 512,
+              "size_z": 512,
+              "max_height_studs": 48,
+              "terrain": "The workshop is equipped with tools and materials."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Rustic Workshop",
+                "action": "Travel from spawn to Rustic Workshop and try the main activity.",
+                "expected": "Rustic Workshop is reachable. A light changes color when a new invention is completed."
+              },
+              {
+                "id": "location-2",
+                "location": "Tech Hub",
+                "action": "Travel from spawn to Tech Hub and try the main activity.",
+                "expected": "Tech Hub is reachable. A light changes color when a new invention is completed."
+              },
+              {
+                "id": "location-3",
+                "location": "Creative Cave",
+                "action": "Travel from spawn to Creative Cave and try the main activity.",
+                "expected": "Creative Cave is reachable. A light changes color when a new invention is completed."
+              }
+            ]
+          },
+          "release_content": "Rustic Workshop, Tech Hub, Creative Cave. The workshop is equipped with tools and materials.",
+          "playtest": "Collect components from the workshop. Design a new tech invention A light changes color when a new invention is completed. Experiment with different components and designs."
+        },
+        "buildability": "shared",
+        "build_note": "Use the street preset and three locations.",
+        "source_universe_ids": [
+          4723764956,
+          8292068736,
+          10778905805,
+          10779227412
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.7614,
+          "avg_visits_per_day": 224796.8,
+          "sources_with_rates": 4
+        },
+        "evidence": {
+          "4723764956": "2026-12-17T01:20:38+00:00",
+          "8292068736": "2026-12-17T01:20:45+00:00",
+          "10778905805": "2026-12-17T01:21:10+00:00",
+          "10779227412": "2026-12-17T01:21:10+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "creating",
+        "crossover": null,
+        "cosmetic_option": "Collect custom components for unique inventions.",
+        "scores": {
+          "originality": 89,
+          "player_demand": 53,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.8013,
+        "generated_at_utc": "2026-12-17T01:21:17+00:00",
+        "generator": "qwen2.5vl:3b"
+      }
     ]
   },
   "reserves": {}
