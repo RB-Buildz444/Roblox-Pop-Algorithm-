@@ -1658,26 +1658,61 @@
    }
   },
   "48ee6fa50d734253f9204695a6ae99bf0ca4146e01e1882aded2d806d41f2ac9": {
+   "analyzed_at": "2026-12-17T18:11:02Z",
    "first_seen": "2026-12-16T10:07:34Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "storefront",
+     "sign"
+    ],
+    "art_style": [
+     "cartoon",
+     "digital"
+    ],
     "buildings": [
-     "summon"
+     "storefront",
+     "sign",
+     "window"
     ],
     "characters": [
-     "wizard"
+     "wizard",
+     "bird",
+     "tree"
+    ],
+    "colors": [
+     "dark",
+     "blue",
+     "green",
+     "yellow"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
-     "action"
+     "central",
+     "vertical"
+    ],
+    "lighting": [
+     "night",
+     "dark"
     ],
     "setting": [
-     "city"
+     "city",
+     "night"
+    ],
+    "terrain": [
+     "street",
+     "sidewalk"
     ],
     "text": [
      "summon"
     ],
     "ui": [
-     "summon screen"
+     "summon",
+     "percentage",
+     "icons"
     ]
    }
   },
@@ -1912,23 +1947,48 @@
    }
   },
   "57668affb27d923ca7a87e464b845baa8c9ffcdf6ca1755ddba823a95f32d77f": {
+   "analyzed_at": "2026-12-17T18:11:02Z",
    "first_seen": "2026-12-16T15:57:04Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "metal",
+     "brick"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "brick",
-     "windowed"
+     "windows"
     ],
     "characters": [
-     "person",
-     "holding mug"
+     "person"
+    ],
+    "colors": [
+     "purple",
+     "blue",
+     "green",
+     "yellow"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
-     "open",
-     "organized"
+     "industrial"
+    ],
+    "lighting": [
+     "evening",
+     "industrial"
     ],
     "setting": [
      "industrial"
+    ],
+    "terrain": [
+     "floor",
+     "brick wall"
     ],
     "text": [
      "100",
@@ -1936,7 +1996,7 @@
     ],
     "ui": [
      "monitor",
-     "display"
+     "text"
     ]
    }
   },
@@ -2064,18 +2124,37 @@
    }
   },
   "5cde89a46a527333f117b81921f3033c25886ed6f39ee4c36df6e21406ae6225": {
+   "analyzed_at": "2026-12-17T18:11:02Z",
    "first_seen": "2026-12-16T10:07:34Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [],
+    "art_style": [
+     "cartoon"
+    ],
     "buildings": [],
     "characters": [
      "hands"
     ],
+    "colors": [
+     "blue",
+     "red"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
     "layout": [
      "centered"
     ],
+    "lighting": [
+     "bright"
+    ],
     "setting": [
      "space"
+    ],
+    "terrain": [
+     "sky"
     ],
     "text": [
      "your egg"
@@ -2747,6 +2826,56 @@
     "ui": [
      "health",
      "power"
+    ]
+   }
+  },
+  "84e9fe005a2087d6b9d4e4e212e6f550dfd3d214450e9b5001b8517b52e33ee6": {
+   "analyzed_at": "2026-12-17T18:11:02Z",
+   "first_seen": "2026-12-17T18:11:02Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
+    "buildings": [],
+    "characters": [
+     "female",
+     "frost queen"
+    ],
+    "colors": [
+     "blue",
+     "white",
+     "green"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "central",
+     "focus"
+    ],
+    "lighting": [
+     "cold",
+     "glowing"
+    ],
+    "setting": [
+     "winter",
+     "snowy"
+    ],
+    "terrain": [
+     "snow",
+     "ice"
+    ],
+    "text": [
+     "winter update",
+     "26"
+    ],
+    "ui": [
+     "logo",
+     "text"
     ]
    }
   },
@@ -4637,6 +4766,58 @@
     ]
    }
   },
+  "cdd05e98f628e38a10f25a166ea45f94058591e160900d76b1678bb7e706420b": {
+   "analyzed_at": "2026-12-17T18:11:02Z",
+   "first_seen": "2026-12-17T18:11:02Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "digital",
+     "cartoon"
+    ],
+    "buildings": [
+     "none"
+    ],
+    "characters": [
+     "woman",
+     "falling leaves"
+    ],
+    "colors": [
+     "fall",
+     "urban"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "centered",
+     "front-facing"
+    ],
+    "lighting": [
+     "natural",
+     "bright"
+    ],
+    "setting": [
+     "fall",
+     "urban"
+    ],
+    "terrain": [
+     "ground",
+     "leaves"
+    ],
+    "text": [
+     "thanksgiving"
+    ],
+    "ui": [
+     "shopping bag",
+     "text"
+    ]
+   }
+  },
   "cef0bdc1e24afc40efc83fbdd3d7443b392664cb66f6c8994fa77a9d0539959d": {
    "first_seen": "2026-12-17T03:59:15Z",
    "model": "qwen2.5vl:3b",
@@ -4669,21 +4850,48 @@
    }
   },
   "d25063041668ff244f4fc30a4082f7b73deaa3adadc8dc861fca37a3c9fab983": {
+   "analyzed_at": "2026-12-17T18:11:02Z",
    "first_seen": "2026-12-16T15:57:04Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "workbench",
+     "electronics cabinet"
+    ],
+    "art_style": [
+     "cartoon",
+     "3d"
+    ],
     "buildings": [
      "workbench",
-     "electronics setup"
+     "electronics cabinet"
     ],
-    "characters": [],
+    "characters": [
+     "robot"
+    ],
+    "colors": [
+     "purple",
+     "orange",
+     "yellow",
+     "green"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
      "workbench",
      "tools",
      "electronics"
     ],
+    "lighting": [
+     "indoor lighting"
+    ],
     "setting": [
      "indoor"
+    ],
+    "terrain": [
+     "floor"
     ],
     "text": [
      "s",
@@ -4691,7 +4899,7 @@
     ],
     "ui": [
      "computer screen",
-     "tools"
+     "text"
     ]
    }
   },
@@ -5281,28 +5489,41 @@
    }
   },
   "f9d249c3e11b9a1ff22e6ec82a88dcfd726ec476d127043844d39d7adf433a84": {
+   "analyzed_at": "2026-12-17T18:11:02Z",
    "first_seen": "2026-12-17T03:59:15Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [],
+    "art_style": [
+     "cartoon"
+    ],
     "buildings": [],
     "characters": [
-     "person",
-     "figure"
+     "person"
+    ],
+    "colors": [
+     "space"
+    ],
+    "environmental_density": [
+     "sparse"
     ],
     "layout": [
-     "centered",
      "central"
     ],
+    "lighting": [
+     "dark"
+    ],
     "setting": [
-     "space",
+     "space"
+    ],
+    "terrain": [
      "earth"
     ],
     "text": [
      "???"
     ],
     "ui": [
-     "asteroid",
-     "black hole",
      "question marks"
     ]
    }
@@ -6217,31 +6438,48 @@
   "10775691788": {
    "hashes": [
     "f9d249c3e11b9a1ff22e6ec82a88dcfd726ec476d127043844d39d7adf433a84",
-    "32b8f4e03e1c0298b73d5b6f79f4a2b565c4b7992aa963f3fa6f12fcecfcda6d"
+    "32b8f4e03e1c0298b73d5b6f79f4a2b565c4b7992aa963f3fa6f12fcecfcda6d",
+    "5cde89a46a527333f117b81921f3033c25886ed6f39ee4c36df6e21406ae6225"
    ],
    "name": "Throw An Egg Into Space",
    "tags": {
+    "architecture": [],
+    "art_style": [
+     "cartoon"
+    ],
     "buildings": [],
     "characters": [
      "person",
-     "figure",
      "hands"
     ],
+    "colors": [
+     "space",
+     "blue",
+     "red"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
     "layout": [
-     "centered",
-     "central"
+     "central",
+     "centered"
+    ],
+    "lighting": [
+     "dark",
+     "bright"
     ],
     "setting": [
-     "space",
-     "earth"
+     "space"
+    ],
+    "terrain": [
+     "earth",
+     "sky"
     ],
     "text": [
      "???",
      "your egg"
     ],
     "ui": [
-     "asteroid",
-     "black hole",
      "question marks",
      "arrow"
     ]
@@ -6316,26 +6554,54 @@
    ],
    "name": "Build an AI",
    "tags": {
+    "architecture": [
+     "metal",
+     "brick",
+     "workbench",
+     "electronics cabinet"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "brick",
-     "windowed",
+     "windows",
      "workbench",
-     "electronics setup"
+     "electronics cabinet"
     ],
     "characters": [
      "person",
-     "holding mug"
+     "robot"
+    ],
+    "colors": [
+     "purple",
+     "blue",
+     "green",
+     "yellow",
+     "orange"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
-     "open",
-     "organized",
+     "industrial",
      "workbench",
      "tools",
      "electronics"
     ],
+    "lighting": [
+     "evening",
+     "industrial",
+     "indoor lighting"
+    ],
     "setting": [
      "industrial",
      "indoor"
+    ],
+    "terrain": [
+     "floor",
+     "brick wall"
     ],
     "text": [
      "100",
@@ -6345,9 +6611,8 @@
     ],
     "ui": [
      "monitor",
-     "display",
-     "computer screen",
-     "tools"
+     "text",
+     "computer screen"
     ]
    }
   },
@@ -6829,29 +7094,56 @@
    ],
    "name": "[\u23f0UPDATE\ud83d\udcd6] Anime Adventures",
    "tags": {
-    "architecture": [],
-    "art_style": [],
+    "architecture": [
+     "storefront",
+     "sign"
+    ],
+    "art_style": [
+     "cartoon",
+     "digital"
+    ],
     "buildings": [
-     "summon"
+     "storefront",
+     "sign",
+     "window"
     ],
     "characters": [
-     "wizard"
+     "wizard",
+     "bird",
+     "tree"
     ],
-    "colors": [],
-    "environmental_density": [],
+    "colors": [
+     "dark",
+     "blue",
+     "green",
+     "yellow"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
-     "action"
+     "central",
+     "vertical"
     ],
-    "lighting": [],
+    "lighting": [
+     "night",
+     "dark"
+    ],
     "setting": [
-     "city"
+     "city",
+     "night"
     ],
-    "terrain": [],
+    "terrain": [
+     "street",
+     "sidewalk"
+    ],
     "text": [
      "summon"
     ],
     "ui": [
-     "summon screen"
+     "summon",
+     "percentage",
+     "icons"
     ]
    }
   },
@@ -7316,6 +7608,8 @@
    ],
    "name": "[\ud83d\udd25EP 82] Toilet Tower Defense",
    "tags": {
+    "architecture": [],
+    "art_style": [],
     "buildings": [
      "christmas tree",
      "house",
@@ -7328,6 +7622,8 @@
      "mechanical",
      "golden"
     ],
+    "colors": [],
+    "environmental_density": [],
     "layout": [
      "centered",
      "foreground",
@@ -7336,12 +7632,14 @@
      "front",
      "frontal"
     ],
+    "lighting": [],
     "setting": [
      "winter",
      "mountain",
      "snow",
      "city"
     ],
+    "terrain": [],
     "text": [],
     "ui": [
      "none",
@@ -7353,42 +7651,71 @@
   },
   "5203828273": {
    "hashes": [
-    "3c89cf2edb3f74f3161acd30345b91f40b962a5857bb6ceb18304ef7af74907b",
-    "1e0634ab3996942b03ca5ece2fa1ca3ca71eca097c56fd933ee06e33f13f45cd"
+    "84e9fe005a2087d6b9d4e4e212e6f550dfd3d214450e9b5001b8517b52e33ee6",
+    "cdd05e98f628e38a10f25a166ea45f94058591e160900d76b1678bb7e706420b"
    ],
    "name": "[DAY 5\ud83c\udf81] Dress To Impress",
    "tags": {
-    "buildings": [],
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon",
+     "digital"
+    ],
+    "buildings": [
+     "none"
+    ],
     "characters": [
-     "frost queen",
      "female",
+     "frost queen",
      "woman",
      "falling leaves"
     ],
+    "colors": [
+     "blue",
+     "white",
+     "green",
+     "fall",
+     "urban"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
+     "central",
+     "focus",
      "centered",
-     "focal",
-     "foreground"
+     "front-facing"
+    ],
+    "lighting": [
+     "cold",
+     "glowing",
+     "natural",
+     "bright"
     ],
     "setting": [
-     "night",
+     "winter",
+     "snowy",
+     "fall",
+     "urban"
+    ],
+    "terrain": [
      "snow",
      "ice",
-     "fall",
-     "outdoor"
+     "ground",
+     "leaves"
     ],
     "text": [
-     "dress impress",
      "winter update",
      "26",
      "thanksgiving"
     ],
     "ui": [
      "logo",
-     "title",
-     "number",
-     "shopping bag",
-     "text"
+     "text",
+     "shopping bag"
     ]
    }
   },
@@ -8284,6 +8611,10 @@
    "day": "2026-12-17",
    "hash": "580290ba0d478bc4417f0ffa04090406c670104f1ec97fd4c2409e9c5078cff1"
   },
+  "https://tr.rbxcdn.com/180DAY-5cf5293686e06201bd3e611f57a9976e/768/432/Image/Png/noFilter": {
+   "day": "2026-12-17",
+   "hash": "84e9fe005a2087d6b9d4e4e212e6f550dfd3d214450e9b5001b8517b52e33ee6"
+  },
   "https://tr.rbxcdn.com/180DAY-62fa03d6928282f22d0699a2043f38d2/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "9a20e66b67693e693b9d9b870065a497a2315f7e8bee999286b38f8ee9bb2936"
@@ -8291,6 +8622,10 @@
   "https://tr.rbxcdn.com/180DAY-655325de43b0460b5d4dcfd1fe6cb6ab/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "0c232d2310c3c958f60f0184131cd79809b5dee54c2120cf018529a905167904"
+  },
+  "https://tr.rbxcdn.com/180DAY-65e37d76f40e5021ffdab69d67ec4fef/768/432/Image/Png/noFilter": {
+   "day": "2026-12-17",
+   "hash": "cdd05e98f628e38a10f25a166ea45f94058591e160900d76b1678bb7e706420b"
   },
   "https://tr.rbxcdn.com/180DAY-691af1a149a5a1e8511ceb5640214b01/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -8335,6 +8670,10 @@
   "https://tr.rbxcdn.com/180DAY-875b2a6dc156ce6dd64eb637e73238ce/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "5f724241c1b7df8697d779fa73079388b2e4fe0bc56fc3ae3666bcaa6d4ac076"
+  },
+  "https://tr.rbxcdn.com/180DAY-89a83b6e1c34aa9cf644467a49b7af19/768/432/Image/Png/noFilter": {
+   "day": "2026-12-17",
+   "hash": "d25063041668ff244f4fc30a4082f7b73deaa3adadc8dc861fca37a3c9fab983"
   },
   "https://tr.rbxcdn.com/180DAY-a033b2c17e19e1f2c4ca00d21999d865/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -8386,7 +8725,7 @@
   },
   "https://tr.rbxcdn.com/180DAY-c5c9170c51126dc09d6c7034ed40a1d9/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
-   "hash": "32b8f4e03e1c0298b73d5b6f79f4a2b565c4b7992aa963f3fa6f12fcecfcda6d"
+   "hash": "5cde89a46a527333f117b81921f3033c25886ed6f39ee4c36df6e21406ae6225"
   },
   "https://tr.rbxcdn.com/180DAY-c9926599a70b0e7e3a8ea6e7bc5d3e93/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -8411,6 +8750,10 @@
   "https://tr.rbxcdn.com/180DAY-e2356d2a6e3f4f54ebe357a482be2ee8/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "36ebc52851290fc943e718b87afa06424e06f76a63db0a6c7921b9a9a5a01f95"
+  },
+  "https://tr.rbxcdn.com/180DAY-ebbf9fa6b310c70f44c0b89dfccffd3e/768/432/Image/Png/noFilter": {
+   "day": "2026-12-17",
+   "hash": "57668affb27d923ca7a87e464b845baa8c9ffcdf6ca1755ddba823a95f32d77f"
   },
   "https://tr.rbxcdn.com/180DAY-ec5afc8de520df59d0229ef8c22d0c0c/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
