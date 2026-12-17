@@ -2155,398 +2155,148 @@
     ],
     "Strategy": [
       {
-        "id": "building-cooperation",
-        "title": "Two Rooftops",
-        "player_action": "Trade turns placing gutter pieces so one shared rain stream waters both rooftop gardens.",
-        "design_focus": "Preview flow across both roofs and clearly indicate whose turn it is.",
-        "source_universe_ids": [
-          1176784616,
-          7660436108,
-          10776693015
-        ],
-        "buildability": "shared",
-        "build_note": "Roofs and terraces are terrain; shared placement and flow previews are mechanics.",
+        "id": "idea-05fa88474db3f4e9",
+        "title": "Dynamic Skybase",
+        "player_action": "Build and control a futuristic base.",
+        "design_focus": "Building blocks form structures, elevator height changes.",
         "design": {
           "kind": "progression",
-          "opening": "Show both players how to place one gutter and preview a stream on the smaller practice roof.",
-          "systems": "Both players can edit designated ends of a shared route. The server owns placement and both see the predicted flow and plant responses.",
-          "release_content": "Practice roof, side-by-side houses and staggered terraces. Provide a solo practice route and two-player courses that require both ends.",
-          "return_hook": "Try alternate partner routes that water both gardens with fewer pieces.",
-          "playtest": "Two players complete each shared course, undo a piece and verify both previews update. Confirm solo practice remains usable.",
-          "locations": [
-            "Practice Roof",
-            "Side by Side Houses",
-            "Staggered Terraces"
-          ],
+          "opening": "Choose a starting base on a rooftop.",
+          "systems": "Construct buildings, control elevators, and defend. Defend against alien invasions, unlock new buildings. Team up with friends to defend against alien invasions.",
+          "return_hook": "Change base's layout, control elevators to different heights.",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "On the practice roof, place a gutter and preview the stream alone.",
-              "expected": "The solo practice roof previews flow toward the planter."
+              "action": "Choose a starting base on a rooftop.",
+              "expected": "Building blocks form structures, elevator height changes."
             },
             {
               "id": "core-loop",
-              "action": "With two players, water both gardens on each shared course, then undo a piece.",
-              "expected": "Both players see each edit and the updated flow preview."
+              "action": "Build and control a futuristic base.",
+              "expected": "Construct buildings, control elevators, and defend."
             },
             {
               "id": "location-1",
-              "location": "Practice Roof",
-              "action": "Travel from spawn to Practice Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Base Yard",
+              "action": "Travel from spawn to Base Yard and try the main activity.",
+              "expected": "Base Yard is reachable. Building blocks form structures, elevator height changes."
             },
             {
               "id": "location-2",
-              "location": "Side by Side Houses",
-              "action": "Travel from spawn to Side by Side Houses and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Alien Base",
+              "action": "Travel from spawn to Alien Base and try the main activity.",
+              "expected": "Alien Base is reachable. Building blocks form structures, elevator height changes."
             },
             {
               "id": "location-3",
-              "location": "Staggered Terraces",
-              "action": "Travel from spawn to Staggered Terraces and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Elevator Lobby",
+              "action": "Travel from spawn to Elevator Lobby and try the main activity.",
+              "expected": "Elevator Lobby is reachable. Building blocks form structures, elevator height changes."
             }
+          ],
+          "locations": [
+            "Base Yard",
+            "Alien Base",
+            "Elevator Lobby"
           ],
           "world_shape": {
             "shape": "rooftops",
             "size_x": 256,
             "size_z": 256,
             "max_height_studs": 64,
-            "terrain": "A practice roof plus side-by-side houses and staggered terraces."
+            "terrain": "Rooftops with grass and dirt paths, blue sky in the background"
           },
           "mechanics": {
             "kind": "progression",
-            "opening": "Show both players how to place one gutter and preview a stream on the smaller practice roof.",
-            "systems": "Both players can edit designated ends of a shared route. The server owns placement and both see the predicted flow and plant responses.",
-            "return_hook": "Try alternate partner routes that water both gardens with fewer pieces.",
+            "opening": "Choose a starting base on a rooftop.",
+            "systems": "Construct buildings, control elevators, and defend. Defend against alien invasions, unlock new buildings. Team up with friends to defend against alien invasions.",
+            "return_hook": "Change base's layout, control elevators to different heights.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "On the practice roof, place a gutter and preview the stream alone.",
-                "expected": "The solo practice roof previews flow toward the planter."
+                "action": "Choose a starting base on a rooftop.",
+                "expected": "Building blocks form structures, elevator height changes."
               },
               {
                 "id": "core-loop",
-                "action": "With two players, water both gardens on each shared course, then undo a piece.",
-                "expected": "Both players see each edit and the updated flow preview."
+                "action": "Build and control a futuristic base.",
+                "expected": "Construct buildings, control elevators, and defend."
               }
             ]
           },
           "terrain": {
+            "locations": [
+              "Base Yard",
+              "Alien Base",
+              "Elevator Lobby"
+            ],
             "world_shape": {
               "shape": "rooftops",
               "size_x": 256,
               "size_z": 256,
               "max_height_studs": 64,
-              "terrain": "A practice roof plus side-by-side houses and staggered terraces."
+              "terrain": "Rooftops with grass and dirt paths, blue sky in the background"
             },
-            "locations": [
-              "Practice Roof",
-              "Side by Side Houses",
-              "Staggered Terraces"
-            ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Practice Roof",
-                "action": "Travel from spawn to Practice Roof and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Base Yard",
+                "action": "Travel from spawn to Base Yard and try the main activity.",
+                "expected": "Base Yard is reachable. Building blocks form structures, elevator height changes."
               },
               {
                 "id": "location-2",
-                "location": "Side by Side Houses",
-                "action": "Travel from spawn to Side by Side Houses and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Alien Base",
+                "action": "Travel from spawn to Alien Base and try the main activity.",
+                "expected": "Alien Base is reachable. Building blocks form structures, elevator height changes."
               },
               {
                 "id": "location-3",
-                "location": "Staggered Terraces",
-                "action": "Travel from spawn to Staggered Terraces and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Elevator Lobby",
+                "action": "Travel from spawn to Elevator Lobby and try the main activity.",
+                "expected": "Elevator Lobby is reachable. Building blocks form structures, elevator height changes."
               }
             ]
-          }
+          },
+          "release_content": "Base Yard, Alien Base, Elevator Lobby. Rooftops with grass and dirt paths, blue sky in the background",
+          "playtest": "Choose a starting base on a rooftop. Build and control a futuristic base. Building blocks form structures, elevator height changes. Change base's layout, control elevators to different heights."
         },
-        "rank_score": 0.9693,
+        "buildability": "shared",
+        "build_note": "Use the rooftops preset and three locations.",
+        "source_universe_ids": [
+          7660436108,
+          10776693015,
+          10780237328
+        ],
         "source_health": {
-          "avg_like_ratio": 0.9693,
-          "avg_visits_per_day": 776971.87,
+          "avg_like_ratio": 0.9549,
+          "avg_visits_per_day": 281833.94,
           "sources_with_rates": 3
         },
         "evidence": {
-          "1176784616": "2026-12-15T22:37:27+00:00",
-          "7660436108": "2026-12-15T22:37:37+00:00",
-          "10776693015": "2026-12-15T22:37:55+00:00"
-        }
-      },
-      {
-        "id": "defending",
-        "title": "Canal Signal Crew",
-        "player_action": "Place and rotate signal flags before each crossing to guide rafts away from hazards.",
-        "design_focus": "Preview the route and show exactly which flags changed it.",
-        "source_universe_ids": [
-          3183403065,
-          4778845442,
-          7660436108,
-          10776693015,
-          1176784616
-        ],
-        "buildability": "game_builder",
-        "build_note": "Raft routing, previews and junction feedback are mechanics; the canal is terrain.",
-        "design": {
-          "kind": "progression",
-          "opening": "Rotate one flag to move a practice raft away from a rock.",
-          "systems": "Flags redirect rafts at marked junctions. A preview shows the path, and the result highlights which junction caused a missed crossing.",
-          "release_content": "A training canal, a fork with two raft classes and an evening crossing with staggered departures. Allow retries from each canal entrance.",
-          "return_hook": "Replay finished crossings with fewer flags or safer routes.",
-          "playtest": "Complete each crossing, deliberately misroute a raft and verify the highlighted junction lets the player fix it.",
-          "locations": [
-            "Training Canal",
-            "Forked Canal",
-            "Evening Crossing"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Rotate one flag in the training canal.",
-              "expected": "The preview and the raft both turn away from the rock."
-            },
-            {
-              "id": "core-loop",
-              "action": "Deliberately misroute a raft and correct the crossing.",
-              "expected": "The game highlights the responsible junction and the corrected route clears the crossing."
-            },
-            {
-              "id": "location-1",
-              "location": "Training Canal",
-              "action": "Travel from spawn to Training Canal and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Forked Canal",
-              "action": "Travel from spawn to Forked Canal and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Evening Crossing",
-              "action": "Travel from spawn to Evening Crossing and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "canal",
-            "size_x": 512,
-            "size_z": 96,
-            "max_height_studs": 32,
-            "terrain": "A straight canal with marked junctions, forks and staggered crossings."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "Rotate one flag to move a practice raft away from a rock.",
-            "systems": "Flags redirect rafts at marked junctions. A preview shows the path, and the result highlights which junction caused a missed crossing.",
-            "return_hook": "Replay finished crossings with fewer flags or safer routes.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Rotate one flag in the training canal.",
-                "expected": "The preview and the raft both turn away from the rock."
-              },
-              {
-                "id": "core-loop",
-                "action": "Deliberately misroute a raft and correct the crossing.",
-                "expected": "The game highlights the responsible junction and the corrected route clears the crossing."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "canal",
-              "size_x": 512,
-              "size_z": 96,
-              "max_height_studs": 32,
-              "terrain": "A straight canal with marked junctions, forks and staggered crossings."
-            },
-            "locations": [
-              "Training Canal",
-              "Forked Canal",
-              "Evening Crossing"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Training Canal",
-                "action": "Travel from spawn to Training Canal and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Forked Canal",
-                "action": "Travel from spawn to Forked Canal and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Evening Crossing",
-                "action": "Travel from spawn to Evening Crossing and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
+          "7660436108": "2026-12-17T20:42:36+00:00",
+          "10776693015": "2026-12-17T20:42:52+00:00",
+          "10780237328": "2026-12-17T20:42:59+00:00"
         },
-        "rank_score": 0.9394,
-        "source_health": {
-          "avg_like_ratio": 0.9394,
-          "avg_visits_per_day": 1768975.89,
-          "sources_with_rates": 5
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0
         },
-        "evidence": {
-          "3183403065": "2026-12-15T22:37:30+00:00",
-          "4778845442": "2026-12-15T22:37:34+00:00",
-          "7660436108": "2026-12-15T22:37:37+00:00",
-          "10776693015": "2026-12-15T22:37:55+00:00",
-          "1176784616": "2026-12-15T22:37:27+00:00"
-        }
-      },
-      {
-        "id": "puzzles-rounds",
-        "title": "Postcard Relay",
-        "player_action": "Rotate shutters to match a shadow in three short rounds with different starting angles.",
-        "design_focus": "Show the target beside the moving shadow and make restarts immediate.",
-        "source_universe_ids": [
-          3183403065,
-          4778845442
-        ],
-        "buildability": "game_builder",
-        "build_note": "Shutter rounds, timing and mismatch feedback are mechanics; the galleries are small terrain.",
-        "design": {
-          "kind": "rounds",
-          "opening": "Match a sample shadow before joining the first scored shutter round.",
-          "systems": "Each round changes the starting angles and target. Server timing ties submitted silhouettes to the current round and provides clear mismatch feedback.",
-          "release_content": "Practice gallery plus easy, moving-light and overlap rounds. Include countdown, accessible targets, results and reset after all three rounds.",
-          "return_hook": "Replay to improve solve time across different starting arrangements.",
-          "playtest": "Solve all three rounds, allow one to time out in a second match and verify the next match resets shutters and score.",
-          "locations": [
-            "Practice Gallery",
-            "Easy Gallery",
-            "Moving Light Gallery",
-            "Overlap Gallery"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Match the sample shadow, then join a scored round.",
-              "expected": "The sample confirms success and the round shows its target."
-            },
-            {
-              "id": "core-loop",
-              "action": "Solve all three rounds, let a later round time out, then start a new match.",
-              "expected": "Results record the time-out and the new match starts with reset shutters and score."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Gallery",
-              "action": "Travel from spawn to Practice Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Easy Gallery",
-              "action": "Travel from spawn to Easy Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Moving Light Gallery",
-              "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-4",
-              "location": "Overlap Gallery",
-              "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "galleries",
-            "size_x": 256,
-            "size_z": 256,
-            "max_height_studs": 32,
-            "terrain": "A practice gallery plus easy, moving-light and overlap round galleries."
-          },
-          "mechanics": {
-            "kind": "rounds",
-            "opening": "Match a sample shadow before joining the first scored shutter round.",
-            "systems": "Each round changes the starting angles and target. Server timing ties submitted silhouettes to the current round and provides clear mismatch feedback.",
-            "return_hook": "Replay to improve solve time across different starting arrangements.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Match the sample shadow, then join a scored round.",
-                "expected": "The sample confirms success and the round shows its target."
-              },
-              {
-                "id": "core-loop",
-                "action": "Solve all three rounds, let a later round time out, then start a new match.",
-                "expected": "Results record the time-out and the new match starts with reset shutters and score."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "galleries",
-              "size_x": 256,
-              "size_z": 256,
-              "max_height_studs": 32,
-              "terrain": "A practice gallery plus easy, moving-light and overlap round galleries."
-            },
-            "locations": [
-              "Practice Gallery",
-              "Easy Gallery",
-              "Moving Light Gallery",
-              "Overlap Gallery"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Practice Gallery",
-                "action": "Travel from spawn to Practice Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Easy Gallery",
-                "action": "Travel from spawn to Easy Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Moving Light Gallery",
-                "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-4",
-                "location": "Overlap Gallery",
-                "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
+        "primary_mechanic": "building",
+        "crossover": null,
+        "cosmetic_option": "Unlock alien invasion special effects.",
+        "scores": {
+          "originality": 70,
+          "player_demand": 63,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
         },
-        "rank_score": 0.8945,
-        "source_health": {
-          "avg_like_ratio": 0.8945,
-          "avg_visits_per_day": 3256981.93,
-          "sources_with_rates": 2
-        },
-        "evidence": {
-          "3183403065": "2026-12-15T22:37:30+00:00",
-          "4778845442": "2026-12-15T22:37:34+00:00"
-        }
+        "rank_score": 0.7795,
+        "generated_at_utc": "2026-12-17T20:42:59+00:00",
+        "generator": "qwen2.5vl:3b"
       }
     ],
     "Survival": [
