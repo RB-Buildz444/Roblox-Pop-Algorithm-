@@ -2803,6 +2803,179 @@
         "generated_at_utc": "2026-12-17T01:21:17+00:00",
         "generator": "qwen2.5vl:3b"
       }
+    ],
+    "Shopping": [
+      {
+        "id": "idea-46050f2a6a48bf4a",
+        "title": "Pixel Park",
+        "player_action": "Create Your Own Park",
+        "design_focus": "Your park gains a glowing green glow",
+        "design": {
+          "kind": "open_ended",
+          "opening": "Start with a simple park layout",
+          "systems": "Customize paths, green areas, and buildings Unlock new tree types, park features, and interactive games Collaborate with friends to expand the park Keep all spaces freely accessible. Participation is optional.",
+          "return_hook": "Choose different starting designs and see how they interact",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Start with a simple park layout",
+              "expected": "Your park gains a glowing green glow"
+            },
+            {
+              "id": "core-loop",
+              "action": "Create Your Own Park",
+              "expected": "Customize paths, green areas, and buildings"
+            },
+            {
+              "id": "location-1",
+              "location": "Central Park",
+              "action": "Travel from spawn to Central Park and try the main activity.",
+              "expected": "Central Park is reachable. Your park gains a glowing green glow"
+            },
+            {
+              "id": "location-2",
+              "location": "Green Hill",
+              "action": "Travel from spawn to Green Hill and try the main activity.",
+              "expected": "Green Hill is reachable. Your park gains a glowing green glow"
+            },
+            {
+              "id": "location-3",
+              "location": "Streetview Square",
+              "action": "Travel from spawn to Streetview Square and try the main activity.",
+              "expected": "Streetview Square is reachable. Your park gains a glowing green glow"
+            }
+          ],
+          "locations": [
+            "Central Park",
+            "Green Hill",
+            "Streetview Square"
+          ],
+          "world_shape": {
+            "shape": "street",
+            "size_x": 512,
+            "size_z": 512,
+            "max_height_studs": 48,
+            "terrain": "A street with grassy plots and pathways, connecting small parks"
+          },
+          "mechanics": {
+            "kind": "open_ended",
+            "opening": "Start with a simple park layout",
+            "systems": "Customize paths, green areas, and buildings Unlock new tree types, park features, and interactive games Collaborate with friends to expand the park Keep all spaces freely accessible. Participation is optional.",
+            "return_hook": "Choose different starting designs and see how they interact",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Start with a simple park layout",
+                "expected": "Your park gains a glowing green glow"
+              },
+              {
+                "id": "core-loop",
+                "action": "Create Your Own Park",
+                "expected": "Customize paths, green areas, and buildings"
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Central Park",
+              "Green Hill",
+              "Streetview Square"
+            ],
+            "world_shape": {
+              "shape": "street",
+              "size_x": 512,
+              "size_z": 512,
+              "max_height_studs": 48,
+              "terrain": "A street with grassy plots and pathways, connecting small parks"
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Central Park",
+                "action": "Travel from spawn to Central Park and try the main activity.",
+                "expected": "Central Park is reachable. Your park gains a glowing green glow"
+              },
+              {
+                "id": "location-2",
+                "location": "Green Hill",
+                "action": "Travel from spawn to Green Hill and try the main activity.",
+                "expected": "Green Hill is reachable. Your park gains a glowing green glow"
+              },
+              {
+                "id": "location-3",
+                "location": "Streetview Square",
+                "action": "Travel from spawn to Streetview Square and try the main activity.",
+                "expected": "Streetview Square is reachable. Your park gains a glowing green glow"
+              }
+            ]
+          },
+          "release_content": "Central Park, Green Hill, Streetview Square. A street with grassy plots and pathways, connecting small parks",
+          "playtest": "Start with a simple park layout Create Your Own Park Your park gains a glowing green glow Choose different starting designs and see how they interact"
+        },
+        "buildability": "shared",
+        "build_note": "Use the street preset and three locations.",
+        "source_universe_ids": [
+          2711375305,
+          7554119808,
+          8965805202
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.8946,
+          "avg_visits_per_day": 1746133.96,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "2711375305": "2026-12-17T12:57:21+00:00",
+          "7554119808": "2026-12-17T12:57:28+00:00",
+          "8965805202": "2026-12-17T12:57:31+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0,
+          "visual": {
+            "virtual": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "virtual": 1
+            },
+            "layout": {
+              "centered": 1,
+              "grid": 1
+            },
+            "characters": {
+              "avatar": 1,
+              "robot": 1
+            },
+            "ui": {
+              "equip": 1,
+              "icons": 1,
+              "text": 1
+            },
+            "text": {
+              "animation packs": 1,
+              "clothing": 1,
+              "equip": 1,
+              "featured": 1
+            }
+          }
+        },
+        "primary_mechanic": "creating",
+        "crossover": null,
+        "cosmetic_option": "Unlock park-themed avatars",
+        "scores": {
+          "originality": 88,
+          "player_demand": 60,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.8131,
+        "generated_at_utc": "2026-12-17T12:57:50+00:00",
+        "generator": "qwen2.5vl:3b"
+      }
     ]
   },
   "reserves": {}
