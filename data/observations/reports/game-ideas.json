@@ -162,252 +162,240 @@
     ],
     "Adventure": [
       {
-        "id": "exploring-survival",
-        "title": "Whiteout Beacons",
-        "player_action": "Follow pulse beacons through fog and warm up at shelters before seeking the next beacon.",
-        "design_focus": "Show signal direction and remaining warmth without requiring sound.",
-        "source_universe_ids": [
-          7018190066,
-          10774617307
-        ],
-        "buildability": "shared",
-        "build_note": "Sectors and shelters are terrain; beacons, warmth and checkpoints are mechanics.",
+        "id": "idea-40cb0d04f9a989e4",
+        "title": "Building Beast Boosts",
+        "player_action": "Collect building parts to create and upgrade beasts",
+        "design_focus": "A beast appears as parts are collected.",
         "design": {
           "kind": "progression",
-          "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
-          "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
-          "release_content": "Three linked sectors: depot yard, fog lane and ridge. Each has two beacons and a rest point, with a shortcut between the last two shelters.",
-          "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
-          "playtest": "Reach each sector with sound muted, run out of warmth once and verify restart from the last shelter.",
-          "locations": [
-            "Depot Yard",
-            "Fog Lane",
-            "Beacon Ridge"
-          ],
+          "opening": "Choose a building part and craft a beast",
+          "systems": "Parts increase beast strength, stamina, and agility Complete building projects for rewards in the \"Beast Market\" Trade building parts with other players for better beasts.",
+          "return_hook": "Craft a new beast or upgrade an existing one.",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Mute sound and use a beacon to reach the next shelter.",
-              "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+              "action": "Choose a building part and craft a beast",
+              "expected": "A beast appears as parts are collected."
             },
             {
               "id": "core-loop",
-              "action": "Visit all sectors and deliberately run out of warmth.",
-              "expected": "The player restarts at the last shelter and can retry the crossing."
+              "action": "Collect building parts to create and upgrade beasts",
+              "expected": "Parts increase beast strength, stamina, and agility"
             },
             {
               "id": "location-1",
-              "location": "Depot Yard",
-              "action": "Travel from spawn to Depot Yard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Rust Factory",
+              "action": "Travel from spawn to Rust Factory and try the main activity.",
+              "expected": "Rust Factory is reachable. A beast appears as parts are collected."
             },
             {
               "id": "location-2",
-              "location": "Fog Lane",
-              "action": "Travel from spawn to Fog Lane and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Megalodon Workshop",
+              "action": "Travel from spawn to Megalodon Workshop and try the main activity.",
+              "expected": "Megalodon Workshop is reachable. A beast appears as parts are collected."
             },
             {
               "id": "location-3",
-              "location": "Beacon Ridge",
-              "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Dragon Forge",
+              "action": "Travel from spawn to Dragon Forge and try the main activity.",
+              "expected": "Dragon Forge is reachable. A beast appears as parts are collected."
             }
           ],
+          "locations": [
+            "Rust Factory",
+            "Megalodon Workshop",
+            "Dragon Forge"
+          ],
           "world_shape": {
-            "shape": "depot",
+            "shape": "drift_basin",
             "size_x": 384,
             "size_z": 384,
             "max_height_studs": 48,
-            "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
+            "terrain": "Construction site and workshop"
           },
           "mechanics": {
             "kind": "progression",
-            "opening": "Find a visible beacon beside the first shelter, then carry warmth into the first fog crossing.",
-            "systems": "Beacons show direction through movement and color, and shelters refill warmth. Inventory and shelter checkpoints give a recoverable route choice.",
-            "return_hook": "Return to follow the alternate beacon routes and find missed shelters.",
+            "opening": "Choose a building part and craft a beast",
+            "systems": "Parts increase beast strength, stamina, and agility Complete building projects for rewards in the \"Beast Market\" Trade building parts with other players for better beasts.",
+            "return_hook": "Craft a new beast or upgrade an existing one.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Mute sound and use a beacon to reach the next shelter.",
-                "expected": "The beacon gives a visible direction cue and the shelter restores warmth."
+                "action": "Choose a building part and craft a beast",
+                "expected": "A beast appears as parts are collected."
               },
               {
                 "id": "core-loop",
-                "action": "Visit all sectors and deliberately run out of warmth.",
-                "expected": "The player restarts at the last shelter and can retry the crossing."
+                "action": "Collect building parts to create and upgrade beasts",
+                "expected": "Parts increase beast strength, stamina, and agility"
               }
             ]
           },
           "terrain": {
+            "locations": [
+              "Rust Factory",
+              "Megalodon Workshop",
+              "Dragon Forge"
+            ],
             "world_shape": {
-              "shape": "depot",
+              "shape": "drift_basin",
               "size_x": 384,
               "size_z": 384,
               "max_height_studs": 48,
-              "terrain": "A depot yard, a fog lane and a ridge, each with beacons and a rest point."
+              "terrain": "Construction site and workshop"
             },
-            "locations": [
-              "Depot Yard",
-              "Fog Lane",
-              "Beacon Ridge"
-            ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Depot Yard",
-                "action": "Travel from spawn to Depot Yard and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Rust Factory",
+                "action": "Travel from spawn to Rust Factory and try the main activity.",
+                "expected": "Rust Factory is reachable. A beast appears as parts are collected."
               },
               {
                 "id": "location-2",
-                "location": "Fog Lane",
-                "action": "Travel from spawn to Fog Lane and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Megalodon Workshop",
+                "action": "Travel from spawn to Megalodon Workshop and try the main activity.",
+                "expected": "Megalodon Workshop is reachable. A beast appears as parts are collected."
               },
               {
                 "id": "location-3",
-                "location": "Beacon Ridge",
-                "action": "Travel from spawn to Beacon Ridge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Dragon Forge",
+                "action": "Travel from spawn to Dragon Forge and try the main activity.",
+                "expected": "Dragon Forge is reachable. A beast appears as parts are collected."
               }
             ]
-          }
+          },
+          "release_content": "Rust Factory, Megalodon Workshop, Dragon Forge. Construction site and workshop",
+          "playtest": "Choose a building part and craft a beast Collect building parts to create and upgrade beasts A beast appears as parts are collected. Craft a new beast or upgrade an existing one."
         },
-        "rank_score": 0.8984,
-        "source_health": {
-          "avg_like_ratio": 0.8984,
-          "avg_visits_per_day": 4912756.3,
-          "sources_with_rates": 2
-        },
-        "evidence": {
-          "7018190066": "2026-12-15T22:37:37+00:00",
-          "10774617307": "2026-12-15T22:37:51+00:00"
-        }
-      },
-      {
-        "id": "exploring-puzzles",
-        "title": "Echo Orchard Switches",
-        "player_action": "Find hidden trees with a handbell, then match their pitches on a small set of chimes.",
-        "design_focus": "Pair each pitch with a distinct shape and let players replay clues freely.",
+        "buildability": "shared",
+        "build_note": "Use the drift_basin preset and three locations.",
         "source_universe_ids": [
           7018190066,
-          10780718533
+          10563114921,
+          10765197069,
+          10776349250,
+          10776692342,
+          10777507700,
+          10777948861
         ],
-        "buildability": "shared",
-        "build_note": "Orchard, grove and ridge are terrain; bell clues and chime panels are mechanics.",
-        "design": {
-          "kind": "progression",
-          "opening": "Use the bell to find one tree and copy its pitch and shape at a nearby chime stand.",
-          "systems": "Found trees reveal replayable clues. Chime panels check an ordered sequence and explain a mismatch without consuming clues.",
-          "release_content": "An orchard clearing, a grove and a ridge. Add one local sequence in each area plus a final panel combining clues from all three.",
-          "return_hook": "Return for alternate chime panels and discover shortcuts between areas.",
-          "playtest": "Find clues with sound muted, enter a wrong sequence and solve the final panel using clues found in all three areas.",
-          "locations": [
-            "Orchard Clearing",
-            "Chime Grove",
-            "Chime Ridge"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Mute sound, find a tree and copy the shape clue at the chime stand.",
-              "expected": "The clue can be used without sound and the panel accepts the matching input."
-            },
-            {
-              "id": "core-loop",
-              "action": "Enter a wrong sequence, then solve the final panel using clues from all three areas.",
-              "expected": "The game shows the mismatch, keeps the clues and accepts the combined sequence."
-            },
-            {
-              "id": "location-1",
-              "location": "Orchard Clearing",
-              "action": "Travel from spawn to Orchard Clearing and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Chime Grove",
-              "action": "Travel from spawn to Chime Grove and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Chime Ridge",
-              "action": "Travel from spawn to Chime Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "open_world",
-            "size_x": 384,
-            "size_z": 384,
-            "max_height_studs": 48,
-            "terrain": "An orchard clearing, a grove and a ridge, each with a chime stand."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "Use the bell to find one tree and copy its pitch and shape at a nearby chime stand.",
-            "systems": "Found trees reveal replayable clues. Chime panels check an ordered sequence and explain a mismatch without consuming clues.",
-            "return_hook": "Return for alternate chime panels and discover shortcuts between areas.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Mute sound, find a tree and copy the shape clue at the chime stand.",
-                "expected": "The clue can be used without sound and the panel accepts the matching input."
-              },
-              {
-                "id": "core-loop",
-                "action": "Enter a wrong sequence, then solve the final panel using clues from all three areas.",
-                "expected": "The game shows the mismatch, keeps the clues and accepts the combined sequence."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "open_world",
-              "size_x": 384,
-              "size_z": 384,
-              "max_height_studs": 48,
-              "terrain": "An orchard clearing, a grove and a ridge, each with a chime stand."
-            },
-            "locations": [
-              "Orchard Clearing",
-              "Chime Grove",
-              "Chime Ridge"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Orchard Clearing",
-                "action": "Travel from spawn to Orchard Clearing and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Chime Grove",
-                "action": "Travel from spawn to Chime Grove and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Chime Ridge",
-                "action": "Travel from spawn to Chime Ridge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.8118,
         "source_health": {
-          "avg_like_ratio": 0.8118,
-          "avg_visits_per_day": 4891073.16,
-          "sources_with_rates": 2
+          "avg_like_ratio": 0.847,
+          "avg_visits_per_day": 15548948.81,
+          "sources_with_rates": 7
         },
         "evidence": {
-          "7018190066": "2026-12-15T22:37:37+00:00",
-          "10780718533": "2026-12-15T22:38:01+00:00"
-        }
+          "7018190066": "2026-12-17T23:07:51+00:00",
+          "10563114921": "2026-12-17T23:07:58+00:00",
+          "10765197069": "2026-12-17T23:07:58+00:00",
+          "10776349250": "2026-12-17T23:08:08+00:00",
+          "10776692342": "2026-12-17T23:08:08+00:00",
+          "10777507700": "2026-12-17T23:08:11+00:00",
+          "10777948861": "2026-12-17T23:08:11+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 2,
+          "video": {
+            "upgrade": 1
+          },
+          "video_avoid": {
+            "dead": 1
+          },
+          "visual": {
+            "school": 1,
+            "classroom": 1,
+            "blackboard": 1,
+            "city": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "blue sky": 1,
+              "city": 1,
+              "clouds": 1,
+              "dinosaur": 1
+            },
+            "layout": {
+              "central": 1,
+              "classroom": 1,
+              "horizontal": 1,
+              "landscape": 1
+            },
+            "buildings": {
+              "blackboard": 1,
+              "cacti": 1,
+              "classroom": 1,
+              "none": 1
+            },
+            "characters": {
+              "character holding egg": 1,
+              "construction workers": 1,
+              "dinosaur": 1,
+              "dragon": 1
+            },
+            "ui": {
+              "currency": 2,
+              "blackboard": 1,
+              "laser pointer": 1,
+              "money": 1
+            },
+            "text": {
+              "cloud dragon": 1,
+              "trex egg": 1
+            },
+            "art_style": {
+              "cartoon": 4,
+              "blocky": 1,
+              "pixel art": 1
+            },
+            "colors": {
+              "blue": 4,
+              "green": 3,
+              "orange": 3,
+              "purple": 2
+            },
+            "terrain": {
+              "grass": 3,
+              "blue sky": 1,
+              "flat": 1,
+              "ground": 1
+            },
+            "lighting": {
+              "daytime": 3,
+              "clear": 2,
+              "bright": 1,
+              "daylight": 1
+            },
+            "architecture": {
+              "blocky": 1,
+              "classroom": 1,
+              "classroom furniture": 1,
+              "clouds": 1
+            },
+            "environmental_density": {
+              "moderate": 4,
+              "sparse": 1
+            }
+          }
+        },
+        "primary_mechanic": "collecting",
+        "crossover": {
+          "genre": "Simulation",
+          "mechanic": "building"
+        },
+        "cosmetic_option": "Unlock upgrades for beasts using \"Breed Tokens\".",
+        "scores": {
+          "originality": 73,
+          "player_demand": 74,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 75
+        },
+        "rank_score": 0.7706,
+        "generated_at_utc": "2026-12-17T23:08:15+00:00",
+        "generator": "qwen2.5vl:3b"
       }
     ],
     "Obby & Platformer": [
