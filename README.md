@@ -1,6 +1,6 @@
 # The Collector
 
-Snapshots of Roblox's public charts and game details, every 3 hours, and
+Snapshots of Roblox's public charts and game details, every 30 minutes, and
 the research that turns those snapshots into game-design evidence.
 
 It answers one question: **which kinds of Roblox games are people actually
@@ -10,8 +10,8 @@ scripts are private to each game's creator, and no public API exposes them.
 
 ## How it runs
 
-- GitHub Actions, `.github/workflows/collect.yml`: cron `17 */3 * * *`
-  (every 3 hours, minute :17 UTC), 30-minute job timeout. Manual
+- GitHub Actions, `.github/workflows/collect.yml`: cron `7,37 * * * *`
+  (every 30 minutes, at :07 and :37 UTC; GitHub may delay or drop scheduled jobs), 30-minute job timeout. Manual
   `workflow_dispatch` also works. `python3 collector.py` with no
   dependencies beyond the standard library.
 - Each run fetches the explore-api charts, the top 25 of Top Playing Now,
@@ -120,7 +120,8 @@ readable — missing columns default to `""`).
 | `YYYY-Www.md` | `research.weekly_report` | Per-genre player ranges, week-over-week matches (matched by **calendar day**, not clock time), a "Prototype to test" suggestion when ≥3 matched games advertise a feature and grow faster than peers, and 7-day follow-ups on observed changes. |
 | `learning-state.json`, `learning.md` | `learning.refresh` | Next-day "will this game have more players tomorrow?" forecast per game (daily sample = first run starting 17:00–20:00 UTC, the slot the cron actually hits), squared-error scores vs a genre+size baseline, and smaller games (1–999 players) with ≥2 consecutive daily gains. Abandoned games are excluded from the sample and counted in the report. |
 | `builder-research.json` | `builder_research.report` | Games <1,000 typical players that are ≥20% above their 7-day baseline for 3 consecutive snapshots, with listing evidence and flat/declining peers. Includes `trend_summary` (up/down/flat/unknown over 24 h and 7 d) and `games_excluded_abandoned`. |
-| `thumbnail-vision.json` | `vision.refresh` | Checklist tags (setting/layout/buildings/characters/ui/text) for top-game and breakout-riser thumbnails from a small CPU vision model in the collect job, cached by picture hash, fail-soft. |
+| `thumbnail-vision.json` | `vision.refresh` | Checklist tags (setting/layout/buildings/characters/ui/text plus art style, colors, terrain, lighting, architecture and environmental density) for top-game and breakout-riser thumbnails from a small CPU vision model in the collect job, cached by picture hash, fail-soft. |
+| `world-research.json` | `world_research.report` | Environment-only, per-genre evidence brief: separately ranked popular and growing visual samples, distinct-game support counts, source IDs, and available gameplay-video praise/avoid cues. These are visual references, not verified map geometry or causal findings. |
 | `video-learning.json`, `video-learning.md` | `video_learning.refresh` | Map ideas learned from gameplay/review video transcripts (see below). |
 | `game-ideas.json` (schema v4) | `game_ideas.publish` | Up to five briefs per genre. Each has source IDs, ratings, a bounded world shape, a gameplay and terrain split and playtest checks. |
 | `idea-memory.json` | `idea_engine.compete` | Genre rotation, last snapshot, batch outcome and gameplay fingerprints. Rejected drafts stay out of the public shortlist. |
@@ -215,7 +216,7 @@ vision in the main collect job is separate and unaffected. The
 GitHub workflow (`.github/workflows/video-learning.yml`) is
 manual/diagnostic only — no schedule. Either way it stays separate
 from collection so YouTube blocking it can never break the
-3-hourly run. Each run studies 2 breakout-watchlist games + 1
+half-hourly run. Each run studies 2 breakout-watchlist games + 1
 popular benchmark in the same category where possible (categories
 rotate between runs; each game's role is recorded). For each game
 it searches related gameplay/review videos, checks caption

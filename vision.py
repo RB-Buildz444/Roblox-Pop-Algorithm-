@@ -37,7 +37,9 @@ TOP_LIMIT = 25
 MAX_PICTURES_PER_RUN = 40
 MAX_PICTURES_PER_GAME = 2
 TIME_BUDGET_SECONDS = 600
-CHECKLIST = ("setting", "layout", "buildings", "characters", "ui", "text")
+CHECKLIST = ("setting", "layout", "buildings", "characters", "ui", "text",
+             "art_style", "colors", "terrain", "lighting", "architecture", "environmental_density")
+TAG_VERSION = 2
 
 PROMPT = (
     "You are tagging a Roblox game thumbnail. Answer with ONLY a JSON object "
@@ -46,7 +48,11 @@ PROMPT = (
     "describing only what is visible: setting = place/biome, layout = how the "
     "scene is arranged, buildings = structures shown, characters = who/what "
     "is shown, ui = interface elements, text = exact words readable in the "
-    "picture. Use an empty list when nothing applies. No prose, no markdown."
+    "picture. art_style = visible rendering style; colors = dominant palette; "
+    "terrain = visible ground, water and landforms; lighting = visible light and mood; "
+    "architecture = visible structure styles; environmental_density = sparse, moderate, or dense scene features. "
+    "Order each list by prominence. Do not infer unseen map features, gameplay or materials. "
+    "Use an empty list when not visible. No prose, no markdown."
 )
 
 
@@ -156,6 +162,10 @@ def load_cache(path):
     return {"schema_version": 1, "entries": {}, "games": {}}
 
 
+def _current_entry(entry):
+    return entry is not None and entry.get("tag_version") == TAG_VERSION
+
+
 def refresh(directory, read_rows, describe=None, download=None,
             model=None, budget=TIME_BUDGET_SECONDS, now=None):
     """Tag uncached thumbnails for the sample; never raises.
@@ -200,9 +210,12 @@ def refresh(directory, read_rows, describe=None, download=None,
             for url in picture_urls(row):
                 saved = urls.get(url) or {}
                 digest = saved.get("hash") if saved.get("day") == stamp[:10] else None
-                if digest in cache["entries"]:
+                if digest and _current_entry(cache["entries"].get(digest)):
                     hashes.append(digest)
                     continue
+                # Keep old observations available while gradually enriching legacy entries.
+                if digest in cache["entries"] and digest not in hashes:
+                    hashes.append(digest)
                 if stopped or described >= MAX_PICTURES_PER_RUN:
                     break
                 if time.monotonic() - started >= budget:
@@ -220,7 +233,7 @@ def refresh(directory, read_rows, describe=None, download=None,
                 if not data or len(data) > 2_000_000:
                     continue
                 digest = hashlib.sha256(data).hexdigest()
-                if digest not in cache["entries"]:
+                if not _current_entry(cache["entries"].get(digest)):
                     try:
                         tags = parse_tags(describe(data))
                     except Exception as err:
@@ -229,13 +242,20 @@ def refresh(directory, read_rows, describe=None, download=None,
                         break
                     if tags is None:
                         continue
+                    old = cache["entries"].get(digest, {})
                     cache["entries"][digest] = {
-                        "tags": tags, "model": model, "first_seen": stamp,
+                        "tags": tags, "model": model, "first_seen": old.get("first_seen", stamp),
+                        "tag_version": TAG_VERSION, "analyzed_at": stamp,
                     }
                     described += 1
                 urls[url] = {"hash": digest, "day": stamp[:10]}
-                hashes.append(digest)
+                if digest not in hashes:
+                    hashes.append(digest)
             if hashes:
+                # A bounded refresh must not erase previously analyzed pictures.
+                for digest in cache["games"].get(uid, {}).get("hashes", []):
+                    if digest in cache["entries"] and digest not in hashes and len(hashes) < MAX_PICTURES_PER_GAME:
+                        hashes.append(digest)
                 merged = {key: [] for key in CHECKLIST}
                 for digest in hashes:
                     for key in CHECKLIST:

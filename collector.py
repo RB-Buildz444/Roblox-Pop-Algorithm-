@@ -17,6 +17,7 @@ import game_ideas
 import learning
 import research
 import vision
+import world_research
 from datetime import datetime, timedelta, timezone
 from research import RateLimited, rate_limit, retry_delay
 from pathlib import Path
@@ -240,6 +241,10 @@ def update_reports(directory, now, *, cooldown=False):
     # and fail-soft inside vision.refresh: it never blocks collection.
     if not cooldown:
         vision.refresh(directory, read_rows)
+    try:
+        world_research.report(directory, now, read_rows)
+    except Exception:
+        logging.exception("World Builder research could not refresh; will retry next run")
     # Reserve time for both model calls and the workflow's final push.
     if os.getenv("GITHUB_ACTIONS") and time.monotonic() - PROCESS_STARTED > 20 * 60:
         logging.warning("Deferring idea generation after a long collection")

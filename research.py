@@ -890,6 +890,7 @@ def weekly_report(directory, now, read_rows):
     categories = defaultdict(list)
     current_counts = defaultdict(list)
     followups = defaultdict(list)
+    followup_limit = 25
     # Item 4: per-chart movement (top-revisited is the retention chart).
     chart_counts = defaultdict(int)
     quality_counts = defaultdict(int)
@@ -924,14 +925,21 @@ def weekly_report(directory, now, read_rows):
             if base:
                 pair_genre = end_row["genre"] or "Unknown genre"
                 categories[pair_genre].append((base, end_row))
+        # One latest event per game/day; prefer substantive listing changes.
+        # Defer expensive peer comparisons until after selecting bounded examples.
+        events = {}
         for row in rows:
             changes = row.get("changes_observed")
-            if changes and now - timedelta(days=14) <= row["_time"] <= now - timedelta(days=7):
-                later = nearest_on_day(rows, row["_time"] + timedelta(days=7))
-                if later:
-                    followups[genre].append(f"- {label(row)} · {row['observed_at_utc']} · {changes} · "
-                                            f"{row['_count']:,} → {later['_count']:,} concurrent players"
-                                            + peer_context(history, row, later))
+            if not changes or not now - timedelta(days=14) <= row["_time"] <= now - timedelta(days=7):
+                continue
+            later = nearest_on_day(rows, row["_time"] + timedelta(days=7))
+            if not later:
+                continue
+            day = row["_time"].date()
+            priority = (changes.strip() != "updated_utc", row["_time"])
+            if day not in events or priority > events[day][0]:
+                events[day] = (priority, row, later)
+        followups[genre].extend(events.values())
     lines = ["# Weekly Roblox research", "", f"Updated {now.isoformat(timespec='minutes')}.",
              "Counts are snapshots. Week-over-week comparisons match by calendar day, "
              "not clock time, so drifted run times no longer break matching. "
@@ -964,7 +972,20 @@ def weekly_report(directory, now, read_rows):
                       f"Games with a week-over-week match: {matched_games}.", "",
                       suggestions[group], ""])
         if followups[genre]:
-            lines.extend(["Observed changes with a seven-day follow-up", "", *followups[genre], ""])
+            # Prefer distinct games and substantive events, then recent examples.
+            ordered = sorted(followups[genre], key=lambda event: event[0], reverse=True)
+            unique = {}
+            for event in ordered:
+                unique.setdefault(event[1]["universe_id"], event)
+            selected = list(unique.values())[:followup_limit]
+            lines.extend(["Observed changes with a seven-day follow-up", "",
+                          f"Showing {len(selected)} distinct games out of {len(unique)}; "
+                          f"{len(ordered)} game-day events matched. Raw observations retain full history.", ""])
+            for _, row, later in selected:
+                lines.append(f"- {label(row)} · {row['observed_at_utc']} · {row['changes_observed']} · "
+                             f"{row['_count']:,} → {later['_count']:,} concurrent players"
+                             + peer_context(history, row, later))
+            lines.append("")
     folder = directory / "reports"
     folder.mkdir(exist_ok=True)
     path = folder / f"{now:%G-W%V}.md"
