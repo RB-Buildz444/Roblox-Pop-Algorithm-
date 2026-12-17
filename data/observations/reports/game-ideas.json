@@ -2000,134 +2000,157 @@
     ],
     "Sports & Racing": [
       {
-        "id": "sports",
-        "title": "Kiteball Court",
-        "player_action": "Bounce a floating ball off angled walls into a moving hoop.",
-        "design_focus": "Use the ball's trail and an immediate score sound to make bank shots readable.",
-        "source_universe_ids": [
-          6931042565,
-          10770730129,
-          7529591378,
-          10155360168,
-          10767012496
-        ],
-        "buildability": "game_builder",
-        "build_note": "Possession, score and the match clock are server-owned; the courts are flat terrain.",
+        "id": "idea-d864bfe59dfae1a6",
+        "title": "Golf Pro Tour",
+        "player_action": "Strive for the lowest score.",
+        "design_focus": "Glowing green targets show the shortest shots.",
         "design": {
           "kind": "rounds",
-          "opening": "Let players practice a single bank shot before joining a short match.",
-          "systems": "Bounce angles and hoop movement determine scoring. The server owns possession, score and match clock.",
-          "release_content": "A practice court, a compact court and a wide court. Give the two match courts distinct wall angles and reset ball and scoreboard between matches.",
-          "return_hook": "Play either court and learn harder bank shots against other players.",
-          "playtest": "With two players, score on each court, reach the time limit and verify both players see the same result and can rematch.",
-          "locations": [
-            "Practice Court",
-            "Compact Court",
-            "Wide Court"
-          ],
+          "opening": "Start from the top of the hill.",
+          "systems": "Choose clubs and adjust your swing. Unlock higher club tiers and earn exclusive courses. Compete in tournaments with professional players. Reset scores, player state and timers before the next round.",
+          "return_hook": "Select different starting positions to optimize your score.",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Land a practice bank shot.",
-              "expected": "The ball trail shows the bounce and the player sees and hears the score."
+              "action": "Start from the top of the hill.",
+              "expected": "Glowing green targets show the shortest shots."
             },
             {
               "id": "core-loop",
-              "action": "With two players, score on each match court, let the timer expire, and start a rematch.",
-              "expected": "Both players see the same scores and result, and the rematch starts with a reset ball and scoreboard."
+              "action": "Strive for the lowest score.",
+              "expected": "Choose clubs and adjust your swing."
             },
             {
               "id": "location-1",
-              "location": "Practice Court",
-              "action": "Travel from spawn to Practice Court and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Golf Course Hilltop",
+              "action": "Travel from spawn to Golf Course Hilltop and try the main activity.",
+              "expected": "Golf Course Hilltop is reachable. Glowing green targets show the shortest shots."
             },
             {
               "id": "location-2",
-              "location": "Compact Court",
-              "action": "Travel from spawn to Compact Court and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Golf Club Summit",
+              "action": "Travel from spawn to Golf Club Summit and try the main activity.",
+              "expected": "Golf Club Summit is reachable. Glowing green targets show the shortest shots."
             },
             {
               "id": "location-3",
-              "location": "Wide Court",
-              "action": "Travel from spawn to Wide Court and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Golf Green Hill",
+              "action": "Travel from spawn to Golf Green Hill and try the main activity.",
+              "expected": "Golf Green Hill is reachable. Glowing green targets show the shortest shots."
             }
+          ],
+          "locations": [
+            "Golf Course Hilltop",
+            "Golf Club Summit",
+            "Golf Green Hill"
           ],
           "world_shape": {
             "shape": "arena",
             "size_x": 128,
             "size_z": 128,
             "max_height_studs": 16,
-            "terrain": "A flat practice court plus two flat match courts with different wall angles."
+            "terrain": "Moundy terrain with clear, expansive views."
           },
           "mechanics": {
             "kind": "rounds",
-            "opening": "Let players practice a single bank shot before joining a short match.",
-            "systems": "Bounce angles and hoop movement determine scoring. The server owns possession, score and match clock.",
-            "return_hook": "Play either court and learn harder bank shots against other players.",
+            "opening": "Start from the top of the hill.",
+            "systems": "Choose clubs and adjust your swing. Unlock higher club tiers and earn exclusive courses. Compete in tournaments with professional players. Reset scores, player state and timers before the next round.",
+            "return_hook": "Select different starting positions to optimize your score.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Land a practice bank shot.",
-                "expected": "The ball trail shows the bounce and the player sees and hears the score."
+                "action": "Start from the top of the hill.",
+                "expected": "Glowing green targets show the shortest shots."
               },
               {
                 "id": "core-loop",
-                "action": "With two players, score on each match court, let the timer expire, and start a rematch.",
-                "expected": "Both players see the same scores and result, and the rematch starts with a reset ball and scoreboard."
+                "action": "Strive for the lowest score.",
+                "expected": "Choose clubs and adjust your swing."
               }
             ]
           },
           "terrain": {
+            "locations": [
+              "Golf Course Hilltop",
+              "Golf Club Summit",
+              "Golf Green Hill"
+            ],
             "world_shape": {
               "shape": "arena",
               "size_x": 128,
               "size_z": 128,
               "max_height_studs": 16,
-              "terrain": "A flat practice court plus two flat match courts with different wall angles."
+              "terrain": "Moundy terrain with clear, expansive views."
             },
-            "locations": [
-              "Practice Court",
-              "Compact Court",
-              "Wide Court"
-            ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Practice Court",
-                "action": "Travel from spawn to Practice Court and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Golf Course Hilltop",
+                "action": "Travel from spawn to Golf Course Hilltop and try the main activity.",
+                "expected": "Golf Course Hilltop is reachable. Glowing green targets show the shortest shots."
               },
               {
                 "id": "location-2",
-                "location": "Compact Court",
-                "action": "Travel from spawn to Compact Court and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Golf Club Summit",
+                "action": "Travel from spawn to Golf Club Summit and try the main activity.",
+                "expected": "Golf Club Summit is reachable. Glowing green targets show the shortest shots."
               },
               {
                 "id": "location-3",
-                "location": "Wide Court",
-                "action": "Travel from spawn to Wide Court and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Golf Green Hill",
+                "action": "Travel from spawn to Golf Green Hill and try the main activity.",
+                "expected": "Golf Green Hill is reachable. Glowing green targets show the shortest shots."
               }
             ]
-          }
+          },
+          "release_content": "Golf Course Hilltop, Golf Club Summit, Golf Green Hill. Moundy terrain with clear, expansive views.",
+          "playtest": "Start from the top of the hill. Strive for the lowest score. Glowing green targets show the shortest shots. Select different starting positions to optimize your score."
         },
-        "rank_score": 0.8916,
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          6931042565,
+          7866265085,
+          10155360168,
+          10767012496,
+          10770730129
+        ],
         "source_health": {
-          "avg_like_ratio": 0.8916,
-          "avg_visits_per_day": 2962275.17,
+          "avg_like_ratio": 0.8561,
+          "avg_visits_per_day": 2923193.96,
           "sources_with_rates": 5
         },
         "evidence": {
-          "6931042565": "2026-12-15T22:37:37+00:00",
-          "10770730129": "2026-12-15T22:37:48+00:00",
-          "7529591378": "2026-12-15T22:37:37+00:00",
-          "10155360168": "2026-12-15T22:37:41+00:00",
-          "10767012496": "2026-12-15T22:37:44+00:00"
-        }
+          "6931042565": "2026-12-17T20:06:30+00:00",
+          "7866265085": "2026-12-17T20:06:30+00:00",
+          "10155360168": "2026-12-17T20:06:37+00:00",
+          "10767012496": "2026-12-17T20:06:37+00:00",
+          "10770730129": "2026-12-17T20:06:40+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0,
+          "video": {
+            "field": 1,
+            "stadium": 1,
+            "empty": 1
+          }
+        },
+        "primary_mechanic": "sports",
+        "crossover": null,
+        "cosmetic_option": "Club set with custom designs and finishes.",
+        "scores": {
+          "originality": 85,
+          "player_demand": 58,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.8025,
+        "generated_at_utc": "2026-12-17T20:06:54+00:00",
+        "generator": "qwen2.5vl:3b"
       }
     ],
     "Strategy": [
