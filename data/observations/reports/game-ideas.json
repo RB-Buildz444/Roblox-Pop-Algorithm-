@@ -2110,6 +2110,159 @@
     ],
     "Sports & Racing": [
       {
+        "id": "idea-709d9595736949c3",
+        "title": "Athlete's Ultimate League",
+        "player_action": "Participate in a multi-sport event with 2 players per team.",
+        "design_focus": "Aim for the best time in your chosen sport; score points by performing well and competing.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Choose your sports team from a variety of sports disciplines.",
+          "systems": "Practice skills in various sports, train, and aim for the best times. Earn new skills and unlock advanced sports equipment. Chat with teammates to strategize and support each other. Reset scores, player state and timers before the next round.",
+          "return_hook": "Replay with different sports and strategies to refine your skills.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Choose your sports team from a variety of sports disciplines.",
+              "expected": "Aim for the best time in your chosen sport; score points by performing well and competing."
+            },
+            {
+              "id": "core-loop",
+              "action": "Participate in a multi-sport event with 2 players per team.",
+              "expected": "Practice skills in various sports, train, and aim for the best times."
+            },
+            {
+              "id": "location-1",
+              "location": "Downtown Sports Park",
+              "action": "Travel from spawn to Downtown Sports Park and try the main activity.",
+              "expected": "Downtown Sports Park is reachable. Aim for the best time in your chosen sport; score points by performing well and competing."
+            },
+            {
+              "id": "location-2",
+              "location": "Corporate Cup",
+              "action": "Travel from spawn to Corporate Cup and try the main activity.",
+              "expected": "Corporate Cup is reachable. Aim for the best time in your chosen sport; score points by performing well and competing."
+            },
+            {
+              "id": "location-3",
+              "location": "Community Park",
+              "action": "Travel from spawn to Community Park and try the main activity.",
+              "expected": "Community Park is reachable. Aim for the best time in your chosen sport; score points by performing well and competing."
+            }
+          ],
+          "locations": [
+            "Downtown Sports Park",
+            "Corporate Cup",
+            "Community Park"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 128,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "A stadium with various sports fields, including soccer, basketball, and track fields."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Choose your sports team from a variety of sports disciplines.",
+            "systems": "Practice skills in various sports, train, and aim for the best times. Earn new skills and unlock advanced sports equipment. Chat with teammates to strategize and support each other. Reset scores, player state and timers before the next round.",
+            "return_hook": "Replay with different sports and strategies to refine your skills.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Choose your sports team from a variety of sports disciplines.",
+                "expected": "Aim for the best time in your chosen sport; score points by performing well and competing."
+              },
+              {
+                "id": "core-loop",
+                "action": "Participate in a multi-sport event with 2 players per team.",
+                "expected": "Practice skills in various sports, train, and aim for the best times."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Downtown Sports Park",
+              "Corporate Cup",
+              "Community Park"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 128,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "A stadium with various sports fields, including soccer, basketball, and track fields."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Downtown Sports Park",
+                "action": "Travel from spawn to Downtown Sports Park and try the main activity.",
+                "expected": "Downtown Sports Park is reachable. Aim for the best time in your chosen sport; score points by performing well and competing."
+              },
+              {
+                "id": "location-2",
+                "location": "Corporate Cup",
+                "action": "Travel from spawn to Corporate Cup and try the main activity.",
+                "expected": "Corporate Cup is reachable. Aim for the best time in your chosen sport; score points by performing well and competing."
+              },
+              {
+                "id": "location-3",
+                "location": "Community Park",
+                "action": "Travel from spawn to Community Park and try the main activity.",
+                "expected": "Community Park is reachable. Aim for the best time in your chosen sport; score points by performing well and competing."
+              }
+            ]
+          },
+          "release_content": "Downtown Sports Park, Corporate Cup, Community Park. A stadium with various sports fields, including soccer, basketball, and track fields.",
+          "playtest": "Choose your sports team from a variety of sports disciplines. Participate in a multi-sport event with 2 players per team. Aim for the best time in your chosen sport; score points by performing well and competing. Replay with different sports and strategies to refine your skills."
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          6931042565,
+          7529591378,
+          7866265085,
+          7931158824,
+          10770730129
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.844,
+          "avg_visits_per_day": 1864129.45,
+          "sources_with_rates": 5
+        },
+        "evidence": {
+          "6931042565": "2026-12-18T22:39:24+00:00",
+          "7529591378": "2026-12-18T22:39:24+00:00",
+          "7866265085": "2026-12-18T22:39:24+00:00",
+          "7931158824": "2026-12-18T22:39:24+00:00",
+          "10770730129": "2026-12-18T22:39:34+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 0,
+          "video": {
+            "field": 1,
+            "stadium": 1,
+            "empty": 1
+          }
+        },
+        "primary_mechanic": "sports",
+        "crossover": null,
+        "cosmetic_option": "Unlock badges for your sports team based on your performance.",
+        "scores": {
+          "originality": 89,
+          "player_demand": 69,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.8683,
+        "generated_at_utc": "2026-12-18T22:39:49+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-d864bfe59dfae1a6",
         "title": "Golf Pro Tour",
         "player_action": "Strive for the lowest score.",
