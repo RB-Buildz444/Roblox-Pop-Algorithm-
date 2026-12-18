@@ -1571,382 +1571,222 @@
     ],
     "Simulation": [
       {
-        "id": "collecting",
-        "title": "Pocket Weather",
-        "player_action": "Bottle drifting weather puffs with a scoop that tips when held sideways.",
-        "design_focus": "Change the bottle's color and sound as a puff settles inside.",
-        "source_universe_ids": [
-          10563114921,
-          601130232
-        ],
-        "buildability": "game_builder",
-        "build_note": "Scoop stability, weather types and bottle colours are mechanics; the basin is terrain.",
+        "id": "idea-7ce2301792d9a66b",
+        "title": "CrystalCrest",
+        "player_action": "Collect crystals to unlock building projects",
+        "design_focus": "Crystals appear in the crystal mine.",
         "design": {
           "kind": "progression",
-          "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-          "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-          "release_content": "A launch dock, a narrow ridge with fast puffs, and a broad basin with drifting clusters. Add a bottle display at the dock.",
-          "return_hook": "Watch for different weather and fill missing display slots.",
-          "playtest": "Bottle two different puff types, recover from spilling one and rejoin to check the display.",
-          "locations": [
-            "Launch Dock",
-            "Narrow Ridge",
-            "Drift Basin"
-          ],
+          "opening": "Start at the crystal mine.",
+          "systems": "Players collect crystals to unlock building projects. Crystals are gained from the crystal mine. Collaborate with friends to unlock more projects.",
+          "return_hook": "Building projects change as crystals are collected.",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Catch a slow puff and bottle it at the dock.",
-              "expected": "The matching bottle appears in the display."
+              "action": "Start at the crystal mine.",
+              "expected": "Crystals appear in the crystal mine."
             },
             {
               "id": "core-loop",
-              "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-              "expected": "The spill can be recovered from and both bottle types remain on display."
+              "action": "Collect crystals to unlock building projects",
+              "expected": "Players collect crystals to unlock building projects."
             },
             {
               "id": "location-1",
-              "location": "Launch Dock",
-              "action": "Travel from spawn to Launch Dock and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Crystal Mine",
+              "action": "Travel from spawn to Crystal Mine and try the main activity.",
+              "expected": "Crystal Mine is reachable. Crystals appear in the crystal mine."
             },
             {
               "id": "location-2",
-              "location": "Narrow Ridge",
-              "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Grasslands",
+              "action": "Travel from spawn to Grasslands and try the main activity.",
+              "expected": "Grasslands is reachable. Crystals appear in the crystal mine."
             },
             {
               "id": "location-3",
-              "location": "Drift Basin",
-              "action": "Travel from spawn to Drift Basin and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Cave",
+              "action": "Travel from spawn to Cave and try the main activity.",
+              "expected": "Cave is reachable. Crystals appear in the crystal mine."
             }
           ],
+          "locations": [
+            "Crystal Mine",
+            "Grasslands",
+            "Cave"
+          ],
           "world_shape": {
-            "shape": "drift_basin",
+            "shape": "island",
             "size_x": 384,
             "size_z": 384,
             "max_height_studs": 48,
-            "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+            "terrain": "Island with a sandy beach, grassy meadows, and a crystal-infused crystal cave."
           },
           "mechanics": {
             "kind": "progression",
-            "opening": "Catch a slow puff at the launch dock, then carry it to a bottling rack without tipping it out.",
-            "systems": "Scoop stability affects carry speed. Weather types change how a puff moves and which bottle colors it produces.",
-            "return_hook": "Watch for different weather and fill missing display slots.",
+            "opening": "Start at the crystal mine.",
+            "systems": "Players collect crystals to unlock building projects. Crystals are gained from the crystal mine. Collaborate with friends to unlock more projects.",
+            "return_hook": "Building projects change as crystals are collected.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Catch a slow puff and bottle it at the dock.",
-                "expected": "The matching bottle appears in the display."
+                "action": "Start at the crystal mine.",
+                "expected": "Crystals appear in the crystal mine."
               },
               {
                 "id": "core-loop",
-                "action": "Bottle a second weather type after spilling one puff, then rejoin.",
-                "expected": "The spill can be recovered from and both bottle types remain on display."
+                "action": "Collect crystals to unlock building projects",
+                "expected": "Players collect crystals to unlock building projects."
               }
             ]
           },
           "terrain": {
+            "locations": [
+              "Crystal Mine",
+              "Grasslands",
+              "Cave"
+            ],
             "world_shape": {
-              "shape": "drift_basin",
+              "shape": "island",
               "size_x": 384,
               "size_z": 384,
               "max_height_studs": 48,
-              "terrain": "A launch dock, a narrow ridge and a broad basin where puffs drift."
+              "terrain": "Island with a sandy beach, grassy meadows, and a crystal-infused crystal cave."
             },
-            "locations": [
-              "Launch Dock",
-              "Narrow Ridge",
-              "Drift Basin"
-            ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Launch Dock",
-                "action": "Travel from spawn to Launch Dock and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Crystal Mine",
+                "action": "Travel from spawn to Crystal Mine and try the main activity.",
+                "expected": "Crystal Mine is reachable. Crystals appear in the crystal mine."
               },
               {
                 "id": "location-2",
-                "location": "Narrow Ridge",
-                "action": "Travel from spawn to Narrow Ridge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Grasslands",
+                "action": "Travel from spawn to Grasslands and try the main activity.",
+                "expected": "Grasslands is reachable. Crystals appear in the crystal mine."
               },
               {
                 "id": "location-3",
-                "location": "Drift Basin",
-                "action": "Travel from spawn to Drift Basin and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Cave",
+                "action": "Travel from spawn to Cave and try the main activity.",
+                "expected": "Cave is reachable. Crystals appear in the crystal mine."
               }
             ]
-          }
+          },
+          "release_content": "Crystal Mine, Grasslands, Cave. Island with a sandy beach, grassy meadows, and a crystal-infused crystal cave.",
+          "playtest": "Start at the crystal mine. Collect crystals to unlock building projects Crystals appear in the crystal mine. Building projects change as crystals are collected."
         },
-        "rank_score": 0.9339,
-        "source_health": {
-          "avg_like_ratio": 0.9339,
-          "avg_visits_per_day": 47219153.72,
-          "sources_with_rates": 2
-        },
-        "evidence": {
-          "10563114921": "2026-12-15T22:37:44+00:00",
-          "601130232": "2026-12-15T22:37:27+00:00"
-        }
-      },
-      {
-        "id": "collecting-building",
-        "title": "Cloudcatcher Roofs",
-        "player_action": "Catch drifting weather puffs and snap them onto rooftop frames to send rain to specific plants.",
-        "design_focus": "Preview where each puff will rain and show the plant's response immediately.",
-        "source_universe_ids": [
-          601130232,
-          7709344486,
-          10563114921,
-          10776692342
-        ],
         "buildability": "shared",
-        "build_note": "Roofs and frames are terrain; puff rain footprints and plant growth are mechanics.",
-        "design": {
-          "kind": "progression",
-          "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
-          "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
-          "release_content": "A nursery, a diagonal roof and a split roof with planters that need different coverage. Include reversible placement and a display of grown plants.",
-          "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
-          "playtest": "Catch two puff types and water each roof. Move a frame and confirm its preview matches which planter grows.",
-          "locations": [
-            "Nursery",
-            "Diagonal Roof",
-            "Split Roof"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Scoop a puff and place it over the first planter.",
-              "expected": "The planter's watering progress rises under the rain."
-            },
-            {
-              "id": "core-loop",
-              "action": "Water each roof with two puff types, then move a frame.",
-              "expected": "The preview and the growing planter both reflect the new footprint."
-            },
-            {
-              "id": "location-1",
-              "location": "Nursery",
-              "action": "Travel from spawn to Nursery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Diagonal Roof",
-              "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Split Roof",
-              "action": "Travel from spawn to Split Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "rooftops",
-            "size_x": 256,
-            "size_z": 256,
-            "max_height_studs": 64,
-            "terrain": "A nursery plus a diagonal roof and a split roof with planters."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "Scoop one puff, set it on a bare frame and watch its rain reach a planter.",
-            "systems": "Puffs have different rain footprints. Frames snap between slots and can be removed; plants show watering progress in real time.",
-            "return_hook": "Try new puff combinations and fill planters missed on earlier visits.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Scoop a puff and place it over the first planter.",
-                "expected": "The planter's watering progress rises under the rain."
-              },
-              {
-                "id": "core-loop",
-                "action": "Water each roof with two puff types, then move a frame.",
-                "expected": "The preview and the growing planter both reflect the new footprint."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "rooftops",
-              "size_x": 256,
-              "size_z": 256,
-              "max_height_studs": 64,
-              "terrain": "A nursery plus a diagonal roof and a split roof with planters."
-            },
-            "locations": [
-              "Nursery",
-              "Diagonal Roof",
-              "Split Roof"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Nursery",
-                "action": "Travel from spawn to Nursery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Diagonal Roof",
-                "action": "Travel from spawn to Diagonal Roof and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Split Roof",
-                "action": "Travel from spawn to Split Roof and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.9194,
-        "source_health": {
-          "avg_like_ratio": 0.9194,
-          "avg_visits_per_day": 57367369.68,
-          "sources_with_rates": 4
-        },
-        "evidence": {
-          "601130232": "2026-12-15T22:37:27+00:00",
-          "7709344486": "2026-12-15T22:37:37+00:00",
-          "10563114921": "2026-12-15T22:37:44+00:00",
-          "10776692342": "2026-12-15T22:37:55+00:00"
-        }
-      },
-      {
-        "id": "building",
-        "title": "Rainpipe Rooftops",
-        "player_action": "Snap gutter pieces together to guide a brief shower into rooftop gardens.",
-        "design_focus": "Preview the flow direction and make watered plants react as soon as water arrives.",
+        "build_note": "Use the island preset and three locations.",
         "source_universe_ids": [
           10563114921,
-          7709344486,
-          10776692342
+          10765197069,
+          10774649708
         ],
-        "buildability": "shared",
-        "build_note": "Rooftops are terrain; snapping, flow preview and watering are mechanics.",
-        "design": {
-          "kind": "progression",
-          "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
-          "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
-          "release_content": "Three rooftops: one straight courtyard, one branching greenhouse and one roof with two competing planters. Add free rearrangement after completion.",
-          "return_hook": "Return to improve water distribution and find unused solutions.",
-          "playtest": "Build a working route on each roof, remove a piece and verify the preview and actual water flow agree.",
-          "locations": [
-            "Straight Courtyard",
-            "Branching Greenhouse",
-            "Two Planter Roof"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Place a straight gutter and run the first shower.",
-              "expected": "The preview and the water flow both show water reaching the planter."
-            },
-            {
-              "id": "core-loop",
-              "action": "Build a route on each roof and remove a gutter.",
-              "expected": "Both the flow preview and the shower reflect the changed route."
-            },
-            {
-              "id": "location-1",
-              "location": "Straight Courtyard",
-              "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Branching Greenhouse",
-              "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Two Planter Roof",
-              "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "rooftops",
-            "size_x": 256,
-            "size_z": 256,
-            "max_height_studs": 64,
-            "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "At the first roof, attach a straight gutter and run a shower to see water reach a planter.",
-            "systems": "Pieces snap to a grid, undo cleanly and show arrows before a shower. Branches split flow; planters have different water needs.",
-            "return_hook": "Return to improve water distribution and find unused solutions.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Place a straight gutter and run the first shower.",
-                "expected": "The preview and the water flow both show water reaching the planter."
-              },
-              {
-                "id": "core-loop",
-                "action": "Build a route on each roof and remove a gutter.",
-                "expected": "Both the flow preview and the shower reflect the changed route."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "rooftops",
-              "size_x": 256,
-              "size_z": 256,
-              "max_height_studs": 64,
-              "terrain": "Three rooftops at different heights, each a grid for snapping gutter pieces."
-            },
-            "locations": [
-              "Straight Courtyard",
-              "Branching Greenhouse",
-              "Two Planter Roof"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Straight Courtyard",
-                "action": "Travel from spawn to Straight Courtyard and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Branching Greenhouse",
-                "action": "Travel from spawn to Branching Greenhouse and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Two Planter Roof",
-                "action": "Travel from spawn to Two Planter Roof and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.9071,
         "source_health": {
-          "avg_like_ratio": 0.9071,
-          "avg_visits_per_day": 75989038.56,
+          "avg_like_ratio": 0.8294,
+          "avg_visits_per_day": 31146304.6,
           "sources_with_rates": 3
         },
         "evidence": {
-          "10563114921": "2026-12-15T22:37:44+00:00",
-          "7709344486": "2026-12-15T22:37:37+00:00",
-          "10776692342": "2026-12-15T22:37:55+00:00"
-        }
+          "10563114921": "2026-12-18T04:49:25+00:00",
+          "10765197069": "2026-12-18T04:49:25+00:00",
+          "10774649708": "2026-12-18T04:49:31+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0,
+          "video": {
+            "upgrade": 1
+          },
+          "video_avoid": {
+            "dead": 1
+          },
+          "visual": {
+            "desert": 1,
+            "flat": 1,
+            "grass": 1,
+            "blue sky": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "blue sky": 1,
+              "desert": 1,
+              "flat": 1,
+              "grass": 1
+            },
+            "layout": {
+              "centered": 1,
+              "central": 1,
+              "diagonal": 1,
+              "dinosaur": 1
+            },
+            "buildings": {
+              "tree": 1
+            },
+            "characters": {
+              "person": 2,
+              "cartoon": 1,
+              "character holding egg": 1,
+              "dinosaur": 1
+            },
+            "ui": {
+              "currency": 2,
+              "price": 2,
+              "arrows": 1,
+              "speech bubbles": 1
+            },
+            "text": {
+              "giant apple": 1,
+              "trex egg": 1
+            },
+            "art_style": {
+              "cartoon": 2,
+              "blocky": 1
+            },
+            "colors": {
+              "blue": 2,
+              "brown": 2,
+              "green": 2,
+              "orange": 2
+            },
+            "terrain": {
+              "sand": 2,
+              "blue sky": 1,
+              "crystals": 1,
+              "flat": 1
+            },
+            "lighting": {
+              "clear": 2,
+              "daytime": 2,
+              "cold": 1,
+              "frosty": 1
+            },
+            "architecture": {
+              "blocky": 1
+            },
+            "environmental_density": {
+              "moderate": 2,
+              "sparse": 1
+            }
+          }
+        },
+        "primary_mechanic": "progression",
+        "crossover": null,
+        "cosmetic_option": "Collectible crystal and building icon.",
+        "scores": {
+          "originality": 67,
+          "player_demand": 56,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7589,
+        "generated_at_utc": "2026-12-18T04:49:42+00:00",
+        "generator": "qwen2.5vl:3b"
       }
     ],
     "Social": [
