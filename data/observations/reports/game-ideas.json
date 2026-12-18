@@ -2857,6 +2857,146 @@
     ],
     "FPS": [
       {
+        "id": "idea-2303de276375706f",
+        "title": "The Robot Arena",
+        "player_action": "Conquer the enemy base and retrieve the core.",
+        "design_focus": "Your shots create sparks of light and score points.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Select your starting point on the mechanical floor.",
+          "systems": "Aim your robot to dodge enemy robots and shoot down targets. Unlock speed boosts and defensive armor to protect your core. Team up with other players to work as a team against the enemy. Reset scores, player state and timers before the next round.",
+          "return_hook": "Switch your robot to a different mode to adapt to the enemy’s tactics.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Select your starting point on the mechanical floor.",
+              "expected": "Your shots create sparks of light and score points."
+            },
+            {
+              "id": "core-loop",
+              "action": "Conquer the enemy base and retrieve the core.",
+              "expected": "Aim your robot to dodge enemy robots and shoot down targets."
+            },
+            {
+              "id": "location-1",
+              "location": "The Mechanic Core",
+              "action": "Travel from spawn to The Mechanic Core and try the main activity.",
+              "expected": "The Mechanic Core is reachable. Your shots create sparks of light and score points."
+            },
+            {
+              "id": "location-2",
+              "location": "The Moving Platform",
+              "action": "Travel from spawn to The Moving Platform and try the main activity.",
+              "expected": "The Moving Platform is reachable. Your shots create sparks of light and score points."
+            },
+            {
+              "id": "location-3",
+              "location": "The Tangled Path",
+              "action": "Travel from spawn to The Tangled Path and try the main activity.",
+              "expected": "The Tangled Path is reachable. Your shots create sparks of light and score points."
+            }
+          ],
+          "locations": [
+            "The Mechanic Core",
+            "The Moving Platform",
+            "The Tangled Path"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 192,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "A vast, metallic arena with moving platforms and obstacles."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Select your starting point on the mechanical floor.",
+            "systems": "Aim your robot to dodge enemy robots and shoot down targets. Unlock speed boosts and defensive armor to protect your core. Team up with other players to work as a team against the enemy. Reset scores, player state and timers before the next round.",
+            "return_hook": "Switch your robot to a different mode to adapt to the enemy’s tactics.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Select your starting point on the mechanical floor.",
+                "expected": "Your shots create sparks of light and score points."
+              },
+              {
+                "id": "core-loop",
+                "action": "Conquer the enemy base and retrieve the core.",
+                "expected": "Aim your robot to dodge enemy robots and shoot down targets."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "The Mechanic Core",
+              "The Moving Platform",
+              "The Tangled Path"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 192,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "A vast, metallic arena with moving platforms and obstacles."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "The Mechanic Core",
+                "action": "Travel from spawn to The Mechanic Core and try the main activity.",
+                "expected": "The Mechanic Core is reachable. Your shots create sparks of light and score points."
+              },
+              {
+                "id": "location-2",
+                "location": "The Moving Platform",
+                "action": "Travel from spawn to The Moving Platform and try the main activity.",
+                "expected": "The Moving Platform is reachable. Your shots create sparks of light and score points."
+              },
+              {
+                "id": "location-3",
+                "location": "The Tangled Path",
+                "action": "Travel from spawn to The Tangled Path and try the main activity.",
+                "expected": "The Tangled Path is reachable. Your shots create sparks of light and score points."
+              }
+            ]
+          },
+          "release_content": "The Mechanic Core, The Moving Platform, The Tangled Path. A vast, metallic arena with moving platforms and obstacles.",
+          "playtest": "Select your starting point on the mechanical floor. Conquer the enemy base and retrieve the core. Your shots create sparks of light and score points. Switch your robot to a different mode to adapt to the enemy’s tactics."
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          1457889951
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.6958,
+          "avg_visits_per_day": 9757.78,
+          "sources_with_rates": 1
+        },
+        "evidence": {
+          "1457889951": "2026-12-18T17:38:30+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "aiming",
+        "crossover": null,
+        "cosmetic_option": "Receive a new robot skin that changes the way you move.",
+        "scores": {
+          "originality": 62,
+          "player_demand": 40,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.7509,
+        "generated_at_utc": "2026-12-18T17:39:00+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-7afdc27617ac4337",
         "title": "Aerial Assault",
         "player_action": "Defend or attack with precision",
