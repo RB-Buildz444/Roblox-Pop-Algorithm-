@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-18T01:54:55+00:00",
+  "updated_at_utc": "2026-12-18T02:48:29+00:00",
   "status": "visual_evidence",
   "games_evaluated": 530,
   "genres": {
@@ -200,10 +200,13 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 2,
+        "sample_games": 5,
         "sample_universe_ids": [
           "10750223358",
-          "10772636982"
+          "10772636982",
+          "10778698170",
+          "10774509620",
+          "10769536915"
         ],
         "visual_games": 2,
         "visual_source_universe_ids": [
@@ -406,11 +409,31 @@
             }
           ]
         },
-        "video_source_universe_ids": [],
+        "video_source_universe_ids": [
+          "10769536915"
+        ],
         "video_signals": {
-          "praise": [],
+          "praise": [
+            {
+              "tag": "best",
+              "games": 1
+            },
+            {
+              "tag": "great",
+              "games": 1
+            },
+            {
+              "tag": "love",
+              "games": 1
+            }
+          ],
           "avoid": [],
-          "layout": []
+          "layout": [
+            {
+              "tag": "lobby",
+              "games": 1
+            }
+          ]
         }
       },
       "design_brief": {
@@ -892,76 +915,11 @@
         "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
       }
     },
-    "FPS": {
+    "Fighting": {
       "popular": {
         "sample_games": 1,
         "sample_universe_ids": [
-          "1457889951"
-        ],
-        "visual_games": 0,
-        "visual_source_universe_ids": [],
-        "categories": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "video_source_universe_ids": [],
-        "video_signals": {
-          "praise": [],
-          "avoid": [],
-          "layout": []
-        }
-      },
-      "growing_or_watchlist": {
-        "sample_games": 0,
-        "sample_universe_ids": [],
-        "visual_games": 0,
-        "visual_source_universe_ids": [],
-        "categories": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "video_source_universe_ids": [],
-        "video_signals": {
-          "praise": [],
-          "avoid": [],
-          "layout": []
-        }
-      },
-      "design_brief": {
-        "shared_visual_patterns": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
-      }
-    },
-    "Fighting": {
-      "popular": {
-        "sample_games": 2,
-        "sample_universe_ids": [
-          "1271135580",
-          "324736264"
+          "1271135580"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -1029,7 +987,7 @@
           "3310460039",
           "703124385",
           "10308844888",
-          "10777060991"
+          "10771421858"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -1166,8 +1124,8 @@
       "popular": {
         "sample_games": 5,
         "sample_universe_ids": [
-          "7008097940",
           "2936053166",
+          "7008097940",
           "10777508357",
           "10774657974",
           "10772740216"
@@ -1193,8 +1151,10 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 0,
-        "sample_universe_ids": [],
+        "sample_games": 1,
+        "sample_universe_ids": [
+          "10464347732"
+        ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
         "categories": {
@@ -1261,9 +1221,10 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 1,
+        "sample_games": 2,
         "sample_universe_ids": [
-          "9948575164"
+          "9948575164",
+          "10502793346"
         ],
         "visual_games": 1,
         "visual_source_universe_ids": [
@@ -1798,16 +1759,16 @@
       "popular": {
         "sample_games": 5,
         "sample_universe_ids": [
-          "1686885941",
           "383310974",
+          "1686885941",
           "10323282681",
           "5203828273",
           "3240075297"
         ],
         "visual_games": 4,
         "visual_source_universe_ids": [
-          "1686885941",
           "383310974",
+          "1686885941",
           "10323282681",
           "5203828273"
         ],
@@ -2385,8 +2346,10 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 0,
-        "sample_universe_ids": [],
+        "sample_games": 1,
+        "sample_universe_ids": [
+          "10778274769"
+        ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
         "categories": {
@@ -2819,8 +2782,10 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 1,
+        "sample_games": 3,
         "sample_universe_ids": [
+          "10780040818",
+          "10777948861",
           "10776349250"
         ],
         "visual_games": 1,
@@ -2943,11 +2908,26 @@
             }
           ]
         },
-        "video_source_universe_ids": [],
+        "video_source_universe_ids": [
+          "10780040818"
+        ],
         "video_signals": {
           "praise": [],
           "avoid": [],
-          "layout": []
+          "layout": [
+            {
+              "tag": "grid",
+              "games": 1
+            },
+            {
+              "tag": "maze",
+              "games": 1
+            },
+            {
+              "tag": "path",
+              "games": 1
+            }
+          ]
         }
       },
       "design_brief": {
@@ -3033,11 +3013,10 @@
     },
     "Social": {
       "popular": {
-        "sample_games": 3,
+        "sample_games": 2,
         "sample_universe_ids": [
           "10371156562",
-          "3317679266",
-          "10775784518"
+          "3317679266"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -3533,16 +3512,17 @@
         "sample_games": 5,
         "sample_universe_ids": [
           "66654135",
-          "5569032992",
           "7326934954",
+          "5569032992",
           "6331902150",
-          "10777305926"
+          "3647333358"
         ],
-        "visual_games": 3,
+        "visual_games": 4,
         "visual_source_universe_ids": [
           "66654135",
+          "7326934954",
           "5569032992",
-          "7326934954"
+          "3647333358"
         ],
         "categories": {
           "setting": [
@@ -3559,15 +3539,15 @@
               "games": 1
             },
             {
-              "tag": "forest",
+              "tag": "dark room",
               "games": 1
             },
             {
-              "tag": "night",
+              "tag": "fall",
               "games": 1
             },
             {
-              "tag": "urban",
+              "tag": "farm",
               "games": 1
             }
           ],
@@ -3585,21 +3565,33 @@
               "games": 1
             },
             {
+              "tag": "close-up",
+              "games": 1
+            },
+            {
               "tag": "decoration",
               "games": 1
             },
             {
               "tag": "dynamic",
               "games": 1
-            },
-            {
-              "tag": "fence",
-              "games": 1
             }
           ],
           "buildings": [
             {
+              "tag": "cabinet",
+              "games": 1
+            },
+            {
               "tag": "fence",
+              "games": 1
+            },
+            {
+              "tag": "red barn",
+              "games": 1
+            },
+            {
+              "tag": "windmill",
               "games": 1
             }
           ],
@@ -3707,6 +3699,72 @@
               "games": 2
             }
           ]
+        },
+        "video_source_universe_ids": [],
+        "video_signals": {
+          "praise": [],
+          "avoid": [],
+          "layout": []
+        }
+      },
+      "growing_or_watchlist": {
+        "sample_games": 1,
+        "sample_universe_ids": [
+          "10781448725"
+        ],
+        "visual_games": 0,
+        "visual_source_universe_ids": [],
+        "categories": {
+          "setting": [],
+          "layout": [],
+          "buildings": [],
+          "art_style": [],
+          "colors": [],
+          "terrain": [],
+          "lighting": [],
+          "architecture": [],
+          "environmental_density": []
+        },
+        "video_source_universe_ids": [],
+        "video_signals": {
+          "praise": [],
+          "avoid": [],
+          "layout": []
+        }
+      },
+      "design_brief": {
+        "shared_visual_patterns": {
+          "setting": [],
+          "layout": [],
+          "buildings": [],
+          "art_style": [],
+          "colors": [],
+          "terrain": [],
+          "lighting": [],
+          "architecture": [],
+          "environmental_density": []
+        },
+        "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
+      }
+    },
+    "Utility & Other": {
+      "popular": {
+        "sample_games": 1,
+        "sample_universe_ids": [
+          "9710075439"
+        ],
+        "visual_games": 0,
+        "visual_source_universe_ids": [],
+        "categories": {
+          "setting": [],
+          "layout": [],
+          "buildings": [],
+          "art_style": [],
+          "colors": [],
+          "terrain": [],
+          "lighting": [],
+          "architecture": [],
+          "environmental_density": []
         },
         "video_source_universe_ids": [],
         "video_signals": {

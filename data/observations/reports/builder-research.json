@@ -1,18 +1,480 @@
 {
-  "updated_at_utc": "2026-12-18T01:54:55+00:00",
-  "games_evaluated": 1,
-  "games_excluded_abandoned": 0,
+  "updated_at_utc": "2026-12-18T02:48:29+00:00",
+  "games_evaluated": 471,
+  "games_excluded_abandoned": 22,
   "trend_summary": {
-    "unknown": 0,
-    "up_24h": 0,
-    "flat_24h": 0,
-    "down_24h": 1,
-    "unknown_24h": 0,
-    "up_7d": 0,
-    "flat_7d": 0,
-    "down_7d": 1,
-    "unknown_7d": 0
+    "unknown": 178,
+    "up_24h": 287,
+    "flat_24h": 3,
+    "down_24h": 116,
+    "unknown_24h": 65,
+    "up_7d": 145,
+    "flat_7d": 5,
+    "down_7d": 208,
+    "unknown_7d": 113
   },
-  "status": "no_sustained_growth",
-  "genres": {}
+  "status": "growth_found",
+  "genres": {
+    "Action": [
+      {
+        "universe_id": 10778698170,
+        "name": "Dodge the Bull 🐂",
+        "subgenre": null,
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-18T00:56:30Z",
+            "concurrent_players": 422,
+            "typical_concurrent_players": 166
+          },
+          {
+            "observed_at_utc": "2026-12-18T01:54:52Z",
+            "concurrent_players": 429,
+            "typical_concurrent_players": 166
+          },
+          {
+            "observed_at_utc": "2026-12-18T02:48:26Z",
+            "concurrent_players": 413,
+            "typical_concurrent_players": 166
+          }
+        ],
+        "listing_evidence": {
+          "earn": "🏆 Win rounds and climb the leaderboard.",
+          "unlock": "⚡ Unlock abilities: Blink, Shield, Flashbang, Time Stop, Decoys and more."
+        },
+        "derived_rates": {
+          "like_ratio": 0.8986,
+          "visits_per_day": 30252.08,
+          "favorites_per_day": 66.96,
+          "days_since_update": 1
+        },
+        "trend": {
+          "playing_now": 413,
+          "playing_24h_ago": 252,
+          "playing_7d_ago": 117,
+          "change_24h_pct": 63.9,
+          "change_7d_pct": 253.0,
+          "visits_per_day": 30252.08
+        },
+        "earlier_growth_date_utc": "2026-12-17",
+        "flat_or_declining_comparisons": [
+          {
+            "universe_id": 10777842166,
+            "name": "BedWars PVP",
+            "subgenre": "Battlegrounds & Fighting",
+            "recent_counts": [
+              {
+                "observed_at_utc": "2026-12-18T00:56:30Z",
+                "concurrent_players": 195,
+                "typical_concurrent_players": 257
+              },
+              {
+                "observed_at_utc": "2026-12-18T01:54:52Z",
+                "concurrent_players": 172,
+                "typical_concurrent_players": 257
+              },
+              {
+                "observed_at_utc": "2026-12-18T02:48:26Z",
+                "concurrent_players": 155,
+                "typical_concurrent_players": 257
+              }
+            ],
+            "listing_evidence": {
+              "action": "⛏️ Collect iron and gold at your forge, fight for diamonds and emeralds"
+            },
+            "derived_rates": {
+              "like_ratio": 0.6897,
+              "visits_per_day": 72075.86,
+              "favorites_per_day": 113.18,
+              "days_since_update": 4
+            },
+            "trend": {
+              "playing_now": 155,
+              "playing_24h_ago": 181,
+              "playing_7d_ago": 414,
+              "change_24h_pct": -14.4,
+              "change_7d_pct": -62.6,
+              "visits_per_day": 72075.86
+            }
+          }
+        ]
+      },
+      {
+        "universe_id": 10769536915,
+        "name": "[ UPDATE 1.0 ] Anime Genesis",
+        "subgenre": "Battlegrounds & Fighting",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-18T00:56:20Z",
+            "concurrent_players": 35,
+            "typical_concurrent_players": 10
+          },
+          {
+            "observed_at_utc": "2026-12-18T01:54:42Z",
+            "concurrent_players": 29,
+            "typical_concurrent_players": 10
+          },
+          {
+            "observed_at_utc": "2026-12-18T02:48:16Z",
+            "concurrent_players": 29,
+            "typical_concurrent_players": 10
+          }
+        ],
+        "listing_evidence": {
+          "action": "Summon powerful anime heroes, build your dream squad and save every world, even while you're away!",
+          "repeat": "💤 Idle rewards and expeditions keep earning loot while you're offline!",
+          "earn": "💤 Idle rewards and expeditions keep earning loot while you're offline!",
+          "unlock": "🏆 Join the group to unlock the free Group Chest!"
+        },
+        "derived_rates": {
+          "like_ratio": 0.7586,
+          "visits_per_day": 150.74,
+          "favorites_per_day": 1.27,
+          "days_since_update": 3
+        },
+        "trend": {
+          "playing_now": 29,
+          "playing_24h_ago": 51,
+          "playing_7d_ago": 6,
+          "change_24h_pct": -43.1,
+          "change_7d_pct": 383.3,
+          "visits_per_day": 150.74
+        },
+        "earlier_growth_date_utc": "2026-12-17",
+        "flat_or_declining_comparisons": []
+      },
+      {
+        "universe_id": 10774509620,
+        "name": "Mech Boxing",
+        "subgenre": "Battlegrounds & Fighting",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-18T00:56:23Z",
+            "concurrent_players": 43,
+            "typical_concurrent_players": 32.5
+          },
+          {
+            "observed_at_utc": "2026-12-18T01:54:45Z",
+            "concurrent_players": 44,
+            "typical_concurrent_players": 32.5
+          },
+          {
+            "observed_at_utc": "2026-12-18T02:48:19Z",
+            "concurrent_players": 46,
+            "typical_concurrent_players": 36.5
+          }
+        ],
+        "listing_evidence": {
+          "action": "build a mech, and BOX 🥊"
+        },
+        "derived_rates": {
+          "like_ratio": 0.4286,
+          "visits_per_day": 4789.84,
+          "favorites_per_day": 167.36,
+          "days_since_update": 12
+        },
+        "trend": {
+          "playing_now": 46,
+          "playing_24h_ago": 25,
+          "playing_7d_ago": null,
+          "change_24h_pct": 84.0,
+          "change_7d_pct": null,
+          "visits_per_day": 4789.84
+        },
+        "earlier_growth_date_utc": "2026-12-17",
+        "flat_or_declining_comparisons": [
+          {
+            "universe_id": 10776345431,
+            "name": "Skywars PVP [1.8 PVP]",
+            "subgenre": "Battlegrounds & Fighting",
+            "recent_counts": [
+              {
+                "observed_at_utc": "2026-12-18T00:56:27Z",
+                "concurrent_players": 14,
+                "typical_concurrent_players": 25
+              },
+              {
+                "observed_at_utc": "2026-12-18T01:54:49Z",
+                "concurrent_players": 7,
+                "typical_concurrent_players": 25
+              },
+              {
+                "observed_at_utc": "2026-12-18T02:48:23Z",
+                "concurrent_players": 3,
+                "typical_concurrent_players": 25
+              }
+            ],
+            "listing_evidence": {
+              "action": "Build a bridge."
+            },
+            "derived_rates": {
+              "like_ratio": 0.4754,
+              "visits_per_day": 12684.38,
+              "favorites_per_day": 122.59,
+              "days_since_update": 19
+            },
+            "trend": {
+              "playing_now": 3,
+              "playing_24h_ago": 10,
+              "playing_7d_ago": 59,
+              "change_24h_pct": -70.0,
+              "change_7d_pct": -94.9,
+              "visits_per_day": 12684.38
+            }
+          }
+        ]
+      }
+    ],
+    "Party & Casual": [
+      {
+        "universe_id": 10464347732,
+        "name": "[UPD] STEAL or DOUBLE 😈",
+        "subgenre": null,
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-18T00:56:17Z",
+            "concurrent_players": 46,
+            "typical_concurrent_players": 33
+          },
+          {
+            "observed_at_utc": "2026-12-18T01:54:38Z",
+            "concurrent_players": 53,
+            "typical_concurrent_players": 33
+          },
+          {
+            "observed_at_utc": "2026-12-18T02:48:13Z",
+            "concurrent_players": 53,
+            "typical_concurrent_players": 33
+          }
+        ],
+        "listing_evidence": {},
+        "derived_rates": {
+          "like_ratio": 0.7937,
+          "visits_per_day": 65719.86,
+          "favorites_per_day": 709.41,
+          "days_since_update": 1
+        },
+        "trend": {
+          "playing_now": 53,
+          "playing_24h_ago": 28,
+          "playing_7d_ago": 33,
+          "change_24h_pct": 89.3,
+          "change_7d_pct": 60.6,
+          "visits_per_day": 65719.86
+        },
+        "earlier_growth_date_utc": "2026-12-13",
+        "flat_or_declining_comparisons": []
+      }
+    ],
+    "Puzzle": [
+      {
+        "universe_id": 10502793346,
+        "name": "Animash",
+        "subgenre": "Match & Merge",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-18T00:56:17Z",
+            "concurrent_players": 74,
+            "typical_concurrent_players": 43
+          },
+          {
+            "observed_at_utc": "2026-12-18T01:54:38Z",
+            "concurrent_players": 69,
+            "typical_concurrent_players": 43
+          },
+          {
+            "observed_at_utc": "2026-12-18T02:48:13Z",
+            "concurrent_players": 56,
+            "typical_concurrent_players": 31
+          }
+        ],
+        "listing_evidence": {
+          "action": "Trade them, battle them, level them up!"
+        },
+        "derived_rates": {
+          "like_ratio": 0.9669,
+          "visits_per_day": 68026.15,
+          "favorites_per_day": 561.1,
+          "days_since_update": 78
+        },
+        "trend": {
+          "playing_now": 56,
+          "playing_24h_ago": 28,
+          "playing_7d_ago": 24,
+          "change_24h_pct": 100.0,
+          "change_7d_pct": 133.3,
+          "visits_per_day": 68026.15
+        },
+        "earlier_growth_date_utc": "2026-12-17",
+        "flat_or_declining_comparisons": []
+      }
+    ],
+    "Shooter": [
+      {
+        "universe_id": 10778274769,
+        "name": "Free Fire Zone (MAX)",
+        "subgenre": null,
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-18T00:56:30Z",
+            "concurrent_players": 2512,
+            "typical_concurrent_players": 879
+          },
+          {
+            "observed_at_utc": "2026-12-18T01:54:52Z",
+            "concurrent_players": 2594,
+            "typical_concurrent_players": 879
+          },
+          {
+            "observed_at_utc": "2026-12-18T02:48:26Z",
+            "concurrent_players": 2551,
+            "typical_concurrent_players": 879
+          }
+        ],
+        "listing_evidence": {
+          "action": "Jump from the plane, choose where to land, get your gear, and fight until you are the last one standing."
+        },
+        "derived_rates": {
+          "like_ratio": 0.9034,
+          "visits_per_day": 388697.58,
+          "favorites_per_day": 24101.96,
+          "days_since_update": 0
+        },
+        "trend": {
+          "playing_now": 2551,
+          "playing_24h_ago": 2305,
+          "playing_7d_ago": 1323,
+          "change_24h_pct": 10.7,
+          "change_7d_pct": 92.8,
+          "visits_per_day": 388697.58
+        },
+        "earlier_growth_date_utc": "2026-12-17",
+        "flat_or_declining_comparisons": []
+      }
+    ],
+    "Simulation": [
+      {
+        "universe_id": 10780040818,
+        "name": "Illegal Bugs",
+        "subgenre": "Vehicle Sim",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-18T00:56:33Z",
+            "concurrent_players": 937,
+            "typical_concurrent_players": 92
+          },
+          {
+            "observed_at_utc": "2026-12-18T01:54:55Z",
+            "concurrent_players": 983,
+            "typical_concurrent_players": 92
+          },
+          {
+            "observed_at_utc": "2026-12-18T02:48:29Z",
+            "concurrent_players": 882,
+            "typical_concurrent_players": 92
+          }
+        ],
+        "listing_evidence": {
+          "action": "Race a Mech Spider down the mountain, flip off huge jumps and blast other riders out of the sky."
+        },
+        "derived_rates": {
+          "like_ratio": 0.84,
+          "visits_per_day": 22747.35,
+          "favorites_per_day": 115.53,
+          "days_since_update": 0
+        },
+        "trend": {
+          "playing_now": 882,
+          "playing_24h_ago": 628,
+          "playing_7d_ago": 16,
+          "change_24h_pct": 40.4,
+          "change_7d_pct": 5412.5,
+          "visits_per_day": 22747.35
+        },
+        "earlier_growth_date_utc": "2026-12-17",
+        "flat_or_declining_comparisons": []
+      },
+      {
+        "universe_id": 10777948861,
+        "name": "Voxel Car Destruction",
+        "subgenre": "Physics Sim",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-18T00:56:30Z",
+            "concurrent_players": 538,
+            "typical_concurrent_players": 334
+          },
+          {
+            "observed_at_utc": "2026-12-18T01:54:52Z",
+            "concurrent_players": 508,
+            "typical_concurrent_players": 334
+          },
+          {
+            "observed_at_utc": "2026-12-18T02:48:26Z",
+            "concurrent_players": 463,
+            "typical_concurrent_players": 280
+          }
+        ],
+        "listing_evidence": {
+          "action": "🚗 Drive supercars, muscle cars, trucks and more"
+        },
+        "derived_rates": {
+          "like_ratio": 0.854,
+          "visits_per_day": 17751.41,
+          "favorites_per_day": 62.41,
+          "days_since_update": 4
+        },
+        "trend": {
+          "playing_now": 463,
+          "playing_24h_ago": 268,
+          "playing_7d_ago": 112,
+          "change_24h_pct": 72.8,
+          "change_7d_pct": 313.4,
+          "visits_per_day": 17751.41
+        },
+        "earlier_growth_date_utc": "2026-12-17",
+        "flat_or_declining_comparisons": []
+      }
+    ],
+    "Survival": [
+      {
+        "universe_id": 10781448725,
+        "name": "IS THAT YOU? [SKINWALKER]",
+        "subgenre": "Escape",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-18T00:56:33Z",
+            "concurrent_players": 86,
+            "typical_concurrent_players": 47
+          },
+          {
+            "observed_at_utc": "2026-12-18T01:54:55Z",
+            "concurrent_players": 64,
+            "typical_concurrent_players": 47
+          },
+          {
+            "observed_at_utc": "2026-12-18T02:48:29Z",
+            "concurrent_players": 86,
+            "typical_concurrent_players": 46
+          }
+        ],
+        "listing_evidence": {},
+        "derived_rates": {
+          "like_ratio": 0.6849,
+          "visits_per_day": 4792.42,
+          "favorites_per_day": 111.92,
+          "days_since_update": 5
+        },
+        "trend": {
+          "playing_now": 86,
+          "playing_24h_ago": 71,
+          "playing_7d_ago": 33,
+          "change_24h_pct": 21.1,
+          "change_7d_pct": 160.6,
+          "visits_per_day": 4792.42
+        },
+        "earlier_growth_date_utc": "2026-12-17",
+        "flat_or_declining_comparisons": []
+      }
+    ]
+  }
 }
