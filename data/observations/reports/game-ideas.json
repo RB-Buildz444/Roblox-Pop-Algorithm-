@@ -678,128 +678,215 @@
     ],
     "Puzzle": [
       {
-        "id": "puzzles",
-        "title": "Shadow Postcards",
-        "player_action": "Turn three shutters until their combined shadows match the postcard on the wall.",
-        "design_focus": "Show each shadow move in real time and display the target next to the result.",
-        "source_universe_ids": [
-          10421901778,
-          10770449429
-        ],
-        "buildability": "game_builder",
-        "build_note": "Shutters, shadows and unlocks are mechanics; the galleries are small indoor terrain.",
+        "id": "idea-46f67bdb8f9c6ccd",
+        "title": "Glimmering Glass Puzzles",
+        "player_action": "Solve jigsaw puzzles to unlock magical doorways.",
+        "design_focus": "The glass doors glow brightly when all segments are completed.",
         "design": {
           "kind": "progression",
-          "opening": "Teach one shutter using a single shape, then show a postcard that needs two shutters.",
-          "systems": "Each shutter moves the shadow in real time. Players can undo or reset, and solved rooms remain available for replay.",
-          "release_content": "Three galleries with two puzzles each. Introduce position, then overlap, then combine both with a moving light.",
-          "return_hook": "Try the optional alternate postcard in each gallery after the main route.",
-          "playtest": "Solve one puzzle in each gallery without coaching, reset an unsolved room and verify the next gallery opens only on a correct match.",
-          "locations": [
-            "Shutter Gallery",
-            "Overlap Gallery",
-            "Moving Light Gallery"
-          ],
+          "opening": "Find a scattered glass puzzle in the gallery.",
+          "systems": "Each solved puzzle reveals a segment of the glass door. Unlock the entrance to the next gallery. Collaborate with other players to find the missing puzzle pieces.",
+          "return_hook": "The path leading to the next gallery becomes darker and more mysterious.",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Move the first shutter until the shadow matches the postcard.",
-              "expected": "The matched shadow is acknowledged and the next puzzle opens."
+              "action": "Find a scattered glass puzzle in the gallery.",
+              "expected": "The glass doors glow brightly when all segments are completed."
             },
             {
               "id": "core-loop",
-              "action": "Reset an unsolved room, then solve a puzzle in each gallery.",
-              "expected": "Reset restores the starting position and the next gallery unlocks only on a correct match."
+              "action": "Solve jigsaw puzzles to unlock magical doorways.",
+              "expected": "Each solved puzzle reveals a segment of the glass door."
             },
             {
               "id": "location-1",
-              "location": "Shutter Gallery",
-              "action": "Travel from spawn to Shutter Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Gallery of Wonders",
+              "action": "Travel from spawn to Gallery of Wonders and try the main activity.",
+              "expected": "Gallery of Wonders is reachable. The glass doors glow brightly when all segments are completed."
             },
             {
               "id": "location-2",
-              "location": "Overlap Gallery",
-              "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Glimmering Hall",
+              "action": "Travel from spawn to Glimmering Hall and try the main activity.",
+              "expected": "Glimmering Hall is reachable. The glass doors glow brightly when all segments are completed."
             },
             {
               "id": "location-3",
-              "location": "Moving Light Gallery",
-              "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Eternal Echoes",
+              "action": "Travel from spawn to Eternal Echoes and try the main activity.",
+              "expected": "Eternal Echoes is reachable. The glass doors glow brightly when all segments are completed."
             }
+          ],
+          "locations": [
+            "Gallery of Wonders",
+            "Glimmering Hall",
+            "Eternal Echoes"
           ],
           "world_shape": {
             "shape": "galleries",
             "size_x": 256,
             "size_z": 256,
             "max_height_studs": 32,
-            "terrain": "Three small indoor galleries, each holding two shutter puzzles."
+            "terrain": "The gallery is filled with glass floors and reflective surfaces."
           },
           "mechanics": {
             "kind": "progression",
-            "opening": "Teach one shutter using a single shape, then show a postcard that needs two shutters.",
-            "systems": "Each shutter moves the shadow in real time. Players can undo or reset, and solved rooms remain available for replay.",
-            "return_hook": "Try the optional alternate postcard in each gallery after the main route.",
+            "opening": "Find a scattered glass puzzle in the gallery.",
+            "systems": "Each solved puzzle reveals a segment of the glass door. Unlock the entrance to the next gallery. Collaborate with other players to find the missing puzzle pieces.",
+            "return_hook": "The path leading to the next gallery becomes darker and more mysterious.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Move the first shutter until the shadow matches the postcard.",
-                "expected": "The matched shadow is acknowledged and the next puzzle opens."
+                "action": "Find a scattered glass puzzle in the gallery.",
+                "expected": "The glass doors glow brightly when all segments are completed."
               },
               {
                 "id": "core-loop",
-                "action": "Reset an unsolved room, then solve a puzzle in each gallery.",
-                "expected": "Reset restores the starting position and the next gallery unlocks only on a correct match."
+                "action": "Solve jigsaw puzzles to unlock magical doorways.",
+                "expected": "Each solved puzzle reveals a segment of the glass door."
               }
             ]
           },
           "terrain": {
+            "locations": [
+              "Gallery of Wonders",
+              "Glimmering Hall",
+              "Eternal Echoes"
+            ],
             "world_shape": {
               "shape": "galleries",
               "size_x": 256,
               "size_z": 256,
               "max_height_studs": 32,
-              "terrain": "Three small indoor galleries, each holding two shutter puzzles."
+              "terrain": "The gallery is filled with glass floors and reflective surfaces."
             },
-            "locations": [
-              "Shutter Gallery",
-              "Overlap Gallery",
-              "Moving Light Gallery"
-            ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Shutter Gallery",
-                "action": "Travel from spawn to Shutter Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Gallery of Wonders",
+                "action": "Travel from spawn to Gallery of Wonders and try the main activity.",
+                "expected": "Gallery of Wonders is reachable. The glass doors glow brightly when all segments are completed."
               },
               {
                 "id": "location-2",
-                "location": "Overlap Gallery",
-                "action": "Travel from spawn to Overlap Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Glimmering Hall",
+                "action": "Travel from spawn to Glimmering Hall and try the main activity.",
+                "expected": "Glimmering Hall is reachable. The glass doors glow brightly when all segments are completed."
               },
               {
                 "id": "location-3",
-                "location": "Moving Light Gallery",
-                "action": "Travel from spawn to Moving Light Gallery and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Eternal Echoes",
+                "action": "Travel from spawn to Eternal Echoes and try the main activity.",
+                "expected": "Eternal Echoes is reachable. The glass doors glow brightly when all segments are completed."
               }
             ]
-          }
+          },
+          "release_content": "Gallery of Wonders, Glimmering Hall, Eternal Echoes. The gallery is filled with glass floors and reflective surfaces.",
+          "playtest": "Find a scattered glass puzzle in the gallery. Solve jigsaw puzzles to unlock magical doorways. The glass doors glow brightly when all segments are completed. The path leading to the next gallery becomes darker and more mysterious."
         },
-        "rank_score": 0.735,
+        "buildability": "shared",
+        "build_note": "Use the galleries preset and three locations.",
+        "source_universe_ids": [
+          9948575164,
+          10421901778,
+          10502793346,
+          10765585677,
+          10770449429
+        ],
         "source_health": {
-          "avg_like_ratio": 0.735,
-          "avg_visits_per_day": 276272.7,
-          "sources_with_rates": 2
+          "avg_like_ratio": 0.8718,
+          "avg_visits_per_day": 193016.21,
+          "sources_with_rates": 5
         },
         "evidence": {
-          "10421901778": "2026-12-15T22:37:44+00:00",
-          "10770449429": "2026-12-15T22:37:48+00:00"
-        }
+          "9948575164": "2026-12-18T03:46:58+00:00",
+          "10421901778": "2026-12-18T03:47:02+00:00",
+          "10502793346": "2026-12-18T03:47:02+00:00",
+          "10765585677": "2026-12-18T03:47:02+00:00",
+          "10770449429": "2026-12-18T03:47:05+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 1,
+          "visual": {
+            "outdoor": 1,
+            "grassland": 1,
+            "clear sky": 1,
+            "daytime": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "clear sky": 1,
+              "daytime": 1,
+              "grassland": 1,
+              "outdoor": 1
+            },
+            "layout": {
+              "banana in front of person": 1,
+              "one holding a magnifying glass": 1,
+              "one holding a phone": 1,
+              "two characters facing each other": 1
+            },
+            "buildings": {
+              "none": 1
+            },
+            "characters": {
+              "banana": 1,
+              "one with cat ears": 1,
+              "one with red hair": 1,
+              "person with red hair": 1
+            },
+            "ui": {
+              "none": 1
+            },
+            "text": {
+              "none": 1
+            },
+            "art_style": {
+              "cartoon": 1,
+              "digital": 1
+            },
+            "colors": {
+              "black": 1,
+              "blue": 1,
+              "green": 1,
+              "orange": 1
+            },
+            "terrain": {
+              "grass": 1,
+              "ground": 1,
+              "none": 1,
+              "sky": 1
+            },
+            "lighting": {
+              "clear": 1,
+              "clear sky": 1,
+              "daylight": 1,
+              "daytime": 1
+            },
+            "architecture": {
+              "none": 1
+            },
+            "environmental_density": {
+              "moderate": 1
+            }
+          }
+        },
+        "primary_mechanic": "puzzles",
+        "crossover": null,
+        "cosmetic_option": "Gain a special glass pendant upon completing the series.",
+        "scores": {
+          "originality": 67,
+          "player_demand": 76,
+          "replayability": 35,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7109,
+        "generated_at_utc": "2026-12-18T03:47:19+00:00",
+        "generator": "qwen2.5vl:3b"
       }
     ],
     "RPG": [
