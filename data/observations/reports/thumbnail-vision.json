@@ -373,25 +373,52 @@
    }
   },
   "0db6060f759fb75c8f14dcd5e1bafd8bff6e25b8766ff6ff3a7f0b7b98bc2c6d": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
    "first_seen": "2026-12-15T14:01:52Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "storefront",
+     "daycare"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "daycare",
      "storefront"
     ],
     "characters": [
      "female",
-     "emotional",
-     "hugging"
+     "cat ears",
+     "cry"
+    ],
+    "colors": [
+     "pink",
+     "blue",
+     "white"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "open",
-     "doorway"
+     "front",
+     "daycare"
+    ],
+    "lighting": [
+     "daytime",
+     "clear"
     ],
     "setting": [
      "urban",
      "residential"
+    ],
+    "terrain": [
+     "sidewalk",
+     "ground"
     ],
     "text": [
      "brookhaven",
@@ -932,9 +959,17 @@
    }
   },
   "2b648952ef84e26c9b6f79a0284741d79c2bafccc757da237f2f2bb0033f4bcf": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
    "first_seen": "2026-12-15T14:02:12Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "modern"
+    ],
+    "art_style": [
+     "pixel"
+    ],
     "buildings": [
      "skyscrapers"
     ],
@@ -942,20 +977,32 @@
      "hero",
      "monster"
     ],
+    "colors": [
+     "vibrant",
+     "energetic"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
      "left-right"
+    ],
+    "lighting": [
+     "dramatic",
+     "energetic"
     ],
     "setting": [
      "city"
     ],
+    "terrain": [
+     "urban"
+    ],
     "text": [
-     "awaken",
-     "your",
-     "power!"
+     "awaken your power!"
     ],
     "ui": [
      "power-up",
-     "legendary"
+     "legend"
     ]
    }
   },
@@ -1620,21 +1667,44 @@
    }
   },
   "3f7e54a1d1b661ac4659da21739c16ff998f92d6e58adf57c5a3507fed9f8b21": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
    "first_seen": "2026-12-15T19:47:30Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [],
+    "art_style": [
+     "cartoon",
+     "3d"
+    ],
     "buildings": [],
     "characters": [
      "person",
      "dinosaur"
     ],
+    "colors": [
+     "orange",
+     "brown",
+     "blue"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
      "dinosaur",
      "egg"
     ],
+    "lighting": [
+     "daytime",
+     "clear"
+    ],
     "setting": [
-     "sandbox",
-     "dinosaur"
+     "desert",
+     "flat"
+    ],
+    "terrain": [
+     "sand",
+     "sky"
     ],
     "text": [
      "trex egg",
@@ -1958,21 +2028,90 @@
     ]
    }
   },
-  "4f5d2c31673cf56e31c2666aac69a51cddc44eabe94ccc50b10f816a63a10409": {
-   "first_seen": "2026-12-15T22:37:30Z",
+  "4edb0fc20fe60bc5d027246369065d0d1bc0f3ab61659ed1d2145910ddfe3a9e": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
+   "first_seen": "2026-12-18T00:04:59Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "christmas kitchen"
+    ],
+    "art_style": [
+     "cartoon",
+     "2d"
+    ],
     "buildings": [
-     "store"
+     "christmas kitchen"
     ],
     "characters": [
-     "store worker"
+     "christmas cookies",
+     "christmas burger",
+     "christmas blue character"
+    ],
+    "colors": [
+     "christmas colors",
+     "santa hat",
+     "christmas cookies"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "christmas kitchen"
+    ],
+    "lighting": [
+     "christmas lights",
+     "merry christmas"
+    ],
+    "setting": [
+     "christmas"
+    ],
+    "terrain": [
+     "wooden floor",
+     "christmas decorations"
+    ],
+    "text": [],
+    "ui": []
+   }
+  },
+  "4f5d2c31673cf56e31c2666aac69a51cddc44eabe94ccc50b10f816a63a10409": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
+   "first_seen": "2026-12-15T22:37:30Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "storefront"
+    ],
+    "art_style": [
+     "3d"
+    ],
+    "buildings": [
+     "storefront"
+    ],
+    "characters": [
+     "robotic"
+    ],
+    "colors": [
+     "green",
+     "white",
+     "red"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
      "open"
     ],
+    "lighting": [
+     "daylight"
+    ],
     "setting": [
      "urban"
+    ],
+    "terrain": [
+     "ground"
     ],
     "text": [
      "brookhaven",
@@ -3193,32 +3332,46 @@
    }
   },
   "8ae950033440e153e0f13d93f7091d19df835b20c254b98f238ccfbb7e9046c6": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
    "first_seen": "2026-12-15T19:47:37Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "pyramid"
+    ],
+    "art_style": [
+     "pixel art"
+    ],
     "buildings": [
-     "monument",
-     "gate"
+     "monument"
     ],
     "characters": [
-     "hero",
-     "monster"
+     "hero"
+    ],
+    "colors": [
+     "red, purple, yellow"
+    ],
+    "environmental_density": [
+     "moderate"
     ],
     "layout": [
-     "central",
+     "central"
+    ],
+    "lighting": [
      "dramatic"
     ],
     "setting": [
-     "cityscape",
-     "dystopian"
+     "urban"
+    ],
+    "terrain": [
+     "cityscape"
     ],
     "text": [
-     "unlock secrets",
-     "anime pixel legends"
+     "unlock secrets!"
     ],
     "ui": [
-     "question mark",
-     "fire"
+     "question mark"
     ]
    }
   },
@@ -4607,20 +4760,43 @@
    }
   },
   "b8b6a61e1c55882c943f488ee99a5ad8feb1a8be427d356ae9c01bcff3cfcbd5": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
    "first_seen": "2026-12-17T01:21:14Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "industrial"
+    ],
+    "art_style": [
+     "blocky"
+    ],
     "buildings": [
      "power plant"
     ],
     "characters": [
      "construction workers"
     ],
+    "colors": [
+     "green",
+     "blue",
+     "orange"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
-     "central"
+     "centered"
+    ],
+    "lighting": [
+     "daytime"
     ],
     "setting": [
      "industrial"
+    ],
+    "terrain": [
+     "grass",
+     "soil"
     ],
     "text": [
      "+$405/s"
@@ -4713,6 +4889,59 @@
      "power orders",
      "reactor overview",
      "fuel level"
+    ]
+   }
+  },
+  "c37ad9748caecb0e81df6051372ad2f3a0cd63a4a536d2a55c9ef2b5656f1eb4": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
+   "first_seen": "2026-12-18T00:04:59Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "pizza shop"
+    ],
+    "art_style": [
+     "cartoon"
+    ],
+    "buildings": [
+     "pizza shop"
+    ],
+    "characters": [
+     "fazbear",
+     "bear",
+     "raccoon"
+    ],
+    "colors": [
+     "pink",
+     "orange",
+     "yellow",
+     "red"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "centered"
+    ],
+    "lighting": [
+     "bright",
+     "colorful"
+    ],
+    "setting": [
+     "restaurant"
+    ],
+    "terrain": [
+     "ground",
+     "floor"
+    ],
+    "text": [
+     "freddy fazbear's pizzeria",
+     "fnaf 2 map revamp!"
+    ],
+    "ui": [
+     "logo",
+     "text"
     ]
    }
   },
@@ -4874,6 +5103,57 @@
     ]
    }
   },
+  "c7a6c58141f0bb5138844cb0e33c047a9e5b9e4ee19cddc2f4e163f9668fba46": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
+   "first_seen": "2026-12-18T00:04:59Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "industrial",
+     "cylindrical"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
+    "buildings": [
+     "reactor",
+     "towers"
+    ],
+    "characters": [],
+    "colors": [
+     "blue",
+     "green",
+     "purple"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "central",
+     "symmetrical"
+    ],
+    "lighting": [
+     "even"
+    ],
+    "setting": [
+     "city",
+     "industrial"
+    ],
+    "terrain": [
+     "flat",
+     "open"
+    ],
+    "text": [
+     "4"
+    ],
+    "ui": [
+     "new",
+     "tier"
+    ]
+   }
+  },
   "c7db03524e60a8aa32b0e581eb52a8e5b08c5e49992df7e0edf550785fca2564": {
    "analyzed_at": "2026-12-17T13:58:44Z",
    "first_seen": "2026-12-17T01:21:14Z",
@@ -4919,6 +5199,52 @@
     ],
     "ui": [
      "ribbon"
+    ]
+   }
+  },
+  "c86ac063750a7ea1b3291ea00bdd788622ccf722bb118a108e83bd2c125b9caa": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
+   "first_seen": "2026-12-18T00:04:59Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "stadium"
+    ],
+    "art_style": [
+     "cartoon"
+    ],
+    "buildings": [
+     "stadium seats"
+    ],
+    "characters": [
+     "monster trucks"
+    ],
+    "colors": [
+     "blue",
+     "purple",
+     "red"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "monster truck race"
+    ],
+    "lighting": [
+     "daytime"
+    ],
+    "setting": [
+     "stadium"
+    ],
+    "terrain": [
+     "dirt track"
+    ],
+    "text": [
+     "none"
+    ],
+    "ui": [
+     "arrow"
     ]
    }
   },
@@ -5325,6 +5651,68 @@
     ],
     "ui": [
      "spiders"
+    ]
+   }
+  },
+  "d62484019427e6d4d475db243db1274bf5a0af2f8486504fdfa40d03acd90ef4": {
+   "analyzed_at": "2026-12-18T00:04:59Z",
+   "first_seen": "2026-12-18T00:04:59Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "modern",
+     "vintage"
+    ],
+    "art_style": [
+     "cartoon",
+     "anime"
+    ],
+    "buildings": [
+     "houses",
+     "shops",
+     "bridge"
+    ],
+    "characters": [
+     "people",
+     "animals",
+     "robot"
+    ],
+    "colors": [
+     "red",
+     "blue",
+     "green",
+     "pink"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "front",
+     "center",
+     "left",
+     "right"
+    ],
+    "lighting": [
+     "night",
+     "snowy",
+     "neon"
+    ],
+    "setting": [
+     "winter",
+     "city"
+    ],
+    "terrain": [
+     "snow",
+     "water",
+     "land"
+    ],
+    "text": [
+     "zhd"
+    ],
+    "ui": [
+     "gifts",
+     "logo"
     ]
    }
   },
@@ -6019,26 +6407,31 @@
  "games": {
   "10231502419": {
    "hashes": [
-    "569b5363b12667e3c8af05e7c9de6e2d489f6ceefc1e39d1b6f223c608db3470",
+    "4edb0fc20fe60bc5d027246369065d0d1bc0f3ab61659ed1d2145910ddfe3a9e",
     "863e33c1bb8581baa8d9a0e1d3f1c4ea7a588f3d2e7c60dbeb5b54bcc72cdef0"
    ],
    "name": "FISH\ud83c\udf84 SNACK Defense!",
    "tags": {
     "architecture": [
-     "kitchen"
+     "christmas kitchen"
     ],
     "art_style": [
-     "cartoon"
+     "cartoon",
+     "2d"
     ],
     "buildings": [
-     "kitchen"
+     "christmas kitchen"
     ],
     "characters": [
-     "food items",
+     "christmas cookies",
+     "christmas burger",
+     "christmas blue character",
      "chocolate bar"
     ],
     "colors": [
-     "christmas",
+     "christmas colors",
+     "santa hat",
+     "christmas cookies",
      "purple",
      "yellow",
      "red",
@@ -6049,17 +6442,20 @@
      "dense"
     ],
     "layout": [
-     "centered",
+     "christmas kitchen",
      "vertical"
     ],
     "lighting": [
+     "christmas lights",
+     "merry christmas",
      "bright"
     ],
     "setting": [
      "christmas"
     ],
     "terrain": [
-     "floor",
+     "wooden floor",
+     "christmas decorations",
      "snow"
     ],
     "text": [
@@ -6069,7 +6465,6 @@
      "spd 999"
     ],
     "ui": [
-     "none",
      "stats",
      "arrow"
     ]
@@ -6200,7 +6595,7 @@
   },
   "10563114921": {
    "hashes": [
-    "5f724241c1b7df8697d779fa73079388b2e4fe0bc56fc3ae3666bcaa6d4ac076",
+    "3f7e54a1d1b661ac4659da21739c16ff998f92d6e58adf57c5a3507fed9f8b21",
     "89c2f01932c5754b077e14b3e4d3ab372174f75500114a08c4a208e9e3432375"
    ],
    "name": "Steal An Egg",
@@ -6212,8 +6607,8 @@
     ],
     "buildings": [],
     "characters": [
-     "dinosaur",
      "person",
+     "dinosaur",
      "character holding egg",
      "snake"
     ],
@@ -6228,8 +6623,8 @@
      "moderate"
     ],
     "layout": [
-     "left",
-     "right",
+     "dinosaur",
+     "egg",
      "snake in front of character"
     ],
     "lighting": [
@@ -6237,14 +6632,14 @@
      "clear"
     ],
     "setting": [
-     "sandbox",
-     "dinosaur",
+     "desert",
+     "flat",
      "grass",
      "blue sky"
     ],
     "terrain": [
      "sand",
-     "ground",
+     "sky",
      "grass",
      "blue sky"
     ],
@@ -6302,12 +6697,14 @@
   },
   "10750223358": {
    "hashes": [
+    "d62484019427e6d4d475db243db1274bf5a0af2f8486504fdfa40d03acd90ef4",
     "fc6d29c77e13b3026516ba1328712709b7cbfd5d27c0fdcf5bcdc0cf6ed989ab"
    ],
    "name": "Z : ZHD  \ud83c\udf84 ",
    "tags": {
     "architecture": [
      "modern",
+     "vintage",
      "villages"
     ],
     "art_style": [
@@ -6321,23 +6718,29 @@
     ],
     "characters": [
      "people",
+     "animals",
+     "robot",
      "villains"
     ],
     "colors": [
      "red",
      "blue",
-     "green"
+     "green",
+     "pink"
     ],
     "environmental_density": [
      "moderate"
     ],
     "layout": [
      "front",
-     "center"
+     "center",
+     "left",
+     "right"
     ],
     "lighting": [
      "night",
-     "snowy"
+     "snowy",
+     "neon"
     ],
     "setting": [
      "winter",
@@ -6345,7 +6748,8 @@
     ],
     "terrain": [
      "snow",
-     "water"
+     "water",
+     "land"
     ],
     "text": [
      "zhd"
@@ -6674,25 +7078,22 @@
   },
   "10774764208": {
    "hashes": [
-    "0885a4adbf0aa155d4592bea96c8a0aaa09ce82f2377cfa4b91d6e275fdf6ef7",
-    "23851e590b31be205003723013c4e126d3a47bf80fc93698c6ea4fc4e4982f2f"
+    "2b648952ef84e26c9b6f79a0284741d79c2bafccc757da237f2f2bb0033f4bcf",
+    "8ae950033440e153e0f13d93f7091d19df835b20c254b98f238ccfbb7e9046c6"
    ],
    "name": "Anime Pixel Legends",
    "tags": {
     "architecture": [
      "modern",
-     "pyramid",
-     "monument"
+     "pyramid"
     ],
     "art_style": [
-     "cartoon",
-     "pixel art",
-     "vintage"
+     "pixel",
+     "pixel art"
     ],
     "buildings": [
      "skyscrapers",
-     "monument",
-     "pyramid"
+     "monument"
     ],
     "characters": [
      "hero",
@@ -6701,39 +7102,34 @@
     "colors": [
      "vibrant",
      "energetic",
-     "red",
-     "purple",
-     "yellow"
+     "red, purple, yellow"
     ],
     "environmental_density": [
      "moderate"
     ],
     "layout": [
      "left-right",
-     "central",
-     "dramatic"
+     "central"
     ],
     "lighting": [
-     "intense",
-     "energetic",
-     "dramatic"
+     "dramatic",
+     "energetic"
     ],
     "setting": [
-     "cityscape",
+     "city",
      "urban"
     ],
     "terrain": [
-     "ground",
-     "fire",
-     "sky"
+     "urban",
+     "cityscape"
     ],
     "text": [
-     "awaken your power! anime pixel legends",
-     "unlock secrets",
-     "anime pixel legends"
+     "awaken your power!",
+     "unlock secrets!"
     ],
     "ui": [
-     "logo",
+     "power-up",
+     "legend",
      "question mark"
     ]
    }
@@ -6866,8 +7262,8 @@
   },
   "10776349250": {
    "hashes": [
-    "4ad4f3dd7ba9b89c8be63d3f0b71bde2e8781a136db05d4eb31cf4e467c9ebf7",
-    "d6d4831a23045fcb0def9f0a9f1ad94dc66c70d31fd3c2a8f9acc89d41af7a62"
+    "c7a6c58141f0bb5138844cb0e33c047a9e5b9e4ee19cddc2f4e163f9668fba46",
+    "b8b6a61e1c55882c943f488ee99a5ad8feb1a8be427d356ae9c01bcff3cfcbd5"
    ],
    "name": "\u2622\ufe0f [TIER 4] Meltdown Tycoon",
    "tags": {
@@ -6899,7 +7295,8 @@
     ],
     "layout": [
      "central",
-     "symmetrical"
+     "symmetrical",
+     "centered"
     ],
     "lighting": [
      "even",
@@ -7267,7 +7664,7 @@
   "140733710": {
    "hashes": [
     "19e2ddbfc859c266cfe8bb21a0e7bfd72bf53924f8a4c082c3036e48b1e29ffe",
-    "0bcfd7d6c928efe950af08ead8de7dd7e855d4ec878a082500ae896fec9e79c5"
+    "c37ad9748caecb0e81df6051372ad2f3a0cd63a4a536d2a55c9ef2b5656f1eb4"
    ],
    "name": "[UPDATE] FNAF RP - TPRR",
    "tags": {
@@ -7339,8 +7736,8 @@
   },
   "1686885941": {
    "hashes": [
-    "a0a7054cb7170fbc16de1fc55b3b25c93383b3b9aa04d33235c6a663ad40ea4e",
-    "c7db03524e60a8aa32b0e581eb52a8e5b08c5e49992df7e0edf550785fca2564"
+    "0db6060f759fb75c8f14dcd5e1bafd8bff6e25b8766ff6ff3a7f0b7b98bc2c6d",
+    "4f5d2c31673cf56e31c2666aac69a51cddc44eabe94ccc50b10f816a63a10409"
    ],
    "name": "Brookhaven \ud83c\udfe1RP",
    "tags": {
@@ -7992,7 +8389,7 @@
   },
   "4497460596": {
    "hashes": [
-    "93ae467a6a70dee6d0fd3df7c9ce13bce711ba58c61da890c4a15a92331347a6",
+    "c86ac063750a7ea1b3291ea00bdd788622ccf722bb118a108e83bd2c125b9caa",
     "3c8191fbd9387c7f5bfbb6078027842949be021454155310c00a709535daffc6"
    ],
    "name": "MORPH WORLD! \ud83c\udf81 [LIMITED XMAS CAT]",
@@ -9029,12 +9426,8 @@
  },
  "schema_version": 1,
  "urls": {
-  "https://tr.rbxcdn.com/180DAY-041733941646f5c3d260dab45f0f7f0a/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "69da7f36d9d985a06b2b1cf579eb14ce3070fe4725c0a44320269e810dd2c2ec"
-  },
   "https://tr.rbxcdn.com/180DAY-056f93db7c4a7322de8e868eef992b82/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "863e33c1bb8581baa8d9a0e1d3f1c4ea7a588f3d2e7c60dbeb5b54bcc72cdef0"
   },
   "https://tr.rbxcdn.com/180DAY-0a5d0d27fd60272237a869af29cbccb1/768/432/Image/Png/noFilter": {
@@ -9074,32 +9467,32 @@
    "hash": "b3464721f6106d57cbaa6de389c6c27954c7ca50ea8c28225086132a0781c682"
   },
   "https://tr.rbxcdn.com/180DAY-340c29cd00647d07c4d0c25b78bd135c/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "c7db03524e60a8aa32b0e581eb52a8e5b08c5e49992df7e0edf550785fca2564"
+   "day": "2026-12-18",
+   "hash": "4f5d2c31673cf56e31c2666aac69a51cddc44eabe94ccc50b10f816a63a10409"
   },
   "https://tr.rbxcdn.com/180DAY-3f29901c1569ff0d88e439cf8f5bdc1d/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "a54dc7476f32283f75da0e0b034141cfc939484ebab40c0f8b881bb859caeea1"
   },
   "https://tr.rbxcdn.com/180DAY-3ff2d4f956ddde4b11a76281283c1272/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "0c955c93d9b1a2355dcf98c27092294d4a623126aa79e7c48246261ccf3a7c1e"
   },
   "https://tr.rbxcdn.com/180DAY-40ed95a20769d9b28afd991ae12c9962/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "23851e590b31be205003723013c4e126d3a47bf80fc93698c6ea4fc4e4982f2f"
+   "day": "2026-12-18",
+   "hash": "8ae950033440e153e0f13d93f7091d19df835b20c254b98f238ccfbb7e9046c6"
   },
   "https://tr.rbxcdn.com/180DAY-46823b4ca7bde0bcfe656b947d4fe6d3/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "ebb6be285d5c4ccd1b6057be8d00bcbd25911afd8d46bd65d4c2282566321e20"
   },
   "https://tr.rbxcdn.com/180DAY-4ba250cd3c2901907e3c903b3cd6bce2/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "3c8191fbd9387c7f5bfbb6078027842949be021454155310c00a709535daffc6"
   },
   "https://tr.rbxcdn.com/180DAY-4db1986913d211da9765773e46e3c1da/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "fc6d29c77e13b3026516ba1328712709b7cbfd5d27c0fdcf5bcdc0cf6ed989ab"
+   "day": "2026-12-18",
+   "hash": "d62484019427e6d4d475db243db1274bf5a0af2f8486504fdfa40d03acd90ef4"
   },
   "https://tr.rbxcdn.com/180DAY-55fb9f666897e36369d4f95722ac5167/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -9142,24 +9535,20 @@
    "hash": "b7d14bf77b55140af3cf5a5cc38865f060cb7aab4a8a4bba0e9eb2a68ed16585"
   },
   "https://tr.rbxcdn.com/180DAY-73ca3c01406304e9ca62bfeaff3dde99/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "a0a7054cb7170fbc16de1fc55b3b25c93383b3b9aa04d33235c6a663ad40ea4e"
+   "day": "2026-12-18",
+   "hash": "0db6060f759fb75c8f14dcd5e1bafd8bff6e25b8766ff6ff3a7f0b7b98bc2c6d"
   },
   "https://tr.rbxcdn.com/180DAY-77b3430ced16006f6da18d6a77b95ea0/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "b09b48d641c1e77ccc352c50b3da24925ec304c21c9447949bcdc1fa579b380f"
   },
   "https://tr.rbxcdn.com/180DAY-77fbc13317bffbd53bca574d6e0ad42f/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "0885a4adbf0aa155d4592bea96c8a0aaa09ce82f2377cfa4b91d6e275fdf6ef7"
+   "day": "2026-12-18",
+   "hash": "2b648952ef84e26c9b6f79a0284741d79c2bafccc757da237f2f2bb0033f4bcf"
   },
   "https://tr.rbxcdn.com/180DAY-79e666901b2c722b06310d267bc6c152/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "89c2f01932c5754b077e14b3e4d3ab372174f75500114a08c4a208e9e3432375"
-  },
-  "https://tr.rbxcdn.com/180DAY-7c62234709840e45d5b324fe4d782f1c/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "cb876443dbb5eccca3f3acee97c1bfc0343997c319a890224e3ab21931a01a66"
   },
   "https://tr.rbxcdn.com/180DAY-7d0412f49932fe3f66d6fbaeb8872d66/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -9170,8 +9559,8 @@
    "hash": "b7bb450c205926df48bc26f2c9f1302c2053bc11ff845df3002e82f9089de409"
   },
   "https://tr.rbxcdn.com/180DAY-875b2a6dc156ce6dd64eb637e73238ce/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "5f724241c1b7df8697d779fa73079388b2e4fe0bc56fc3ae3666bcaa6d4ac076"
+   "day": "2026-12-18",
+   "hash": "3f7e54a1d1b661ac4659da21739c16ff998f92d6e58adf57c5a3507fed9f8b21"
   },
   "https://tr.rbxcdn.com/180DAY-a033b2c17e19e1f2c4ca00d21999d865/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -9186,11 +9575,11 @@
    "hash": "446b6759dab16fcad1533b87cccb0ca61a40462d0f87f04de7ea733bf4d8cc21"
   },
   "https://tr.rbxcdn.com/180DAY-a8e12562503f2ba249092b1998406361/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "569b5363b12667e3c8af05e7c9de6e2d489f6ceefc1e39d1b6f223c608db3470"
+   "day": "2026-12-18",
+   "hash": "4edb0fc20fe60bc5d027246369065d0d1bc0f3ab61659ed1d2145910ddfe3a9e"
   },
   "https://tr.rbxcdn.com/180DAY-aa965ad99d15f7f6f1e8d550d737ab3a/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "8a3d260689433d33d339371e59b4f503ea0abe93dfbdc3eaeb3dbe89fd326a3f"
   },
   "https://tr.rbxcdn.com/180DAY-af708c97f3a93eb000db41bbd85f299d/768/432/Image/Png/noFilter": {
@@ -9234,7 +9623,7 @@
    "hash": "d51c7dff634f1e8b6bff0af943165540edf20839bd9e0fc685e64c038435b244"
   },
   "https://tr.rbxcdn.com/180DAY-e0bc6f18130a3fef8e5007c555fa5af7/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "19e2ddbfc859c266cfe8bb21a0e7bfd72bf53924f8a4c082c3036e48b1e29ffe"
   },
   "https://tr.rbxcdn.com/180DAY-e1dc11c77c3077ec91b991e2f250f41c/768/432/Image/Png/noFilter": {
@@ -9242,11 +9631,11 @@
    "hash": "c3cab4cbd5cacfa2a48b84ec4ad40278d3e565248db959aa2a68cd5ceddc46da"
   },
   "https://tr.rbxcdn.com/180DAY-e2356d2a6e3f4f54ebe357a482be2ee8/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "36ebc52851290fc943e718b87afa06424e06f76a63db0a6c7921b9a9a5a01f95"
   },
   "https://tr.rbxcdn.com/180DAY-ec5afc8de520df59d0229ef8c22d0c0c/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "442572f9d01e420c9e694a3e6ef905b0258246639f145aa0299002e881045a4d"
   },
   "https://tr.rbxcdn.com/180DAY-ede99c05fa6370567ab41be6780b8bdd/768/432/Image/Png/noFilter": {
@@ -9262,20 +9651,20 @@
    "hash": "e9828e46a96ebf36ab6788f02be84699d4105e715e0f38ec5905d2d11c1bda50"
   },
   "https://tr.rbxcdn.com/180DAY-eff5ace65f24a11308f7ac0037e41e36/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "d6d4831a23045fcb0def9f0a9f1ad94dc66c70d31fd3c2a8f9acc89d41af7a62"
+   "day": "2026-12-18",
+   "hash": "b8b6a61e1c55882c943f488ee99a5ad8feb1a8be427d356ae9c01bcff3cfcbd5"
   },
   "https://tr.rbxcdn.com/180DAY-f28de37692e8a164d1b5fc63c382f7a4/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "4ad4f3dd7ba9b89c8be63d3f0b71bde2e8781a136db05d4eb31cf4e467c9ebf7"
+   "day": "2026-12-18",
+   "hash": "c7a6c58141f0bb5138844cb0e33c047a9e5b9e4ee19cddc2f4e163f9668fba46"
   },
   "https://tr.rbxcdn.com/180DAY-f2e8086f7d95e65346342208ea542e0d/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
    "hash": "c74467be0baf1928bc2a4ba0df689c550233a6a336fffb56c0e14889829c736a"
   },
   "https://tr.rbxcdn.com/180DAY-f36332a8dc8495a4d57b3afcaa28b826/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "0bcfd7d6c928efe950af08ead8de7dd7e855d4ec878a082500ae896fec9e79c5"
+   "day": "2026-12-18",
+   "hash": "c37ad9748caecb0e81df6051372ad2f3a0cd63a4a536d2a55c9ef2b5656f1eb4"
   },
   "https://tr.rbxcdn.com/180DAY-fb02f48458ff689309df8d52bf516d04/768/432/Image/Png/noFilter": {
    "day": "2026-12-17",
@@ -9286,8 +9675,8 @@
    "hash": "6e94f67231e924d758d18e18df7d317ef85f56a7bf93b132ce6824870078a722"
   },
   "https://tr.rbxcdn.com/180DAY-fee347c4458e1843d61d3a03d88969d8/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "93ae467a6a70dee6d0fd3df7c9ce13bce711ba58c61da890c4a15a92331347a6"
+   "day": "2026-12-18",
+   "hash": "c86ac063750a7ea1b3291ea00bdd788622ccf722bb118a108e83bd2c125b9caa"
   }
  }
 }
