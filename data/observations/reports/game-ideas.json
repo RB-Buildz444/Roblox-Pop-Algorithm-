@@ -2567,6 +2567,209 @@
     ],
     "Shopping": [
       {
+        "id": "idea-1c1692992b3fe9f9",
+        "title": "Dye Designs",
+        "player_action": "Create a color combination.",
+        "design_focus": "The color is now in a design.",
+        "design": {
+          "kind": "open_ended",
+          "opening": "Choose a base color and a pigment.",
+          "systems": "Mix and apply pigments to base color. Experiment with new color combinations. Share your color creations with friends. Keep all spaces freely accessible. Participation is optional.",
+          "return_hook": "Reproduce the color combination in a different style.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Choose a base color and a pigment.",
+              "expected": "The color is now in a design."
+            },
+            {
+              "id": "core-loop",
+              "action": "Create a color combination.",
+              "expected": "Mix and apply pigments to base color."
+            },
+            {
+              "id": "location-1",
+              "location": "Dye Booth",
+              "action": "Travel from spawn to Dye Booth and try the main activity.",
+              "expected": "Dye Booth is reachable. The color is now in a design."
+            },
+            {
+              "id": "location-2",
+              "location": "Color Station",
+              "action": "Travel from spawn to Color Station and try the main activity.",
+              "expected": "Color Station is reachable. The color is now in a design."
+            },
+            {
+              "id": "location-3",
+              "location": "Material Market",
+              "action": "Travel from spawn to Material Market and try the main activity.",
+              "expected": "Material Market is reachable. The color is now in a design."
+            }
+          ],
+          "locations": [
+            "Dye Booth",
+            "Color Station",
+            "Material Market"
+          ],
+          "world_shape": {
+            "shape": "street",
+            "size_x": 512,
+            "size_z": 512,
+            "max_height_studs": 48,
+            "terrain": "Flat, grassy street with colorful pigments."
+          },
+          "mechanics": {
+            "kind": "open_ended",
+            "opening": "Choose a base color and a pigment.",
+            "systems": "Mix and apply pigments to base color. Experiment with new color combinations. Share your color creations with friends. Keep all spaces freely accessible. Participation is optional.",
+            "return_hook": "Reproduce the color combination in a different style.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Choose a base color and a pigment.",
+                "expected": "The color is now in a design."
+              },
+              {
+                "id": "core-loop",
+                "action": "Create a color combination.",
+                "expected": "Mix and apply pigments to base color."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Dye Booth",
+              "Color Station",
+              "Material Market"
+            ],
+            "world_shape": {
+              "shape": "street",
+              "size_x": 512,
+              "size_z": 512,
+              "max_height_studs": 48,
+              "terrain": "Flat, grassy street with colorful pigments."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Dye Booth",
+                "action": "Travel from spawn to Dye Booth and try the main activity.",
+                "expected": "Dye Booth is reachable. The color is now in a design."
+              },
+              {
+                "id": "location-2",
+                "location": "Color Station",
+                "action": "Travel from spawn to Color Station and try the main activity.",
+                "expected": "Color Station is reachable. The color is now in a design."
+              },
+              {
+                "id": "location-3",
+                "location": "Material Market",
+                "action": "Travel from spawn to Material Market and try the main activity.",
+                "expected": "Material Market is reachable. The color is now in a design."
+              }
+            ]
+          },
+          "release_content": "Dye Booth, Color Station, Material Market. Flat, grassy street with colorful pigments.",
+          "playtest": "Choose a base color and a pigment. Create a color combination. The color is now in a design. Reproduce the color combination in a different style."
+        },
+        "buildability": "shared",
+        "build_note": "Use the street preset and three locations.",
+        "source_universe_ids": [
+          2711375305,
+          7554119808,
+          8965805202
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.8946,
+          "avg_visits_per_day": 1745961.3,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "2711375305": "2026-12-18T00:56:03+00:00",
+          "7554119808": "2026-12-18T00:56:10+00:00",
+          "8965805202": "2026-12-18T00:56:13+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0,
+          "visual": {
+            "virtual": 1,
+            "game": 1,
+            "none": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "game": 1,
+              "virtual": 1
+            },
+            "layout": {
+              "centered": 1,
+              "grid": 1
+            },
+            "buildings": {
+              "none": 1
+            },
+            "characters": {
+              "avatar": 1,
+              "monster": 1,
+              "robot": 1
+            },
+            "ui": {
+              "equip": 1,
+              "inventory": 1,
+              "options": 1,
+              "profile": 1
+            },
+            "text": {
+              "animation packs": 1,
+              "clothing": 1,
+              "equip": 1,
+              "featured": 1
+            },
+            "art_style": {
+              "blocky": 1
+            },
+            "colors": {
+              "blue": 1,
+              "bright": 1,
+              "primary": 1,
+              "vibrant": 1
+            },
+            "terrain": {
+              "flat": 1,
+              "green": 1
+            },
+            "lighting": {
+              "bright": 1,
+              "clear": 1,
+              "even": 1
+            },
+            "architecture": {
+              "none": 1
+            },
+            "environmental_density": {
+              "sparse": 1
+            }
+          }
+        },
+        "primary_mechanic": "creating",
+        "crossover": null,
+        "cosmetic_option": "Customize your designs with patterns.",
+        "scores": {
+          "originality": 86,
+          "player_demand": 60,
+          "replayability": 90,
+          "progression": 35,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.7667,
+        "generated_at_utc": "2026-12-18T00:56:33+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-46050f2a6a48bf4a",
         "title": "Pixel Park",
         "player_action": "Create Your Own Park",
