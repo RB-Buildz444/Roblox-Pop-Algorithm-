@@ -5618,6 +5618,50 @@
     ]
    }
   },
+  "ae1ade9187e375b42d8dbd785024b924b93fc454b16c6f5c67e4be81b4ffc412": {
+   "analyzed_at": "2026-12-18T23:32:19Z",
+   "first_seen": "2026-12-18T23:32:19Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "casket"
+    ],
+    "art_style": [
+     "blocky"
+    ],
+    "buildings": [
+     "black coffin"
+    ],
+    "characters": [
+     "two humanoid figures"
+    ],
+    "colors": [
+     "red, black, purple"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
+    "layout": [
+     "two characters facing each other"
+    ],
+    "lighting": [
+     "dim, eerie"
+    ],
+    "setting": [
+     "dark room"
+    ],
+    "terrain": [
+     "red carpet"
+    ],
+    "text": [
+     "evode"
+    ],
+    "ui": [
+     "none"
+    ]
+   }
+  },
   "aeed2870a2b6155e84f75275351a8837375119e32fc0dec0bc2378da97127813": {
    "first_seen": "2026-12-15T14:01:49Z",
    "model": "qwen2.5vl:3b",
@@ -6233,9 +6277,18 @@
    }
   },
   "c039e11b9b8932aabe9ff9ae14e075646a4f2e4e4aef933ba20c9266617e116d": {
+   "analyzed_at": "2026-12-18T23:32:19Z",
    "first_seen": "2026-12-17T10:02:25Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [
+     "farm structures"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon"
+    ],
     "buildings": [
      "red barn",
      "windmill"
@@ -6244,13 +6297,31 @@
      "robot",
      "turkey"
     ],
+    "colors": [
+     "orange",
+     "red",
+     "black",
+     "white"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
     "layout": [
-     "front",
-     "close-up"
+     "central",
+     "foreground",
+     "background"
+    ],
+    "lighting": [
+     "clear sky",
+     "daylight"
     ],
     "setting": [
      "farm",
      "fall"
+    ],
+    "terrain": [
+     "dry grass",
+     "dirt"
     ],
     "text": [
      "evade"
@@ -10211,37 +10282,69 @@
   "3647333358": {
    "hashes": [
     "c039e11b9b8932aabe9ff9ae14e075646a4f2e4e4aef933ba20c9266617e116d",
-    "d5a0f950a43e90ea53271f775b336b9e90a95f6174548f66a4e59d0d3cbe0ad6"
+    "ae1ade9187e375b42d8dbd785024b924b93fc454b16c6f5c67e4be81b4ffc412"
    ],
-   "name": "[\ud83c\udf84SOON] Evade",
+   "name": "\ud83c\udf84Evade\ud83c\udf81",
    "tags": {
+    "architecture": [
+     "farm structures",
+     "casket"
+    ],
+    "art_style": [
+     "3d",
+     "cartoon",
+     "blocky"
+    ],
     "buildings": [
      "red barn",
      "windmill",
-     "cabinet"
+     "black coffin"
     ],
     "characters": [
      "robot",
      "turkey",
      "two humanoid figures"
     ],
+    "colors": [
+     "orange",
+     "red",
+     "black",
+     "white",
+     "red, black, purple"
+    ],
+    "environmental_density": [
+     "moderate",
+     "sparse"
+    ],
     "layout": [
-     "front",
-     "close-up",
+     "central",
+     "foreground",
+     "background",
      "two characters facing each other"
+    ],
+    "lighting": [
+     "clear sky",
+     "daylight",
+     "dim, eerie"
     ],
     "setting": [
      "farm",
      "fall",
      "dark room"
     ],
+    "terrain": [
+     "dry grass",
+     "dirt",
+     "red carpet"
+    ],
     "text": [
-     "evade"
+     "evade",
+     "evode"
     ],
     "ui": [
      "logo",
      "text",
-     "spiders"
+     "none"
     ]
    }
   },
@@ -10508,7 +10611,7 @@
     "84e9fe005a2087d6b9d4e4e212e6f550dfd3d214450e9b5001b8517b52e33ee6",
     "1e0634ab3996942b03ca5ece2fa1ca3ca71eca097c56fd933ee06e33f13f45cd"
    ],
-   "name": "[DAY 6\ud83c\udf81] Dress To Impress",
+   "name": "[DAY 7\ud83c\udf81] Dress To Impress",
    "tags": {
     "architecture": [
      "none"
@@ -11659,6 +11762,10 @@
    "day": "2026-12-18",
    "hash": "4f5d2c31673cf56e31c2666aac69a51cddc44eabe94ccc50b10f816a63a10409"
   },
+  "https://tr.rbxcdn.com/180DAY-3adf981bd94fa96ef5e08d3b1712f18b/768/432/Image/Png/noFilter": {
+   "day": "2026-12-18",
+   "hash": "c039e11b9b8932aabe9ff9ae14e075646a4f2e4e4aef933ba20c9266617e116d"
+  },
   "https://tr.rbxcdn.com/180DAY-3c755c7d5e179013c9c6dfc8ff1a1505/768/432/Image/Png/noFilter": {
    "day": "2026-12-18",
    "hash": "28ebf3943aaa9e32c45179ba470dca00a60c67d5fe17b5f0a658d0bf63581fcc"
@@ -11767,13 +11874,13 @@
    "day": "2026-12-18",
    "hash": "3dae0eafe923e4c55fb1a5c7d34190a9d09d21f9486435c14e7c3947c3c2c014"
   },
+  "https://tr.rbxcdn.com/180DAY-a404c59a18fb6b6e3c8ff7d6c423cf50/768/432/Image/Png/noFilter": {
+   "day": "2026-12-18",
+   "hash": "ae1ade9187e375b42d8dbd785024b924b93fc454b16c6f5c67e4be81b4ffc412"
+  },
   "https://tr.rbxcdn.com/180DAY-a5bbf4567b37cb71e11567aa7f5bc092/768/432/Image/Png/noFilter": {
    "day": "2026-12-18",
    "hash": "446b6759dab16fcad1533b87cccb0ca61a40462d0f87f04de7ea733bf4d8cc21"
-  },
-  "https://tr.rbxcdn.com/180DAY-a65199acc4245274be48753c7872dd2b/768/432/Image/Png/noFilter": {
-   "day": "2026-12-18",
-   "hash": "5f7e8067a42bcc271825c3dfe334954bf533912e6534dd250ed8b11992847bf7"
   },
   "https://tr.rbxcdn.com/180DAY-aa965ad99d15f7f6f1e8d550d737ab3a/768/432/Image/Png/noFilter": {
    "day": "2026-12-18",
@@ -11810,10 +11917,6 @@
   "https://tr.rbxcdn.com/180DAY-c5c9170c51126dc09d6c7034ed40a1d9/768/432/Image/Png/noFilter": {
    "day": "2026-12-18",
    "hash": "32b8f4e03e1c0298b73d5b6f79f4a2b565c4b7992aa963f3fa6f12fcecfcda6d"
-  },
-  "https://tr.rbxcdn.com/180DAY-c947df5b221c30672c3591247a8c6495/768/432/Image/Png/noFilter": {
-   "day": "2026-12-18",
-   "hash": "a83aa8ce10ffdfbc4f3fd2c21257d8b755fdafc54d6bb9113fd0ef3dd1037cab"
   },
   "https://tr.rbxcdn.com/180DAY-c9926599a70b0e7e3a8ea6e7bc5d3e93/768/432/Image/Png/noFilter": {
    "day": "2026-12-18",
