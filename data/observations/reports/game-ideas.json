@@ -1242,394 +1242,144 @@
     ],
     "Roleplay & Avatar Sim": [
       {
-        "id": "exploring",
-        "title": "Echo Orchard",
-        "player_action": "Follow direction and pitch changes from a handbell to find hidden trees.",
-        "design_focus": "Pair sound with a visible ripple so every player can follow the clues.",
-        "source_universe_ids": [
-          1686885941,
-          5203828273,
-          3240075297
-        ],
-        "buildability": "world_builder",
-        "build_note": "Regions, discoveries and shortcuts are the world; the bell signal is light mechanics.",
-        "design": {
-          "kind": "progression",
-          "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
-          "systems": "Direction and range change the bell signal. Found trees reveal landmarks on a journal map; optional clues have both audio and visual cues.",
-          "release_content": "A central orchard, a hollow grove and a stony ridge. Give each region two discoveries and a shortcut home.",
-          "return_hook": "Return for the missed trees and open shortcuts to try different routes.",
-          "playtest": "Find a discovery in each region with sound muted, open a shortcut and verify the journal after rejoining.",
-          "locations": [
-            "Central Orchard",
-            "Hollow Grove",
-            "Stony Ridge"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
-              "expected": "The tree is discoverable and appears on the journal map."
-            },
-            {
-              "id": "core-loop",
-              "action": "Find a tree in each region, open a shortcut and rejoin.",
-              "expected": "The shortcut opens and the journal still shows the discoveries."
-            },
-            {
-              "id": "location-1",
-              "location": "Central Orchard",
-              "action": "Travel from spawn to Central Orchard and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Hollow Grove",
-              "action": "Travel from spawn to Hollow Grove and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Stony Ridge",
-              "action": "Travel from spawn to Stony Ridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "open_world",
-            "size_x": 512,
-            "size_z": 512,
-            "max_height_studs": 64,
-            "terrain": "An orchard, a hollow grove and a stony ridge, linked by shortcuts home."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "Ring the bell beside a visible tree, then use its visual ripple and pitch to find a hidden tree.",
-            "systems": "Direction and range change the bell signal. Found trees reveal landmarks on a journal map; optional clues have both audio and visual cues.",
-            "return_hook": "Return for the missed trees and open shortcuts to try different routes.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Mute the sound, ring the bell and follow its visual signal to a hidden tree.",
-                "expected": "The tree is discoverable and appears on the journal map."
-              },
-              {
-                "id": "core-loop",
-                "action": "Find a tree in each region, open a shortcut and rejoin.",
-                "expected": "The shortcut opens and the journal still shows the discoveries."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "open_world",
-              "size_x": 512,
-              "size_z": 512,
-              "max_height_studs": 64,
-              "terrain": "An orchard, a hollow grove and a stony ridge, linked by shortcuts home."
-            },
-            "locations": [
-              "Central Orchard",
-              "Hollow Grove",
-              "Stony Ridge"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Central Orchard",
-                "action": "Travel from spawn to Central Orchard and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Hollow Grove",
-                "action": "Travel from spawn to Hollow Grove and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Stony Ridge",
-                "action": "Travel from spawn to Stony Ridge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.875,
-        "source_health": {
-          "avg_like_ratio": 0.875,
-          "avg_visits_per_day": 17417845.45,
-          "sources_with_rates": 3
-        },
-        "evidence": {
-          "1686885941": "2026-12-15T22:37:30+00:00",
-          "5203828273": "2026-12-15T22:37:34+00:00",
-          "3240075297": "2026-12-15T22:37:30+00:00"
-        }
-      },
-      {
-        "id": "creating",
-        "title": "Window Parade",
-        "player_action": "Arrange reusable moving silhouettes in shop windows around a shared theme.",
-        "design_focus": "Show the finished window from the street and make edits instantly visible.",
-        "source_universe_ids": [
-          383310974,
-          1686885941,
-          5203828273,
-          3240075297
-        ],
-        "buildability": "game_builder",
-        "build_note": "Editing, roles and replication are mechanics; the shop street is terrain.",
+        "id": "idea-5c22aa3e55210d13",
+        "title": "Tower of Unity",
+        "player_action": "Build strategies with teammates",
+        "design_focus": "Resources increase in teams with high scores",
         "design": {
           "kind": "open_ended",
-          "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
-          "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
-          "release_content": "A plaza, two editable storefronts and a prop workshop. Include theme signs, preview controls, role handoff and reversible editing. Every space is freely reachable.",
-          "return_hook": "Return to make a different display or visit creations from players who are online.",
-          "playtest": "In a two-player Studio session, host a display, join as an editor, edit a prop and confirm both see it. Leave and rejoin a different activity without completing a task.",
-          "locations": [
-            "Plaza",
-            "West Storefront",
-            "East Storefront",
-            "Prop Workshop"
-          ],
+          "opening": "Pick two out of three team-building challenges",
+          "systems": "Challenges reward resources for teamwork Resources unlock exclusive building materials Collaborate on large-scale projects Keep all spaces freely accessible. Participation is optional.",
+          "return_hook": "Change building materials based on previous challenge results",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Walk into an open workshop and preview a prop.",
-              "expected": "The prop preview is visible from a freely accessible workspace."
+              "action": "Pick two out of three team-building challenges",
+              "expected": "Resources increase in teams with high scores"
             },
             {
               "id": "core-loop",
-              "action": "Host a display, invite a second player to edit a prop, then switch activities.",
-              "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
+              "action": "Build strategies with teammates",
+              "expected": "Challenges reward resources for teamwork"
             },
             {
               "id": "location-1",
-              "location": "Plaza",
-              "action": "Travel from spawn to Plaza and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Ancient Ruins",
+              "action": "Travel from spawn to Ancient Ruins and try the main activity.",
+              "expected": "Ancient Ruins is reachable. Resources increase in teams with high scores"
             },
             {
               "id": "location-2",
-              "location": "West Storefront",
-              "action": "Travel from spawn to West Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Silent Grove",
+              "action": "Travel from spawn to Silent Grove and try the main activity.",
+              "expected": "Silent Grove is reachable. Resources increase in teams with high scores"
             },
             {
               "id": "location-3",
-              "location": "East Storefront",
-              "action": "Travel from spawn to East Storefront and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-4",
-              "location": "Prop Workshop",
-              "action": "Travel from spawn to Prop Workshop and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Elderly Oak",
+              "action": "Travel from spawn to Elderly Oak and try the main activity.",
+              "expected": "Elderly Oak is reachable. Resources increase in teams with high scores"
             }
           ],
+          "locations": [
+            "Ancient Ruins",
+            "Silent Grove",
+            "Elderly Oak"
+          ],
           "world_shape": {
-            "shape": "street",
-            "size_x": 512,
-            "size_z": 512,
-            "max_height_studs": 48,
-            "terrain": "A shop street with a plaza, two storefronts and a prop workshop."
+            "shape": "open_field",
+            "size_x": 320,
+            "size_z": 320,
+            "max_height_studs": 32,
+            "terrain": "A wooden tower with three paths leading to distinct locations"
           },
           "mechanics": {
             "kind": "open_ended",
-            "opening": "Spawn on a shop street with visible displays. Walk into any open workshop and try a prop or host a display.",
-            "systems": "Hosts choose a theme and editors place reusable silhouettes on named slots. Visitors can view without a role, then join as an editor when invited. Shared edits replicate.",
-            "return_hook": "Return to make a different display or visit creations from players who are online.",
+            "opening": "Pick two out of three team-building challenges",
+            "systems": "Challenges reward resources for teamwork Resources unlock exclusive building materials Collaborate on large-scale projects Keep all spaces freely accessible. Participation is optional.",
+            "return_hook": "Change building materials based on previous challenge results",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Walk into an open workshop and preview a prop.",
-                "expected": "The prop preview is visible from a freely accessible workspace."
+                "action": "Pick two out of three team-building challenges",
+                "expected": "Resources increase in teams with high scores"
               },
               {
                 "id": "core-loop",
-                "action": "Host a display, invite a second player to edit a prop, then switch activities.",
-                "expected": "Both players see the shared edit and can leave for another activity without a completion requirement."
+                "action": "Build strategies with teammates",
+                "expected": "Challenges reward resources for teamwork"
               }
             ]
           },
           "terrain": {
-            "world_shape": {
-              "shape": "street",
-              "size_x": 512,
-              "size_z": 512,
-              "max_height_studs": 48,
-              "terrain": "A shop street with a plaza, two storefronts and a prop workshop."
-            },
             "locations": [
-              "Plaza",
-              "West Storefront",
-              "East Storefront",
-              "Prop Workshop"
+              "Ancient Ruins",
+              "Silent Grove",
+              "Elderly Oak"
             ],
+            "world_shape": {
+              "shape": "open_field",
+              "size_x": 320,
+              "size_z": 320,
+              "max_height_studs": 32,
+              "terrain": "A wooden tower with three paths leading to distinct locations"
+            },
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Plaza",
-                "action": "Travel from spawn to Plaza and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Ancient Ruins",
+                "action": "Travel from spawn to Ancient Ruins and try the main activity.",
+                "expected": "Ancient Ruins is reachable. Resources increase in teams with high scores"
               },
               {
                 "id": "location-2",
-                "location": "West Storefront",
-                "action": "Travel from spawn to West Storefront and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Silent Grove",
+                "action": "Travel from spawn to Silent Grove and try the main activity.",
+                "expected": "Silent Grove is reachable. Resources increase in teams with high scores"
               },
               {
                 "id": "location-3",
-                "location": "East Storefront",
-                "action": "Travel from spawn to East Storefront and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-4",
-                "location": "Prop Workshop",
-                "action": "Travel from spawn to Prop Workshop and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Elderly Oak",
+                "action": "Travel from spawn to Elderly Oak and try the main activity.",
+                "expected": "Elderly Oak is reachable. Resources increase in teams with high scores"
               }
             ]
-          }
+          },
+          "release_content": "Ancient Ruins, Silent Grove, Elderly Oak. A wooden tower with three paths leading to distinct locations",
+          "playtest": "Pick two out of three team-building challenges Build strategies with teammates Resources increase in teams with high scores Change building materials based on previous challenge results"
         },
-        "rank_score": 0.8724,
-        "source_health": {
-          "avg_like_ratio": 0.8724,
-          "avg_visits_per_day": 16393087.25,
-          "sources_with_rates": 4
-        },
-        "evidence": {
-          "383310974": "2026-12-15T22:37:27+00:00",
-          "1686885941": "2026-12-15T22:37:30+00:00",
-          "5203828273": "2026-12-15T22:37:34+00:00",
-          "3240075297": "2026-12-15T22:37:30+00:00"
-        }
-      },
-      {
-        "id": "feeding",
-        "title": "Lantern Beaks",
-        "player_action": "Toss glowing berries through windy gaps to feed cliff birds.",
-        "design_focus": "Give throws a readable arc. Let each bird's reaction show whether the throw landed.",
+        "buildability": "shared",
+        "build_note": "Use the open_field preset and three locations.",
         "source_universe_ids": [
-          383310974
+          3602256716
         ],
-        "buildability": "game_builder",
-        "build_note": "Bird reactions, wind and the journal are server mechanics; the cliffs are terrain.",
-        "design": {
-          "kind": "progression",
-          "opening": "From the roost, try a berry toss at a still perch, then adjust for a visible gust.",
-          "systems": "Aim and preview a short arc. Gust indicators explain misses. Birds remember which berries they accepted.",
-          "release_content": "A practice roost, a ledge with crosswind, and a cliff bridge with moving perches. Give each a distinct bird reaction.",
-          "return_hook": "Revisit ledges in different wind conditions to finish the bird journal.",
-          "playtest": "Land a toss at the practice roost, miss in the wind, adjust and feed a different bird. Confirm the journal survives rejoining.",
-          "locations": [
-            "Practice Roost",
-            "Crosswind Ledge",
-            "Cliff Bridge"
-          ],
-          "playtest_checks": [
-            {
-              "id": "opening",
-              "action": "Toss a berry at the still perch.",
-              "expected": "The bird visibly reacts to a successful toss."
-            },
-            {
-              "id": "core-loop",
-              "action": "Feed a different bird in crosswind, then rejoin.",
-              "expected": "The journal still shows both birds and the accepted berries."
-            },
-            {
-              "id": "location-1",
-              "location": "Practice Roost",
-              "action": "Travel from spawn to Practice Roost and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-2",
-              "location": "Crosswind Ledge",
-              "action": "Travel from spawn to Crosswind Ledge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            },
-            {
-              "id": "location-3",
-              "location": "Cliff Bridge",
-              "action": "Travel from spawn to Cliff Bridge and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
-            }
-          ],
-          "world_shape": {
-            "shape": "cliff_ridge",
-            "size_x": 384,
-            "size_z": 384,
-            "max_height_studs": 64,
-            "terrain": "Cliff ledges and a bridge over a drop, with a calm practice roost."
-          },
-          "mechanics": {
-            "kind": "progression",
-            "opening": "From the roost, try a berry toss at a still perch, then adjust for a visible gust.",
-            "systems": "Aim and preview a short arc. Gust indicators explain misses. Birds remember which berries they accepted.",
-            "return_hook": "Revisit ledges in different wind conditions to finish the bird journal.",
-            "playtest_checks": [
-              {
-                "id": "opening",
-                "action": "Toss a berry at the still perch.",
-                "expected": "The bird visibly reacts to a successful toss."
-              },
-              {
-                "id": "core-loop",
-                "action": "Feed a different bird in crosswind, then rejoin.",
-                "expected": "The journal still shows both birds and the accepted berries."
-              }
-            ]
-          },
-          "terrain": {
-            "world_shape": {
-              "shape": "cliff_ridge",
-              "size_x": 384,
-              "size_z": 384,
-              "max_height_studs": 64,
-              "terrain": "Cliff ledges and a bridge over a drop, with a calm practice roost."
-            },
-            "locations": [
-              "Practice Roost",
-              "Crosswind Ledge",
-              "Cliff Bridge"
-            ],
-            "playtest_checks": [
-              {
-                "id": "location-1",
-                "location": "Practice Roost",
-                "action": "Travel from spawn to Practice Roost and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-2",
-                "location": "Crosswind Ledge",
-                "action": "Travel from spawn to Crosswind Ledge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              },
-              {
-                "id": "location-3",
-                "location": "Cliff Bridge",
-                "action": "Travel from spawn to Cliff Bridge and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
-              }
-            ]
-          }
-        },
-        "rank_score": 0.8647,
         "source_health": {
-          "avg_like_ratio": 0.8647,
-          "avg_visits_per_day": 13318812.67,
+          "avg_like_ratio": 0.9288,
+          "avg_visits_per_day": 48446.89,
           "sources_with_rates": 1
         },
         "evidence": {
-          "383310974": "2026-12-15T22:37:27+00:00"
-        }
+          "3602256716": "2026-12-18T10:45:06+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "cooperation",
+        "crossover": null,
+        "cosmetic_option": "Teamwork achievement",
+        "scores": {
+          "originality": 71,
+          "player_demand": 63,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 20,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7257,
+        "generated_at_utc": "2026-12-18T10:45:33+00:00",
+        "generator": "qwen2.5vl:3b"
       }
     ],
     "Shooter": [
