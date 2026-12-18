@@ -1558,6 +1558,214 @@
     ],
     "Simulation": [
       {
+        "id": "idea-955a76e04c0e2959",
+        "title": "Coral Cove",
+        "player_action": "harvest and feed to maintain life",
+        "design_focus": "The coral turns from blue to a vibrant pink.",
+        "design": {
+          "kind": "progression",
+          "opening": "You find a small coral reef with a glowing coral.",
+          "systems": "Coral growth is enhanced by feeding. Failure results in coral decay. You collect more coral to sustain the reef ecosystem. Maintain the reef to preserve marine life.",
+          "return_hook": "The environment changes as you collect and feed coral.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "You find a small coral reef with a glowing coral.",
+              "expected": "The coral turns from blue to a vibrant pink."
+            },
+            {
+              "id": "core-loop",
+              "action": "harvest and feed to maintain life",
+              "expected": "Coral growth is enhanced by feeding. Failure results in coral decay."
+            },
+            {
+              "id": "location-1",
+              "location": "Clear Water Cove",
+              "action": "Travel from spawn to Clear Water Cove and try the main activity.",
+              "expected": "Clear Water Cove is reachable. The coral turns from blue to a vibrant pink."
+            },
+            {
+              "id": "location-2",
+              "location": "Sunlit Sand Bank",
+              "action": "Travel from spawn to Sunlit Sand Bank and try the main activity.",
+              "expected": "Sunlit Sand Bank is reachable. The coral turns from blue to a vibrant pink."
+            },
+            {
+              "id": "location-3",
+              "location": "Glistening Coral Reef",
+              "action": "Travel from spawn to Glistening Coral Reef and try the main activity.",
+              "expected": "Glistening Coral Reef is reachable. The coral turns from blue to a vibrant pink."
+            }
+          ],
+          "locations": [
+            "Clear Water Cove",
+            "Sunlit Sand Bank",
+            "Glistening Coral Reef"
+          ],
+          "world_shape": {
+            "shape": "cliff_ridge",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 64,
+            "terrain": "A sandy cove with gentle, sandy paths leading to a coral reef."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "You find a small coral reef with a glowing coral.",
+            "systems": "Coral growth is enhanced by feeding. Failure results in coral decay. You collect more coral to sustain the reef ecosystem. Maintain the reef to preserve marine life.",
+            "return_hook": "The environment changes as you collect and feed coral.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "You find a small coral reef with a glowing coral.",
+                "expected": "The coral turns from blue to a vibrant pink."
+              },
+              {
+                "id": "core-loop",
+                "action": "harvest and feed to maintain life",
+                "expected": "Coral growth is enhanced by feeding. Failure results in coral decay."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Clear Water Cove",
+              "Sunlit Sand Bank",
+              "Glistening Coral Reef"
+            ],
+            "world_shape": {
+              "shape": "cliff_ridge",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 64,
+              "terrain": "A sandy cove with gentle, sandy paths leading to a coral reef."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Clear Water Cove",
+                "action": "Travel from spawn to Clear Water Cove and try the main activity.",
+                "expected": "Clear Water Cove is reachable. The coral turns from blue to a vibrant pink."
+              },
+              {
+                "id": "location-2",
+                "location": "Sunlit Sand Bank",
+                "action": "Travel from spawn to Sunlit Sand Bank and try the main activity.",
+                "expected": "Sunlit Sand Bank is reachable. The coral turns from blue to a vibrant pink."
+              },
+              {
+                "id": "location-3",
+                "location": "Glistening Coral Reef",
+                "action": "Travel from spawn to Glistening Coral Reef and try the main activity.",
+                "expected": "Glistening Coral Reef is reachable. The coral turns from blue to a vibrant pink."
+              }
+            ]
+          },
+          "release_content": "Clear Water Cove, Sunlit Sand Bank, Glistening Coral Reef. A sandy cove with gentle, sandy paths leading to a coral reef.",
+          "playtest": "You find a small coral reef with a glowing coral. harvest and feed to maintain life The coral turns from blue to a vibrant pink. The environment changes as you collect and feed coral."
+        },
+        "buildability": "shared",
+        "build_note": "Use the cliff_ridge preset and three locations.",
+        "source_universe_ids": [
+          10774649708,
+          10778986762
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.8555,
+          "avg_visits_per_day": 484908.34,
+          "sources_with_rates": 2
+        },
+        "evidence": {
+          "10774649708": "2026-12-18T18:52:31+00:00",
+          "10778986762": "2026-12-18T18:52:42+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 0,
+          "visual": {
+            "sandbox": 1,
+            "virtual": 1,
+            "winter": 1,
+            "ice": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "ice": 1,
+              "sandbox": 1,
+              "snow": 1,
+              "virtual": 1
+            },
+            "layout": {
+              "centered": 1,
+              "central": 1,
+              "diagonal": 1
+            },
+            "buildings": {
+              "tree": 1
+            },
+            "characters": {
+              "cartoon": 1,
+              "dragon": 1,
+              "person": 1,
+              "player": 1
+            },
+            "ui": {
+              "arrows": 1,
+              "currency": 1,
+              "price": 1,
+              "speech bubbles": 1
+            },
+            "text": {
+              "giant apple": 1
+            },
+            "art_style": {
+              "blocky": 1,
+              "cartoon": 1
+            },
+            "colors": {
+              "blue": 1,
+              "brown": 1,
+              "green": 1,
+              "orange": 1
+            },
+            "terrain": {
+              "crystals": 1,
+              "flat": 1,
+              "ice": 1,
+              "sand": 1
+            },
+            "lighting": {
+              "clear": 1,
+              "cold": 1,
+              "daytime": 1,
+              "frosty": 1
+            },
+            "architecture": {
+              "blocky": 1
+            },
+            "environmental_density": {
+              "moderate": 1,
+              "sparse": 1
+            }
+          }
+        },
+        "primary_mechanic": "feeding",
+        "crossover": null,
+        "cosmetic_option": "Coral reef marker.",
+        "scores": {
+          "originality": 89,
+          "player_demand": 65,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 20,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7693,
+        "generated_at_utc": "2026-12-18T18:52:42+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-7ce2301792d9a66b",
         "title": "CrystalCrest",
         "player_action": "Collect crystals to unlock building projects",
