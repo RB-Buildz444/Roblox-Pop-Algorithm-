@@ -479,6 +479,53 @@
     ]
    }
   },
+  "0f1d6cd586df9a6105dbe7898e68cf938151be8261ee824267fd11c01c2155b2": {
+   "analyzed_at": "2026-12-18T01:54:55Z",
+   "first_seen": "2026-12-18T01:54:55Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "buildings"
+    ],
+    "art_style": [
+     "steampunk"
+    ],
+    "buildings": [
+     "buildings"
+    ],
+    "characters": [
+     "robot"
+    ],
+    "colors": [
+     "gold",
+     "blue",
+     "white"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "central"
+    ],
+    "lighting": [
+     "evening",
+     "snowfall"
+    ],
+    "setting": [
+     "winter"
+    ],
+    "terrain": [
+     "snow"
+    ],
+    "text": [
+     "none"
+    ],
+    "ui": [
+     "hourglass"
+    ]
+   }
+  },
   "0f9d144420d2f8f1e9bf20d82054cc724894dda9fde153148ada0fca7aca86e0": {
    "analyzed_at": "2026-12-18T00:56:33Z",
    "first_seen": "2026-12-17T01:21:14Z",
@@ -1562,18 +1609,42 @@
    }
   },
   "35b9d615ca08d2280fa5ad9e678ab8fe1e021b5ea902bc1b7c3ce76392b2101d": {
+   "analyzed_at": "2026-12-18T01:54:55Z",
    "first_seen": "2026-12-16T21:56:07Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
-    "buildings": [],
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "3d"
+    ],
+    "buildings": [
+     "none"
+    ],
     "characters": [
      "robot"
     ],
+    "colors": [
+     "blue",
+     "yellow",
+     "white"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
     "layout": [
-     "central"
+     "centered"
+    ],
+    "lighting": [
+     "daylight"
     ],
     "setting": [
      "virtual"
+    ],
+    "terrain": [
+     "green"
     ],
     "text": [
      "equip"
@@ -4639,29 +4710,41 @@
    }
   },
   "a095f5d88fc0874bdb3f1d6faf77185aa1a305d0da77c4c6724cc94e0ea083b8": {
+   "analyzed_at": "2026-12-18T01:54:55Z",
    "first_seen": "2026-12-16T10:07:34Z",
    "model": "qwen2.5vl:3b",
+   "tag_version": 2,
    "tags": {
+    "architecture": [],
+    "art_style": [
+     "cartoon"
+    ],
     "buildings": [],
     "characters": [
-     "person",
-     "figure",
-     "character"
+     "person"
+    ],
+    "colors": [
+     "space"
+    ],
+    "environmental_density": [
+     "sparse"
     ],
     "layout": [
-     "central",
-     "centered"
+     "central"
+    ],
+    "lighting": [
+     "dark"
     ],
     "setting": [
-     "space",
-     "cosmic"
+     "space"
+    ],
+    "terrain": [
+     "earth"
     ],
     "text": [
      "???"
     ],
     "ui": [
-     "asteroid",
-     "black hole",
      "question marks"
     ]
    }
@@ -6524,6 +6607,61 @@
     ]
    }
   },
+  "e92d975c9a2282fa993b7037af7d7c1536c29ffc9840f92d8e9a2e6eaf2a3fde": {
+   "analyzed_at": "2026-12-18T01:54:55Z",
+   "first_seen": "2026-12-18T01:54:55Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "none"
+    ],
+    "art_style": [
+     "blocky",
+     "cartoon"
+    ],
+    "buildings": [
+     "none"
+    ],
+    "characters": [
+     "avatar",
+     "monster"
+    ],
+    "colors": [
+     "bright",
+     "vibrant"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "grid"
+    ],
+    "lighting": [
+     "even",
+     "clear"
+    ],
+    "setting": [
+     "virtual",
+     "game"
+    ],
+    "terrain": [
+     "flat",
+     "green"
+    ],
+    "text": [
+     "featured",
+     "hair",
+     "clothing",
+     "animation packs"
+    ],
+    "ui": [
+     "profile",
+     "options",
+     "inventory"
+    ]
+   }
+  },
   "e9828e46a96ebf36ab6788f02be84699d4105e715e0f38ec5905d2d11c1bda50": {
    "analyzed_at": "2026-12-17T15:43:28Z",
    "first_seen": "2026-12-17T03:59:15Z",
@@ -7170,23 +7308,23 @@
   "10323282681": {
    "hashes": [
     "3207de83e06e0a1ccfc1570e2ee18c8fe9c678fe533b40c288700a2aafec123e",
-    "b2e759cbcfaf37196fa4ff9366f2b85dac09daaba9803bb51c595211cbec3cd2"
+    "2fd5dd2dc1c966556643f2e09bff0ebd9f6dfe980c9a3b19a05f14738976dd46"
    ],
    "name": "[\ud83c\udf75] Roburbia [WELL-BEING UPDATE]",
    "tags": {
     "architecture": [
      "child's crib",
      "shelves",
-     "crib"
+     "high chair"
     ],
     "art_style": [
      "cartoon",
-     "3d",
-     "3d animation"
+     "3d"
     ],
     "buildings": [
      "crib",
-     "shelves"
+     "shelves",
+     "none"
     ],
     "characters": [
      "mother",
@@ -7196,30 +7334,36 @@
      "yellow",
      "pink",
      "green",
-     "blue"
+     "blue",
+     "pastel"
     ],
     "environmental_density": [
      "moderate"
     ],
     "layout": [
      "child playing",
-     "mother watching"
+     "mother watching",
+     "child's table"
     ],
     "lighting": [
      "natural light",
      "soft shadows",
-     "mood"
+     "natural"
     ],
     "setting": [
-     "child's room"
+     "child's room",
+     "home"
     ],
     "terrain": [
      "wooden floor"
     ],
-    "text": [],
+    "text": [
+     "roburbia"
+    ],
     "ui": [
      "colorful xylophone",
-     "blocks"
+     "blocks",
+     "plate of food"
     ]
    }
   },
@@ -7904,7 +8048,7 @@
   },
   "10775691788": {
    "hashes": [
-    "f9d249c3e11b9a1ff22e6ec82a88dcfd726ec476d127043844d39d7adf433a84",
+    "a095f5d88fc0874bdb3f1d6faf77185aa1a305d0da77c4c6724cc94e0ea083b8",
     "32b8f4e03e1c0298b73d5b6f79f4a2b565c4b7992aa963f3fa6f12fcecfcda6d"
    ],
    "name": "Throw An Egg Into Space",
@@ -8494,8 +8638,8 @@
   },
   "2711375305": {
    "hashes": [
-    "cbc3f7ab12969d175fb33f7820b0132b792694b341c5586ce9ba1725febbbdd8",
-    "05f6009a0ac5e33e5e474371107d3bb35edc14b0062ac9236ea2c337101af192"
+    "e92d975c9a2282fa993b7037af7d7c1536c29ffc9840f92d8e9a2e6eaf2a3fde",
+    "35b9d615ca08d2280fa5ad9e678ab8fe1e021b5ea902bc1b7c3ce76392b2101d"
    ],
    "name": "Catalog Avatar Creator",
    "tags": {
@@ -8504,6 +8648,7 @@
     ],
     "art_style": [
      "blocky",
+     "cartoon",
      "3d"
     ],
     "buildings": [
@@ -8517,12 +8662,12 @@
     "colors": [
      "bright",
      "vibrant",
-     "primary",
      "blue",
      "yellow",
      "white"
     ],
     "environmental_density": [
+     "moderate",
      "sparse"
     ],
     "layout": [
@@ -8532,7 +8677,7 @@
     "lighting": [
      "even",
      "clear",
-     "bright"
+     "daylight"
     ],
     "setting": [
      "virtual",
@@ -9138,40 +9283,33 @@
   "4778845442": {
    "hashes": [
     "114ccdb87871da326380c640e084fec8ad3cfc839ddc6c6e74068a82c6b22222",
-    "c9cf80f226ff5f79cf01c414e3d771ab3d1073048229a7bd545ef3bd9a37c3fc"
+    "0f1d6cd586df9a6105dbe7898e68cf938151be8261ee824267fd11c01c2155b2"
    ],
    "name": "[\ud83d\udd25EP 82] Toilet Tower Defense",
    "tags": {
     "architecture": [
-     "buildings",
-     "trees",
-     "street"
+     "buildings"
     ],
     "art_style": [
      "3d",
      "blocky",
-     "steampunk",
-     "cartoon"
+     "steampunk"
     ],
     "buildings": [
      "christmas tree",
      "house",
-     "snowy",
-     "christmas",
-     "decorated"
+     "buildings"
     ],
     "characters": [
      "robot",
-     "mechanical",
-     "golden",
-     "clock"
+     "mechanical"
     ],
     "colors": [
      "orange",
      "blue",
      "green",
      "gold",
-     "red"
+     "white"
     ],
     "environmental_density": [
      "moderate"
@@ -9179,32 +9317,27 @@
     "layout": [
      "centered",
      "action",
-     "central",
-     "front",
-     "frontal"
+     "central"
     ],
     "lighting": [
      "dusk",
      "sunset",
      "evening",
-     "snowfall",
-     "mood"
+     "snowfall"
     ],
     "setting": [
      "winter",
-     "mountainous",
-     "city"
+     "mountainous"
     ],
     "terrain": [
      "snow",
-     "trees",
-     "grass",
-     "water"
+     "trees"
     ],
-    "text": [],
+    "text": [
+     "none"
+    ],
     "ui": [
-     "hourglass",
-     "gear"
+     "hourglass"
     ]
    }
   },
@@ -10131,16 +10264,16 @@
    "hash": "c6082681ed971986ea3a6f88ad38255130bb84da51aa4170d90cf0842eb23de5"
   },
   "https://tr.rbxcdn.com/180DAY-1b3446ef8e961f072c1c317cc35df8b9/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "114ccdb87871da326380c640e084fec8ad3cfc839ddc6c6e74068a82c6b22222"
   },
   "https://tr.rbxcdn.com/180DAY-22c1dc925ae96a79a1b1e242c6b0d0fe/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "cbc3f7ab12969d175fb33f7820b0132b792694b341c5586ce9ba1725febbbdd8"
+   "day": "2026-12-18",
+   "hash": "e92d975c9a2282fa993b7037af7d7c1536c29ffc9840f92d8e9a2e6eaf2a3fde"
   },
   "https://tr.rbxcdn.com/180DAY-27abc9b5312dd3548cb4789b22d71b0e/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "f9d249c3e11b9a1ff22e6ec82a88dcfd726ec476d127043844d39d7adf433a84"
+   "day": "2026-12-18",
+   "hash": "a095f5d88fc0874bdb3f1d6faf77185aa1a305d0da77c4c6724cc94e0ea083b8"
   },
   "https://tr.rbxcdn.com/180DAY-2d69c28c8129e3052bda57dd0ca65c9c/768/432/Image/Png/noFilter": {
    "day": "2026-12-18",
@@ -10191,8 +10324,8 @@
    "hash": "d62484019427e6d4d475db243db1274bf5a0af2f8486504fdfa40d03acd90ef4"
   },
   "https://tr.rbxcdn.com/180DAY-55fb9f666897e36369d4f95722ac5167/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "05f6009a0ac5e33e5e474371107d3bb35edc14b0062ac9236ea2c337101af192"
+   "day": "2026-12-18",
+   "hash": "35b9d615ca08d2280fa5ad9e678ab8fe1e021b5ea902bc1b7c3ce76392b2101d"
   },
   "https://tr.rbxcdn.com/180DAY-5aef48540ad485c8193476bed98d1570/768/432/Image/Png/noFilter": {
    "day": "2026-12-18",
@@ -10223,8 +10356,8 @@
    "hash": "fd3846b0fe7c860dcd1778e76afc246fd8bf9cc54b4ffcc235ff63368fdedfda"
   },
   "https://tr.rbxcdn.com/180DAY-6b9f1ce9de99f43e9573da40ec973ca0/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
-   "hash": "c9cf80f226ff5f79cf01c414e3d771ab3d1073048229a7bd545ef3bd9a37c3fc"
+   "day": "2026-12-18",
+   "hash": "0f1d6cd586df9a6105dbe7898e68cf938151be8261ee824267fd11c01c2155b2"
   },
   "https://tr.rbxcdn.com/180DAY-72ca132d7d76c81fcce50d8fba46343b/768/432/Image/Png/noFilter": {
    "day": "2026-12-18",
@@ -10278,6 +10411,10 @@
    "day": "2026-12-18",
    "hash": "8a3d260689433d33d339371e59b4f503ea0abe93dfbdc3eaeb3dbe89fd326a3f"
   },
+  "https://tr.rbxcdn.com/180DAY-ae3d28fddbec9c4347a89c59895b2d52/768/432/Image/Png/noFilter": {
+   "day": "2026-12-18",
+   "hash": "2fd5dd2dc1c966556643f2e09bff0ebd9f6dfe980c9a3b19a05f14738976dd46"
+  },
   "https://tr.rbxcdn.com/180DAY-af708c97f3a93eb000db41bbd85f299d/768/432/Image/Png/noFilter": {
    "day": "2026-12-18",
    "hash": "8471797797c34c5060345c7f22ad3f0cac43c3b0b9670e9f140fc60376fc793d"
@@ -10303,7 +10440,7 @@
    "hash": "73e971a4334bab28a3a47b8eb0b56991bc4ae7f1ad81d431c507f837179ffcd7"
   },
   "https://tr.rbxcdn.com/180DAY-c5c9170c51126dc09d6c7034ed40a1d9/768/432/Image/Png/noFilter": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "hash": "32b8f4e03e1c0298b73d5b6f79f4a2b565c4b7992aa963f3fa6f12fcecfcda6d"
   },
   "https://tr.rbxcdn.com/180DAY-c9926599a70b0e7e3a8ea6e7bc5d3e93/768/432/Image/Png/noFilter": {
