@@ -400,6 +400,146 @@
     ],
     "Obby & Platformer": [
       {
+        "id": "idea-4e8ea7eca5f08272",
+        "title": "Crystal Speedway",
+        "player_action": "Race in a looped track filled with precious crystals.",
+        "design_focus": "The crystals shimmer and glow as you pass.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Ride into the crystal-laden looped track.",
+          "systems": "Collect crystals and power-ups to gain speed. Unlock faster cars and power-ups. Challenge others to a crystal race. Reset scores, player state and timers before the next round.",
+          "return_hook": "The layout of the track changes with each play.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Ride into the crystal-laden looped track.",
+              "expected": "The crystals shimmer and glow as you pass."
+            },
+            {
+              "id": "core-loop",
+              "action": "Race in a looped track filled with precious crystals.",
+              "expected": "Collect crystals and power-ups to gain speed."
+            },
+            {
+              "id": "location-1",
+              "location": "Crystal Loop",
+              "action": "Travel from spawn to Crystal Loop and try the main activity.",
+              "expected": "Crystal Loop is reachable. The crystals shimmer and glow as you pass."
+            },
+            {
+              "id": "location-2",
+              "location": "Crystal Pathway",
+              "action": "Travel from spawn to Crystal Pathway and try the main activity.",
+              "expected": "Crystal Pathway is reachable. The crystals shimmer and glow as you pass."
+            },
+            {
+              "id": "location-3",
+              "location": "Crystal Circuit",
+              "action": "Travel from spawn to Crystal Circuit and try the main activity.",
+              "expected": "Crystal Circuit is reachable. The crystals shimmer and glow as you pass."
+            }
+          ],
+          "locations": [
+            "Crystal Loop",
+            "Crystal Pathway",
+            "Crystal Circuit"
+          ],
+          "world_shape": {
+            "shape": "circuit",
+            "size_x": 512,
+            "size_z": 128,
+            "max_height_studs": 32,
+            "terrain": "A circuit with crystal obstacles and power-ups."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Ride into the crystal-laden looped track.",
+            "systems": "Collect crystals and power-ups to gain speed. Unlock faster cars and power-ups. Challenge others to a crystal race. Reset scores, player state and timers before the next round.",
+            "return_hook": "The layout of the track changes with each play.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Ride into the crystal-laden looped track.",
+                "expected": "The crystals shimmer and glow as you pass."
+              },
+              {
+                "id": "core-loop",
+                "action": "Race in a looped track filled with precious crystals.",
+                "expected": "Collect crystals and power-ups to gain speed."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Crystal Loop",
+              "Crystal Pathway",
+              "Crystal Circuit"
+            ],
+            "world_shape": {
+              "shape": "circuit",
+              "size_x": 512,
+              "size_z": 128,
+              "max_height_studs": 32,
+              "terrain": "A circuit with crystal obstacles and power-ups."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Crystal Loop",
+                "action": "Travel from spawn to Crystal Loop and try the main activity.",
+                "expected": "Crystal Loop is reachable. The crystals shimmer and glow as you pass."
+              },
+              {
+                "id": "location-2",
+                "location": "Crystal Pathway",
+                "action": "Travel from spawn to Crystal Pathway and try the main activity.",
+                "expected": "Crystal Pathway is reachable. The crystals shimmer and glow as you pass."
+              },
+              {
+                "id": "location-3",
+                "location": "Crystal Circuit",
+                "action": "Travel from spawn to Crystal Circuit and try the main activity.",
+                "expected": "Crystal Circuit is reachable. The crystals shimmer and glow as you pass."
+              }
+            ]
+          },
+          "release_content": "Crystal Loop, Crystal Pathway, Crystal Circuit. A circuit with crystal obstacles and power-ups.",
+          "playtest": "Ride into the crystal-laden looped track. Race in a looped track filled with precious crystals. The crystals shimmer and glow as you pass. The layout of the track changes with each play."
+        },
+        "buildability": "shared",
+        "build_note": "Use the circuit preset and three locations.",
+        "source_universe_ids": [
+          10308844888
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.8342,
+          "avg_visits_per_day": 328049.95,
+          "sources_with_rates": 1
+        },
+        "evidence": {
+          "10308844888": "2026-12-18T09:48:43+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "racing",
+        "crossover": null,
+        "cosmetic_option": "Glowing crystal medals and badges.",
+        "scores": {
+          "originality": 68,
+          "player_demand": 47,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.7781,
+        "generated_at_utc": "2026-12-18T09:49:00+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-aa31e7eca3bfeeab",
         "title": "Obstacle Rush",
         "player_action": "Race through the obstacle course",
