@@ -688,132 +688,150 @@
     ],
     "Party & Casual": [
       {
-        "id": "rounds",
-        "title": "Crate Call",
-        "player_action": "Play a quick memory round by opening crates in the order their colored lanterns flashed.",
-        "design_focus": "Use shapes as well as colors, reveal misses quickly and restart with one action.",
-        "source_universe_ids": [
-          10777508357,
-          2936053166,
-          10774657974,
-          10772740216
-        ],
-        "buildability": "game_builder",
-        "build_note": "Countdown, reveal, input and results are server-run; the boards are flat terrain.",
+        "id": "idea-13451ef21ce13003",
+        "title": "Round Robin Rumble",
+        "player_action": "Choose an opponent for a round of competitive gameplay",
+        "design_focus": "Players receive rewards for winning rounds, with points displayed",
         "design": {
           "kind": "rounds",
-          "opening": "Show a sample lantern flash at spawn and let players join a practice or scored round.",
-          "systems": "The server runs countdown, reveal, input, results and reset. Color and shape identify each signal; a miss highlights the expected signal.",
-          "release_content": "Practice board plus two crate layouts: a ring with short sequences and a warehouse with longer sequences and a distractor. Include synchronized round status.",
-          "return_hook": "Retry to improve accuracy and keep playing as sequences and layouts change.",
-          "playtest": "With two players, join a round, submit a correct and incorrect sequence, confirm shared results, then start a clean second round.",
-          "locations": [
-            "Practice Board",
-            "Crate Ring",
-            "Warehouse"
-          ],
+          "opening": "Select a teammate or opponent to battle",
+          "systems": "Players must complete rounds to advance, with points awarded per round Winning rounds increases player rank, unlocking new items Compete against friends or strangers in quick battles Reset scores, player state and timers before the next round.",
+          "return_hook": "Each round can be replayed, showcasing different strategies and outcomes",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Join a practice round and copy a lantern pattern.",
-              "expected": "The board recognizes the sequence using colors and shapes."
+              "action": "Select a teammate or opponent to battle",
+              "expected": "Players receive rewards for winning rounds, with points displayed"
             },
             {
               "id": "core-loop",
-              "action": "With two players, submit correct and incorrect sequences, then start the next round.",
-              "expected": "Both see the same results, the missed signal is highlighted, and the second round starts cleanly."
+              "action": "Choose an opponent for a round of competitive gameplay",
+              "expected": "Players must complete rounds to advance, with points awarded per round"
             },
             {
               "id": "location-1",
-              "location": "Practice Board",
-              "action": "Travel from spawn to Practice Board and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Rumble Arena",
+              "action": "Travel from spawn to Rumble Arena and try the main activity.",
+              "expected": "Rumble Arena is reachable. Players receive rewards for winning rounds, with points displayed"
             },
             {
               "id": "location-2",
-              "location": "Crate Ring",
-              "action": "Travel from spawn to Crate Ring and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Pit Stop Pit",
+              "action": "Travel from spawn to Pit Stop Pit and try the main activity.",
+              "expected": "Pit Stop Pit is reachable. Players receive rewards for winning rounds, with points displayed"
             },
             {
               "id": "location-3",
-              "location": "Warehouse",
-              "action": "Travel from spawn to Warehouse and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Victory Lane",
+              "action": "Travel from spawn to Victory Lane and try the main activity.",
+              "expected": "Victory Lane is reachable. Players receive rewards for winning rounds, with points displayed"
             }
+          ],
+          "locations": [
+            "Rumble Arena",
+            "Pit Stop Pit",
+            "Victory Lane"
           ],
           "world_shape": {
             "shape": "arena",
             "size_x": 128,
             "size_z": 128,
             "max_height_studs": 16,
-            "terrain": "A flat practice board plus a crate ring and a warehouse floor."
+            "terrain": "An arena with three distinct paths leading to the center ring"
           },
           "mechanics": {
             "kind": "rounds",
-            "opening": "Show a sample lantern flash at spawn and let players join a practice or scored round.",
-            "systems": "The server runs countdown, reveal, input, results and reset. Color and shape identify each signal; a miss highlights the expected signal.",
-            "return_hook": "Retry to improve accuracy and keep playing as sequences and layouts change.",
+            "opening": "Select a teammate or opponent to battle",
+            "systems": "Players must complete rounds to advance, with points awarded per round Winning rounds increases player rank, unlocking new items Compete against friends or strangers in quick battles Reset scores, player state and timers before the next round.",
+            "return_hook": "Each round can be replayed, showcasing different strategies and outcomes",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Join a practice round and copy a lantern pattern.",
-                "expected": "The board recognizes the sequence using colors and shapes."
+                "action": "Select a teammate or opponent to battle",
+                "expected": "Players receive rewards for winning rounds, with points displayed"
               },
               {
                 "id": "core-loop",
-                "action": "With two players, submit correct and incorrect sequences, then start the next round.",
-                "expected": "Both see the same results, the missed signal is highlighted, and the second round starts cleanly."
+                "action": "Choose an opponent for a round of competitive gameplay",
+                "expected": "Players must complete rounds to advance, with points awarded per round"
               }
             ]
           },
           "terrain": {
+            "locations": [
+              "Rumble Arena",
+              "Pit Stop Pit",
+              "Victory Lane"
+            ],
             "world_shape": {
               "shape": "arena",
               "size_x": 128,
               "size_z": 128,
               "max_height_studs": 16,
-              "terrain": "A flat practice board plus a crate ring and a warehouse floor."
+              "terrain": "An arena with three distinct paths leading to the center ring"
             },
-            "locations": [
-              "Practice Board",
-              "Crate Ring",
-              "Warehouse"
-            ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Practice Board",
-                "action": "Travel from spawn to Practice Board and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Rumble Arena",
+                "action": "Travel from spawn to Rumble Arena and try the main activity.",
+                "expected": "Rumble Arena is reachable. Players receive rewards for winning rounds, with points displayed"
               },
               {
                 "id": "location-2",
-                "location": "Crate Ring",
-                "action": "Travel from spawn to Crate Ring and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Pit Stop Pit",
+                "action": "Travel from spawn to Pit Stop Pit and try the main activity.",
+                "expected": "Pit Stop Pit is reachable. Players receive rewards for winning rounds, with points displayed"
               },
               {
                 "id": "location-3",
-                "location": "Warehouse",
-                "action": "Travel from spawn to Warehouse and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Victory Lane",
+                "action": "Travel from spawn to Victory Lane and try the main activity.",
+                "expected": "Victory Lane is reachable. Players receive rewards for winning rounds, with points displayed"
               }
             ]
-          }
+          },
+          "release_content": "Rumble Arena, Pit Stop Pit, Victory Lane. An arena with three distinct paths leading to the center ring",
+          "playtest": "Select a teammate or opponent to battle Choose an opponent for a round of competitive gameplay Players receive rewards for winning rounds, with points displayed Each round can be replayed, showcasing different strategies and outcomes"
         },
-        "rank_score": 0.7946,
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          2936053166,
+          10774657974,
+          10775800555,
+          10777508357
+        ],
         "source_health": {
-          "avg_like_ratio": 0.7946,
-          "avg_visits_per_day": 776878.56,
+          "avg_like_ratio": 0.8729,
+          "avg_visits_per_day": 704572.78,
           "sources_with_rates": 4
         },
         "evidence": {
-          "10777508357": "2026-12-15T22:37:55+00:00",
-          "2936053166": "2026-12-15T22:37:30+00:00",
-          "10774657974": "2026-12-15T22:37:51+00:00",
-          "10772740216": "2026-12-15T22:37:48+00:00"
-        }
+          "2936053166": "2026-12-18T13:54:25+00:00",
+          "10774657974": "2026-12-18T13:54:45+00:00",
+          "10775800555": "2026-12-18T13:54:48+00:00",
+          "10777508357": "2026-12-18T13:54:52+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "rounds",
+        "crossover": null,
+        "cosmetic_option": "Customize your avatar with the rank badge",
+        "scores": {
+          "originality": 65,
+          "player_demand": 59,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.7955,
+        "generated_at_utc": "2026-12-18T13:54:55+00:00",
+        "generator": "qwen2.5vl:3b"
       }
     ],
     "Puzzle": [
