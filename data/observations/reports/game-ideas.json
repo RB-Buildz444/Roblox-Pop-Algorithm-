@@ -891,134 +891,213 @@
     ],
     "RPG": [
       {
-        "id": "progression",
-        "title": "Tide Workshop",
-        "player_action": "Shape scraps into tools that each change how you reach parts in a tidal workshop.",
-        "design_focus": "Show exactly what each tool does through a quick test beside the workbench.",
-        "source_universe_ids": [
-          10774764208,
-          994732206,
-          4658598196,
-          8172250815,
-          1451439645
-        ],
-        "buildability": "game_builder",
-        "build_note": "Tools, inventory and tide windows are mechanics; the island is terrain.",
+        "id": "idea-2d67185a5415affa",
+        "title": "Cry of the Frost",
+        "player_action": "collect frost crystals to craft magical weapons and spells.",
+        "design_focus": "Glowing crystals appear as you craft new abilities.",
         "design": {
           "kind": "progression",
-          "opening": "Find a washed-up part and make a first tool at the bench. Try it in a safe test area.",
-          "systems": "Tide windows expose different parts. Tools open different paths, and the workbench previews what each recipe unlocks.",
-          "release_content": "A workbench, low-tide flats and a flooded pier. Include three tools with distinct traversal effects and a basic inventory.",
-          "return_hook": "Return at a different tide and use the tools to reach previously skipped parts.",
-          "playtest": "Craft and use each tool, verify the tide changes an available route and rejoin to see saved tools.",
-          "locations": [
-            "Workbench",
-            "Low Tide Flats",
-            "Flooded Pier"
-          ],
+          "opening": "Search the frosty woods for frost crystals, collect and grow.",
+          "systems": "Gather frost crystals and use them to craft powerful weapons and spells. Unlock new spells and weapons, enhance your character with collected crystals. Craft with friends, unlock shared skills and enhance your team.",
+          "return_hook": "Crafting challenges change, revealing new weapons and spells to use.",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Find a washed-up part, craft the first tool and try it.",
-              "expected": "The tool appears in the inventory and opens its previewed path."
+              "action": "Search the frosty woods for frost crystals, collect and grow.",
+              "expected": "Glowing crystals appear as you craft new abilities."
             },
             {
               "id": "core-loop",
-              "action": "Use each tool, observe a tide change, and rejoin.",
-              "expected": "The tide changes the accessible route and the crafted tools remain in the inventory."
+              "action": "collect frost crystals to craft magical weapons and spells.",
+              "expected": "Gather frost crystals and use them to craft powerful weapons and spells."
             },
             {
               "id": "location-1",
-              "location": "Workbench",
-              "action": "Travel from spawn to Workbench and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Frozen Temple",
+              "action": "Travel from spawn to Frozen Temple and try the main activity.",
+              "expected": "Frozen Temple is reachable. Glowing crystals appear as you craft new abilities."
             },
             {
               "id": "location-2",
-              "location": "Low Tide Flats",
-              "action": "Travel from spawn to Low Tide Flats and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Frosty Ruins",
+              "action": "Travel from spawn to Frosty Ruins and try the main activity.",
+              "expected": "Frosty Ruins is reachable. Glowing crystals appear as you craft new abilities."
             },
             {
               "id": "location-3",
-              "location": "Flooded Pier",
-              "action": "Travel from spawn to Flooded Pier and try its featured activity.",
-              "expected": "The location is reachable and its activity responds to the player."
+              "location": "Glistening Glade",
+              "action": "Travel from spawn to Glistening Glade and try the main activity.",
+              "expected": "Glistening Glade is reachable. Glowing crystals appear as you craft new abilities."
             }
           ],
+          "locations": [
+            "Frozen Temple",
+            "Frosty Ruins",
+            "Glistening Glade"
+          ],
           "world_shape": {
-            "shape": "island",
+            "shape": "drift_basin",
             "size_x": 384,
             "size_z": 384,
             "max_height_studs": 48,
-            "terrain": "A tidal island with a workbench, low-tide flats and a flooded pier."
+            "terrain": "Frosty, mist-covered forests connected by paths leading to ancient ruins."
           },
           "mechanics": {
             "kind": "progression",
-            "opening": "Find a washed-up part and make a first tool at the bench. Try it in a safe test area.",
-            "systems": "Tide windows expose different parts. Tools open different paths, and the workbench previews what each recipe unlocks.",
-            "return_hook": "Return at a different tide and use the tools to reach previously skipped parts.",
+            "opening": "Search the frosty woods for frost crystals, collect and grow.",
+            "systems": "Gather frost crystals and use them to craft powerful weapons and spells. Unlock new spells and weapons, enhance your character with collected crystals. Craft with friends, unlock shared skills and enhance your team.",
+            "return_hook": "Crafting challenges change, revealing new weapons and spells to use.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Find a washed-up part, craft the first tool and try it.",
-                "expected": "The tool appears in the inventory and opens its previewed path."
+                "action": "Search the frosty woods for frost crystals, collect and grow.",
+                "expected": "Glowing crystals appear as you craft new abilities."
               },
               {
                 "id": "core-loop",
-                "action": "Use each tool, observe a tide change, and rejoin.",
-                "expected": "The tide changes the accessible route and the crafted tools remain in the inventory."
+                "action": "collect frost crystals to craft magical weapons and spells.",
+                "expected": "Gather frost crystals and use them to craft powerful weapons and spells."
               }
             ]
           },
           "terrain": {
+            "locations": [
+              "Frozen Temple",
+              "Frosty Ruins",
+              "Glistening Glade"
+            ],
             "world_shape": {
-              "shape": "island",
+              "shape": "drift_basin",
               "size_x": 384,
               "size_z": 384,
               "max_height_studs": 48,
-              "terrain": "A tidal island with a workbench, low-tide flats and a flooded pier."
+              "terrain": "Frosty, mist-covered forests connected by paths leading to ancient ruins."
             },
-            "locations": [
-              "Workbench",
-              "Low Tide Flats",
-              "Flooded Pier"
-            ],
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Workbench",
-                "action": "Travel from spawn to Workbench and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Frozen Temple",
+                "action": "Travel from spawn to Frozen Temple and try the main activity.",
+                "expected": "Frozen Temple is reachable. Glowing crystals appear as you craft new abilities."
               },
               {
                 "id": "location-2",
-                "location": "Low Tide Flats",
-                "action": "Travel from spawn to Low Tide Flats and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Frosty Ruins",
+                "action": "Travel from spawn to Frosty Ruins and try the main activity.",
+                "expected": "Frosty Ruins is reachable. Glowing crystals appear as you craft new abilities."
               },
               {
                 "id": "location-3",
-                "location": "Flooded Pier",
-                "action": "Travel from spawn to Flooded Pier and try its featured activity.",
-                "expected": "The location is reachable and its activity responds to the player."
+                "location": "Glistening Glade",
+                "action": "Travel from spawn to Glistening Glade and try the main activity.",
+                "expected": "Glistening Glade is reachable. Glowing crystals appear as you craft new abilities."
               }
             ]
-          }
+          },
+          "release_content": "Frozen Temple, Frosty Ruins, Glistening Glade. Frosty, mist-covered forests connected by paths leading to ancient ruins.",
+          "playtest": "Search the frosty woods for frost crystals, collect and grow. collect frost crystals to craft magical weapons and spells. Glowing crystals appear as you craft new abilities. Crafting challenges change, revealing new weapons and spells to use."
         },
-        "rank_score": 0.9391,
+        "buildability": "shared",
+        "build_note": "Use the drift_basin preset and three locations.",
+        "source_universe_ids": [
+          3281670400
+        ],
         "source_health": {
-          "avg_like_ratio": 0.9391,
-          "avg_visits_per_day": 5934955.39,
-          "sources_with_rates": 5
+          "avg_like_ratio": 0.8144,
+          "avg_visits_per_day": 24655.99,
+          "sources_with_rates": 1
         },
         "evidence": {
-          "10774764208": "2026-12-15T22:37:51+00:00",
-          "994732206": "2026-12-15T22:37:27+00:00",
-          "4658598196": "2026-12-15T22:37:34+00:00",
-          "8172250815": "2026-12-15T22:37:37+00:00",
-          "1451439645": "2026-12-15T22:37:30+00:00"
-        }
+          "3281670400": "2026-12-18T08:52:09+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 1,
+          "visual": {
+            "city": 1,
+            "night": 1,
+            "frosty": 1,
+            "icy": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "city": 1,
+              "frosty": 1,
+              "icy": 1,
+              "night": 1
+            },
+            "layout": {
+              "central": 1,
+              "frontal": 1,
+              "symmetrical": 1
+            },
+            "buildings": {
+              "pillars": 1,
+              "skyscrapers": 1
+            },
+            "characters": {
+              "assistant": 1,
+              "hero": 1,
+              "masked": 1,
+              "monsters": 1
+            },
+            "ui": {
+              "health": 1,
+              "power": 1
+            },
+            "text": {
+              "cl": 1,
+              "critical": 1,
+              "legends": 1
+            },
+            "art_style": {
+              "cartoon": 1,
+              "digital": 1,
+              "lineart": 1
+            },
+            "colors": {
+              "blue": 1,
+              "gray": 1,
+              "purple": 1,
+              "red": 1
+            },
+            "terrain": {
+              "ground": 1,
+              "ice": 1,
+              "sky": 1,
+              "snow": 1
+            },
+            "lighting": {
+              "cold": 1,
+              "dark": 1,
+              "electric": 1,
+              "frosty": 1
+            },
+            "architecture": {
+              "abstract": 1,
+              "modern": 1
+            },
+            "environmental_density": {
+              "moderate": 1,
+              "sparse": 1
+            }
+          }
+        },
+        "primary_mechanic": "collecting",
+        "crossover": null,
+        "cosmetic_option": "Frozen tokens in your journal, representing the collected crystals.",
+        "scores": {
+          "originality": 68,
+          "player_demand": 51,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7511,
+        "generated_at_utc": "2026-12-18T08:52:38+00:00",
+        "generator": "qwen2.5vl:3b"
       }
     ],
     "Roleplay & Avatar Sim": [
