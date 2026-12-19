@@ -1856,6 +1856,216 @@
     ],
     "Shooter": [
       {
+        "id": "idea-04eb050c81b2c6b8",
+        "title": "Aim for the Stars",
+        "player_action": "Select targets and aim",
+        "design_focus": "Increase score, gain points",
+        "design": {
+          "kind": "rounds",
+          "opening": "Choose a target and start",
+          "systems": "Aim accurately to unlock new challenges Unlock new challenges and locations Compete with friends, strategize Reset scores, player state and timers before the next round.",
+          "return_hook": "Choose new targets or challenges",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Choose a target and start",
+              "expected": "Increase score, gain points"
+            },
+            {
+              "id": "core-loop",
+              "action": "Select targets and aim",
+              "expected": "Aim accurately to unlock new challenges"
+            },
+            {
+              "id": "location-1",
+              "location": "Winter Arena",
+              "action": "Travel from spawn to Winter Arena and try the main activity.",
+              "expected": "Winter Arena is reachable. Increase score, gain points"
+            },
+            {
+              "id": "location-2",
+              "location": "Futuristic Arena",
+              "action": "Travel from spawn to Futuristic Arena and try the main activity.",
+              "expected": "Futuristic Arena is reachable. Increase score, gain points"
+            },
+            {
+              "id": "location-3",
+              "location": "Industrial Arena",
+              "action": "Travel from spawn to Industrial Arena and try the main activity.",
+              "expected": "Industrial Arena is reachable. Increase score, gain points"
+            }
+          ],
+          "locations": [
+            "Winter Arena",
+            "Futuristic Arena",
+            "Industrial Arena"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 192,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "Three distinct environments with pathways"
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Choose a target and start",
+            "systems": "Aim accurately to unlock new challenges Unlock new challenges and locations Compete with friends, strategize Reset scores, player state and timers before the next round.",
+            "return_hook": "Choose new targets or challenges",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Choose a target and start",
+                "expected": "Increase score, gain points"
+              },
+              {
+                "id": "core-loop",
+                "action": "Select targets and aim",
+                "expected": "Aim accurately to unlock new challenges"
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Winter Arena",
+              "Futuristic Arena",
+              "Industrial Arena"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 192,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "Three distinct environments with pathways"
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Winter Arena",
+                "action": "Travel from spawn to Winter Arena and try the main activity.",
+                "expected": "Winter Arena is reachable. Increase score, gain points"
+              },
+              {
+                "id": "location-2",
+                "location": "Futuristic Arena",
+                "action": "Travel from spawn to Futuristic Arena and try the main activity.",
+                "expected": "Futuristic Arena is reachable. Increase score, gain points"
+              },
+              {
+                "id": "location-3",
+                "location": "Industrial Arena",
+                "action": "Travel from spawn to Industrial Arena and try the main activity.",
+                "expected": "Industrial Arena is reachable. Increase score, gain points"
+              }
+            ]
+          },
+          "release_content": "Winter Arena, Futuristic Arena, Industrial Arena. Three distinct environments with pathways",
+          "playtest": "Choose a target and start Select targets and aim Increase score, gain points Choose new targets or challenges"
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          5995470825,
+          6035872082,
+          8535088052,
+          9294074907,
+          10773416193
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.864,
+          "avg_visits_per_day": 5285452.36,
+          "sources_with_rates": 5
+        },
+        "evidence": {
+          "5995470825": "2026-12-19T18:39:08+00:00",
+          "6035872082": "2026-12-19T18:39:08+00:00",
+          "8535088052": "2026-12-19T18:39:12+00:00",
+          "9294074907": "2026-12-19T18:39:12+00:00",
+          "10773416193": "2026-12-19T18:39:22+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 0,
+          "visual": {
+            "industrial": 2,
+            "cyberpunk": 1,
+            "futuristic": 1,
+            "city": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "city": 1,
+              "cyberpunk": 1,
+              "futuristic": 1,
+              "industrial": 1
+            },
+            "layout": {
+              "action": 1,
+              "central": 1,
+              "symmetrical": 1
+            },
+            "buildings": {
+              "glass": 1,
+              "industrial": 1,
+              "metal": 1,
+              "transparent": 1
+            },
+            "characters": {
+              "abstract": 1,
+              "red": 1
+            },
+            "ui": {
+              "gun": 1,
+              "interface": 1
+            },
+            "art_style": {
+              "cartoon": 1
+            },
+            "colors": {
+              "blue": 1,
+              "gold": 1,
+              "red": 1,
+              "white": 1
+            },
+            "terrain": {
+              "ceiling": 1,
+              "flat": 1,
+              "floor": 1,
+              "industrial": 1
+            },
+            "lighting": {
+              "bright": 1,
+              "dynamic": 1,
+              "glowing": 1
+            },
+            "architecture": {
+              "cube": 1,
+              "glass": 1,
+              "industrial": 1,
+              "metal": 1
+            },
+            "environmental_density": {
+              "moderate": 1
+            }
+          }
+        },
+        "primary_mechanic": "aiming",
+        "crossover": null,
+        "cosmetic_option": "No cosmetic item",
+        "scores": {
+          "originality": 73,
+          "player_demand": 70,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.8351,
+        "generated_at_utc": "2026-12-19T18:39:35+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-58677397b33f90c2",
         "title": "Apex Arena",
         "player_action": "Aiming to defeat rivals",
