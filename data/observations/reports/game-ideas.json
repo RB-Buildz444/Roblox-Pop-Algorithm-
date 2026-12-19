@@ -1049,6 +1049,231 @@
     ],
     "RPG": [
       {
+        "id": "idea-d10b17912aa1ce0e",
+        "title": "Island of the Myth",
+        "player_action": "Find a mythical creature.",
+        "design_focus": "The feathers glow softly as you collect them.",
+        "design": {
+          "kind": "progression",
+          "opening": "Search the island for signs of life.",
+          "systems": "Collect feathers from the creature to level up. Unlock new character skills by collecting feathers. Compare myths with other players.",
+          "return_hook": "Discover different myths and creatures.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Search the island for signs of life.",
+              "expected": "The feathers glow softly as you collect them."
+            },
+            {
+              "id": "core-loop",
+              "action": "Find a mythical creature.",
+              "expected": "Collect feathers from the creature to level up."
+            },
+            {
+              "id": "location-1",
+              "location": "Shadows of the Wraith",
+              "action": "Travel from spawn to Shadows of the Wraith and try the main activity.",
+              "expected": "Shadows of the Wraith is reachable. The feathers glow softly as you collect them."
+            },
+            {
+              "id": "location-2",
+              "location": "Forest of the Spirit",
+              "action": "Travel from spawn to Forest of the Spirit and try the main activity.",
+              "expected": "Forest of the Spirit is reachable. The feathers glow softly as you collect them."
+            },
+            {
+              "id": "location-3",
+              "location": "Heaven's Garden",
+              "action": "Travel from spawn to Heaven's Garden and try the main activity.",
+              "expected": "Heaven's Garden is reachable. The feathers glow softly as you collect them."
+            }
+          ],
+          "locations": [
+            "Shadows of the Wraith",
+            "Forest of the Spirit",
+            "Heaven's Garden"
+          ],
+          "world_shape": {
+            "shape": "island",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "Mystical landscapes dotted with creatures."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Search the island for signs of life.",
+            "systems": "Collect feathers from the creature to level up. Unlock new character skills by collecting feathers. Compare myths with other players.",
+            "return_hook": "Discover different myths and creatures.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Search the island for signs of life.",
+                "expected": "The feathers glow softly as you collect them."
+              },
+              {
+                "id": "core-loop",
+                "action": "Find a mythical creature.",
+                "expected": "Collect feathers from the creature to level up."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Shadows of the Wraith",
+              "Forest of the Spirit",
+              "Heaven's Garden"
+            ],
+            "world_shape": {
+              "shape": "island",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "Mystical landscapes dotted with creatures."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Shadows of the Wraith",
+                "action": "Travel from spawn to Shadows of the Wraith and try the main activity.",
+                "expected": "Shadows of the Wraith is reachable. The feathers glow softly as you collect them."
+              },
+              {
+                "id": "location-2",
+                "location": "Forest of the Spirit",
+                "action": "Travel from spawn to Forest of the Spirit and try the main activity.",
+                "expected": "Forest of the Spirit is reachable. The feathers glow softly as you collect them."
+              },
+              {
+                "id": "location-3",
+                "location": "Heaven's Garden",
+                "action": "Travel from spawn to Heaven's Garden and try the main activity.",
+                "expected": "Heaven's Garden is reachable. The feathers glow softly as you collect them."
+              }
+            ]
+          },
+          "release_content": "Shadows of the Wraith, Forest of the Spirit, Heaven's Garden. Mystical landscapes dotted with creatures.",
+          "playtest": "Search the island for signs of life. Find a mythical creature. The feathers glow softly as you collect them. Discover different myths and creatures."
+        },
+        "buildability": "shared",
+        "build_note": "Use the island preset and three locations.",
+        "source_universe_ids": [
+          994732206,
+          1087859240,
+          1451439645,
+          4658598196,
+          10774764208
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.9136,
+          "avg_visits_per_day": 6278554.17,
+          "sources_with_rates": 5
+        },
+        "evidence": {
+          "994732206": "2026-12-19T12:44:21+00:00",
+          "1087859240": "2026-12-19T12:44:21+00:00",
+          "1451439645": "2026-12-19T12:44:25+00:00",
+          "4658598196": "2026-12-19T12:44:28+00:00",
+          "10774764208": "2026-12-19T12:44:45+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 1,
+          "visual": {
+            "dark": 2,
+            "indoor": 1,
+            "brick wall": 1,
+            "cityscape": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "dark": 2,
+              "cityscape": 1,
+              "indoor": 1,
+              "night": 1
+            },
+            "layout": {
+              "central": 2,
+              "action": 1,
+              "close-up": 1,
+              "dramatic": 1
+            },
+            "buildings": {
+              "brick wall": 1,
+              "monument": 1,
+              "none": 1,
+              "pyramid": 1
+            },
+            "characters": {
+              "hero": 2,
+              "demon": 1,
+              "fiery": 1,
+              "monster": 1
+            },
+            "ui": {
+              "logo": 2,
+              "mug": 1,
+              "question mark": 1
+            },
+            "text": {
+              "anime pixel legends": 1,
+              "blox fruits": 1,
+              "rogue lineage": 1,
+              "unlock secrets": 1
+            },
+            "art_style": {
+              "cartoon": 3,
+              "animated": 1,
+              "black and white": 1,
+              "pixel art": 1
+            },
+            "colors": {
+              "black": 2,
+              "red": 2,
+              "yellow": 2,
+              "energetic": 1
+            },
+            "terrain": {
+              "fire": 2,
+              "brick wall": 1,
+              "ground": 1,
+              "sky": 1
+            },
+            "lighting": {
+              "intense": 2,
+              "dark": 1,
+              "dim": 1,
+              "dramatic": 1
+            },
+            "architecture": {
+              "brick wall": 1,
+              "modern": 1,
+              "monument": 1,
+              "none": 1
+            },
+            "environmental_density": {
+              "sparse": 2,
+              "moderate": 1
+            }
+          }
+        },
+        "primary_mechanic": "progression",
+        "crossover": null,
+        "cosmetic_option": "Unlock mythical creature avatars in your collection.",
+        "scores": {
+          "originality": 67,
+          "player_demand": 66,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7789,
+        "generated_at_utc": "2026-12-19T12:44:59+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-2d67185a5415affa",
         "title": "Cry of the Frost",
         "player_action": "collect frost crystals to craft magical weapons and spells.",
