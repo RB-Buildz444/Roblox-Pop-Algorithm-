@@ -2418,6 +2418,228 @@
     ],
     "Strategy": [
       {
+        "id": "idea-a44060c342ccb7e5",
+        "title": "Ice Fort",
+        "player_action": "Set up a base to fend off enemies",
+        "design_focus": "Notice the glowing ice walls when well-maintained.",
+        "design": {
+          "kind": "progression",
+          "opening": "Build your ice fortress to protect against freezing weather.",
+          "systems": "Deploy traps and fortifications to defend against enemies. Keep the fort functioning by ensuring supplies. Defend against icy invasions and unlock advanced defense technologies. Collaborate with friends to defend the ice fortress or take on challenges alone.",
+          "return_hook": "Test the effect of different ice formations and see how weather conditions change the gameplay.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Build your ice fortress to protect against freezing weather.",
+              "expected": "Notice the glowing ice walls when well-maintained."
+            },
+            {
+              "id": "core-loop",
+              "action": "Set up a base to fend off enemies",
+              "expected": "Deploy traps and fortifications to defend against enemies. Keep the fort functioning by ensuring supplies."
+            },
+            {
+              "id": "location-1",
+              "location": "Frozen Fort",
+              "action": "Travel from spawn to Frozen Fort and try the main activity.",
+              "expected": "Frozen Fort is reachable. Notice the glowing ice walls when well-maintained."
+            },
+            {
+              "id": "location-2",
+              "location": "Iceberg Fort",
+              "action": "Travel from spawn to Iceberg Fort and try the main activity.",
+              "expected": "Iceberg Fort is reachable. Notice the glowing ice walls when well-maintained."
+            },
+            {
+              "id": "location-3",
+              "location": "Snow Fort",
+              "action": "Travel from spawn to Snow Fort and try the main activity.",
+              "expected": "Snow Fort is reachable. Notice the glowing ice walls when well-maintained."
+            }
+          ],
+          "locations": [
+            "Frozen Fort",
+            "Iceberg Fort",
+            "Snow Fort"
+          ],
+          "world_shape": {
+            "shape": "canal",
+            "size_x": 512,
+            "size_z": 96,
+            "max_height_studs": 32,
+            "terrain": "A snowy village with both natural and man-made fortifications."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Build your ice fortress to protect against freezing weather.",
+            "systems": "Deploy traps and fortifications to defend against enemies. Keep the fort functioning by ensuring supplies. Defend against icy invasions and unlock advanced defense technologies. Collaborate with friends to defend the ice fortress or take on challenges alone.",
+            "return_hook": "Test the effect of different ice formations and see how weather conditions change the gameplay.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Build your ice fortress to protect against freezing weather.",
+                "expected": "Notice the glowing ice walls when well-maintained."
+              },
+              {
+                "id": "core-loop",
+                "action": "Set up a base to fend off enemies",
+                "expected": "Deploy traps and fortifications to defend against enemies. Keep the fort functioning by ensuring supplies."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Frozen Fort",
+              "Iceberg Fort",
+              "Snow Fort"
+            ],
+            "world_shape": {
+              "shape": "canal",
+              "size_x": 512,
+              "size_z": 96,
+              "max_height_studs": 32,
+              "terrain": "A snowy village with both natural and man-made fortifications."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Frozen Fort",
+                "action": "Travel from spawn to Frozen Fort and try the main activity.",
+                "expected": "Frozen Fort is reachable. Notice the glowing ice walls when well-maintained."
+              },
+              {
+                "id": "location-2",
+                "location": "Iceberg Fort",
+                "action": "Travel from spawn to Iceberg Fort and try the main activity.",
+                "expected": "Iceberg Fort is reachable. Notice the glowing ice walls when well-maintained."
+              },
+              {
+                "id": "location-3",
+                "location": "Snow Fort",
+                "action": "Travel from spawn to Snow Fort and try the main activity.",
+                "expected": "Snow Fort is reachable. Notice the glowing ice walls when well-maintained."
+              }
+            ]
+          },
+          "release_content": "Frozen Fort, Iceberg Fort, Snow Fort. A snowy village with both natural and man-made fortifications.",
+          "playtest": "Build your ice fortress to protect against freezing weather. Set up a base to fend off enemies Notice the glowing ice walls when well-maintained. Test the effect of different ice formations and see how weather conditions change the gameplay."
+        },
+        "buildability": "shared",
+        "build_note": "Use the canal preset and three locations.",
+        "source_universe_ids": [
+          3183403065,
+          4778845442,
+          7660436108,
+          8343243056,
+          10780237328
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.9282,
+          "avg_visits_per_day": 1572527.69,
+          "sources_with_rates": 5
+        },
+        "evidence": {
+          "3183403065": "2026-12-19T00:01:28+00:00",
+          "4778845442": "2026-12-19T00:01:31+00:00",
+          "7660436108": "2026-12-19T00:01:34+00:00",
+          "8343243056": "2026-12-19T00:01:34+00:00",
+          "10780237328": "2026-12-19T00:02:04+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 0,
+          "visual": {
+            "city": 1,
+            "night": 1,
+            "storefront": 1,
+            "sign": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "city": 1,
+              "mountainous": 1,
+              "night": 1,
+              "winter": 1
+            },
+            "layout": {
+              "central": 2,
+              "action": 1,
+              "centered": 1,
+              "vertical": 1
+            },
+            "buildings": {
+              "buildings": 1,
+              "christmas tree": 1,
+              "house": 1,
+              "sign": 1
+            },
+            "characters": {
+              "bird": 1,
+              "mechanical": 1,
+              "robot": 1,
+              "tree": 1
+            },
+            "ui": {
+              "hourglass": 1,
+              "icons": 1,
+              "percentage": 1,
+              "summon": 1
+            },
+            "text": {
+              "none": 1,
+              "summon": 1
+            },
+            "art_style": {
+              "blocky": 1,
+              "cartoon": 1,
+              "digital": 1,
+              "steampunk": 1
+            },
+            "colors": {
+              "blue": 2,
+              "green": 2,
+              "dark": 1,
+              "gold": 1
+            },
+            "terrain": {
+              "sidewalk": 1,
+              "snow": 1,
+              "street": 1,
+              "trees": 1
+            },
+            "lighting": {
+              "dark": 1,
+              "dusk": 1,
+              "evening": 1,
+              "night": 1
+            },
+            "architecture": {
+              "buildings": 1,
+              "sign": 1,
+              "storefront": 1
+            },
+            "environmental_density": {
+              "moderate": 2
+            }
+          }
+        },
+        "primary_mechanic": "defending",
+        "crossover": null,
+        "cosmetic_option": "Equip the fortress with unique ice-themed items to enhance its appearance.",
+        "scores": {
+          "originality": 71,
+          "player_demand": 73,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.8017,
+        "generated_at_utc": "2026-12-19T00:02:08+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-05fa88474db3f4e9",
         "title": "Dynamic Skybase",
         "player_action": "Build and control a futuristic base.",
