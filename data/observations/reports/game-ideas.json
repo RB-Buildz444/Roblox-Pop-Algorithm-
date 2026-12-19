@@ -2076,6 +2076,216 @@
     ],
     "Shooter": [
       {
+        "id": "idea-8aa916f75913fc35",
+        "title": "Galactic Siege",
+        "player_action": "Target the enemy's core systems",
+        "design_focus": "Enemies’ defenses light up and glow as you approach",
+        "design": {
+          "kind": "rounds",
+          "opening": "Choose your target on the alien mothership",
+          "systems": "Aiming determines the path to the core Unlock new weapons by destroying enemy cores Capture enemy defenses to open new objectives Reset scores, player state and timers before the next round.",
+          "return_hook": "Replay the session to see new weapons available",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Choose your target on the alien mothership",
+              "expected": "Enemies’ defenses light up and glow as you approach"
+            },
+            {
+              "id": "core-loop",
+              "action": "Target the enemy's core systems",
+              "expected": "Aiming determines the path to the core"
+            },
+            {
+              "id": "location-1",
+              "location": "Core Systems",
+              "action": "Travel from spawn to Core Systems and try the main activity.",
+              "expected": "Core Systems is reachable. Enemies’ defenses light up and glow as you approach"
+            },
+            {
+              "id": "location-2",
+              "location": "Bridge of Defense",
+              "action": "Travel from spawn to Bridge of Defense and try the main activity.",
+              "expected": "Bridge of Defense is reachable. Enemies’ defenses light up and glow as you approach"
+            },
+            {
+              "id": "location-3",
+              "location": "Alien Arsenal",
+              "action": "Travel from spawn to Alien Arsenal and try the main activity.",
+              "expected": "Alien Arsenal is reachable. Enemies’ defenses light up and glow as you approach"
+            }
+          ],
+          "locations": [
+            "Core Systems",
+            "Bridge of Defense",
+            "Alien Arsenal"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 192,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "A large, floating platform with an industrial aesthetic"
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Choose your target on the alien mothership",
+            "systems": "Aiming determines the path to the core Unlock new weapons by destroying enemy cores Capture enemy defenses to open new objectives Reset scores, player state and timers before the next round.",
+            "return_hook": "Replay the session to see new weapons available",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Choose your target on the alien mothership",
+                "expected": "Enemies’ defenses light up and glow as you approach"
+              },
+              {
+                "id": "core-loop",
+                "action": "Target the enemy's core systems",
+                "expected": "Aiming determines the path to the core"
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Core Systems",
+              "Bridge of Defense",
+              "Alien Arsenal"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 192,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "A large, floating platform with an industrial aesthetic"
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Core Systems",
+                "action": "Travel from spawn to Core Systems and try the main activity.",
+                "expected": "Core Systems is reachable. Enemies’ defenses light up and glow as you approach"
+              },
+              {
+                "id": "location-2",
+                "location": "Bridge of Defense",
+                "action": "Travel from spawn to Bridge of Defense and try the main activity.",
+                "expected": "Bridge of Defense is reachable. Enemies’ defenses light up and glow as you approach"
+              },
+              {
+                "id": "location-3",
+                "location": "Alien Arsenal",
+                "action": "Travel from spawn to Alien Arsenal and try the main activity.",
+                "expected": "Alien Arsenal is reachable. Enemies’ defenses light up and glow as you approach"
+              }
+            ]
+          },
+          "release_content": "Core Systems, Bridge of Defense, Alien Arsenal. A large, floating platform with an industrial aesthetic",
+          "playtest": "Choose your target on the alien mothership Target the enemy's core systems Enemies’ defenses light up and glow as you approach Replay the session to see new weapons available"
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          6035872082,
+          8535088052,
+          10764885410,
+          10773416193,
+          10775238060
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.84,
+          "avg_visits_per_day": 4594905.35,
+          "sources_with_rates": 5
+        },
+        "evidence": {
+          "6035872082": "2026-12-19T23:56:59+00:00",
+          "8535088052": "2026-12-19T23:57:03+00:00",
+          "10764885410": "2026-12-19T23:57:06+00:00",
+          "10773416193": "2026-12-19T23:57:12+00:00",
+          "10775238060": "2026-12-19T23:57:16+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 3,
+          "watchlist_sources": 0,
+          "visual": {
+            "industrial": 2,
+            "cyberpunk": 1,
+            "futuristic": 1,
+            "city": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "city": 1,
+              "cyberpunk": 1,
+              "futuristic": 1,
+              "industrial": 1
+            },
+            "layout": {
+              "action": 1,
+              "central": 1,
+              "symmetrical": 1
+            },
+            "buildings": {
+              "glass": 1,
+              "industrial": 1,
+              "metal": 1,
+              "transparent": 1
+            },
+            "characters": {
+              "abstract": 1,
+              "red": 1
+            },
+            "ui": {
+              "gun": 1,
+              "interface": 1
+            },
+            "art_style": {
+              "cartoon": 1
+            },
+            "colors": {
+              "blue": 1,
+              "gold": 1,
+              "red": 1,
+              "white": 1
+            },
+            "terrain": {
+              "ceiling": 1,
+              "flat": 1,
+              "floor": 1,
+              "industrial": 1
+            },
+            "lighting": {
+              "bright": 1,
+              "dynamic": 1,
+              "glowing": 1
+            },
+            "architecture": {
+              "cube": 1,
+              "glass": 1,
+              "industrial": 1,
+              "metal": 1
+            },
+            "environmental_density": {
+              "moderate": 1
+            }
+          }
+        },
+        "primary_mechanic": "aiming",
+        "crossover": null,
+        "cosmetic_option": "Unlock a new space-themed helmet",
+        "scores": {
+          "originality": 55,
+          "player_demand": 69,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 20,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7025,
+        "generated_at_utc": "2026-12-19T23:57:26+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-04eb050c81b2c6b8",
         "title": "Aim for the Stars",
         "player_action": "Select targets and aim",

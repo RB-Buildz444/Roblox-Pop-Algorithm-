@@ -1,31 +1,107 @@
 {
-  "updated_at_utc": "2026-12-19T23:30:06+00:00",
-  "games_evaluated": 472,
-  "games_excluded_abandoned": 20,
+  "updated_at_utc": "2026-12-19T23:57:26+00:00",
+  "games_evaluated": 471,
+  "games_excluded_abandoned": 21,
   "trend_summary": {
-    "unknown": 171,
-    "up_24h": 229,
-    "flat_24h": 8,
-    "down_24h": 169,
-    "unknown_24h": 66,
-    "up_7d": 100,
-    "flat_7d": 2,
-    "down_7d": 265,
-    "unknown_7d": 105
+    "unknown": 169,
+    "up_24h": 240,
+    "flat_24h": 3,
+    "down_24h": 163,
+    "unknown_24h": 65,
+    "up_7d": 103,
+    "flat_7d": 5,
+    "down_7d": 259,
+    "unknown_7d": 104
   },
   "status": "growth_found",
   "genres": {
     "Action": [
       {
+        "universe_id": 7101140819,
+        "name": "[NEW RAIDS ❄️] Naramo Nuclear Plant",
+        "subgenre": "Open World Action",
+        "recent_counts": [
+          {
+            "observed_at_utc": "2026-12-19T23:00:34Z",
+            "concurrent_players": 721,
+            "typical_concurrent_players": 496
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:29:37Z",
+            "concurrent_players": 698,
+            "typical_concurrent_players": 496.5
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:56:59Z",
+            "concurrent_players": 765,
+            "typical_concurrent_players": 516
+          }
+        ],
+        "listing_evidence": {
+          "repeat": "Keep everything running as a nuclear technician, secure the site as part of the elite SECFOR, or destroy it all as a raider!"
+        },
+        "derived_rates": {
+          "like_ratio": 0.8614,
+          "visits_per_day": 51980.44,
+          "favorites_per_day": 176.85,
+          "days_since_update": 0
+        },
+        "trend": {
+          "playing_now": 765,
+          "playing_24h_ago": 931,
+          "playing_7d_ago": 636,
+          "change_24h_pct": -17.8,
+          "change_7d_pct": 20.3,
+          "visits_per_day": 51980.44
+        },
+        "earlier_growth_date_utc": "2026-12-18",
+        "flat_or_declining_comparisons": [
+          {
+            "universe_id": 3258251641,
+            "name": "[BLESSINGS+HEAVEN☁️] Stand Upright: Rebooted",
+            "subgenre": "Battlegrounds & Fighting",
+            "recent_counts": [
+              {
+                "observed_at_utc": "2026-12-19T23:00:27Z",
+                "concurrent_players": 292,
+                "typical_concurrent_players": 311
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:29:30Z",
+                "concurrent_players": 294,
+                "typical_concurrent_players": 309.0
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:52Z",
+                "concurrent_players": 314,
+                "typical_concurrent_players": 300
+              }
+            ],
+            "listing_evidence": {
+              "unlock": "⚔️ Awaken your Stand, unlock devastating abilities, and prove you're built different in a world crawling with bizarre threats."
+            },
+            "derived_rates": {
+              "like_ratio": 0.8363,
+              "visits_per_day": 60398.84,
+              "favorites_per_day": 91.16,
+              "days_since_update": 0
+            },
+            "trend": {
+              "playing_now": 314,
+              "playing_24h_ago": 302,
+              "playing_7d_ago": 307,
+              "change_24h_pct": 4.0,
+              "change_7d_pct": 2.3,
+              "visits_per_day": 60398.84
+            }
+          }
+        ]
+      },
+      {
         "universe_id": 10778698170,
         "name": "Dodge the Bull 🐂",
         "subgenre": null,
         "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-19T22:32:02Z",
-            "concurrent_players": 677,
-            "typical_concurrent_players": 426
-          },
           {
             "observed_at_utc": "2026-12-19T23:00:57Z",
             "concurrent_players": 601,
@@ -35,6 +111,11 @@
             "observed_at_utc": "2026-12-19T23:30:01Z",
             "concurrent_players": 655,
             "typical_concurrent_players": 413.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:22Z",
+            "concurrent_players": 444,
+            "typical_concurrent_players": 286
           }
         ],
         "listing_evidence": {
@@ -43,17 +124,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.8986,
-          "visits_per_day": 35902.38,
-          "favorites_per_day": 75.81,
+          "visits_per_day": 35983.5,
+          "favorites_per_day": 75.85,
           "days_since_update": 3
         },
         "trend": {
-          "playing_now": 655,
+          "playing_now": 444,
           "playing_24h_ago": 573,
           "playing_7d_ago": 215,
-          "change_24h_pct": 14.3,
-          "change_7d_pct": 204.7,
-          "visits_per_day": 35902.38
+          "change_24h_pct": -22.5,
+          "change_7d_pct": 106.5,
+          "visits_per_day": 35983.5
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": [
@@ -63,11 +144,6 @@
             "subgenre": "Battlegrounds & Fighting",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:58Z",
-                "concurrent_players": 200,
-                "typical_concurrent_players": 316
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:54Z",
                 "concurrent_players": 200,
                 "typical_concurrent_players": 316
@@ -76,6 +152,11 @@
                 "observed_at_utc": "2026-12-19T23:29:58Z",
                 "concurrent_players": 167,
                 "typical_concurrent_players": 325.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:57:19Z",
+                "concurrent_players": 192,
+                "typical_concurrent_players": 335
               }
             ],
             "listing_evidence": {
@@ -86,17 +167,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.8401,
-              "visits_per_day": 94207.54,
-              "favorites_per_day": 423.32,
+              "visits_per_day": 94267.07,
+              "favorites_per_day": 423.46,
               "days_since_update": 5
             },
             "trend": {
-              "playing_now": 167,
+              "playing_now": 192,
               "playing_24h_ago": 233,
               "playing_7d_ago": 479,
-              "change_24h_pct": -28.3,
-              "change_7d_pct": -65.1,
-              "visits_per_day": 94207.54
+              "change_24h_pct": -17.6,
+              "change_7d_pct": -59.9,
+              "visits_per_day": 94267.07
             }
           },
           {
@@ -104,11 +185,6 @@
             "name": "[🎄CHRISTMAS] Dead West 1912",
             "subgenre": "Open World Action",
             "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:32:02Z",
-                "concurrent_players": 429,
-                "typical_concurrent_players": 571
-              },
               {
                 "observed_at_utc": "2026-12-19T23:00:57Z",
                 "concurrent_players": 413,
@@ -118,6 +194,11 @@
                 "observed_at_utc": "2026-12-19T23:30:01Z",
                 "concurrent_players": 393,
                 "typical_concurrent_players": 600.0
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:57:22Z",
+                "concurrent_players": 377,
+                "typical_concurrent_players": 579
               }
             ],
             "listing_evidence": {
@@ -125,17 +206,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.8124,
-              "visits_per_day": 35772.81,
-              "favorites_per_day": 1271.62,
+              "visits_per_day": 35798.35,
+              "favorites_per_day": 1272.73,
               "days_since_update": 0
             },
             "trend": {
-              "playing_now": 393,
+              "playing_now": 377,
               "playing_24h_ago": 454,
               "playing_7d_ago": 985,
-              "change_24h_pct": -13.4,
-              "change_7d_pct": -60.1,
-              "visits_per_day": 35772.81
+              "change_24h_pct": -17.0,
+              "change_7d_pct": -61.7,
+              "visits_per_day": 35798.35
             }
           },
           {
@@ -143,11 +224,6 @@
             "name": "BedWars PVP",
             "subgenre": "Battlegrounds & Fighting",
             "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:58Z",
-                "concurrent_players": 130,
-                "typical_concurrent_players": 233
-              },
               {
                 "observed_at_utc": "2026-12-19T23:00:54Z",
                 "concurrent_players": 159,
@@ -157,6 +233,11 @@
                 "observed_at_utc": "2026-12-19T23:29:58Z",
                 "concurrent_players": 154,
                 "typical_concurrent_players": 220.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:57:19Z",
+                "concurrent_players": 144,
+                "typical_concurrent_players": 201
               }
             ],
             "listing_evidence": {
@@ -164,98 +245,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.6897,
-              "visits_per_day": 70123.8,
-              "favorites_per_day": 109.73,
+              "visits_per_day": 70136.97,
+              "favorites_per_day": 109.8,
               "days_since_update": 6
             },
             "trend": {
-              "playing_now": 154,
+              "playing_now": 144,
               "playing_24h_ago": 178,
               "playing_7d_ago": 437,
-              "change_24h_pct": -13.5,
-              "change_7d_pct": -64.8,
-              "visits_per_day": 70123.8
-            }
-          }
-        ]
-      },
-      {
-        "universe_id": 7101140819,
-        "name": "[NEW RAIDS ❄️] Naramo Nuclear Plant",
-        "subgenre": "Open World Action",
-        "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-19T22:31:37Z",
-            "concurrent_players": 730,
-            "typical_concurrent_players": 496
-          },
-          {
-            "observed_at_utc": "2026-12-19T23:00:34Z",
-            "concurrent_players": 721,
-            "typical_concurrent_players": 496
-          },
-          {
-            "observed_at_utc": "2026-12-19T23:29:37Z",
-            "concurrent_players": 698,
-            "typical_concurrent_players": 496.5
-          }
-        ],
-        "listing_evidence": {
-          "repeat": "Keep everything running as a nuclear technician, secure the site as part of the elite SECFOR, or destroy it all as a raider!"
-        },
-        "derived_rates": {
-          "like_ratio": 0.8614,
-          "visits_per_day": 51979.05,
-          "favorites_per_day": 176.85,
-          "days_since_update": 0
-        },
-        "trend": {
-          "playing_now": 698,
-          "playing_24h_ago": 931,
-          "playing_7d_ago": 636,
-          "change_24h_pct": -25.0,
-          "change_7d_pct": 9.7,
-          "visits_per_day": 51979.05
-        },
-        "earlier_growth_date_utc": "2026-12-18",
-        "flat_or_declining_comparisons": [
-          {
-            "universe_id": 3258251641,
-            "name": "[BLESSINGS+HEAVEN☁️] Stand Upright: Rebooted",
-            "subgenre": "Battlegrounds & Fighting",
-            "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:31Z",
-                "concurrent_players": 301,
-                "typical_concurrent_players": 311
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:00:27Z",
-                "concurrent_players": 292,
-                "typical_concurrent_players": 311
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:29:30Z",
-                "concurrent_players": 294,
-                "typical_concurrent_players": 309.0
-              }
-            ],
-            "listing_evidence": {
-              "unlock": "⚔️ Awaken your Stand, unlock devastating abilities, and prove you're built different in a world crawling with bizarre threats."
-            },
-            "derived_rates": {
-              "like_ratio": 0.8363,
-              "visits_per_day": 60432.21,
-              "favorites_per_day": 91.21,
-              "days_since_update": 0
-            },
-            "trend": {
-              "playing_now": 294,
-              "playing_24h_ago": 302,
-              "playing_7d_ago": 307,
-              "change_24h_pct": -2.6,
-              "change_7d_pct": -4.2,
-              "visits_per_day": 60432.21
+              "change_24h_pct": -19.1,
+              "change_7d_pct": -67.0,
+              "visits_per_day": 70136.97
             }
           }
         ]
@@ -268,11 +268,6 @@
         "subgenre": null,
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:44Z",
-            "concurrent_players": 73,
-            "typical_concurrent_players": 48
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:40Z",
             "concurrent_players": 84,
             "typical_concurrent_players": 47
@@ -281,22 +276,27 @@
             "observed_at_utc": "2026-12-19T23:29:44Z",
             "concurrent_players": 78,
             "typical_concurrent_players": 60.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:06Z",
+            "concurrent_players": 59,
+            "typical_concurrent_players": 43
           }
         ],
         "listing_evidence": {},
         "derived_rates": {
           "like_ratio": 0.7937,
-          "visits_per_day": 65023.94,
-          "favorites_per_day": 702.01,
+          "visits_per_day": 65024.98,
+          "favorites_per_day": 702.03,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 78,
+          "playing_now": 59,
           "playing_24h_ago": 57,
           "playing_7d_ago": 96,
-          "change_24h_pct": 36.8,
-          "change_7d_pct": -18.8,
-          "visits_per_day": 65023.94
+          "change_24h_pct": 3.5,
+          "change_7d_pct": -38.5,
+          "visits_per_day": 65024.98
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": []
@@ -309,11 +309,6 @@
         "subgenre": "Escape Room",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:48Z",
-            "concurrent_players": 792,
-            "typical_concurrent_players": 394
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:44Z",
             "concurrent_players": 923,
             "typical_concurrent_players": 390
@@ -322,6 +317,11 @@
             "observed_at_utc": "2026-12-19T23:29:48Z",
             "concurrent_players": 896,
             "typical_concurrent_players": 399.5
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:09Z",
+            "concurrent_players": 736,
+            "typical_concurrent_players": 397
           }
         ],
         "listing_evidence": {
@@ -330,17 +330,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.7869,
-          "visits_per_day": 47886.11,
-          "favorites_per_day": 880.83,
+          "visits_per_day": 47899.59,
+          "favorites_per_day": 880.98,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 896,
+          "playing_now": 736,
           "playing_24h_ago": 684,
           "playing_7d_ago": null,
-          "change_24h_pct": 31.0,
+          "change_24h_pct": 7.6,
           "change_7d_pct": null,
-          "visits_per_day": 47886.11
+          "visits_per_day": 47899.59
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": []
@@ -351,11 +351,6 @@
         "subgenre": "Match & Merge",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:44Z",
-            "concurrent_players": 65,
-            "typical_concurrent_players": 47
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:40Z",
             "concurrent_players": 74,
             "typical_concurrent_players": 47
@@ -364,6 +359,11 @@
             "observed_at_utc": "2026-12-19T23:29:44Z",
             "concurrent_players": 80,
             "typical_concurrent_players": 47.5
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:06Z",
+            "concurrent_players": 93,
+            "typical_concurrent_players": 43
           }
         ],
         "listing_evidence": {
@@ -371,17 +371,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.9669,
-          "visits_per_day": 67320.39,
-          "favorites_per_day": 554.53,
+          "visits_per_day": 67322.23,
+          "favorites_per_day": 554.54,
           "days_since_update": 80
         },
         "trend": {
-          "playing_now": 80,
+          "playing_now": 93,
           "playing_24h_ago": 97,
           "playing_7d_ago": 42,
-          "change_24h_pct": -17.5,
-          "change_7d_pct": 90.5,
-          "visits_per_day": 67320.39
+          "change_24h_pct": -4.1,
+          "change_7d_pct": 121.4,
+          "visits_per_day": 67322.23
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": []
@@ -394,11 +394,6 @@
         "subgenre": "Action RPG",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:41Z",
-            "concurrent_players": 1052,
-            "typical_concurrent_players": 782
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:37Z",
             "concurrent_players": 1626,
             "typical_concurrent_players": 782
@@ -407,22 +402,27 @@
             "observed_at_utc": "2026-12-19T23:29:41Z",
             "concurrent_players": 2433,
             "typical_concurrent_players": 752.5
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:03Z",
+            "concurrent_players": 3215,
+            "typical_concurrent_players": 662
           }
         ],
         "listing_evidence": {},
         "derived_rates": {
           "like_ratio": 0.8103,
-          "visits_per_day": 137777.86,
+          "visits_per_day": 137785.51,
           "favorites_per_day": 55.12,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 2433,
+          "playing_now": 3215,
           "playing_24h_ago": 2504,
           "playing_7d_ago": 782,
-          "change_24h_pct": -2.8,
-          "change_7d_pct": 211.1,
-          "visits_per_day": 137777.86
+          "change_24h_pct": 28.4,
+          "change_7d_pct": 311.1,
+          "visits_per_day": 137785.51
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": [
@@ -432,11 +432,6 @@
             "subgenre": "Action RPG",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:31Z",
-                "concurrent_players": 680,
-                "typical_concurrent_players": 622
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:27Z",
                 "concurrent_players": 660,
                 "typical_concurrent_players": 622
@@ -445,6 +440,11 @@
                 "observed_at_utc": "2026-12-19T23:29:30Z",
                 "concurrent_players": 679,
                 "typical_concurrent_players": 630.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:52Z",
+                "concurrent_players": 721,
+                "typical_concurrent_players": 671
               }
             ],
             "listing_evidence": {
@@ -452,17 +452,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.8144,
-              "visits_per_day": 24675.77,
+              "visits_per_day": 24676.05,
               "favorites_per_day": 68.72,
               "days_since_update": 0
             },
             "trend": {
-              "playing_now": 679,
+              "playing_now": 721,
               "playing_24h_ago": 669,
               "playing_7d_ago": 671,
-              "change_24h_pct": 1.5,
-              "change_7d_pct": 1.2,
-              "visits_per_day": 24675.77
+              "change_24h_pct": 7.8,
+              "change_7d_pct": 7.5,
+              "visits_per_day": 24676.05
             }
           },
           {
@@ -470,11 +470,6 @@
             "name": "[❄️] Rogue Lineage",
             "subgenre": "Action RPG",
             "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:27Z",
-                "concurrent_players": 751,
-                "typical_concurrent_players": 946
-              },
               {
                 "observed_at_utc": "2026-12-19T23:00:24Z",
                 "concurrent_players": 769,
@@ -484,6 +479,11 @@
                 "observed_at_utc": "2026-12-19T23:29:27Z",
                 "concurrent_players": 798,
                 "typical_concurrent_players": 946.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:48Z",
+                "concurrent_players": 778,
+                "typical_concurrent_players": 978
               }
             ],
             "listing_evidence": {
@@ -491,29 +491,24 @@
             },
             "derived_rates": {
               "like_ratio": 0.8359,
-              "visits_per_day": 137448.41,
+              "visits_per_day": 137448.67,
               "favorites_per_day": 123.63,
               "days_since_update": 6
             },
             "trend": {
-              "playing_now": 798,
+              "playing_now": 778,
               "playing_24h_ago": 1098,
               "playing_7d_ago": 707,
-              "change_24h_pct": -27.3,
-              "change_7d_pct": 12.9,
-              "visits_per_day": 137448.41
+              "change_24h_pct": -29.1,
+              "change_7d_pct": 10.0,
+              "visits_per_day": 137448.67
             }
           },
           {
             "universe_id": 5421640482,
-            "name": "[ICE FORMATION] Jujutsu Legacy",
+            "name": "[ISHIGORI] Jujutsu Legacy",
             "subgenre": "Action RPG",
             "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:34Z",
-                "concurrent_players": 338,
-                "typical_concurrent_players": 525
-              },
               {
                 "observed_at_utc": "2026-12-19T23:00:30Z",
                 "concurrent_players": 349,
@@ -523,22 +518,27 @@
                 "observed_at_utc": "2026-12-19T23:29:34Z",
                 "concurrent_players": 336,
                 "typical_concurrent_players": 587.0
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:56Z",
+                "concurrent_players": 533,
+                "typical_concurrent_players": 529
               }
             ],
             "listing_evidence": {},
             "derived_rates": {
               "like_ratio": 0.8432,
-              "visits_per_day": 28528.88,
+              "visits_per_day": 28530.21,
               "favorites_per_day": 67.63,
-              "days_since_update": 1
+              "days_since_update": 0
             },
             "trend": {
-              "playing_now": 336,
+              "playing_now": 533,
               "playing_24h_ago": 374,
               "playing_7d_ago": 762,
-              "change_24h_pct": -10.2,
-              "change_7d_pct": -55.9,
-              "visits_per_day": 28528.88
+              "change_24h_pct": 42.5,
+              "change_7d_pct": -30.1,
+              "visits_per_day": 28530.21
             }
           }
         ]
@@ -551,11 +551,6 @@
         "subgenre": "Morph Roleplay",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:41Z",
-            "concurrent_players": 1609,
-            "typical_concurrent_players": 925
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:37Z",
             "concurrent_players": 1555,
             "typical_concurrent_players": 925
@@ -564,6 +559,11 @@
             "observed_at_utc": "2026-12-19T23:29:41Z",
             "concurrent_players": 1633,
             "typical_concurrent_players": 953.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:03Z",
+            "concurrent_players": 1609,
+            "typical_concurrent_players": 967
           }
         ],
         "listing_evidence": {
@@ -573,17 +573,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.7893,
-          "visits_per_day": 206145.78,
-          "favorites_per_day": 755.29,
+          "visits_per_day": 206156.52,
+          "favorites_per_day": 755.3,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 1633,
+          "playing_now": 1609,
           "playing_24h_ago": 923,
           "playing_7d_ago": 981,
-          "change_24h_pct": 76.9,
-          "change_7d_pct": 66.5,
-          "visits_per_day": 206145.78
+          "change_24h_pct": 74.3,
+          "change_7d_pct": 64.0,
+          "visits_per_day": 206156.52
         },
         "earlier_growth_date_utc": "2026-12-17",
         "flat_or_declining_comparisons": [
@@ -593,11 +593,6 @@
             "subgenre": "Morph Roleplay",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:27Z",
-                "concurrent_players": 941,
-                "typical_concurrent_players": 893
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:24Z",
                 "concurrent_players": 947,
                 "typical_concurrent_players": 935
@@ -606,6 +601,11 @@
                 "observed_at_utc": "2026-12-19T23:29:27Z",
                 "concurrent_players": 925,
                 "typical_concurrent_players": 961.0
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:48Z",
+                "concurrent_players": 873,
+                "typical_concurrent_players": 972
               }
             ],
             "listing_evidence": {
@@ -614,176 +614,54 @@
             },
             "derived_rates": {
               "like_ratio": 0.8752,
-              "visits_per_day": 106052.1,
+              "visits_per_day": 106052.44,
               "favorites_per_day": 312.27,
               "days_since_update": 3
             },
             "trend": {
-              "playing_now": 925,
+              "playing_now": 873,
               "playing_24h_ago": 973,
               "playing_7d_ago": 991,
-              "change_24h_pct": -4.9,
-              "change_7d_pct": -6.7,
-              "visits_per_day": 106052.1
+              "change_24h_pct": -10.3,
+              "change_7d_pct": -11.9,
+              "visits_per_day": 106052.44
             }
           },
           {
-            "universe_id": 905954377,
-            "name": "💧Pulse RP | Contentmania Highlife💧",
+            "universe_id": 5599532653,
+            "name": "(PRE-RELEASE 15) Strange Bathtub War",
             "subgenre": "Morph Roleplay",
             "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:27Z",
-                "concurrent_players": 566,
-                "typical_concurrent_players": 593
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:00:24Z",
-                "concurrent_players": 590,
-                "typical_concurrent_players": 593
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:29:27Z",
-                "concurrent_players": 598,
-                "typical_concurrent_players": 598.0
-              }
-            ],
-            "listing_evidence": {
-              "action": "A game for you to explore, roleplay, and create unique customizable characters with customizing features to free your imagination!"
-            },
-            "derived_rates": {
-              "like_ratio": 0.8575,
-              "visits_per_day": 56087.51,
-              "favorites_per_day": 144.65,
-              "days_since_update": 2
-            },
-            "trend": {
-              "playing_now": 598,
-              "playing_24h_ago": 601,
-              "playing_7d_ago": 857,
-              "change_24h_pct": -0.5,
-              "change_7d_pct": -30.2,
-              "visits_per_day": 56087.51
-            }
-          },
-          {
-            "universe_id": 8198412649,
-            "name": "[DILO] Dinosaur Life",
-            "subgenre": "Animal Sim",
-            "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:41Z",
-                "concurrent_players": 1285,
-                "typical_concurrent_players": 1350
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:00:37Z",
-                "concurrent_players": 1230,
-                "typical_concurrent_players": 1350
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:29:41Z",
-                "concurrent_players": 1158,
-                "typical_concurrent_players": 1338.5
-              }
-            ],
-            "listing_evidence": {
-              "action": "rex, Spinosaurus or Triceratops and grow into a giant in the prehistoric wild.",
-              "earn": "🏅 Complete quests and earn badges",
-              "unlock": "🎨 Unlock skins for your dinosaurs"
-            },
-            "derived_rates": {
-              "like_ratio": 0.8907,
-              "visits_per_day": 119417.71,
-              "favorites_per_day": 204.15,
-              "days_since_update": 3
-            },
-            "trend": {
-              "playing_now": 1158,
-              "playing_24h_ago": 1089,
-              "playing_7d_ago": null,
-              "change_24h_pct": 6.3,
-              "change_7d_pct": null,
-              "visits_per_day": 119417.71
-            }
-          }
-        ]
-      },
-      {
-        "universe_id": 123956318,
-        "name": "Kaizen [RP]",
-        "subgenre": "Life",
-        "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-19T22:31:27Z",
-            "concurrent_players": 449,
-            "typical_concurrent_players": 350
-          },
-          {
-            "observed_at_utc": "2026-12-19T23:00:24Z",
-            "concurrent_players": 432,
-            "typical_concurrent_players": 346
-          },
-          {
-            "observed_at_utc": "2026-12-19T23:29:27Z",
-            "concurrent_players": 479,
-            "typical_concurrent_players": 383.5
-          }
-        ],
-        "listing_evidence": {
-          "action": "Explore the town of Kaizen while you're at it; there is tons of sight-seeing and exploring to do!"
-        },
-        "derived_rates": {
-          "like_ratio": 0.8166,
-          "visits_per_day": 8699.99,
-          "favorites_per_day": 86.2,
-          "days_since_update": 0
-        },
-        "trend": {
-          "playing_now": 479,
-          "playing_24h_ago": 432,
-          "playing_7d_ago": 519,
-          "change_24h_pct": 10.9,
-          "change_7d_pct": -7.7,
-          "visits_per_day": 8699.99
-        },
-        "earlier_growth_date_utc": "2026-12-18",
-        "flat_or_declining_comparisons": [
-          {
-            "universe_id": 5032031589,
-            "name": "Dragon Ball RP Zenkai",
-            "subgenre": "Morph Roleplay",
-            "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:34Z",
-                "concurrent_players": 334,
-                "typical_concurrent_players": 319
-              },
               {
                 "observed_at_utc": "2026-12-19T23:00:30Z",
-                "concurrent_players": 313,
-                "typical_concurrent_players": 319
+                "concurrent_players": 636,
+                "typical_concurrent_players": 650
               },
               {
                 "observed_at_utc": "2026-12-19T23:29:34Z",
-                "concurrent_players": 319,
-                "typical_concurrent_players": 318.0
+                "concurrent_players": 639,
+                "typical_concurrent_players": 648.0
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:56Z",
+                "concurrent_players": 666,
+                "typical_concurrent_players": 650
               }
             ],
             "listing_evidence": {},
             "derived_rates": {
-              "like_ratio": 0.9116,
-              "visits_per_day": 16384.96,
-              "favorites_per_day": 25.76,
-              "days_since_update": 7
+              "like_ratio": 0.8437,
+              "visits_per_day": 96555.96,
+              "favorites_per_day": 105.24,
+              "days_since_update": 0
             },
             "trend": {
-              "playing_now": 319,
-              "playing_24h_ago": 317,
-              "playing_7d_ago": 458,
-              "change_24h_pct": 0.6,
-              "change_7d_pct": -30.3,
-              "visits_per_day": 16384.96
+              "playing_now": 666,
+              "playing_24h_ago": 646,
+              "playing_7d_ago": 918,
+              "change_24h_pct": 3.1,
+              "change_7d_pct": -27.5,
+              "visits_per_day": 96555.96
             }
           },
           {
@@ -791,11 +669,6 @@
             "name": "💧Pulse RP | Contentmania Highlife💧",
             "subgenre": "Morph Roleplay",
             "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:27Z",
-                "concurrent_players": 566,
-                "typical_concurrent_players": 593
-              },
               {
                 "observed_at_utc": "2026-12-19T23:00:24Z",
                 "concurrent_players": 590,
@@ -805,6 +678,11 @@
                 "observed_at_utc": "2026-12-19T23:29:27Z",
                 "concurrent_players": 598,
                 "typical_concurrent_players": 598.0
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:48Z",
+                "concurrent_players": 592,
+                "typical_concurrent_players": 593
               }
             ],
             "listing_evidence": {
@@ -812,17 +690,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.8575,
-              "visits_per_day": 56087.51,
+              "visits_per_day": 56087.7,
               "favorites_per_day": 144.65,
               "days_since_update": 2
             },
             "trend": {
-              "playing_now": 598,
+              "playing_now": 592,
               "playing_24h_ago": 601,
               "playing_7d_ago": 857,
-              "change_24h_pct": -0.5,
-              "change_7d_pct": -30.2,
-              "visits_per_day": 56087.51
+              "change_24h_pct": -1.5,
+              "change_7d_pct": -30.9,
+              "visits_per_day": 56087.7
             }
           }
         ]
@@ -835,11 +713,6 @@
         "subgenre": null,
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:58Z",
-            "concurrent_players": 3563,
-            "typical_concurrent_players": 752
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:54Z",
             "concurrent_players": 3642,
             "typical_concurrent_players": 752
@@ -848,6 +721,11 @@
             "observed_at_utc": "2026-12-19T23:29:58Z",
             "concurrent_players": 3855,
             "typical_concurrent_players": 757.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:19Z",
+            "concurrent_players": 3940,
+            "typical_concurrent_players": 762
           }
         ],
         "listing_evidence": {
@@ -855,17 +733,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.9034,
-          "visits_per_day": 392630.36,
-          "favorites_per_day": 23681.96,
+          "visits_per_day": 393050.29,
+          "favorites_per_day": 23699.04,
           "days_since_update": 1
         },
         "trend": {
-          "playing_now": 3855,
+          "playing_now": 3940,
           "playing_24h_ago": 3203,
           "playing_7d_ago": 752,
-          "change_24h_pct": 20.4,
-          "change_7d_pct": 412.6,
-          "visits_per_day": 392630.36
+          "change_24h_pct": 23.0,
+          "change_7d_pct": 423.9,
+          "visits_per_day": 393050.29
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": []
@@ -876,11 +754,6 @@
         "subgenre": null,
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:55Z",
-            "concurrent_players": 1489,
-            "typical_concurrent_players": 818
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:50Z",
             "concurrent_players": 1289,
             "typical_concurrent_players": 751
@@ -889,22 +762,27 @@
             "observed_at_utc": "2026-12-19T23:29:55Z",
             "concurrent_players": 1218,
             "typical_concurrent_players": 739.5
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:16Z",
+            "concurrent_players": 1167,
+            "typical_concurrent_players": 765
           }
         ],
         "listing_evidence": {},
         "derived_rates": {
           "like_ratio": 0.8867,
-          "visits_per_day": 31906.6,
-          "favorites_per_day": 588.21,
+          "visits_per_day": 31968.48,
+          "favorites_per_day": 590.21,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 1218,
+          "playing_now": 1167,
           "playing_24h_ago": 991,
           "playing_7d_ago": null,
-          "change_24h_pct": 22.9,
+          "change_24h_pct": 17.8,
           "change_7d_pct": null,
-          "visits_per_day": 31906.6
+          "visits_per_day": 31968.48
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": [
@@ -914,11 +792,6 @@
             "subgenre": "PvE Shooter",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:51Z",
-                "concurrent_players": 361,
-                "typical_concurrent_players": 479
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:47Z",
                 "concurrent_players": 364,
                 "typical_concurrent_players": 479
@@ -927,22 +800,27 @@
                 "observed_at_utc": "2026-12-19T23:29:51Z",
                 "concurrent_players": 334,
                 "typical_concurrent_players": 495.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:57:12Z",
+                "concurrent_players": 385,
+                "typical_concurrent_players": 471
               }
             ],
             "listing_evidence": {},
             "derived_rates": {
               "like_ratio": 0.8118,
-              "visits_per_day": 154903.93,
-              "favorites_per_day": 537.73,
+              "visits_per_day": 154935.54,
+              "favorites_per_day": 537.84,
               "days_since_update": 0
             },
             "trend": {
-              "playing_now": 334,
+              "playing_now": 385,
               "playing_24h_ago": 413,
               "playing_7d_ago": 1146,
-              "change_24h_pct": -19.1,
-              "change_7d_pct": -70.9,
-              "visits_per_day": 154903.93
+              "change_24h_pct": -6.8,
+              "change_7d_pct": -66.4,
+              "visits_per_day": 154935.54
             }
           }
         ]
@@ -953,11 +831,6 @@
         "subgenre": "Deathmatch Shooter",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:44Z",
-            "concurrent_players": 1145,
-            "typical_concurrent_players": 717
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:40Z",
             "concurrent_players": 941,
             "typical_concurrent_players": 717
@@ -966,6 +839,11 @@
             "observed_at_utc": "2026-12-19T23:29:44Z",
             "concurrent_players": 866,
             "typical_concurrent_players": 712.5
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:06Z",
+            "concurrent_players": 829,
+            "typical_concurrent_players": 688
           }
         ],
         "listing_evidence": {
@@ -976,17 +854,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.8166,
-          "visits_per_day": 85362.06,
-          "favorites_per_day": 738.02,
+          "visits_per_day": 85380.8,
+          "favorites_per_day": 738.06,
           "days_since_update": 1
         },
         "trend": {
-          "playing_now": 866,
+          "playing_now": 829,
           "playing_24h_ago": 729,
           "playing_7d_ago": 999,
-          "change_24h_pct": 18.8,
-          "change_7d_pct": -13.3,
-          "visits_per_day": 85362.06
+          "change_24h_pct": 13.7,
+          "change_7d_pct": -17.0,
+          "visits_per_day": 85380.8
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": [
@@ -996,11 +874,6 @@
             "subgenre": "PvE Shooter",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:51Z",
-                "concurrent_players": 361,
-                "typical_concurrent_players": 479
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:47Z",
                 "concurrent_players": 364,
                 "typical_concurrent_players": 479
@@ -1009,22 +882,27 @@
                 "observed_at_utc": "2026-12-19T23:29:51Z",
                 "concurrent_players": 334,
                 "typical_concurrent_players": 495.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:57:12Z",
+                "concurrent_players": 385,
+                "typical_concurrent_players": 471
               }
             ],
             "listing_evidence": {},
             "derived_rates": {
               "like_ratio": 0.8118,
-              "visits_per_day": 154903.93,
-              "favorites_per_day": 537.73,
+              "visits_per_day": 154935.54,
+              "favorites_per_day": 537.84,
               "days_since_update": 0
             },
             "trend": {
-              "playing_now": 334,
+              "playing_now": 385,
               "playing_24h_ago": 413,
               "playing_7d_ago": 1146,
-              "change_24h_pct": -19.1,
-              "change_7d_pct": -70.9,
-              "visits_per_day": 154903.93
+              "change_24h_pct": -6.8,
+              "change_7d_pct": -66.4,
+              "visits_per_day": 154935.54
             }
           }
         ]
@@ -1035,11 +913,6 @@
         "subgenre": "PvE Shooter",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:41Z",
-            "concurrent_players": 274,
-            "typical_concurrent_players": 154.5
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:37Z",
             "concurrent_players": 251,
             "typical_concurrent_players": 151.0
@@ -1048,6 +921,11 @@
             "observed_at_utc": "2026-12-19T23:29:41Z",
             "concurrent_players": 270,
             "typical_concurrent_players": 152
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:03Z",
+            "concurrent_players": 269,
+            "typical_concurrent_players": 172.5
           }
         ],
         "listing_evidence": {
@@ -1055,17 +933,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.738,
-          "visits_per_day": 8824.99,
-          "favorites_per_day": 39.78,
+          "visits_per_day": 8825.81,
+          "favorites_per_day": 39.79,
           "days_since_update": 1
         },
         "trend": {
-          "playing_now": 270,
+          "playing_now": 269,
           "playing_24h_ago": 369,
           "playing_7d_ago": null,
-          "change_24h_pct": -26.8,
+          "change_24h_pct": -27.1,
           "change_7d_pct": null,
-          "visits_per_day": 8824.99
+          "visits_per_day": 8825.81
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": []
@@ -1078,11 +956,6 @@
         "subgenre": "Vehicle Sim",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:32:02Z",
-            "concurrent_players": 1629,
-            "typical_concurrent_players": 737
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:57Z",
             "concurrent_players": 1534,
             "typical_concurrent_players": 737
@@ -1091,6 +964,11 @@
             "observed_at_utc": "2026-12-19T23:30:01Z",
             "concurrent_players": 1560,
             "typical_concurrent_players": 490.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:22Z",
+            "concurrent_players": 1420,
+            "typical_concurrent_players": 705
           }
         ],
         "listing_evidence": {
@@ -1098,17 +976,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.84,
-          "visits_per_day": 37841.11,
-          "favorites_per_day": 182.68,
+          "visits_per_day": 38062.32,
+          "favorites_per_day": 183.84,
           "days_since_update": 2
         },
         "trend": {
-          "playing_now": 1560,
+          "playing_now": 1420,
           "playing_24h_ago": 2003,
           "playing_7d_ago": 94,
-          "change_24h_pct": -22.1,
-          "change_7d_pct": 1559.6,
-          "visits_per_day": 37841.11
+          "change_24h_pct": -29.1,
+          "change_7d_pct": 1410.6,
+          "visits_per_day": 38062.32
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": [
@@ -1118,11 +996,6 @@
             "subgenre": "Physics Sim",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:58Z",
-                "concurrent_players": 651,
-                "typical_concurrent_players": 696
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:54Z",
                 "concurrent_players": 650,
                 "typical_concurrent_players": 696
@@ -1131,6 +1004,11 @@
                 "observed_at_utc": "2026-12-19T23:29:58Z",
                 "concurrent_players": 631,
                 "typical_concurrent_players": 759.0
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:57:19Z",
+                "concurrent_players": 588,
+                "typical_concurrent_players": 599
               }
             ],
             "listing_evidence": {
@@ -1138,17 +1016,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.6932,
-              "visits_per_day": 130918.43,
-              "favorites_per_day": 1741.9,
+              "visits_per_day": 130957.17,
+              "favorites_per_day": 1742.27,
               "days_since_update": 0
             },
             "trend": {
-              "playing_now": 631,
+              "playing_now": 588,
               "playing_24h_ago": 552,
               "playing_7d_ago": 1822,
-              "change_24h_pct": 14.3,
-              "change_7d_pct": -65.4,
-              "visits_per_day": 130918.43
+              "change_24h_pct": 6.5,
+              "change_7d_pct": -67.7,
+              "visits_per_day": 130957.17
             }
           },
           {
@@ -1156,11 +1034,6 @@
             "name": "Voxel Car Destruction",
             "subgenre": "Physics Sim",
             "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:58Z",
-                "concurrent_players": 365,
-                "typical_concurrent_players": 407
-              },
               {
                 "observed_at_utc": "2026-12-19T23:00:54Z",
                 "concurrent_players": 343,
@@ -1170,6 +1043,11 @@
                 "observed_at_utc": "2026-12-19T23:29:58Z",
                 "concurrent_players": 308,
                 "typical_concurrent_players": 424.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:57:19Z",
+                "concurrent_players": 327,
+                "typical_concurrent_players": 429
               }
             ],
             "listing_evidence": {
@@ -1177,17 +1055,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.854,
-              "visits_per_day": 20552.69,
-              "favorites_per_day": 67.52,
+              "visits_per_day": 20579.55,
+              "favorites_per_day": 67.55,
               "days_since_update": 6
             },
             "trend": {
-              "playing_now": 308,
+              "playing_now": 327,
               "playing_24h_ago": 451,
               "playing_7d_ago": 442,
-              "change_24h_pct": -31.7,
-              "change_7d_pct": -30.3,
-              "visits_per_day": 20552.69
+              "change_24h_pct": -27.5,
+              "change_7d_pct": -26.0,
+              "visits_per_day": 20579.55
             }
           }
         ]
@@ -1198,11 +1076,6 @@
         "subgenre": null,
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:55Z",
-            "concurrent_players": 441,
-            "typical_concurrent_players": 241
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:50Z",
             "concurrent_players": 326,
             "typical_concurrent_players": 241
@@ -1211,76 +1084,36 @@
             "observed_at_utc": "2026-12-19T23:29:55Z",
             "concurrent_players": 281,
             "typical_concurrent_players": 171.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:16Z",
+            "concurrent_players": 237,
+            "typical_concurrent_players": 136
           }
         ],
         "listing_evidence": {},
         "derived_rates": {
           "like_ratio": 0.8381,
-          "visits_per_day": 98556.34,
-          "favorites_per_day": 2742.51,
+          "visits_per_day": 98563.46,
+          "favorites_per_day": 2742.63,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 281,
+          "playing_now": 237,
           "playing_24h_ago": 180,
           "playing_7d_ago": 497,
-          "change_24h_pct": 56.1,
-          "change_7d_pct": -43.5,
-          "visits_per_day": 98556.34
+          "change_24h_pct": 31.7,
+          "change_7d_pct": -52.3,
+          "visits_per_day": 98563.46
         },
         "earlier_growth_date_utc": "2026-12-13",
-        "flat_or_declining_comparisons": [
-          {
-            "universe_id": 9655947546,
-            "name": "🎄Blue Train With Friends🎄",
-            "subgenre": "Vehicle Sim",
-            "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:41Z",
-                "concurrent_players": 331,
-                "typical_concurrent_players": 356
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:00:37Z",
-                "concurrent_players": 336,
-                "typical_concurrent_players": 351
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:29:41Z",
-                "concurrent_players": 329,
-                "typical_concurrent_players": 382.5
-              }
-            ],
-            "listing_evidence": {
-              "action": "Explore the island, drive your favorite engines, talk with your friends and enjoy!"
-            },
-            "derived_rates": {
-              "like_ratio": 0.8688,
-              "visits_per_day": 28688.54,
-              "favorites_per_day": 50.94,
-              "days_since_update": 1
-            },
-            "trend": {
-              "playing_now": 329,
-              "playing_24h_ago": 426,
-              "playing_7d_ago": 425,
-              "change_24h_pct": -22.8,
-              "change_7d_pct": -22.6,
-              "visits_per_day": 28688.54
-            }
-          }
-        ]
+        "flat_or_declining_comparisons": []
       },
       {
         "universe_id": 10778986762,
         "name": "Throw Food For Patrick",
         "subgenre": "Tycoon",
         "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-19T22:32:02Z",
-            "concurrent_players": 93,
-            "typical_concurrent_players": 25
-          },
           {
             "observed_at_utc": "2026-12-19T23:00:57Z",
             "concurrent_players": 80,
@@ -1290,22 +1123,27 @@
             "observed_at_utc": "2026-12-19T23:30:01Z",
             "concurrent_players": 67,
             "typical_concurrent_players": 25.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:22Z",
+            "concurrent_players": 70,
+            "typical_concurrent_players": 25
           }
         ],
         "listing_evidence": {},
         "derived_rates": {
           "like_ratio": 0.7358,
-          "visits_per_day": 1747.88,
+          "visits_per_day": 1751.96,
           "favorites_per_day": 13.12,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 67,
+          "playing_now": 70,
           "playing_24h_ago": 149,
           "playing_7d_ago": 25,
-          "change_24h_pct": -55.0,
-          "change_7d_pct": 168.0,
-          "visits_per_day": 1747.88
+          "change_24h_pct": -53.0,
+          "change_7d_pct": 180.0,
+          "visits_per_day": 1751.96
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": []
@@ -1316,11 +1154,6 @@
         "subgenre": "Sandbox",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:41Z",
-            "concurrent_players": 159,
-            "typical_concurrent_players": 66
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:37Z",
             "concurrent_players": 107,
             "typical_concurrent_players": 66
@@ -1329,22 +1162,27 @@
             "observed_at_utc": "2026-12-19T23:29:41Z",
             "concurrent_players": 104,
             "typical_concurrent_players": 51.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:03Z",
+            "concurrent_players": 63,
+            "typical_concurrent_players": 41
           }
         ],
         "listing_evidence": {},
         "derived_rates": {
           "like_ratio": 0.7814,
-          "visits_per_day": 59398.73,
+          "visits_per_day": 59399.05,
           "favorites_per_day": 46.83,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 104,
+          "playing_now": 63,
           "playing_24h_ago": 50,
           "playing_7d_ago": 173,
-          "change_24h_pct": 108.0,
-          "change_7d_pct": -39.9,
-          "visits_per_day": 59398.73
+          "change_24h_pct": 26.0,
+          "change_7d_pct": -63.6,
+          "visits_per_day": 59399.05
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": [
@@ -1354,11 +1192,6 @@
             "subgenre": "Incremental Simulator",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:31Z",
-                "concurrent_players": 40,
-                "typical_concurrent_players": 64
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:27Z",
                 "concurrent_players": 41,
                 "typical_concurrent_players": 64
@@ -1367,6 +1200,11 @@
                 "observed_at_utc": "2026-12-19T23:29:30Z",
                 "concurrent_players": 33,
                 "typical_concurrent_players": 64.0
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:52Z",
+                "concurrent_players": 35,
+                "typical_concurrent_players": 64
               }
             ],
             "listing_evidence": {
@@ -1374,17 +1212,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.9541,
-              "visits_per_day": 113.28,
+              "visits_per_day": 113.29,
               "favorites_per_day": 4.44,
               "days_since_update": 7
             },
             "trend": {
-              "playing_now": 33,
+              "playing_now": 35,
               "playing_24h_ago": 43,
               "playing_7d_ago": 105,
-              "change_24h_pct": -23.3,
-              "change_7d_pct": -68.6,
-              "visits_per_day": 113.28
+              "change_24h_pct": -18.6,
+              "change_7d_pct": -66.7,
+              "visits_per_day": 113.29
             }
           },
           {
@@ -1392,11 +1230,6 @@
             "name": "Streamlined [ALPHA]",
             "subgenre": "Vehicle Sim",
             "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:27Z",
-                "concurrent_players": 60,
-                "typical_concurrent_players": 71
-              },
               {
                 "observed_at_utc": "2026-12-19T23:00:24Z",
                 "concurrent_players": 66,
@@ -1406,6 +1239,11 @@
                 "observed_at_utc": "2026-12-19T23:29:27Z",
                 "concurrent_players": 61,
                 "typical_concurrent_players": 71.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:48Z",
+                "concurrent_players": 54,
+                "typical_concurrent_players": 74
               }
             ],
             "listing_evidence": {
@@ -1413,58 +1251,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.9291,
-              "visits_per_day": 1423.43,
+              "visits_per_day": 1423.45,
               "favorites_per_day": 28.16,
               "days_since_update": 6
             },
             "trend": {
-              "playing_now": 61,
+              "playing_now": 54,
               "playing_24h_ago": 60,
               "playing_7d_ago": 124,
-              "change_24h_pct": 1.7,
-              "change_7d_pct": -50.8,
-              "visits_per_day": 1423.43
-            }
-          },
-          {
-            "universe_id": 2033913602,
-            "name": "Mall Tycoon",
-            "subgenre": "Tycoon",
-            "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:31Z",
-                "concurrent_players": 123,
-                "typical_concurrent_players": 121
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:00:27Z",
-                "concurrent_players": 103,
-                "typical_concurrent_players": 109
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:29:30Z",
-                "concurrent_players": 108,
-                "typical_concurrent_players": 105.5
-              }
-            ],
-            "listing_evidence": {
-              "action": "Build the correct types of stores to keep your customers happy.",
-              "earn": "e not easy to please but if you manage to do so you will be rewarded with large TIPS!",
-              "unlock": "Unlock a variety of awesome set pieces at the end of every floor."
-            },
-            "derived_rates": {
-              "like_ratio": 0.9318,
-              "visits_per_day": 191790.31,
-              "favorites_per_day": 562.86,
-              "days_since_update": 171
-            },
-            "trend": {
-              "playing_now": 108,
-              "playing_24h_ago": 114,
-              "playing_7d_ago": 166,
-              "change_24h_pct": -5.3,
-              "change_7d_pct": -34.9,
-              "visits_per_day": 191790.31
+              "change_24h_pct": -10.0,
+              "change_7d_pct": -56.5,
+              "visits_per_day": 1423.45
             }
           }
         ]
@@ -1475,11 +1272,6 @@
         "subgenre": "Incremental Simulator",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:48Z",
-            "concurrent_players": 25,
-            "typical_concurrent_players": 15
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:44Z",
             "concurrent_players": 29,
             "typical_concurrent_players": 15
@@ -1488,6 +1280,11 @@
             "observed_at_utc": "2026-12-19T23:29:48Z",
             "concurrent_players": 26,
             "typical_concurrent_players": 18.5
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:09Z",
+            "concurrent_players": 19,
+            "typical_concurrent_players": 13
           }
         ],
         "listing_evidence": {
@@ -1496,62 +1293,20 @@
         },
         "derived_rates": {
           "like_ratio": 0.6017,
-          "visits_per_day": 23648.28,
+          "visits_per_day": 23648.95,
           "favorites_per_day": 78.85,
-          "days_since_update": 67
+          "days_since_update": 68
         },
         "trend": {
-          "playing_now": 26,
+          "playing_now": 19,
           "playing_24h_ago": 22,
           "playing_7d_ago": 24,
-          "change_24h_pct": 18.2,
-          "change_7d_pct": 8.3,
-          "visits_per_day": 23648.28
+          "change_24h_pct": -13.6,
+          "change_7d_pct": -20.8,
+          "visits_per_day": 23648.95
         },
         "earlier_growth_date_utc": "2026-12-13",
-        "flat_or_declining_comparisons": [
-          {
-            "universe_id": 10767956960,
-            "name": "[CHRISTMAS P1] Battle for Pets!",
-            "subgenre": "Incremental Simulator",
-            "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:48Z",
-                "concurrent_players": 19,
-                "typical_concurrent_players": 24
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:00:44Z",
-                "concurrent_players": 14,
-                "typical_concurrent_players": 24
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:29:48Z",
-                "concurrent_players": 19,
-                "typical_concurrent_players": 30.5
-              }
-            ],
-            "listing_evidence": {
-              "action": "🐾 Catch, train and battle pets to conquer 9 areas and their bosses!",
-              "earn": "• Upgrade your pens and earn cash from your ranch",
-              "unlock": "Beat each area's boss to unlock the next, from Clover Meadow to Starfall Frontier."
-            },
-            "derived_rates": {
-              "like_ratio": 0.9124,
-              "visits_per_day": 3564.46,
-              "favorites_per_day": 358.93,
-              "days_since_update": 12
-            },
-            "trend": {
-              "playing_now": 19,
-              "playing_24h_ago": 30,
-              "playing_7d_ago": 136,
-              "change_24h_pct": -36.7,
-              "change_7d_pct": -86.0,
-              "visits_per_day": 3564.46
-            }
-          }
-        ]
+        "flat_or_declining_comparisons": []
       }
     ],
     "Strategy": [
@@ -1561,11 +1316,6 @@
         "subgenre": "Tower Defense",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:41Z",
-            "concurrent_players": 678,
-            "typical_concurrent_players": 248.0
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:37Z",
             "concurrent_players": 805,
             "typical_concurrent_players": 239.5
@@ -1574,6 +1324,11 @@
             "observed_at_utc": "2026-12-19T23:29:41Z",
             "concurrent_players": 995,
             "typical_concurrent_players": 233
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:03Z",
+            "concurrent_players": 1145,
+            "typical_concurrent_players": 196.0
           }
         ],
         "listing_evidence": {
@@ -1582,17 +1337,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.9739,
-          "visits_per_day": 491931.59,
-          "favorites_per_day": 3411.16,
+          "visits_per_day": 491936.31,
+          "favorites_per_day": 3411.18,
           "days_since_update": 1
         },
         "trend": {
-          "playing_now": 995,
+          "playing_now": 1145,
           "playing_24h_ago": 1482,
           "playing_7d_ago": null,
-          "change_24h_pct": -32.9,
+          "change_24h_pct": -22.7,
           "change_7d_pct": null,
-          "visits_per_day": 491931.59
+          "visits_per_day": 491936.31
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": [
@@ -1602,11 +1357,6 @@
             "subgenre": "Tower Defense",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:37Z",
-                "concurrent_players": 271,
-                "typical_concurrent_players": 291
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:34Z",
                 "concurrent_players": 274,
                 "typical_concurrent_players": 291
@@ -1615,6 +1365,11 @@
                 "observed_at_utc": "2026-12-19T23:29:37Z",
                 "concurrent_players": 288,
                 "typical_concurrent_players": 305.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:59Z",
+                "concurrent_players": 304,
+                "typical_concurrent_players": 347
               }
             ],
             "listing_evidence": {
@@ -1622,17 +1377,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.9129,
-              "visits_per_day": 42190.72,
+              "visits_per_day": 42191.4,
               "favorites_per_day": 55.77,
               "days_since_update": 2
             },
             "trend": {
-              "playing_now": 288,
+              "playing_now": 304,
               "playing_24h_ago": 316,
               "playing_7d_ago": 354,
-              "change_24h_pct": -8.9,
-              "change_7d_pct": -18.6,
-              "visits_per_day": 42190.72
+              "change_24h_pct": -3.8,
+              "change_7d_pct": -14.1,
+              "visits_per_day": 42191.4
             }
           }
         ]
@@ -1643,11 +1398,6 @@
         "subgenre": "Tower Defense",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:34Z",
-            "concurrent_players": 1195,
-            "typical_concurrent_players": 966
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:30Z",
             "concurrent_players": 1249,
             "typical_concurrent_players": 949
@@ -1656,6 +1406,11 @@
             "observed_at_utc": "2026-12-19T23:29:34Z",
             "concurrent_players": 1354,
             "typical_concurrent_players": 1067.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:56:56Z",
+            "concurrent_players": 1460,
+            "typical_concurrent_players": 933
           }
         ],
         "listing_evidence": {
@@ -1664,17 +1419,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.9548,
-          "visits_per_day": 116707.26,
+          "visits_per_day": 116709.23,
           "favorites_per_day": 456.03,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 1354,
+          "playing_now": 1460,
           "playing_24h_ago": 1267,
           "playing_7d_ago": 1348,
-          "change_24h_pct": 6.9,
-          "change_7d_pct": 0.4,
-          "visits_per_day": 116707.26
+          "change_24h_pct": 15.2,
+          "change_7d_pct": 8.3,
+          "visits_per_day": 116709.23
         },
         "earlier_growth_date_utc": "2026-12-13",
         "flat_or_declining_comparisons": [
@@ -1684,11 +1439,6 @@
             "subgenre": "Tower Defense",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:31Z",
-                "concurrent_players": 1190,
-                "typical_concurrent_players": 1169
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:27Z",
                 "concurrent_players": 1214,
                 "typical_concurrent_players": 1169
@@ -1697,6 +1447,11 @@
                 "observed_at_utc": "2026-12-19T23:29:30Z",
                 "concurrent_players": 1209,
                 "typical_concurrent_players": 1165.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:52Z",
+                "concurrent_players": 1199,
+                "typical_concurrent_players": 1307
               }
             ],
             "listing_evidence": {
@@ -1704,54 +1459,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.8935,
-              "visits_per_day": 35051.09,
+              "visits_per_day": 35052.1,
               "favorites_per_day": 53.46,
               "days_since_update": 2
             },
             "trend": {
-              "playing_now": 1209,
+              "playing_now": 1199,
               "playing_24h_ago": 1162,
               "playing_7d_ago": 1597,
-              "change_24h_pct": 4.0,
-              "change_7d_pct": -24.3,
-              "visits_per_day": 35051.09
-            }
-          },
-          {
-            "universe_id": 4938220315,
-            "name": "Skibi Defense: OVERHAUL",
-            "subgenre": "Tower Defense",
-            "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:34Z",
-                "concurrent_players": 1531,
-                "typical_concurrent_players": 1447
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:00:30Z",
-                "concurrent_players": 1558,
-                "typical_concurrent_players": 1447
-              },
-              {
-                "observed_at_utc": "2026-12-19T23:29:34Z",
-                "concurrent_players": 1605,
-                "typical_concurrent_players": 1539.0
-              }
-            ],
-            "listing_evidence": {},
-            "derived_rates": {
-              "like_ratio": 0.9214,
-              "visits_per_day": 404642.19,
-              "favorites_per_day": 614.11,
-              "days_since_update": 0
-            },
-            "trend": {
-              "playing_now": 1605,
-              "playing_24h_ago": 1661,
-              "playing_7d_ago": 2117,
-              "change_24h_pct": -3.4,
-              "change_7d_pct": -24.2,
-              "visits_per_day": 404642.19
+              "change_24h_pct": 3.2,
+              "change_7d_pct": -24.9,
+              "visits_per_day": 35052.1
             }
           },
           {
@@ -1759,11 +1477,6 @@
             "name": "Sorcerer Tower Defense [2nd Anniversary]",
             "subgenre": "Tower Defense",
             "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:37Z",
-                "concurrent_players": 1435,
-                "typical_concurrent_players": 1492
-              },
               {
                 "observed_at_utc": "2026-12-19T23:00:34Z",
                 "concurrent_players": 1369,
@@ -1773,104 +1486,64 @@
                 "observed_at_utc": "2026-12-19T23:29:37Z",
                 "concurrent_players": 1291,
                 "typical_concurrent_players": 1509.0
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:59Z",
+                "concurrent_players": 1313,
+                "typical_concurrent_players": 1404
               }
             ],
             "listing_evidence": {},
             "derived_rates": {
               "like_ratio": 0.9719,
-              "visits_per_day": 234893.39,
-              "favorites_per_day": 289.47,
+              "visits_per_day": 234896.54,
+              "favorites_per_day": 289.48,
               "days_since_update": 31
             },
             "trend": {
-              "playing_now": 1291,
+              "playing_now": 1313,
               "playing_24h_ago": 1380,
               "playing_7d_ago": 2328,
-              "change_24h_pct": -6.4,
-              "change_7d_pct": -44.5,
-              "visits_per_day": 234893.39
+              "change_24h_pct": -4.9,
+              "change_7d_pct": -43.6,
+              "visits_per_day": 234896.54
             }
-          }
-        ]
-      },
-      {
-        "universe_id": 9031167776,
-        "name": "[🎃] Drone Defense 2!",
-        "subgenre": "Tower Defense",
-        "recent_counts": [
-          {
-            "observed_at_utc": "2026-12-19T22:31:41Z",
-            "concurrent_players": 137,
-            "typical_concurrent_players": 94
           },
           {
-            "observed_at_utc": "2026-12-19T23:00:37Z",
-            "concurrent_players": 126,
-            "typical_concurrent_players": 89
-          },
-          {
-            "observed_at_utc": "2026-12-19T23:29:41Z",
-            "concurrent_players": 125,
-            "typical_concurrent_players": 92.5
-          }
-        ],
-        "listing_evidence": {
-          "earn": "📜 Complete hard quests to earn special rewards!",
-          "spend": "⚡ Purchase Perks that aid you while in a match!"
-        },
-        "derived_rates": {
-          "like_ratio": 0.9328,
-          "visits_per_day": 7223.89,
-          "favorites_per_day": 41.41,
-          "days_since_update": 0
-        },
-        "trend": {
-          "playing_now": 125,
-          "playing_24h_ago": 97,
-          "playing_7d_ago": 163,
-          "change_24h_pct": 28.9,
-          "change_7d_pct": -23.3,
-          "visits_per_day": 7223.89
-        },
-        "earlier_growth_date_utc": "2026-12-13",
-        "flat_or_declining_comparisons": [
-          {
-            "universe_id": 4178985930,
-            "name": "Ship Defense Simulator ❄️",
+            "universe_id": 4938220315,
+            "name": "Skibi Defense: OVERHAUL",
             "subgenre": "Tower Defense",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:34Z",
-                "concurrent_players": 83,
-                "typical_concurrent_players": 90
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:30Z",
-                "concurrent_players": 86,
-                "typical_concurrent_players": 85
+                "concurrent_players": 1558,
+                "typical_concurrent_players": 1447
               },
               {
                 "observed_at_utc": "2026-12-19T23:29:34Z",
-                "concurrent_players": 92,
-                "typical_concurrent_players": 85.0
+                "concurrent_players": 1605,
+                "typical_concurrent_players": 1539.0
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:56:56Z",
+                "concurrent_players": 1729,
+                "typical_concurrent_players": 1631
               }
             ],
-            "listing_evidence": {
-              "action": "vorite, and share the game with all your friends to help us grow!"
-            },
+            "listing_evidence": {},
             "derived_rates": {
-              "like_ratio": 0.8066,
-              "visits_per_day": 9679.05,
-              "favorites_per_day": 35.47,
-              "days_since_update": 10
+              "like_ratio": 0.9214,
+              "visits_per_day": 404645.57,
+              "favorites_per_day": 614.11,
+              "days_since_update": 0
             },
             "trend": {
-              "playing_now": 92,
-              "playing_24h_ago": 77,
-              "playing_7d_ago": 105,
-              "change_24h_pct": 19.5,
-              "change_7d_pct": -12.4,
-              "visits_per_day": 9679.05
+              "playing_now": 1729,
+              "playing_24h_ago": 1661,
+              "playing_7d_ago": 2117,
+              "change_24h_pct": 4.1,
+              "change_7d_pct": -18.3,
+              "visits_per_day": 404645.57
             }
           }
         ]
@@ -1883,11 +1556,6 @@
         "subgenre": null,
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:41Z",
-            "concurrent_players": 616,
-            "typical_concurrent_players": 296
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:37Z",
             "concurrent_players": 601,
             "typical_concurrent_players": 296
@@ -1896,6 +1564,11 @@
             "observed_at_utc": "2026-12-19T23:29:41Z",
             "concurrent_players": 530,
             "typical_concurrent_players": 318.5
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:03Z",
+            "concurrent_players": 522,
+            "typical_concurrent_players": 305
           }
         ],
         "listing_evidence": {
@@ -1903,17 +1576,17 @@
         },
         "derived_rates": {
           "like_ratio": 0.8044,
-          "visits_per_day": 32373.07,
+          "visits_per_day": 32374.24,
           "favorites_per_day": 110.87,
           "days_since_update": 0
         },
         "trend": {
-          "playing_now": 530,
+          "playing_now": 522,
           "playing_24h_ago": 341,
           "playing_7d_ago": 344,
-          "change_24h_pct": 55.4,
-          "change_7d_pct": 54.1,
-          "visits_per_day": 32373.07
+          "change_24h_pct": 53.1,
+          "change_7d_pct": 51.7,
+          "visits_per_day": 32374.24
         },
         "earlier_growth_date_utc": "2026-12-12",
         "flat_or_declining_comparisons": []
@@ -1924,11 +1597,6 @@
         "subgenre": "Escape",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:41Z",
-            "concurrent_players": 374,
-            "typical_concurrent_players": 220
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:37Z",
             "concurrent_players": 333,
             "typical_concurrent_players": 220
@@ -1937,6 +1605,11 @@
             "observed_at_utc": "2026-12-19T23:29:41Z",
             "concurrent_players": 339,
             "typical_concurrent_players": 237.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:03Z",
+            "concurrent_players": 339,
+            "typical_concurrent_players": 220
           }
         ],
         "listing_evidence": {
@@ -1946,8 +1619,8 @@
         },
         "derived_rates": {
           "like_ratio": 0.919,
-          "visits_per_day": 53114.94,
-          "favorites_per_day": 965.28,
+          "visits_per_day": 53116.62,
+          "favorites_per_day": 965.3,
           "days_since_update": 1
         },
         "trend": {
@@ -1956,7 +1629,7 @@
           "playing_7d_ago": 254,
           "change_24h_pct": -31.2,
           "change_7d_pct": 33.5,
-          "visits_per_day": 53114.94
+          "visits_per_day": 53116.62
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": [
@@ -1966,11 +1639,6 @@
             "subgenre": "Escape",
             "recent_counts": [
               {
-                "observed_at_utc": "2026-12-19T22:31:48Z",
-                "concurrent_players": 154,
-                "typical_concurrent_players": 180
-              },
-              {
                 "observed_at_utc": "2026-12-19T23:00:44Z",
                 "concurrent_players": 175,
                 "typical_concurrent_players": 180
@@ -1979,22 +1647,27 @@
                 "observed_at_utc": "2026-12-19T23:29:48Z",
                 "concurrent_players": 160,
                 "typical_concurrent_players": 195.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:57:09Z",
+                "concurrent_players": 153,
+                "typical_concurrent_players": 155
               }
             ],
             "listing_evidence": {},
             "derived_rates": {
               "like_ratio": 0.8858,
-              "visits_per_day": 46541.92,
-              "favorites_per_day": 1685.8,
-              "days_since_update": 5
+              "visits_per_day": 46546.87,
+              "favorites_per_day": 1685.98,
+              "days_since_update": 6
             },
             "trend": {
-              "playing_now": 160,
+              "playing_now": 153,
               "playing_24h_ago": 130,
               "playing_7d_ago": 414,
-              "change_24h_pct": 23.1,
-              "change_7d_pct": -61.4,
-              "visits_per_day": 46541.92
+              "change_24h_pct": 17.7,
+              "change_7d_pct": -63.0,
+              "visits_per_day": 46546.87
             }
           },
           {
@@ -2002,11 +1675,6 @@
             "name": "Somni's Engine [🧨Mayday! Mayday!🧨]",
             "subgenre": "Escape",
             "recent_counts": [
-              {
-                "observed_at_utc": "2026-12-19T22:31:44Z",
-                "concurrent_players": 293,
-                "typical_concurrent_players": 303
-              },
               {
                 "observed_at_utc": "2026-12-19T23:00:40Z",
                 "concurrent_players": 298,
@@ -2016,6 +1684,11 @@
                 "observed_at_utc": "2026-12-19T23:29:44Z",
                 "concurrent_players": 288,
                 "typical_concurrent_players": 312.5
+              },
+              {
+                "observed_at_utc": "2026-12-19T23:57:06Z",
+                "concurrent_players": 299,
+                "typical_concurrent_players": 353
               }
             ],
             "listing_evidence": {
@@ -2023,17 +1696,17 @@
             },
             "derived_rates": {
               "like_ratio": 0.9323,
-              "visits_per_day": 42853.48,
-              "favorites_per_day": 332.49,
+              "visits_per_day": 42502.51,
+              "favorites_per_day": 329.74,
               "days_since_update": 4
             },
             "trend": {
-              "playing_now": 288,
+              "playing_now": 299,
               "playing_24h_ago": 273,
               "playing_7d_ago": 432,
-              "change_24h_pct": 5.5,
-              "change_7d_pct": -33.3,
-              "visits_per_day": 42853.48
+              "change_24h_pct": 9.5,
+              "change_7d_pct": -30.8,
+              "visits_per_day": 42502.51
             }
           }
         ]
@@ -2044,11 +1717,6 @@
         "subgenre": "Escape",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:32:05Z",
-            "concurrent_players": 119,
-            "typical_concurrent_players": 62
-          },
-          {
             "observed_at_utc": "2026-12-19T23:01:00Z",
             "concurrent_players": 104,
             "typical_concurrent_players": 62
@@ -2057,22 +1725,27 @@
             "observed_at_utc": "2026-12-19T23:30:05Z",
             "concurrent_players": 126,
             "typical_concurrent_players": 86.5
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:25Z",
+            "concurrent_players": 162,
+            "typical_concurrent_players": 72
           }
         ],
         "listing_evidence": {},
         "derived_rates": {
           "like_ratio": 0.6849,
-          "visits_per_day": 4804.64,
-          "favorites_per_day": 111.5,
+          "visits_per_day": 4815.29,
+          "favorites_per_day": 111.64,
           "days_since_update": 7
         },
         "trend": {
-          "playing_now": 126,
+          "playing_now": 162,
           "playing_24h_ago": 111,
           "playing_7d_ago": 136,
-          "change_24h_pct": 13.5,
-          "change_7d_pct": -7.4,
-          "visits_per_day": 4804.64
+          "change_24h_pct": 45.9,
+          "change_7d_pct": 19.1,
+          "visits_per_day": 4815.29
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": []
@@ -2083,11 +1756,6 @@
         "subgenre": "1 vs All",
         "recent_counts": [
           {
-            "observed_at_utc": "2026-12-19T22:31:44Z",
-            "concurrent_players": 123,
-            "typical_concurrent_players": 64
-          },
-          {
             "observed_at_utc": "2026-12-19T23:00:40Z",
             "concurrent_players": 90,
             "typical_concurrent_players": 64
@@ -2096,22 +1764,27 @@
             "observed_at_utc": "2026-12-19T23:29:44Z",
             "concurrent_players": 86,
             "typical_concurrent_players": 65.0
+          },
+          {
+            "observed_at_utc": "2026-12-19T23:57:06Z",
+            "concurrent_players": 82,
+            "typical_concurrent_players": 61
           }
         ],
         "listing_evidence": {},
         "derived_rates": {
           "like_ratio": 0.7716,
-          "visits_per_day": 31009.4,
+          "visits_per_day": 31009.92,
           "favorites_per_day": 59.28,
           "days_since_update": 1
         },
         "trend": {
-          "playing_now": 86,
+          "playing_now": 82,
           "playing_24h_ago": 73,
           "playing_7d_ago": 123,
-          "change_24h_pct": 17.8,
-          "change_7d_pct": -30.1,
-          "visits_per_day": 31009.4
+          "change_24h_pct": 12.3,
+          "change_7d_pct": -33.3,
+          "visits_per_day": 31009.92
         },
         "earlier_growth_date_utc": "2026-12-18",
         "flat_or_declining_comparisons": []
