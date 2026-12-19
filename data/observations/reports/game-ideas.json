@@ -1485,6 +1485,235 @@
     ],
     "Roleplay & Avatar Sim": [
       {
+        "id": "idea-e7ead574bf7af0c7",
+        "title": "Cyberpunk Restaurant",
+        "player_action": "Explore the Cyberpunk Restaurant and uncover its mysteries",
+        "design_focus": "The Cyberpunk Restaurant glows with a new, colorful light as you explore its mysteries",
+        "design": {
+          "kind": "open_ended",
+          "opening": "Enter the Cyberpunk Restaurant and uncover its secrets",
+          "systems": "Gather items from the restaurant to unlock new abilities and locations Unlock new abilities and locations as you explore the Cyberpunk Restaurant Talk to friendly NPCs who can give you hints and collectibles for new abilities Keep all spaces freely accessible. Participation is optional.",
+          "return_hook": "Revisit the Cyberpunk Restaurant to uncover new mysteries and interact with different characters",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Enter the Cyberpunk Restaurant and uncover its secrets",
+              "expected": "The Cyberpunk Restaurant glows with a new, colorful light as you explore its mysteries"
+            },
+            {
+              "id": "core-loop",
+              "action": "Explore the Cyberpunk Restaurant and uncover its mysteries",
+              "expected": "Gather items from the restaurant to unlock new abilities and locations"
+            },
+            {
+              "id": "location-1",
+              "location": "EatsBar",
+              "action": "Travel from spawn to EatsBar and try the main activity.",
+              "expected": "EatsBar is reachable. The Cyberpunk Restaurant glows with a new, colorful light as you explore its mysteries"
+            },
+            {
+              "id": "location-2",
+              "location": "DigiDiner",
+              "action": "Travel from spawn to DigiDiner and try the main activity.",
+              "expected": "DigiDiner is reachable. The Cyberpunk Restaurant glows with a new, colorful light as you explore its mysteries"
+            },
+            {
+              "id": "location-3",
+              "location": "GraffitiGrove",
+              "action": "Travel from spawn to GraffitiGrove and try the main activity.",
+              "expected": "GraffitiGrove is reachable. The Cyberpunk Restaurant glows with a new, colorful light as you explore its mysteries"
+            }
+          ],
+          "locations": [
+            "EatsBar",
+            "DigiDiner",
+            "GraffitiGrove"
+          ],
+          "world_shape": {
+            "shape": "open_world",
+            "size_x": 512,
+            "size_z": 512,
+            "max_height_studs": 64,
+            "terrain": "A large, open-world city with cyberpunk aesthetics and a central square"
+          },
+          "mechanics": {
+            "kind": "open_ended",
+            "opening": "Enter the Cyberpunk Restaurant and uncover its secrets",
+            "systems": "Gather items from the restaurant to unlock new abilities and locations Unlock new abilities and locations as you explore the Cyberpunk Restaurant Talk to friendly NPCs who can give you hints and collectibles for new abilities Keep all spaces freely accessible. Participation is optional.",
+            "return_hook": "Revisit the Cyberpunk Restaurant to uncover new mysteries and interact with different characters",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Enter the Cyberpunk Restaurant and uncover its secrets",
+                "expected": "The Cyberpunk Restaurant glows with a new, colorful light as you explore its mysteries"
+              },
+              {
+                "id": "core-loop",
+                "action": "Explore the Cyberpunk Restaurant and uncover its mysteries",
+                "expected": "Gather items from the restaurant to unlock new abilities and locations"
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "EatsBar",
+              "DigiDiner",
+              "GraffitiGrove"
+            ],
+            "world_shape": {
+              "shape": "open_world",
+              "size_x": 512,
+              "size_z": 512,
+              "max_height_studs": 64,
+              "terrain": "A large, open-world city with cyberpunk aesthetics and a central square"
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "EatsBar",
+                "action": "Travel from spawn to EatsBar and try the main activity.",
+                "expected": "EatsBar is reachable. The Cyberpunk Restaurant glows with a new, colorful light as you explore its mysteries"
+              },
+              {
+                "id": "location-2",
+                "location": "DigiDiner",
+                "action": "Travel from spawn to DigiDiner and try the main activity.",
+                "expected": "DigiDiner is reachable. The Cyberpunk Restaurant glows with a new, colorful light as you explore its mysteries"
+              },
+              {
+                "id": "location-3",
+                "location": "GraffitiGrove",
+                "action": "Travel from spawn to GraffitiGrove and try the main activity.",
+                "expected": "GraffitiGrove is reachable. The Cyberpunk Restaurant glows with a new, colorful light as you explore its mysteries"
+              }
+            ]
+          },
+          "release_content": "EatsBar, DigiDiner, GraffitiGrove. A large, open-world city with cyberpunk aesthetics and a central square",
+          "playtest": "Enter the Cyberpunk Restaurant and uncover its secrets Explore the Cyberpunk Restaurant and uncover its mysteries The Cyberpunk Restaurant glows with a new, colorful light as you explore its mysteries Revisit the Cyberpunk Restaurant to uncover new mysteries and interact with different characters"
+        },
+        "buildability": "shared",
+        "build_note": "Use the open_world preset and three locations.",
+        "source_universe_ids": [
+          123956318,
+          140733710,
+          1686885941,
+          3602256716,
+          4721240977,
+          10773435967
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.8851,
+          "avg_visits_per_day": 6242927.74,
+          "sources_with_rates": 6
+        },
+        "evidence": {
+          "123956318": "2026-12-19T15:33:36+00:00",
+          "140733710": "2026-12-19T15:33:36+00:00",
+          "1686885941": "2026-12-19T15:33:39+00:00",
+          "3602256716": "2026-12-19T15:33:42+00:00",
+          "4721240977": "2026-12-19T15:33:42+00:00",
+          "10773435967": "2026-12-19T15:33:59+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 3,
+          "watchlist_sources": 1,
+          "visual": {
+            "futuristic": 1,
+            "cyberpunk": 1,
+            "restaurant": 1,
+            "none": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "cyberpunk": 1,
+              "futuristic": 1,
+              "residential": 1,
+              "restaurant": 1
+            },
+            "layout": {
+              "centered": 1,
+              "collage": 1,
+              "crowded": 1,
+              "daycare": 1
+            },
+            "buildings": {
+              "daycare": 1,
+              "none": 1,
+              "pizza shop": 1,
+              "storefront": 1
+            },
+            "characters": {
+              "bear": 1,
+              "cartoon": 1,
+              "cat ears": 1,
+              "cry": 1
+            },
+            "ui": {
+              "text": 2,
+              "logo": 1,
+              "none": 1,
+              "ribbon": 1
+            },
+            "text": {
+              "brookhaven": 1,
+              "daycare": 1,
+              "grand opening": 1,
+              "rp": 1
+            },
+            "art_style": {
+              "cartoon": 2,
+              "digital": 1
+            },
+            "colors": {
+              "green": 2,
+              "pink": 2,
+              "red": 2,
+              "blue": 1
+            },
+            "terrain": {
+              "ground": 2,
+              "floor": 1,
+              "none": 1,
+              "sidewalk": 1
+            },
+            "lighting": {
+              "bright": 1,
+              "clear": 1,
+              "colorful": 1,
+              "daylight": 1
+            },
+            "architecture": {
+              "daycare": 1,
+              "none": 1,
+              "pizza shop": 1,
+              "storefront": 1
+            },
+            "environmental_density": {
+              "moderate": 2,
+              "dense": 1
+            }
+          }
+        },
+        "primary_mechanic": "exploring",
+        "crossover": {
+          "genre": "RPG",
+          "mechanic": "collecting"
+        },
+        "cosmetic_option": "Collect new outfits and gadgets for your character that are revealed in the Cyberpunk Restaurant",
+        "scores": {
+          "originality": 65,
+          "player_demand": 76,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 75
+        },
+        "rank_score": 0.792,
+        "generated_at_utc": "2026-12-19T15:34:13+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-5c22aa3e55210d13",
         "title": "Tower of Unity",
         "player_action": "Build strategies with teammates",
