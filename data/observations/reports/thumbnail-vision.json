@@ -3116,6 +3116,50 @@
     ]
    }
   },
+  "59821f7a3da306d5495979d780319cac71068f721700c2e319ee884aeaa86659": {
+   "analyzed_at": "2026-12-19T14:34:04Z",
+   "first_seen": "2026-12-19T14:34:04Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "blocky"
+    ],
+    "art_style": [
+     "cartoon"
+    ],
+    "buildings": [
+     "tall"
+    ],
+    "characters": [
+     "human"
+    ],
+    "colors": [
+     "rainbow"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "central"
+    ],
+    "lighting": [
+     "daytime"
+    ],
+    "setting": [
+     "city"
+    ],
+    "terrain": [
+     "grass"
+    ],
+    "text": [
+     "1 in 999b"
+    ],
+    "ui": [
+     "score"
+    ]
+   }
+  },
   "59da6d1555fde345aeeb35cf9daa19ab4758768e35682d6f3c1c4dfa087e7bb2": {
    "first_seen": "2026-12-16T01:00:44Z",
    "model": "qwen2.5vl:3b",
@@ -4595,6 +4639,69 @@
     "ui": [
      "stats",
      "arrow"
+    ]
+   }
+  },
+  "873c85c7777e233bfd265ca2bf9860ad06e024440d136260f13e5257c3bf054e": {
+   "analyzed_at": "2026-12-19T14:34:04Z",
+   "first_seen": "2026-12-19T14:34:04Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "castle",
+     "platforms"
+    ],
+    "art_style": [
+     "2d",
+     "cartoon",
+     "pixel"
+    ],
+    "buildings": [
+     "castle",
+     "cactus",
+     "tree"
+    ],
+    "characters": [
+     "man",
+     "bird",
+     "food"
+    ],
+    "colors": [
+     "blue",
+     "green",
+     "red",
+     "purple"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
+    "layout": [
+     "horizontal",
+     "platforms",
+     "items"
+    ],
+    "lighting": [
+     "daytime",
+     "clear"
+    ],
+    "setting": [
+     "sandbox",
+     "cartoon",
+     "game"
+    ],
+    "terrain": [
+     "grass",
+     "sand",
+     "water"
+    ],
+    "text": [
+     "phoenix",
+     "$68,543b/s"
+    ],
+    "ui": [
+     "score",
+     "text"
     ]
    }
   },
@@ -9367,6 +9474,78 @@
     ]
    }
   },
+  "10766972131": {
+   "hashes": [
+    "873c85c7777e233bfd265ca2bf9860ad06e024440d136260f13e5257c3bf054e",
+    "59821f7a3da306d5495979d780319cac71068f721700c2e319ee884aeaa86659"
+   ],
+   "name": "Throw Food For Animals",
+   "tags": {
+    "architecture": [
+     "castle",
+     "platforms",
+     "blocky"
+    ],
+    "art_style": [
+     "2d",
+     "cartoon",
+     "pixel"
+    ],
+    "buildings": [
+     "castle",
+     "cactus",
+     "tree",
+     "tall"
+    ],
+    "characters": [
+     "man",
+     "bird",
+     "food",
+     "human"
+    ],
+    "colors": [
+     "blue",
+     "green",
+     "red",
+     "purple",
+     "rainbow"
+    ],
+    "environmental_density": [
+     "sparse",
+     "moderate"
+    ],
+    "layout": [
+     "horizontal",
+     "platforms",
+     "items",
+     "central"
+    ],
+    "lighting": [
+     "daytime",
+     "clear"
+    ],
+    "setting": [
+     "sandbox",
+     "cartoon",
+     "game",
+     "city"
+    ],
+    "terrain": [
+     "grass",
+     "sand",
+     "water"
+    ],
+    "text": [
+     "phoenix",
+     "$68,543b/s",
+     "1 in 999b"
+    ],
+    "ui": [
+     "score",
+     "text"
+    ]
+   }
+  },
   "10772636982": {
    "hashes": [
     "0c955c93d9b1a2355dcf98c27092294d4a623126aa79e7c48246261ccf3a7c1e",
@@ -11222,7 +11401,7 @@
     "442572f9d01e420c9e694a3e6ef905b0258246639f145aa0299002e881045a4d",
     "36ebc52851290fc943e718b87afa06424e06f76a63db0a6c7921b9a9a5a01f95"
    ],
-   "name": "[DAY 18 \ud83c\udf81] Adopt Me!",
+   "name": "[3H\ud83c\udf89] Adopt Me!",
    "tags": {
     "architecture": [
      "modern",
@@ -11422,7 +11601,7 @@
   "5203828273": {
    "hashes": [
     "84e9fe005a2087d6b9d4e4e212e6f550dfd3d214450e9b5001b8517b52e33ee6",
-    "1e0634ab3996942b03ca5ece2fa1ca3ca71eca097c56fd933ee06e33f13f45cd"
+    "12fae8abeaf89e6e0e596035739567f708740fde62d2d0a38678caf1accf9b78"
    ],
    "name": "[DAY 7\ud83c\udf81] Dress To Impress",
    "tags": {
@@ -11441,7 +11620,7 @@
      "female",
      "frost queen",
      "woman",
-     "falling leaves"
+     "fallen leaves"
     ],
     "colors": [
      "blue",
@@ -11451,19 +11630,20 @@
      "urban"
     ],
     "environmental_density": [
-     "moderate"
+     "moderate",
+     "sparse"
     ],
     "layout": [
      "central",
      "focus",
      "centered",
-     "front-facing"
+     "foreground"
     ],
     "lighting": [
      "cold",
      "glowing",
-     "natural",
-     "bright"
+     "bright",
+     "fall"
     ],
     "setting": [
      "winter",
@@ -12615,9 +12795,9 @@
    "day": "2026-12-19",
    "hash": "4615c388fe2a69129a370862eefd6ff20224626da2881183d74ac521a32dc699"
   },
-  "https://tr.rbxcdn.com/180DAY-1a60c3e1e95c804d9dc57009b0f6d245/768/432/Image/Png/noFilter": {
+  "https://tr.rbxcdn.com/180DAY-25e29f9ae69936e7bda4903e197f689e/768/432/Image/Png/noFilter": {
    "day": "2026-12-19",
-   "hash": "7ae8521fd93d7e4f57f368a76a62c7f0949ddcdff91f559d8fbb3ad2e8bfe13c"
+   "hash": "59821f7a3da306d5495979d780319cac71068f721700c2e319ee884aeaa86659"
   },
   "https://tr.rbxcdn.com/180DAY-26b3b8d80bac3e392731a7dba21edeec/768/432/Image/Png/noFilter": {
    "day": "2026-12-19",
@@ -12679,6 +12859,10 @@
    "day": "2026-12-19",
    "hash": "580290ba0d478bc4417f0ffa04090406c670104f1ec97fd4c2409e9c5078cff1"
   },
+  "https://tr.rbxcdn.com/180DAY-5cf5293686e06201bd3e611f57a9976e/768/432/Image/Png/noFilter": {
+   "day": "2026-12-19",
+   "hash": "84e9fe005a2087d6b9d4e4e212e6f550dfd3d214450e9b5001b8517b52e33ee6"
+  },
   "https://tr.rbxcdn.com/180DAY-5e3172b43b2736321a6580c053f70e0a/768/432/Image/Png/noFilter": {
    "day": "2026-12-19",
    "hash": "bd00cba2ecbb3fcb02f4b18228f7608d898f57c40391cdec2d50d909df4b5170"
@@ -12691,13 +12875,13 @@
    "day": "2026-12-19",
    "hash": "579194095512fa9d479facf8b39a50f4a5062f12bf0435634a7d740bb17e708a"
   },
+  "https://tr.rbxcdn.com/180DAY-65e37d76f40e5021ffdab69d67ec4fef/768/432/Image/Png/noFilter": {
+   "day": "2026-12-19",
+   "hash": "12fae8abeaf89e6e0e596035739567f708740fde62d2d0a38678caf1accf9b78"
+  },
   "https://tr.rbxcdn.com/180DAY-691af1a149a5a1e8511ceb5640214b01/768/432/Image/Png/noFilter": {
    "day": "2026-12-19",
    "hash": "20632d7a391297e67e4d77138cc0941e2c567cfeb7dbfca05a0890148ce2c0fa"
-  },
-  "https://tr.rbxcdn.com/180DAY-6e68edd6ce7fa78746106f0934304a91/768/432/Image/Png/noFilter": {
-   "day": "2026-12-19",
-   "hash": "10f728b3f51102f0f2919538a3b9c82af7f20ec48606bb394dcaffc17cd72aaf"
   },
   "https://tr.rbxcdn.com/180DAY-73ca3c01406304e9ca62bfeaff3dde99/768/432/Image/Png/noFilter": {
    "day": "2026-12-19",
@@ -12755,10 +12939,6 @@
    "day": "2026-12-19",
    "hash": "446b6759dab16fcad1533b87cccb0ca61a40462d0f87f04de7ea733bf4d8cc21"
   },
-  "https://tr.rbxcdn.com/180DAY-a65199acc4245274be48753c7872dd2b/768/432/Image/Png/noFilter": {
-   "day": "2026-12-19",
-   "hash": "c09ec9cbc7b15e7343cb6356ce4aee767cddbe5c5286c8ffb9b0652c8bddebca"
-  },
   "https://tr.rbxcdn.com/180DAY-aa965ad99d15f7f6f1e8d550d737ab3a/768/432/Image/Png/noFilter": {
    "day": "2026-12-19",
    "hash": "8a3d260689433d33d339371e59b4f503ea0abe93dfbdc3eaeb3dbe89fd326a3f"
@@ -12795,10 +12975,6 @@
    "day": "2026-12-19",
    "hash": "32b8f4e03e1c0298b73d5b6f79f4a2b565c4b7992aa963f3fa6f12fcecfcda6d"
   },
-  "https://tr.rbxcdn.com/180DAY-c947df5b221c30672c3591247a8c6495/768/432/Image/Png/noFilter": {
-   "day": "2026-12-19",
-   "hash": "a83aa8ce10ffdfbc4f3fd2c21257d8b755fdafc54d6bb9113fd0ef3dd1037cab"
-  },
   "https://tr.rbxcdn.com/180DAY-c9926599a70b0e7e3a8ea6e7bc5d3e93/768/432/Image/Png/noFilter": {
    "day": "2026-12-19",
    "hash": "2e4c5b89b53af0996196ebbdeacb4b0c6f93ba6c2cdf9d6307c710c42dab0197"
@@ -12822,6 +12998,10 @@
   "https://tr.rbxcdn.com/180DAY-e2356d2a6e3f4f54ebe357a482be2ee8/768/432/Image/Png/noFilter": {
    "day": "2026-12-19",
    "hash": "36ebc52851290fc943e718b87afa06424e06f76a63db0a6c7921b9a9a5a01f95"
+  },
+  "https://tr.rbxcdn.com/180DAY-e8b4deada30535db18163fe79a016492/768/432/Image/Png/noFilter": {
+   "day": "2026-12-19",
+   "hash": "873c85c7777e233bfd265ca2bf9860ad06e024440d136260f13e5257c3bf054e"
   },
   "https://tr.rbxcdn.com/180DAY-ebbf9fa6b310c70f44c0b89dfccffd3e/768/432/Image/Png/noFilter": {
    "day": "2026-12-19",
