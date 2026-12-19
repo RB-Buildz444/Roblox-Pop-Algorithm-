@@ -1,33 +1,33 @@
 # What the collector is learning
 
-Daily sample for 2026-12-18 UTC · 508 games with player counts.
+Daily sample for 2026-12-19 UTC · 524 games with player counts.
 
-Quality filter (item 10): excluded from the learning sample — 21 abandoned.
+Quality filter (item 10): excluded from the learning sample — 22 abandoned.
 
 Forecast question: will this game have more concurrent players in tomorrow’s comparable snapshot?
 
-Next-day forecasts checked: 5,478 game-days.
-Average squared probability error (lower is better): 0.2471 with advertised features, 0.2475 using only genre and starting player band.
+Next-day forecasts checked: 5,984 game-days.
+Average squared probability error (lower is better): 0.2467 with advertised features, 0.2471 using only genre and starting player band.
 
 ## Breakout watchlist
 
 Forecast question: for games under 1,000 players, will the count reach 1,000 within 7 days? Uses distance to 1,000, recent momentum, update recency, like ratio, genre and advertised features.
 
-Breakout forecasts checked: 745 game-weeks, 76 crossed.
-Uses the next seven daily samples. A single observed crossing counts. Incomplete windows without a confirmed crossing excluded: 25.
-Average squared probability error (lower is better): 0.0955 for forecasts as issued, 0.0964 using only genre and starting player band.
+Breakout forecasts checked: 872 game-weeks, 86 crossed.
+Uses the next seven daily samples. A single observed crossing counts. Incomplete windows without a confirmed crossing excluded: 30.
+Average squared probability error (lower is better): 0.0916 for forecasts as issued, 0.0928 using only genre and starting player band.
 Waiting for the first completed seven-day forecast with the distance model. Earlier results are excluded from the comparison.
 
-- **\[Update\]🔍CSAT Proctor: Finding AI Devices** (10777507700, Adventure): 800 players, -102 yesterday; 56% chance to cross 1,000 within 7 days.
-- **(PRE-RELEASE 15) Strange Bathtub War** (5599532653, Roleplay & Avatar Sim): 857 players, +163 yesterday; 54% chance to cross 1,000 within 7 days.
-- **\[❄️\] Naramo Nuclear Plant** (7101140819, Action): 793 players, +241 yesterday; 54% chance to cross 1,000 within 7 days.
-- **\[☃️Buff Snowman!!\] Tiny Universe RP** (9169166771, Roleplay & Avatar Sim): 879 players, +238 yesterday; 54% chance to cross 1,000 within 7 days.
-- **\[❄️\] Rogue Lineage** (1087859240, RPG): 762 players, +33 yesterday; 54% chance to cross 1,000 within 7 days.
-- **VESSEL** (7427644694, Survival): 771 players; 54% chance to cross 1,000 within 7 days.
-- **\[UPDATE\] FNAF RP - TPRR** (140733710, Roleplay & Avatar Sim): 840 players, +55 yesterday; 54% chance to cross 1,000 within 7 days.
-- **\[🎄\] Merge Shop** (9948575164, Puzzle): 869 players, +24 yesterday; 53% chance to cross 1,000 within 7 days.
-- **Kurogane 高校** (10772636982, Action): 920 players, +49 yesterday; 53% chance to cross 1,000 within 7 days.
-- **\[LAG FIXED🔥\] Westville Florida** (10394873066, Adventure): 962 players, +250 yesterday; 53% chance to cross 1,000 within 7 days.
+- **\[WOD PART 2\] Toilet Universe Roleplay** (5926918873, Roleplay & Avatar Sim): 852 players, -68 yesterday; 47% chance to cross 1,000 within 7 days.
+- **VESSEL** (7427644694, Survival): 783 players, +12 yesterday; 47% chance to cross 1,000 within 7 days.
+- **Edgerunner #207 \[GUN REWORK\] \[DEMO\]** (10778917296, RPG): 817 players, -252 yesterday; 46% chance to cross 1,000 within 7 days.
+- **\[XMAS🎄\] Westville Florida** (10394873066, Adventure): 996 players, +34 yesterday; 42% chance to cross 1,000 within 7 days.
+- **(PRE-RELEASE 15) Strange Bathtub War** (5599532653, Roleplay & Avatar Sim): 914 players, +57 yesterday; 42% chance to cross 1,000 within 7 days.
+- **\[☃️Buff Snowman!!\] Tiny Universe RP** (9169166771, Roleplay & Avatar Sim): 914 players, +35 yesterday; 42% chance to cross 1,000 within 7 days.
+- **Noobs in Combat (V6.2)** (10777161733, Strategy): 992 players, +819 yesterday; 41% chance to cross 1,000 within 7 days.
+- **Throw Food For Clowns** (10775218094, Simulation): 994 players, +12 yesterday; 41% chance to cross 1,000 within 7 days.
+- **\[UPDATE\] FNAF RP - TPRR** (140733710, Roleplay & Avatar Sim): 999 players, +159 yesterday; 40% chance to cross 1,000 within 7 days.
+- **\[CRATES❄️\] BALLISTIC BREACH: Physics Simulator** (10777830035, Simulation): 979 players, -5 yesterday; 40% chance to cross 1,000 within 7 days.
 
 ## Smaller games gaining players
 
@@ -36,56 +36,64 @@ Up to three per genre with a starting count of 1–999 and at least two consecut
 
 ### Action
 
-- **Napoleonic Wars** (4260784961): 510 → 707 (+197, +39%); 2 daily gains.
+- **\[NEW RAIDS ❄️\] Naramo Nuclear Plant** (7101140819): 793 → 1,085 (+292, +37%); 2 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **Rogue Demon \[AMERICAN BREATHING\]** (3421408084): 534 → 594 (+60, +11%); 2 daily gains.
-  - Action wording: Unknown.
-  - Reward wording: Unknown.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-- **Kurogane 高校** (10772636982): 871 → 920 (+49, +6%); 3 daily gains.
+- **Kurogane 高校** (10772636982): 920 → 1,054 (+134, +15%); 4 daily gains.
   - Action wording: Fight other students, make new friends and socialize, unlock accessories, and customize your character through rerolls or by using yen!.
   - Reward wording: …er students, make new friends and socialize, unlock accessories, and customize your character through rerolls or by using yen!.
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+- **Rogue Demon \[AMERICAN BREATHING\]** (3421408084): 594 → 637 (+43, +7%); 3 daily gains.
+  - Action wording: Unknown.
+  - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
 
 ### Adventure
 
-- **MORPH WORLD! 🎁 \[LIMITED XMAS CAT\]** (4497460596): 754 → 1,086 (+332, +44%); 2 daily gains.
-  - Action wording: 🗺️ 10 Worlds to Explore: Castle, Moon, Circus, Dinosaurs, City, Military!.
-  - Reward wording: Unlock the LIMITED 2026 Crazy Santa Cat morph before he disappears on Dec 31st!.
+- **✨Dead Spells✨ \[🎄 CHRISTMAS PART 3 🎄\]** (7435020231): 574 → 737 (+163, +28%); 3 daily gains.
+  - Action wording: Unknown.
+  - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **✨Dead Spells✨ \[🎄 CHRISTMAS PART 3 🎄\]** (7435020231): 518 → 574 (+56, +11%); 2 daily gains.
-  - Action wording: Unknown.
+- **\[XMAS🎄\] Westville Florida** (10394873066): 962 → 996 (+34, +4%); 2 daily gains.
+  - Action wording: Explore a massive open world filled with trucks, boats, trailers, ATVs, detailed vehicle customization, realistic tuning, jobs, and much more..
+  - Reward wording: Unknown.
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+
+### Fighting
+
+- **Strucid Mobile** (1271135580): 8 → 10 (+2, +25%); 2 daily gains.
+  - Action wording: - Fight friends and enemies in this insanely addictive shooter game with crazy fun building mechanics!.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
 
 ### Obby & Platformer
 
-- **GRUMPY GRAN! (SCARY OBBY)** (3502524667): 804 → 930 (+126, +16%); 2 daily gains.
+- **GRUMPY GRAN! (SCARY OBBY)** (3502524667): 930 → 1,186 (+256, +28%); 3 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **Admin Infinity Tower \[2 ROBUX\]** (10743152171): 246 → 349 (+103, +42%); 2 daily gains.
+- **Admin Infinity Tower \[2 ROBUX\]** (10743152171): 349 → 541 (+192, +55%); 3 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **Escape The Castle Fortress! Obby (NEW)** (91549766): 28 → 47 (+19, +68%); 3 daily gains.
-  - Action wording: Jump on Enemies heads to knock them out..
-  - Reward wording: Unknown.
-  - Goal wording: Unknown.
+- **Keyboard Tower - Candy & Chocolate** (9079674072): 31 → 44 (+13, +42%); 2 daily gains.
+  - Action wording: Unknown.
+  - Reward wording: 🎀 Join the “SecretVerse Studio” group to unlock FREE exclusive in-game items!.
+  - Goal wording: 🎀 Join the “SecretVerse Studio” group to unlock FREE exclusive in-game items!.
   - Comparable flat or declining game: none observed.
 
 ### Party & Casual
 
-- **\[UPD\] STEAL or DOUBLE 😈** (10464347732): 59 → 75 (+16, +27%); 2 daily gains.
+- **\[⏳ 2H\] STEAL or DOUBLE 😈** (10464347732): 75 → 96 (+21, +28%); 3 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
@@ -93,12 +101,17 @@ Up to three per genre with a starting count of 1–999 and at least two consecut
 
 ### Puzzle
 
-- **THE CONE** (10765625118): 451 → 496 (+45, +10%); 2 daily gains.
+- **\[🎄\] Merge Shop** (9948575164): 869 → 3,921 (+3,052, +351%); 2 daily gains.
+  - Action wording: Merge food, serve customers, and build your shop!.
+  - Reward wording: Unknown.
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+- **THE CONE** (10765625118): 496 → 648 (+152, +31%); 3 daily gains.
   - Action wording: Explore the abandoned mall..
   - Reward wording: Find keys and codes to unlock the exit..
   - Goal wording: Find keys and codes to unlock the exit..
   - Comparable flat or declining game: none observed.
-- **Animash** (10502793346): 59 → 65 (+6, +10%); 2 daily gains.
+- **Animash** (10502793346): 65 → 119 (+54, +83%); 3 daily gains.
   - Action wording: Trade them, battle them, level them up!.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
@@ -106,79 +119,97 @@ Up to three per genre with a starting count of 1–999 and at least two consecut
 
 ### RPG
 
-- **UNTITLED RPG** (8570876289): 644 → 1,309 (+665, +103%); 4 daily gains.
-  - Action wording: Unknown.
-  - Reward wording: Unknown.
+- **\[NEW BIOME\] Pixel Quest!** (7458874788): 188 → 550 (+362, +193%); 3 daily gains.
+  - Action wording: You must explore, find loot, and dodge if you want any chance of survival..
+  - Reward wording: - When you are defeated in battle, earn Valor Tokens to spend on Cosmetics and power ups for your next character!.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **\[v4.3.1🎄\] Critical Legends** (3281670400): 817 → 868 (+51, +6%); 2 daily gains.
+- **\[v4.3.1🎄\] Critical Legends** (3281670400): 868 → 928 (+60, +7%); 3 daily gains.
   - Action wording: …itical Legends is an adventure RPG where you explore a big world, fight tough monsters and work your way up to becoming a Legend..
   - Reward wording: Unknown.
   - Goal wording: Unknown.
-  - Comparable game: \[Halloween 🪦\] Swordburst 2 (212154879), 466 → 465.
-- **\[NEW BIOME\] Pixel Quest!** (7458874788): 186 → 188 (+2, +1%); 2 daily gains.
-  - Action wording: You must explore, find loot, and dodge if you want any chance of survival..
-  - Reward wording: - When you are defeated in battle, earn Valor Tokens to spend on Cosmetics and power ups for your next character!.
+  - Comparable game: \[Halloween 🪦\] Swordburst 2 (212154879), 465 → 432.
+- **roomrunner testplace** (8804294954): 1 → 3 (+2, +200%); 2 daily gains.
+  - Action wording: Unknown.
+  - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
 
 ### Roleplay & Avatar Sim
 
-- **\[WOD PART 2\] Toilet Universe Roleplay** (5926918873): 426 → 920 (+494, +116%); 3 daily gains.
+- **\[UPDATE\] FNAF RP - TPRR** (140733710): 840 → 999 (+159, +19%); 3 daily gains.
+  - Action wording: Play minigames, complete quests and survive the night to collect coins and tickets to unlock new characters, map skins, and more!.
+  - Reward wording: …ve the night to collect coins and tickets to unlock new characters, map skins, and more!.
+  - Goal wording: …rvive the night to collect coins and tickets to unlock new characters, map skins, and more!.
+  - Comparable flat or declining game: none observed.
+- **Kaizen \[RP\]** (123956318): 230 → 329 (+99, +43%); 3 daily gains.
+  - Action wording: Explore the town of Kaizen while you're at it; there is tons of sight-seeing and exploring to do!.
+  - Reward wording: Unknown.
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+- **💧Pulse RP \| Contentmania Highlife💧** (905954377): 387 → 455 (+68, +18%); 2 daily gains.
+  - Action wording: A game for you to explore, roleplay, and create unique customizable characters with customizing features to free your imagination!.
+  - Reward wording: Unknown.
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+
+### Shooter
+
+- **Entry Point: Freelancer's Cut** (324740367): 438 → 447 (+9, +2%); 2 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **\[☃️Buff Snowman!!\] Tiny Universe RP** (9169166771): 641 → 879 (+238, +37%); 2 daily gains.
-  - Action wording: …oleplay is a Cartoony PvP game where players fight and Roleplay with Morphs..
-  - Reward wording: …e Free Morphs and find badges/Doing quest to unlock more and stronger morphs!.
-  - Goal wording: 💥Use Free Morphs and find badges/Doing quest to unlock more and stronger morphs!.
-  - Comparable flat or declining game: none observed.
-- **Армия Роблокса РП** (6280758286): 370 → 443 (+73, +20%); 4 daily gains.
-  - Action wording: Unknown.
+- **Blackout: Revival \[3RD ANNIVERSARY\]** (3326279937): 739 → 740 (+1, +0%); 2 daily gains.
+  - Action wording: …lass-based roguelite survival mode where you build strength each run and face endless waves of corruption..
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
 
 ### Simulation
 
-- **(💈SALON JOB, 🚗CARS + MORE) Mojave Valley** (8618660961): 906 → 1,017 (+111, +12%); 2 daily gains.
-  - Action wording: +10% Drive-to-Earn payouts.
-  - Reward wording: Earn money by driving realistic cars or just roleplay with your friends!.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-- **🎄Blue Train With Friends🎄** (9655947546): 344 → 426 (+82, +24%); 4 daily gains.
-  - Action wording: Explore the island, drive your favorite engines, talk with your friends and enjoy!.
-  - Reward wording: Unknown.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-- **Throw Food For Patrick** (10778986762): 45 → 106 (+61, +136%); 2 daily gains.
+- **\[🎄\]Don't Let Sheldon Be Late** (10774789440): 739 → 1,000 (+261, +35%); 2 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-
-### Sports & Racing
-
-- **\[⭐ QOL\] Soccer: Zero** (10104229716): 33 → 47 (+14, +42%); 2 daily gains.
+- **☢️ \[TIER 4\] Meltdown Tycoon** (10776349250): 903 → 1,092 (+189, +21%); 2 daily gains.
+  - Action wording: ☢️ Build a nuclear power plant..
+  - Reward wording: The hotter you run the core, the more you earn....
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+- **DronePoint \[NEW BUILDING + FIXES\]** (7959448908): 602 → 725 (+123, +20%); 4 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
+  - Goal wording: Unknown.
+  - Comparable game: Mall Tycoon (2033913602), 206 → 167.
+
+### Strategy
+
+- **\[🎃\] Drone Defense 2!** (9031167776): 106 → 168 (+62, +58%); 2 daily gains.
+  - Action wording: Unknown.
+  - Reward wording: ♾️ Obtain 18 Drones all with unique abilities!.
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+- **Checkmate! \[Chess\]** (10775983011): 674 → 720 (+46, +7%); 2 daily gains.
+  - Action wording: 🛡️ Create or join a Club and fight for the weekly Champion Laurel.
+  - Reward wording: ♟️ Play chess, win tournaments, and climb the ranks!.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
 
 ### Survival
 
-- **Rusaken** (9994252654): 518 → 610 (+92, +18%); 3 daily gains.
-  - Action wording: Unknown.
+- **WARDEN 🐲 Sonaria Horror Escape** (9442472087): 180 → 322 (+142, +79%); 2 daily gains.
+  - Action wording: How many Trials can you survive while the Corrupted hunts you?.
+  - Reward wording: 🧬 Discover and unlock new Delvers!.
+  - Goal wording: Unknown.
+  - Comparable flat or declining game: none observed.
+- **Sonic.EXE: The Disaster Eclipsed v1.43** (8488806742): 521 → 591 (+70, +13%); 2 daily gains.
+  - Action wording: Defend yourself as a survivor against the executioner with up to 6 friends, working together to survive until those who remain can escape..
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **THE CURTAIN \[HORROR\]** (10774334197): 13 → 21 (+8, +62%); 2 daily gains.
-  - Action wording: Unknown.
-  - Reward wording: Unknown.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-- **IS THAT YOU? \[SKINWALKER\]** (10781448725): 81 → 89 (+8, +10%); 2 daily gains.
+- **\[CAKERTHON\] game with evil** (8836930196): 262 → 308 (+46, +18%); 2 daily gains.
   - Action wording: Unknown.
   - Reward wording: Unknown.
   - Goal wording: Unknown.
