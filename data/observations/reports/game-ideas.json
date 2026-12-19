@@ -1049,6 +1049,226 @@
     ],
     "RPG": [
       {
+        "id": "idea-dda1658131e7426c",
+        "title": "Shadows of the Underworld",
+        "player_action": "Survive against the night",
+        "design_focus": "Glowing runes of survival appear.",
+        "design": {
+          "kind": "rounds",
+          "opening": "The dark笼罩 your path.",
+          "systems": "Combat against the night's minions. Unlock the ability to illuminate your path. Collaborate with fellow survivors. Reset scores, player state and timers before the next round.",
+          "return_hook": "Experience the survival challenge in different locations.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "The dark笼罩 your path.",
+              "expected": "Glowing runes of survival appear."
+            },
+            {
+              "id": "core-loop",
+              "action": "Survive against the night",
+              "expected": "Combat against the night's minions."
+            },
+            {
+              "id": "location-1",
+              "location": "Shadow巷",
+              "action": "Travel from spawn to Shadow巷 and try the main activity.",
+              "expected": "Shadow巷 is reachable. Glowing runes of survival appear."
+            },
+            {
+              "id": "location-2",
+              "location": "Cursed Hill",
+              "action": "Travel from spawn to Cursed Hill and try the main activity.",
+              "expected": "Cursed Hill is reachable. Glowing runes of survival appear."
+            },
+            {
+              "id": "location-3",
+              "location": "Misty Marsh",
+              "action": "Travel from spawn to Misty Marsh and try the main activity.",
+              "expected": "Misty Marsh is reachable. Glowing runes of survival appear."
+            }
+          ],
+          "locations": [
+            "Shadow巷",
+            "Cursed Hill",
+            "Misty Marsh"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 192,
+            "size_z": 192,
+            "max_height_studs": 16,
+            "terrain": "A haunted, abandoned city"
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "The dark笼罩 your path.",
+            "systems": "Combat against the night's minions. Unlock the ability to illuminate your path. Collaborate with fellow survivors. Reset scores, player state and timers before the next round.",
+            "return_hook": "Experience the survival challenge in different locations.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "The dark笼罩 your path.",
+                "expected": "Glowing runes of survival appear."
+              },
+              {
+                "id": "core-loop",
+                "action": "Survive against the night",
+                "expected": "Combat against the night's minions."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Shadow巷",
+              "Cursed Hill",
+              "Misty Marsh"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 192,
+              "size_z": 192,
+              "max_height_studs": 16,
+              "terrain": "A haunted, abandoned city"
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Shadow巷",
+                "action": "Travel from spawn to Shadow巷 and try the main activity.",
+                "expected": "Shadow巷 is reachable. Glowing runes of survival appear."
+              },
+              {
+                "id": "location-2",
+                "location": "Cursed Hill",
+                "action": "Travel from spawn to Cursed Hill and try the main activity.",
+                "expected": "Cursed Hill is reachable. Glowing runes of survival appear."
+              },
+              {
+                "id": "location-3",
+                "location": "Misty Marsh",
+                "action": "Travel from spawn to Misty Marsh and try the main activity.",
+                "expected": "Misty Marsh is reachable. Glowing runes of survival appear."
+              }
+            ]
+          },
+          "release_content": "Shadow巷, Cursed Hill, Misty Marsh. A haunted, abandoned city",
+          "playtest": "The dark笼罩 your path. Survive against the night Glowing runes of survival appear. Experience the survival challenge in different locations."
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          994732206,
+          7671049560,
+          10773435967,
+          10774764208
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.9318,
+          "avg_visits_per_day": 7693736.13,
+          "sources_with_rates": 4
+        },
+        "evidence": {
+          "994732206": "2026-12-19T20:35:06+00:00",
+          "7671049560": "2026-12-19T20:35:16+00:00",
+          "10773435967": "2026-12-19T20:35:30+00:00",
+          "10774764208": "2026-12-19T20:35:30+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0,
+          "visual": {
+            "cityscape": 1,
+            "urban": 1,
+            "skyscrapers": 1,
+            "monument": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "cityscape": 1,
+              "dark": 1,
+              "night": 1,
+              "urban": 1
+            },
+            "layout": {
+              "central": 2,
+              "action": 1,
+              "dramatic": 1,
+              "left-right": 1
+            },
+            "buildings": {
+              "monument": 1,
+              "none": 1,
+              "pyramid": 1,
+              "skyscrapers": 1
+            },
+            "characters": {
+              "hero": 2,
+              "demon": 1,
+              "fiery": 1,
+              "monster": 1
+            },
+            "ui": {
+              "logo": 2,
+              "question mark": 1
+            },
+            "text": {
+              "anime pixel legends": 1,
+              "blox fruits": 1,
+              "unlock secrets": 1
+            },
+            "art_style": {
+              "cartoon": 2,
+              "animated": 1,
+              "pixel art": 1,
+              "vintage": 1
+            },
+            "colors": {
+              "red": 2,
+              "yellow": 2,
+              "black": 1,
+              "energetic": 1
+            },
+            "terrain": {
+              "fire": 2,
+              "ground": 1,
+              "sky": 1
+            },
+            "lighting": {
+              "intense": 2,
+              "dramatic": 1,
+              "energetic": 1,
+              "fiery": 1
+            },
+            "architecture": {
+              "modern": 1,
+              "monument": 1,
+              "none": 1,
+              "pyramid": 1
+            },
+            "environmental_density": {
+              "moderate": 1,
+              "sparse": 1
+            }
+          }
+        },
+        "primary_mechanic": "combat",
+        "crossover": null,
+        "cosmetic_option": "Survival gear enhancements.",
+        "scores": {
+          "originality": 69,
+          "player_demand": 62,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 20,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7193,
+        "generated_at_utc": "2026-12-19T20:35:44+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-d10b17912aa1ce0e",
         "title": "Island of the Myth",
         "player_action": "Find a mythical creature.",
