@@ -144,13 +144,35 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(calls, ["", "abc"])
 
     def test_keyword_search_extracts_universe_ids(self):
-        def post(url, payload):
+        seen_calls = []
+
+        def get(url, **params):
+            seen_calls.append((url, params))
             self.assertIn("omni-search", url)
-            self.assertEqual(payload["searchQuery"], "military")
+            self.assertEqual(params["searchQuery"], "military")
+            self.assertEqual(params["pageType"], "all")
+            self.assertTrue(params["sessionId"])
             return {"searchResults": [{"universeId": 42}, {"universeId": 43}]}
-        self.assertEqual(research.keyword_search(["military"], post=post),
+
+        self.assertEqual(research.keyword_search(["military"], get=get),
                          {42: "keyword/military", 43: "keyword/military"})
-        self.assertEqual(research.keyword_search(["x"], post=lambda u, p: (_ for _ in ()).throw(RuntimeError("down"))), {})
+        self.assertEqual(len(seen_calls), 1)
+        self.assertEqual(research.keyword_search(["x"], get=lambda u, **p: (_ for _ in ()).throw(RuntimeError("down"))), {})
+
+    def test_enrich_keeps_completed_thumbnails_only(self):
+        details = {1: {"player_count": 100}}
+
+        def get(url, **params):
+            if url.endswith("/multiget/thumbnails"):
+                return {"data": [{"universeId": 1, "thumbnails": [
+                    {"state": "Completed", "imageUrl": "https://img/ok1.png"},
+                    {"state": "Pending", "imageUrl": ""},
+                    {"state": "Completed", "imageUrl": "https://img/ok2.png"},
+                ]}]}
+            return {"data": []}
+
+        research.enrich({1: {}}, details, get)
+        self.assertEqual(details[1]["thumbnail_urls"], '["https://img/ok1.png","https://img/ok2.png"]')
 
     def test_enrich_badges_gamepasses_social_and_creators(self):
         details = {1: {"player_count": 100, "creator_type": "Group", "creator_id": 5}}
@@ -346,3 +368,31 @@ class CrossGenreTests(unittest.TestCase):
         pooled = research.category_idea(three)
         self.assertIn("Prototype to test: trading", pooled)
         self.assertIn("Evidence across Puzzle, 2026-12-03 to 2026-12-10", pooled)
+
+    def test_category_idea_deduplicates_exceptions(self):
+        games = [
+            _pair(1, "Action", "Trading", 10, 20, "2026-12-03", "2026-12-10"),
+            _pair(2, "Action", "Trading", 12, 24, "2026-12-03", "2026-12-10"),
+            _pair(3, "Action", "Trading", 15, 30, "2026-12-03", "2026-12-10"),
+            _pair(4, "Action", "Trading", 14, 10, "2026-12-03", "2026-12-10"),
+            _pair(4, "Action", "Trading", 14, 10, "2026-12-04", "2026-12-11"),
+            _pair(101, "Action", "Win prizes", 11, 11, "2026-12-03", "2026-12-10"),
+            _pair(102, "Action", "Win prizes", 13, 13, "2026-12-03", "2026-12-10"),
+            _pair(101, "Action", "Win prizes", 11, 11, "2026-12-04", "2026-12-11"),
+        ]
+        text = research.category_idea(games)
+        self.assertIn("Exceptions (1): Game 4 (universe 4).", text)
+
+    def test_peer_context_tolerates_clock_drift_same_day(self):
+        base = research.moment("2026-12-01T10:00:00Z")
+        later = base + timedelta(days=7)
+        target = {"universe_id": "1", "genre": "RPG", "created_utc": "2025-01-01T00:00:00Z",
+                  "_time": base, "_count": 100}
+        target_later = dict(target, _time=later, _count=120)
+        # Peer is 4 hours later on the same calendar days (outside old 90-min window).
+        peer_start = {"universe_id": "2", "genre": "RPG", "created_utc": "2025-01-01T00:00:00Z",
+                      "_time": base + timedelta(hours=4), "_count": 110}
+        peer_end = dict(peer_start, _time=later + timedelta(hours=4), _count=135)
+        summary = research.peer_context({"1": [target, target_later], "2": [peer_start, peer_end]},
+                                        target, target_later)
+        self.assertIn("1 matched peers: +25 players", summary)

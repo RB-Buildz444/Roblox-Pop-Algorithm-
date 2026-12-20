@@ -188,8 +188,8 @@ def publish(directory, now, read_rows, *, generate=None):
 
     folder = directory / "reports"
     folder.mkdir(parents=True, exist_ok=True)
-    # The scheduled job already starts Ollama and sets COLLECTOR_VISION.
-    if generate or os.getenv("COLLECTOR_IDEAS", os.getenv("COLLECTOR_VISION")) == "1":
+    # Decouple idea generation from thumbnail vision so either can run independently.
+    if generate or os.getenv("COLLECTOR_IDEAS") == "1":
         from idea_engine import compete
         return compete(folder, now, grouped, latest, generate)
     if (folder / "idea-memory.json").exists():

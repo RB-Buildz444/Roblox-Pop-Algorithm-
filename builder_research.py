@@ -124,7 +124,14 @@ def above_normal(window, normals):
                for row, typical in zip(window, normals))
 
 
-def earlier_growth_day(days, now):
+def earlier_growth_day(days, now, baseline_cache=None):
+    cache = baseline_cache if baseline_cache is not None else {}
+
+    def cached_baseline(when):
+        if when not in cache:
+            cache[when] = baseline(days, when)
+        return cache[when]
+
     for offset in range(1, BASELINE_DAYS + 1):
         day = (now - offset * DAY).date()
         previous = days.get(day - DAY, [])[-2:]
@@ -132,7 +139,7 @@ def earlier_growth_day(days, now):
         for index in range(max(2, len(previous)), len(rows)):
             window = recent_window(rows, index)
             if window:
-                normals = [baseline(days, row["_time"]) for row in window]
+                normals = [cached_baseline(row["_time"]) for row in window]
                 if None not in normals and above_normal(window, normals):
                     return day.isoformat()
     return None
@@ -191,15 +198,22 @@ def report(directory, now, read_rows):
             by_genre[row["genre"]].append((gain, entry))
 
     # Item 9: how many evaluated games are up/down over 24 h and 7 d.
-    trend_summary = {"unknown": 0}
+    # ``unknown`` counts distinct games missing at least one interval;
+    # ``unknown_both`` counts games missing both.
+    trend_summary = {"unknown": 0, "unknown_both": 0}
     for period in ("24h", "7d"):
         for direction in ("up", "flat", "down", "unknown"):
             trend_summary[f"{direction}_{period}"] = 0
-        for item in evaluated:
-            value = item["trend"].get(f"change_{period}_pct")
+    for item in evaluated:
+        v24 = item["trend"].get("change_24h_pct")
+        v7 = item["trend"].get("change_7d_pct")
+        if v24 is None or v7 is None:
+            trend_summary["unknown"] += 1
+        if v24 is None and v7 is None:
+            trend_summary["unknown_both"] += 1
+        for period, value in (("24h", v24), ("7d", v7)):
             if value is None:
                 direction = "unknown"
-                trend_summary["unknown"] += 1
             else:
                 direction = "up" if value > 0 else "down" if value < 0 else "flat"
             trend_summary[f"{direction}_{period}"] += 1

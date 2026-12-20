@@ -201,22 +201,30 @@ def refresh(directory, read_rows, describe=None, download=None,
         sample = select_sample(rows, watchlist_ids)
         stamp = str(now or max((r["observed_at_utc"] for r in rows), default=""))
         current_urls = {url for row in sample for url in picture_urls(row)}
-        urls = {u: info for u, info in cache.get("urls", {}).items() if u in current_urls}
+        prev_urls = cache.get("urls", {})
+        urls = {u: info for u, info in prev_urls.items() if u in current_urls}
+        urls_changed = urls != prev_urls
         cache["urls"] = urls
+        day_str = stamp[:10]
+        prev_failed = cache.get("failed", {})
+        failed = {h: d for h, d in prev_failed.items() if d == day_str}
+        failed_changed = failed != prev_failed
+        cache["failed"] = failed
         stopped = False
+        attempts = 0
         for row in sample:
             uid = str(int(row["universe_id"]))
             hashes = []
             for url in picture_urls(row):
                 saved = urls.get(url) or {}
-                digest = saved.get("hash") if saved.get("day") == stamp[:10] else None
+                digest = saved.get("hash") if saved.get("day") == day_str else None
                 if digest and _current_entry(cache["entries"].get(digest)):
                     hashes.append(digest)
                     continue
                 # Keep old observations available while gradually enriching legacy entries.
                 if digest in cache["entries"] and digest not in hashes:
                     hashes.append(digest)
-                if stopped or described >= MAX_PICTURES_PER_RUN:
+                if stopped or attempts >= MAX_PICTURES_PER_RUN:
                     break
                 if time.monotonic() - started >= budget:
                     logging.warning("Thumbnail vision time budget reached")
@@ -233,7 +241,10 @@ def refresh(directory, read_rows, describe=None, download=None,
                 if not data or len(data) > 2_000_000:
                     continue
                 digest = hashlib.sha256(data).hexdigest()
+                if digest in failed:
+                    continue
                 if not _current_entry(cache["entries"].get(digest)):
+                    attempts += 1
                     try:
                         tags = parse_tags(describe(data))
                     except Exception as err:
@@ -241,6 +252,9 @@ def refresh(directory, read_rows, describe=None, download=None,
                         stopped = True
                         break
                     if tags is None:
+                        failed[digest] = day_str
+                        failed_changed = True
+                        logging.warning("Thumbnail vision reply could not be parsed for %s; skipping today", digest[:12])
                         continue
                     old = cache["entries"].get(digest, {})
                     cache["entries"][digest] = {
@@ -248,7 +262,8 @@ def refresh(directory, read_rows, describe=None, download=None,
                         "tag_version": TAG_VERSION, "analyzed_at": stamp,
                     }
                     described += 1
-                urls[url] = {"hash": digest, "day": stamp[:10]}
+                urls[url] = {"hash": digest, "day": day_str}
+                urls_changed = True
                 if digest not in hashes:
                     hashes.append(digest)
             if hashes:
@@ -265,9 +280,9 @@ def refresh(directory, read_rows, describe=None, download=None,
                 cache["games"][uid] = {
                     "name": row.get("name", ""), "hashes": hashes, "tags": merged,
                 }
-            if stopped or described >= MAX_PICTURES_PER_RUN:
+            if stopped or attempts >= MAX_PICTURES_PER_RUN:
                 break
-        if described or cache_path.exists():
+        if described or urls_changed or failed_changed or not cache_path.exists():
             reports.mkdir(parents=True, exist_ok=True)
             replace_text(cache_path, json.dumps(cache, indent=1, sort_keys=True))
         logging.info("Thumbnail vision: %d new pictures described, %d cached total",

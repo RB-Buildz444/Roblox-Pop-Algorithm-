@@ -91,6 +91,26 @@ class VisionTests(unittest.TestCase):
         directory = self._directory([row(1, 500)])
         self.assertEqual(vision.refresh(directory, self._read), 0)
 
+    def test_unparseable_reply_cached_and_skipped_same_day(self):
+        directory = self._directory([row(1, 500)])
+        calls = []
+
+        def bad_describe(data):
+            calls.append(data)
+            return "not json"
+
+        self.assertEqual(vision.refresh(directory, self._read, describe=bad_describe, download=lambda u: b"bad"), 0)
+        self.assertEqual(len(calls), 1)
+        # Same day: skipped without calling the model again.
+        self.assertEqual(vision.refresh(directory, self._read, describe=bad_describe, download=lambda u: b"bad"), 0)
+        self.assertEqual(len(calls), 1)
+        # Next day: allowed to retry.
+        self.assertEqual(
+            vision.refresh(directory, self._read, describe=bad_describe, download=lambda u: b"bad", now="2026-12-16"),
+            0,
+        )
+        self.assertEqual(len(calls), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

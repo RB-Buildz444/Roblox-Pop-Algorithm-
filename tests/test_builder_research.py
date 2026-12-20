@@ -54,6 +54,8 @@ class BuilderResearchTests(unittest.TestCase):
         self.assertEqual(result["trend_summary"]["flat_24h"], 3)
         self.assertEqual(result["trend_summary"]["down_24h"], 0)
         self.assertEqual(result["trend_summary"]["unknown_7d"], 4)
+        self.assertEqual(result["trend_summary"]["unknown"], 4)
+        self.assertEqual(result["trend_summary"]["unknown_both"], 0)
         self.assertIn("games_excluded_abandoned", result)
         self.assertIn("trend", growing)
 

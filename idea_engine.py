@@ -51,6 +51,7 @@ WEIGHTS = {"originality": 22, "player_demand": 20, "replayability": 16,
            "progression": 14, "social_interaction": 8, "monetization": 5,
            "buildability": 15}
 MIN_SCORE = 70
+MAX_REJECTED_MEMORY = 200
 
 
 def load(path, default=None):
@@ -563,7 +564,34 @@ def compete(folder, now, grouped, latest, generate=None):
         logging.info("No qualifying %s idea, requesting one revision", genre)
         text = revision_prompt(text, results, summaries)
     winner = max(qualified, key=lambda idea: idea["rank_score"], default=None)
-    history.update(new_marks)
+    winner_mark_id = None
+    if winner:
+        for mark_id, mark in new_marks.items():
+            if mark["title"] == digest(normalized(winner["title"])) and mark["action"] == digest(normalized(winner["player_action"])):
+                winner_mark_id = mark_id
+                break
+    protected = set(state.get("protected_history") or ())
+    if not protected:
+        # Preserve catalog entries and already-published brief titles during migration.
+        protected.update(initial_memory(pool)["history"])
+    recent_rejected = [mid for mid in (state.get("recent_rejected") or []) if mid in history and mid not in protected]
+    for mark_id, mark in new_marks.items():
+        history[mark_id] = mark
+        if mark_id == winner_mark_id:
+            protected.add(mark_id)
+            if mark_id in recent_rejected:
+                recent_rejected.remove(mark_id)
+        elif mark_id not in protected:
+            if mark_id in recent_rejected:
+                recent_rejected.remove(mark_id)
+            recent_rejected.append(mark_id)
+    # Also allow trimming legacy uncategorized non-protected entries beyond the cap.
+    while len(recent_rejected) > MAX_REJECTED_MEMORY:
+        evicted = recent_rejected.pop(0)
+        if evicted not in protected:
+            history.pop(evicted, None)
+    state["protected_history"] = sorted(protected)
+    state["recent_rejected"] = recent_rejected
     turns[genre] = turns.get(genre, 0) + 1
     state.update(snapshot=snapshot, last_batch={
         "genre": genre, "qualified": len(qualified), "attempts": attempts,

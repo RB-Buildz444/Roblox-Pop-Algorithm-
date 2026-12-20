@@ -21,25 +21,49 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
-      # Thumbnail vision (opt-in in collector.py): small CPU model,
-      # cached between runs. Every step is continue-on-error and the
-      # code is fail-soft, so vision can never block collection.
-      - name: Cache vision model
+      - name: Decide whether to run AI steps (vision & ideas)
+        id: ai_gate
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            echo "run_ai=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          hour=$(date -u +%-H)
+          minute=$(date -u +%-M)
+          if (( hour % 6 == 0 && minute < 30 )); then
+            echo "run_ai=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_ai=false" >> "$GITHUB_OUTPUT"
+          fi
+      # Thumbnail vision and idea generation are opt-in and gated to
+      # 6-hourly slots (plus manual dispatches) so 30-minute snapshot
+      # runs stay fast. Every AI step is continue-on-error and fail-soft.
+      - name: Cache Ollama binaries and vision model
+        if: steps.ai_gate.outputs.run_ai == 'true'
         continue-on-error: true
         uses: actions/cache@v4
         with:
-          path: ~/.ollama/models
-          key: ollama-qwen2.5vl-3b
+          path: |
+            ~/.ollama/models
+            /usr/local/bin/ollama
+            /usr/local/lib/ollama
+          key: ollama-qwen2.5vl-3b-v2
       - name: Install Ollama and vision model
+        if: steps.ai_gate.outputs.run_ai == 'true'
         continue-on-error: true
         run: |
-          curl -fsSL https://ollama.com/install.sh | sh
+          if ! command -v ollama >/dev/null 2>&1; then
+            curl -fsSL https://ollama.com/install.sh | sh
+          fi
           ollama serve > /tmp/ollama.log 2>&1 &
           for i in $(seq 1 30); do curl -fs http://127.0.0.1:11434/api/version && break || sleep 2; done
-          ollama pull qwen2.5vl:3b
+          if ! ollama list 2>/dev/null | grep -q '^qwen2\.5vl:3b'; then
+            ollama pull qwen2.5vl:3b
+          fi
       - name: Collect observations
         env:
-          COLLECTOR_VISION: "1"
+          COLLECTOR_VISION: ${{ steps.ai_gate.outputs.run_ai == 'true' && '1' || '0' }}
+          COLLECTOR_IDEAS: ${{ steps.ai_gate.outputs.run_ai == 'true' && '1' || '0' }}
           # Item 12: enable the opt-in omni-search keyword discovery for
           # genres the charts under-serve. It stays off in unit tests.
           COLLECTOR_KEYWORD_SEARCH: "1"

@@ -10,6 +10,7 @@ import json
 import logging
 import re
 import struct
+import uuid
 import zlib
 from bisect import bisect_left
 from collections import defaultdict
@@ -17,7 +18,8 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from statistics import median
 from urllib.error import HTTPError, URLError
-from urllib.request import urlopen as _urlopen
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen as _urlopen
 
 # CSV schema version. Rows written by this code carry schema_version "2";
 # readers accept version "1" files (the pre-change header) and fill any
@@ -247,7 +249,7 @@ def creator_games(details, run_id, get):
     return sources
 
 
-def enrich_creators(details, get, sample_ids=None):
+def enrich_creators(details, get, sample_ids=None, now=None):
     """Item 8: creator size for the sampled creators (optional, non-fatal).
 
     Group creators get memberCount; user creators get account age in days
@@ -256,6 +258,7 @@ def enrich_creators(details, get, sample_ids=None):
     so the creators of the biggest sampled games are covered first —
     not the first 6 creators alphabetically.
     """
+    reference_now = now or datetime.now(timezone.utc)
     if sample_ids is None:
         sample_ids = top_sample_ids(details)
     creators = {}
@@ -289,7 +292,7 @@ def enrich_creators(details, get, sample_ids=None):
                     created = info.get("created")
                     if created:
                         try:
-                            game["creator_age_days"] = (datetime.now(timezone.utc) - moment(created)).days
+                            game["creator_age_days"] = max(0, (reference_now - moment(created)).days)
                         except (TypeError, ValueError):
                             pass
                     if info.get("hasVerifiedBadge") is not None:
@@ -311,10 +314,26 @@ def _collect_universe_ids(payload):
     return found
 
 
+def _get_json(url, **params):
+    """GET a JSON endpoint with the standard library; used by omni-search."""
+    full_url = url + ("?" + urlencode(params) if params else "")
+    request = Request(
+        full_url,
+        headers={"Accept": "application/json", "User-Agent": "RobloxPopularityResearch/1.0"},
+        method="GET",
+    )
+    try:
+        with _urlopen(request, timeout=25) as response:
+            return json.load(response)
+    except HTTPError as error:
+        if error.code == 429:
+            raise rate_limit(url, error) from error
+        raise
+
+
 def _post_json(url, payload):
-    """POST a JSON body with the standard library; used only by omni-search."""
-    import urllib.request
-    request = urllib.request.Request(
+    """POST a JSON body with the standard library (kept for compatibility)."""
+    request = Request(
         url, data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json", "Accept": "application/json",
                  "User-Agent": "RobloxPopularityResearch/1.0"}, method="POST")
@@ -327,22 +346,31 @@ def _post_json(url, payload):
         raise
 
 
-def keyword_search(keywords, post=_post_json, limit=10):
+def keyword_search(keywords, post=None, limit=10, get=None):
     """Item 12: a second, keyword discovery source for under-served genres.
 
     Uses the official omni-search API that powers roblox.com/search
-    (``apis.roblox.com/search-api/omni-search``). The old
-    ``games.roblox.com/v1/games/list`` keyword endpoint was retired, so
-    do not use it. One POST per keyword, sampled and optional: any failure
-    only logs a warning and returns what was found so far. Universe ids
-    are extracted recursively, so the result is robust to the exact
-    response shape.
-    Returns {universe_id: "keyword/<keyword>"}.
+    (GET ``apis.roblox.com/search-api/omni-search`` with ``searchQuery``,
+    ``sessionId`` and ``pageType=all``). The old POST form returns HTTP 404
+    and the old ``games.roblox.com/v1/games/list`` keyword endpoint was
+    retired. One GET per keyword, sampled and optional: any failure only
+    logs a warning and returns what was found so far. Universe ids are
+    extracted recursively, so the result is robust to the exact response
+    shape. Returns {universe_id: "keyword/<keyword>"}.
     """
+    fetch_get = get or _get_json
     sources = {}
     for keyword in keywords:
         try:
-            payload = post(OMNI_SEARCH_URL, {"searchQuery": keyword, "searchType": "Games"})
+            if post is not None and get is None:
+                payload = post(OMNI_SEARCH_URL, {"searchQuery": keyword, "searchType": "Games"})
+            else:
+                payload = fetch_get(
+                    OMNI_SEARCH_URL,
+                    searchQuery=keyword,
+                    sessionId=str(uuid.uuid4()),
+                    pageType="all",
+                )
         except RateLimited:
             raise
         except Exception as err:  # noqa: BLE001 - optional source, never fatal
@@ -404,9 +432,11 @@ def enrich(tracked, details, get):
                                  format="Png", isCircular="false"):
             thumbnails = row.get("thumbnails")
             if row.get("universeId") in details and isinstance(thumbnails, list):
-                if all(t.get("state") == "Completed" and t.get("imageUrl") for t in thumbnails):
+                completed = [t["imageUrl"] for t in thumbnails
+                             if t.get("state") == "Completed" and t.get("imageUrl")]
+                if completed:
                     details[row["universeId"]]["thumbnail_urls"] = json.dumps(
-                        [t["imageUrl"] for t in thumbnails], separators=(",", ":"))
+                        completed, separators=(",", ":"))
 
 
 def top_sample_ids(details, limit=ENRICHMENT_SAMPLE_LIMIT):
@@ -808,26 +838,30 @@ def category_idea(games, source_genres=None, window_label=None):
     weeks cannot reach the threshold alone), at least 2 distinct peer
     universes, and a positive median growth difference.
     """
-    comparisons = defaultdict(list)
+    entries = []
+    by_stratum = defaultdict(list)
     for base, end in games:
-        tags = set(feature_tags(base["name"], base["description"]).split("|")) - {""}
-        created = base.get("created_utc")
-        band = age_band(created, base["_time"])
+        tags = frozenset(feature_tags(base["name"], base["description"]).split("|")) - {""}
+        band = age_band(base.get("created_utc"), base["_time"])
         if band is None or not base["_count"]:
             continue
-        peers = [(b, e) for b, e in games
-                 if b.get("universe_id") != base.get("universe_id") and b["_count"] > 0
-                 and (not base.get("_time") or not b.get("_time")
-                      or b["_time"].date() == base["_time"].date())
-                 and (not end.get("_time") or not e.get("_time")
-                      or e["_time"].date() == end["_time"].date())
-                 and age_band(b.get("created_utc"), b["_time"]) == band
-                 and player_band(b["_count"]) == player_band(base["_count"])]
+        p_band = player_band(base["_count"])
+        base_day = base["_time"].date() if base.get("_time") else None
+        end_day = end["_time"].date() if end.get("_time") else None
+        item = (base, end, tags, band, p_band, base_day, end_day)
+        entries.append(item)
+        by_stratum[(base_day, end_day, band, p_band)].append(item)
+
+    comparisons = defaultdict(list)
+    for base, end, tags, band, p_band, base_day, end_day in entries:
+        if not tags:
+            continue
+        peers = [peer for peer in by_stratum[(base_day, end_day, band, p_band)]
+                 if peer[0].get("universe_id") != base.get("universe_id")]
         for tag in tags:
-            eligible = [(b, e) for b, e in peers if tag not in
-                        feature_tags(b["name"], b["description"]).split("|")]
+            eligible = [peer for peer in peers if tag not in peer[2]]
             if eligible:
-                b, e = min(eligible, key=lambda p: (abs(p[0]["_count"] - base["_count"]), p[0]["universe_id"]))
+                b, e = min(eligible, key=lambda p: (abs(p[0]["_count"] - base["_count"]), p[0]["universe_id"]))[:2]
                 diff = 100 * (end["_count"] / base["_count"] - e["_count"] / b["_count"])
                 comparisons[tag].append((diff, base, b))
     candidates = []
@@ -841,7 +875,14 @@ def category_idea(games, source_genres=None, window_label=None):
         return "No design suggestion yet. More matched games or a positive comparison are needed."
     typical, tag, pairs = max(candidates, key=lambda c: (c[0], len(c[2]), c[1]))
     example = min(pairs, key=lambda p: abs(p[0] - typical))
-    exceptions = [label(p[1]) for p in pairs if p[0] <= 0]
+    seen_exceptions = set()
+    exceptions = []
+    for p in pairs:
+        if p[0] <= 0:
+            uid = p[1].get("universe_id")
+            if uid not in seen_exceptions:
+                seen_exceptions.add(uid)
+                exceptions.append(label(p[1]))
     distinct_games = len({p[1].get("universe_id") for p in pairs})
     text = (f"Prototype to test: {tag}. Across {distinct_games} distinct games advertising it, median weekly "
             f"growth exceeded matched peers by {typical:.1f} percentage points. Example: "
@@ -863,12 +904,12 @@ def peer_context(history, row, later):
     for uid, records in history.items():
         if uid == row["universe_id"]:
             continue
-        start = nearest(records, row["_time"])
+        start = nearest_on_day(records, row["_time"])
         if (not start or start["genre"] != row["genre"]
                 or player_band(start["_count"]) != player_band(row["_count"])
                 or age_band(start.get("created_utc"), start["_time"]) != age):
             continue
-        end = nearest(records, later["_time"])
+        end = nearest_on_day(records, later["_time"])
         if end:
             deltas.append(end["_count"] - start["_count"])
     if not deltas:

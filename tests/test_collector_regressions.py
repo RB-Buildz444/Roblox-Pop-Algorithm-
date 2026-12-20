@@ -129,3 +129,75 @@ class CollectorRegressions(unittest.TestCase):
         with patch("research.category_idea", wraps=research.category_idea) as calculate:
             research.weekly_report(self.root, research.moment(day + "T18:21:00Z"), lambda _: rows)
             self.assertEqual(calculate.call_count, 2)
+
+    @patch("collector.utc_now", return_value="2026-12-15T18:20:00Z")
+    def test_omitted_games_retire_and_recent_runs_skip_old_csvs(self, clock):
+        def get_initial(url, **kwargs):
+            if url == collector.EXPLORE:
+                return {"sorts": [{"sortId": "top-playing-now", "games": [{"universeId": 1}, {"universeId": 2}]}]}
+            if url == collector.GAMES:
+                return {"data": [
+                    {"id": 0, "name": "Ghost"},
+                    {"id": 1, "name": "Alive", "playing": 100, "genre": "RPG"},
+                ]}
+            return {"data": []}
+
+        with patch("collector.get_json", side_effect=get_initial), self.assertLogs(level="WARNING") as logs:
+            collector.collect(self.root, "run-1")
+        skipped_warnings = [m for m in logs.output if "outside the requested batch" in m]
+        self.assertEqual(len(skipped_warnings), 1)
+        state = json.loads((self.root / "collection-state.json").read_text())
+        self.assertEqual(state["omitted_counts"], {"2": 1})
+        self.assertIn("run-1", state["recent_runs"])
+        # Simulate reaching retirement threshold and adding an old CSV that must not be scanned.
+        state["omitted_counts"]["2"] = collector.OMITTED_RETIRE_LIMIT
+        state["last_discovery"] = "2026-12-15"
+        (self.root / "collection-state.json").write_text(json.dumps(state))
+        collector.write_rows(self.root / "2026-12-14.csv", [
+            {"run_id": "prev", "universe_id": "1", "name": "Alive", "player_count": "95",
+             "observed_at_utc": "2026-12-14T18:20:00Z"}
+        ])
+        collector.write_rows(self.root / "2026-11-01.csv", [
+            {"run_id": "old", "universe_id": "99", "name": "Old", "player_count": "1",
+             "observed_at_utc": "2026-11-01T10:00:00Z"}
+        ])
+        queried_ids = []
+
+        def get_next(url, **kwargs):
+            if url == collector.GAMES:
+                queried_ids.append(kwargs["universeIds"])
+                return {"data": [{"id": 1, "name": "Alive", "playing": 105, "genre": "RPG"}]}
+            return {"data": []}
+
+        real_read = collector.read_rows
+        read_paths = []
+
+        def tracking_read(path):
+            read_paths.append(Path(path).name)
+            return real_read(path)
+
+        with patch("collector.get_json", side_effect=get_next), \
+                patch("collector.read_rows", side_effect=tracking_read):
+            collector.collect(self.root, "run-2")
+        self.assertEqual(queried_ids, ["1"])
+        # collect() reads today once, write_rows() once, cached update_reports() once.
+        self.assertEqual(read_paths.count("2026-12-15.csv"), 3)
+        # 2026-11-01.csv (beyond files[:2] and report cutoffs) is never scanned.
+        self.assertEqual(read_paths.count("2026-11-01.csv"), 0)
+
+    def test_update_reports_caches_csv_reads(self):
+        day = "2026-12-15"
+        collector.write_rows(self.root / f"{day}.csv", [
+            {"run_id": "r1", "universe_id": "1", "name": "Game 1", "genre": "RPG",
+             "description": "Trading", "player_count": "10", "observed_at_utc": f"{day}T18:20:00Z"}
+        ])
+        calls = []
+        real_read = collector.read_rows
+
+        def counting_read(path):
+            calls.append(Path(path).name)
+            return real_read(path)
+
+        with patch("collector.read_rows", side_effect=counting_read):
+            collector.update_reports(self.root, research.moment(f"{day}T18:21:00Z"))
+        self.assertEqual(calls.count(f"{day}.csv"), 1)

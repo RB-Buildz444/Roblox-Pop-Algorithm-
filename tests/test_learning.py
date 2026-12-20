@@ -123,3 +123,33 @@ class LearningTests(unittest.TestCase):
         model, baseline = learning.predict(game, {"all": [50, 100], group: [20, 40], tags[0]: [16, 18]})
         self.assertGreater(model, baseline)
         self.assertEqual(learning.evidence("Welcome!")["goal"], "")
+
+    def test_evidence_skips_group_promo_and_rising_filters_tiny_counts(self):
+        desc = "Join the Secret Group to unlock FREE exclusive items! Earn coins by beating bosses."
+        ev = learning.evidence(desc)
+        self.assertNotIn("Secret Group", ev["reward"])
+        self.assertIn("Earn coins", ev["reward"])
+        state = {
+            "day": "2026-12-10", "scores": {"count": 0, "model": 0., "baseline": 0.},
+            "pending": {
+                "1": {"name": "Tiny", "genre": "RPG", "start": 1, "count": 3, "delta": 2,
+                      "streak": 3, "age": 2, "tags": [], "action": "", "reward": "", "goal": ""},
+                "2": {"name": "Real", "genre": "RPG", "start": 50, "count": 70, "delta": 20,
+                      "streak": 2, "age": 2, "tags": [], "action": "", "reward": "", "goal": ""},
+            },
+        }
+        md = learning.report(state)
+        self.assertNotIn("Tiny", md)
+        self.assertIn("Real", md)
+
+    def test_breakout_tags_share_single_vote_against_core_signals(self):
+        game = {"genre": "Sim", "size": 3, "tags": ["a", "b", "c", "d", "e", "f"],
+                "count": 950, "start": 900, "updated_days": 1, "like_ratio": 0.9}
+        group, buckets = learning.breakout_groups(game)
+        totals = {"breakout-all": [5, 100], group: [5, 100]}
+        for bucket in buckets[:4]:
+            totals[bucket] = [90, 100]
+        for bucket in buckets[4:]:
+            totals[bucket] = [0, 100]
+        prev, _ = learning._previous_breakout_predict(game, totals)
+        self.assertGreater(prev, 0.6)

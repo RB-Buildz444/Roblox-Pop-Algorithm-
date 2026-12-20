@@ -38,6 +38,8 @@ KEYWORD_SEARCH_ENV = "COLLECTOR_KEYWORD_SEARCH"
 KEYWORD_GENRES = ("military", "fps", "social", "entertainment")
 TOP_LIMIT = 25
 COMPARISONS_PER_GENRE = 2
+OMITTED_RETIRE_LIMIT = 5
+RECENT_RUN_IDS_LIMIT = 2000
 SELECTION_FIELDS = (
     "selection_group", "selection_chart", "selection_rank", "selected_at_utc",
     "selection_genre", "selection_player_count",
@@ -110,12 +112,13 @@ def fetch_details(universe_ids, saved_batch=None):
         observed_at = utc_now()
         batch_ids = set(batch)
         batch_details = {}
+        outside_batch = []
         for game in games:
             universe_id = game.get("id") if isinstance(game, dict) else None
             if isinstance(universe_id, str) and universe_id.isascii() and universe_id.isdecimal():
                 universe_id = int(universe_id)
             if type(universe_id) is not int or universe_id not in batch_ids:
-                logging.warning("Skipping a game details record outside the requested batch (ID %r)", universe_id)
+                outside_batch.append(universe_id)
                 continue
             if universe_id in batch_details:
                 logging.warning("Skipping repeated game details for universe %d", universe_id)
@@ -130,6 +133,12 @@ def fetch_details(universe_ids, saved_batch=None):
                 "genre": genre if genre and genre.strip().casefold() not in {"all", "na", "n/a"} else None,
                 "player_count": count if type(count) is int and count >= 0 else None,
             }
+        if outside_batch:
+            logging.warning(
+                "Skipped %d game details records outside the requested batch (IDs: %r)",
+                len(outside_batch),
+                outside_batch[:10],
+            )
         observations.update(batch_details)
         if saved_batch is not None:
             saved_batch(batch, batch_details)
@@ -223,26 +232,39 @@ def write_rows(path, rows):
             temporary.unlink(missing_ok=True)
 
 
+def _cached_reader(reader):
+    cache = {}
+
+    def load(path):
+        key = str(path)
+        if key not in cache:
+            cache[key] = list(reader(path))
+        return ({**row} for row in cache[key])
+
+    return load
+
+
 def update_reports(directory, now, *, cooldown=False):
+    cached_rows = _cached_reader(read_rows)
     try:
-        research.weekly_report(directory, now, read_rows)
+        research.weekly_report(directory, now, cached_rows)
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         logging.exception("Weekly report could not refresh; will retry next run")
     try:
-        learning.refresh(directory, read_rows)
+        learning.refresh(directory, cached_rows)
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         # A learning failure must not prevent GitHub Actions from saving raw data.
         logging.exception("Daily learning report could not refresh; will retry next run")
     try:
-        builder_research.report(directory, now, read_rows)
+        builder_research.report(directory, now, cached_rows)
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         logging.exception("Builder research report could not refresh; will retry next run")
     # Thumbnail vision is opt-in (COLLECTOR_VISION, set by the workflow)
     # and fail-soft inside vision.refresh: it never blocks collection.
     if not cooldown:
-        vision.refresh(directory, read_rows)
+        vision.refresh(directory, cached_rows)
     try:
-        world_research.report(directory, now, read_rows)
+        world_research.report(directory, now, cached_rows)
     except Exception:
         logging.exception("World Builder research could not refresh; will retry next run")
     # Reserve time for both model calls and the workflow's final push.
@@ -250,9 +272,15 @@ def update_reports(directory, now, *, cooldown=False):
         logging.warning("Deferring idea generation after a long collection")
         return
     try:
-        game_ideas.publish(directory, now, read_rows)
+        game_ideas.publish(directory, now, cached_rows)
     except Exception:  # Optional model or malformed report must not lose observations.
         logging.exception("Game idea pool could not refresh; will retry next run")
+
+
+def _record_recent_run(state, run_id):
+    recent = [rid for rid in state.get("recent_runs", []) if rid != run_id]
+    recent.append(run_id)
+    state["recent_runs"] = recent[-RECENT_RUN_IDS_LIMIT:]
 
 
 def collect(output_dir, run_id):
@@ -267,7 +295,17 @@ def collect(output_dir, run_id):
         if state.get("resume_after") and research.moment(utc_now()) < research.moment(state["resume_after"]):
             report_pause(f"Roblox rate limit. Collection can resume after {state['resume_after']}.")
             return []
-        for index, path in enumerate(files):
+        recent_runs = set(state.get("recent_runs") or ())
+        if run_id in recent_runs:
+            logging.info("Run %s is already recorded in collection-state.json", run_id)
+            if files:
+                last = max(r["observed_at_utc"] for r in read_rows(files[0]))
+                update_reports(output_dir, research.moment(last))
+            return []
+        # Skip scanning older daily CSVs once the run-ID index is initialized.
+        scan_files = files[:2] if recent_runs else files
+        omitted_counts = state.get("omitted_counts") or {}
+        for index, path in enumerate(scan_files):
             for row in read_rows(path):
                 if row["run_id"] == run_id:
                     logging.info("Run %s is already in %s", run_id, path)
@@ -281,8 +319,8 @@ def collect(output_dir, run_id):
                     prior = previous.get(uid)
                     if prior is None or row["observed_at_utc"] >= prior["observed_at_utc"]:
                         previous[uid] = row
-                if index == 0:
-                    tracked.setdefault(int(row["universe_id"]), {
+                if index == 0 and omitted_counts.get(str(uid), 0) < OMITTED_RETIRE_LIMIT:
+                    tracked.setdefault(uid, {
                         field: row[field] for field in SELECTION_FIELDS
                     })
 
@@ -439,7 +477,7 @@ def collect_snapshot(directory, run_id, tracked, previous, state):
                 research.enrich_badges(details, get_json, sample)
                 research.enrich_gamepasses(details, get_json, sample)
                 research.enrich_media(details, get_json, sample)
-                research.enrich_creators(details, get_json, sample)
+                research.enrich_creators(details, get_json, sample, now=research.moment(started_at))
                 research.analyze_thumbnails(details, sample_ids=sample)
                 populated = {
                     field: sum(1 for uid in sample
@@ -476,8 +514,23 @@ def collect_snapshot(directory, run_id, tracked, previous, state):
             if previous.get(uid, {}).get(field):
                 game.setdefault(field, previous[uid][field])
     missing = tracked.keys() - details.keys()
+    omitted_counts = dict(state.get("omitted_counts") or {})
+    for uid in tracked:
+        key = str(uid)
+        if uid in missing:
+            omitted_counts[key] = omitted_counts.get(key, 0) + 1
+        elif key in omitted_counts:
+            del omitted_counts[key]
+    if omitted_counts:
+        state["omitted_counts"] = omitted_counts
+    else:
+        state.pop("omitted_counts", None)
     if missing:
+        newly_retired = sorted(uid for uid in missing if omitted_counts.get(str(uid), 0) >= OMITTED_RETIRE_LIMIT)
         logging.warning("Roblox omitted details for %d tracked games: %s", len(missing), sorted(missing))
+        if newly_retired:
+            logging.info("Retiring %d persistently omitted games from future snapshots: %s",
+                         len(newly_retired), newly_retired)
     rows = []
     for universe_id, selection in sorted(tracked.items()):
         game = {**previous.get(universe_id, {}), **details.get(universe_id, {})}
@@ -500,6 +553,7 @@ def collect_snapshot(directory, run_id, tracked, previous, state):
     write_rows(path, rows)
     if discover:
         state["last_discovery"] = day.isoformat()
+    _record_recent_run(state, pending["run_id"])
     del state["pending"]
     save()
     update_reports(directory, research.moment(utc_now()), cooldown=bool(state.get("resume_after")))

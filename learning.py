@@ -9,25 +9,31 @@ from research import age_band, derived_rates, feature_tags, moment, player_band,
 
 # Use the first eligible run starting in this UTC window. This avoids giving games
 # sampled more often extra weight. Missing days never become zero-player days.
-# The 18:17 UTC cron slot falls in this window.
+# Half-hourly cron runs fall in this window.
 WINDOW = ("17:00", "20:00")
 ACTION = r"\b(catch|cast|feed|raise|fish|grow|build|decorate|explore|race|solve|fight|trade|collect|craft|survive|compete|defend|drive|jump)\b"
 REWARD = r"\b(earn|unlock|gain|obtain|win|rewarded with|rewards? include)\b"
 GOAL = r"\b(to unlock|to upgrade|to access|to reach|to buy|to become|to open|in order to)\b"
+BOILERPLATE_PROMO = re.compile(r"join (?:the|our) (?:\S+\s+){0,3}group|free exclusive", re.I)
 
 
 def evidence(description):
     parts = re.split(r"\n+|(?<=[.!?])\s+", description)
-    def excerpt(pattern):
+    def excerpt(pattern, skip_promo=False):
         for part in parts:
+            if skip_promo and BOILERPLATE_PROMO.search(part):
+                continue
             match = re.search(pattern, part, re.I)
             if match and "http" not in part.lower():
                 start = max(0, match.start() - 45)
                 return ("…" if start else "") + part[start:start + 155].strip() + (
                     "…" if len(part) > start + 155 else "")
         return ""
-    return {key: excerpt(pattern) for key, pattern in
-            (("action", ACTION), ("reward", REWARD), ("goal", GOAL))}
+    return {
+        "action": excerpt(ACTION),
+        "reward": excerpt(REWARD, skip_promo=True),
+        "goal": excerpt(GOAL, skip_promo=True),
+    }
 
 
 def daily_sample(rows, day):
@@ -167,7 +173,12 @@ def _previous_breakout_predict(game, totals):
     group, buckets = breakout_groups(game)
     overall = probability(totals, "breakout-all", 0.05)
     baseline = probability(totals, group, overall)
-    estimates = [probability(totals, bucket, baseline) for bucket in buckets]
+    core = buckets[:4]
+    tags = buckets[4:]
+    estimates = [probability(totals, bucket, baseline) for bucket in core]
+    if tags:
+        tag_mean = sum(probability(totals, tag, baseline) for tag in tags) / len(tags)
+        estimates.append(tag_mean)
     return sum(estimates) / len(estimates), baseline
 
 
@@ -388,7 +399,7 @@ def report(state):
               "A game can mention an action and a reward without linking them.", ""]
     rising = defaultdict(list)
     for uid, g in sample.items():
-        if g.get("streak", 0) >= 2 and 0 < g["start"] < 1000:
+        if g.get("streak", 0) >= 2 and 10 <= g["start"] < 1000 and g.get("delta", 0) >= 5:
             rising[g["genre"]].append((uid, g))
     if not rising:
         lines.append("No games meet the sustained-growth rule yet.")
@@ -451,7 +462,7 @@ def refresh(directory, read_rows):
             state["excluded"] = excluded
             changed = True
     if changed:
-        replace_text(path, json.dumps(state, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
+        replace_text(path, json.dumps(state, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
     if state["day"]:
         replace_text(folder / "learning.md", report(state))
 
