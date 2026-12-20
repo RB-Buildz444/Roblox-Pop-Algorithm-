@@ -3443,6 +3443,231 @@
     ],
     "Sports & Racing": [
       {
+        "id": "idea-6d2e5429d19a3fab",
+        "title": "Shooter's Sports Arena",
+        "player_action": "Compete in sports with a瞄准器 (瞄准器)",
+        "design_focus": "Light changes color depending on your aim in sports.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Choose your sport from the eight disciplines.",
+          "systems": "Aiming: Use a瞄准器 (瞄准器) in each sports action for strategic advantage. Unlock advanced aiming systems and sports challenges. Compete in single-player mode or join online matches. Reset scores, player state and timers before the next round.",
+          "return_hook": "Replay offers different sports challenges and aiming strategies.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Choose your sport from the eight disciplines.",
+              "expected": "Light changes color depending on your aim in sports."
+            },
+            {
+              "id": "core-loop",
+              "action": "Compete in sports with a瞄准器 (瞄准器)",
+              "expected": "Aiming: Use a瞄准器 (瞄准器) in each sports action for strategic advantage."
+            },
+            {
+              "id": "location-1",
+              "location": "Sunny Grand Prix",
+              "action": "Travel from spawn to Sunny Grand Prix and try the main activity.",
+              "expected": "Sunny Grand Prix is reachable. Light changes color depending on your aim in sports."
+            },
+            {
+              "id": "location-2",
+              "location": "Dense Forest Circuit",
+              "action": "Travel from spawn to Dense Forest Circuit and try the main activity.",
+              "expected": "Dense Forest Circuit is reachable. Light changes color depending on your aim in sports."
+            },
+            {
+              "id": "location-3",
+              "location": "Cityscape Speedway",
+              "action": "Travel from spawn to Cityscape Speedway and try the main activity.",
+              "expected": "Cityscape Speedway is reachable. Light changes color depending on your aim in sports."
+            }
+          ],
+          "locations": [
+            "Sunny Grand Prix",
+            "Dense Forest Circuit",
+            "Cityscape Speedway"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 128,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "A grassy, grassy, grassy arena with various starting blocks and lanes."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Choose your sport from the eight disciplines.",
+            "systems": "Aiming: Use a瞄准器 (瞄准器) in each sports action for strategic advantage. Unlock advanced aiming systems and sports challenges. Compete in single-player mode or join online matches. Reset scores, player state and timers before the next round.",
+            "return_hook": "Replay offers different sports challenges and aiming strategies.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Choose your sport from the eight disciplines.",
+                "expected": "Light changes color depending on your aim in sports."
+              },
+              {
+                "id": "core-loop",
+                "action": "Compete in sports with a瞄准器 (瞄准器)",
+                "expected": "Aiming: Use a瞄准器 (瞄准器) in each sports action for strategic advantage."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Sunny Grand Prix",
+              "Dense Forest Circuit",
+              "Cityscape Speedway"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 128,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "A grassy, grassy, grassy arena with various starting blocks and lanes."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Sunny Grand Prix",
+                "action": "Travel from spawn to Sunny Grand Prix and try the main activity.",
+                "expected": "Sunny Grand Prix is reachable. Light changes color depending on your aim in sports."
+              },
+              {
+                "id": "location-2",
+                "location": "Dense Forest Circuit",
+                "action": "Travel from spawn to Dense Forest Circuit and try the main activity.",
+                "expected": "Dense Forest Circuit is reachable. Light changes color depending on your aim in sports."
+              },
+              {
+                "id": "location-3",
+                "location": "Cityscape Speedway",
+                "action": "Travel from spawn to Cityscape Speedway and try the main activity.",
+                "expected": "Cityscape Speedway is reachable. Light changes color depending on your aim in sports."
+              }
+            ]
+          },
+          "release_content": "Sunny Grand Prix, Dense Forest Circuit, Cityscape Speedway. A grassy, grassy, grassy arena with various starting blocks and lanes.",
+          "playtest": "Choose your sport from the eight disciplines. Compete in sports with a瞄准器 (瞄准器) Light changes color depending on your aim in sports. Replay offers different sports challenges and aiming strategies."
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          6035872082,
+          6190071862,
+          7015341259,
+          7076793942,
+          7931158824,
+          8824087733,
+          10763804431,
+          10764885410,
+          10775229467,
+          10775238060
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.8751,
+          "avg_visits_per_day": 2205129.25,
+          "sources_with_rates": 10
+        },
+        "evidence": {
+          "6035872082": "2026-12-20T09:12:14+00:00",
+          "6190071862": "2026-12-20T09:12:14+00:00",
+          "7015341259": "2026-12-20T09:12:14+00:00",
+          "7076793942": "2026-12-20T09:12:14+00:00",
+          "7931158824": "2026-12-20T09:12:17+00:00",
+          "8824087733": "2026-12-20T09:12:17+00:00",
+          "10763804431": "2026-12-20T09:12:21+00:00",
+          "10764885410": "2026-12-20T09:12:24+00:00",
+          "10775229467": "2026-12-20T09:12:31+00:00",
+          "10775238060": "2026-12-20T09:12:31+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 9,
+          "watchlist_sources": 0,
+          "visual": {
+            "industrial": 2,
+            "cyberpunk": 1,
+            "corridor": 1,
+            "ice": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "city": 1,
+              "corridor": 1,
+              "cyberpunk": 1,
+              "ice": 1
+            },
+            "layout": {
+              "action": 1,
+              "central": 1,
+              "symmetrical": 1
+            },
+            "buildings": {
+              "ice floor": 1,
+              "ice wall": 1,
+              "industrial": 1,
+              "metal": 1
+            },
+            "characters": {
+              "abstract": 1,
+              "gun-wielding figure": 1,
+              "red": 1,
+              "red figure": 1
+            },
+            "ui": {
+              "gun icon": 1
+            },
+            "art_style": {
+              "cartoon": 1
+            },
+            "colors": {
+              "blue": 1,
+              "gold": 1,
+              "red": 1,
+              "white": 1
+            },
+            "terrain": {
+              "blue ground": 1,
+              "flat": 1,
+              "ice": 1,
+              "industrial": 1
+            },
+            "lighting": {
+              "bright": 1,
+              "cold": 1,
+              "dynamic": 1,
+              "frosty": 1
+            },
+            "architecture": {
+              "corridor": 1,
+              "icy": 1,
+              "industrial": 1,
+              "metal": 1
+            },
+            "environmental_density": {
+              "moderate": 1
+            }
+          }
+        },
+        "primary_mechanic": "sports",
+        "crossover": {
+          "genre": "Shooter",
+          "mechanic": "aiming"
+        },
+        "cosmetic_option": "Earn sports-specific gear and shooting equipment.",
+        "scores": {
+          "originality": 73,
+          "player_demand": 71,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 75
+        },
+        "rank_score": 0.7646,
+        "generated_at_utc": "2026-12-20T09:12:41+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-709d9595736949c3",
         "title": "Athlete's Ultimate League",
         "player_action": "Participate in a multi-sport event with 2 players per team.",
