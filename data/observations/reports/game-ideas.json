@@ -1705,6 +1705,227 @@
     ],
     "Roleplay & Avatar Sim": [
       {
+        "id": "idea-787209ba60729f14",
+        "title": "Glowing Lava Heights",
+        "player_action": "Navigate the fiery landscape",
+        "design_focus": "Glowing lava flows as you ascend the heights.",
+        "design": {
+          "kind": "open_ended",
+          "opening": "Ascend the glowing heights above the lava valley.",
+          "systems": "Unlock a map of the landscape that outlines the various glowing heights. Unlock new abilities and gather more knowledge about the glowing heights. Discuss with other players about reaching the highest glowing heights. Keep all spaces freely accessible. Participation is optional.",
+          "return_hook": "The layout of the landscape changes as you explore different heights.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Ascend the glowing heights above the lava valley.",
+              "expected": "Glowing lava flows as you ascend the heights."
+            },
+            {
+              "id": "core-loop",
+              "action": "Navigate the fiery landscape",
+              "expected": "Unlock a map of the landscape that outlines the various glowing heights."
+            },
+            {
+              "id": "location-1",
+              "location": "Lava Ledge",
+              "action": "Travel from spawn to Lava Ledge and try the main activity.",
+              "expected": "Lava Ledge is reachable. Glowing lava flows as you ascend the heights."
+            },
+            {
+              "id": "location-2",
+              "location": "Glowing Cliff",
+              "action": "Travel from spawn to Glowing Cliff and try the main activity.",
+              "expected": "Glowing Cliff is reachable. Glowing lava flows as you ascend the heights."
+            },
+            {
+              "id": "location-3",
+              "location": "Cursed Volcano",
+              "action": "Travel from spawn to Cursed Volcano and try the main activity.",
+              "expected": "Cursed Volcano is reachable. Glowing lava flows as you ascend the heights."
+            }
+          ],
+          "locations": [
+            "Lava Ledge",
+            "Glowing Cliff",
+            "Cursed Volcano"
+          ],
+          "world_shape": {
+            "shape": "open_world",
+            "size_x": 512,
+            "size_z": 512,
+            "max_height_studs": 64,
+            "terrain": "A炽and, rocky terrain with glowing lava flows and pathways."
+          },
+          "mechanics": {
+            "kind": "open_ended",
+            "opening": "Ascend the glowing heights above the lava valley.",
+            "systems": "Unlock a map of the landscape that outlines the various glowing heights. Unlock new abilities and gather more knowledge about the glowing heights. Discuss with other players about reaching the highest glowing heights. Keep all spaces freely accessible. Participation is optional.",
+            "return_hook": "The layout of the landscape changes as you explore different heights.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Ascend the glowing heights above the lava valley.",
+                "expected": "Glowing lava flows as you ascend the heights."
+              },
+              {
+                "id": "core-loop",
+                "action": "Navigate the fiery landscape",
+                "expected": "Unlock a map of the landscape that outlines the various glowing heights."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Lava Ledge",
+              "Glowing Cliff",
+              "Cursed Volcano"
+            ],
+            "world_shape": {
+              "shape": "open_world",
+              "size_x": 512,
+              "size_z": 512,
+              "max_height_studs": 64,
+              "terrain": "A炽and, rocky terrain with glowing lava flows and pathways."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Lava Ledge",
+                "action": "Travel from spawn to Lava Ledge and try the main activity.",
+                "expected": "Lava Ledge is reachable. Glowing lava flows as you ascend the heights."
+              },
+              {
+                "id": "location-2",
+                "location": "Glowing Cliff",
+                "action": "Travel from spawn to Glowing Cliff and try the main activity.",
+                "expected": "Glowing Cliff is reachable. Glowing lava flows as you ascend the heights."
+              },
+              {
+                "id": "location-3",
+                "location": "Cursed Volcano",
+                "action": "Travel from spawn to Cursed Volcano and try the main activity.",
+                "expected": "Cursed Volcano is reachable. Glowing lava flows as you ascend the heights."
+              }
+            ]
+          },
+          "release_content": "Lava Ledge, Glowing Cliff, Cursed Volcano. A炽and, rocky terrain with glowing lava flows and pathways.",
+          "playtest": "Ascend the glowing heights above the lava valley. Navigate the fiery landscape Glowing lava flows as you ascend the heights. The layout of the landscape changes as you explore different heights."
+        },
+        "buildability": "shared",
+        "build_note": "Use the open_world preset and three locations.",
+        "source_universe_ids": [
+          140733710,
+          1686885941,
+          5203828273
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.8799,
+          "avg_visits_per_day": 15758423.75,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "140733710": "2026-12-20T12:06:34+00:00",
+          "1686885941": "2026-12-20T12:06:37+00:00",
+          "5203828273": "2026-12-20T12:06:41+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 1,
+          "visual": {
+            "none": 2,
+            "urban": 2,
+            "futuristic": 1,
+            "cyberpunk": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "urban": 2,
+              "cyberpunk": 1,
+              "fall": 1,
+              "futuristic": 1
+            },
+            "layout": {
+              "centered": 2,
+              "central": 1,
+              "collage": 1,
+              "crowded": 1
+            },
+            "buildings": {
+              "none": 2,
+              "daycare": 1,
+              "pizza shop": 1,
+              "storefront": 1
+            },
+            "characters": {
+              "female": 2,
+              "bear": 1,
+              "cartoon": 1,
+              "cat ears": 1
+            },
+            "ui": {
+              "text": 3,
+              "logo": 2,
+              "none": 1,
+              "ribbon": 1
+            },
+            "text": {
+              "brookhaven": 1,
+              "daycare": 1,
+              "grand opening": 1,
+              "rp": 1
+            },
+            "art_style": {
+              "cartoon": 3,
+              "digital": 2
+            },
+            "colors": {
+              "green": 3,
+              "blue": 2,
+              "pink": 2,
+              "red": 2
+            },
+            "terrain": {
+              "ground": 3,
+              "floor": 1,
+              "ice": 1,
+              "leaves": 1
+            },
+            "lighting": {
+              "bright": 2,
+              "glowing": 2,
+              "clear": 1,
+              "cold": 1
+            },
+            "architecture": {
+              "none": 2,
+              "daycare": 1,
+              "pizza shop": 1,
+              "storefront": 1
+            },
+            "environmental_density": {
+              "moderate": 3,
+              "dense": 1,
+              "sparse": 1
+            }
+          }
+        },
+        "primary_mechanic": "exploring",
+        "crossover": null,
+        "cosmetic_option": "Earn a special badge for reaching the glowing heights.",
+        "scores": {
+          "originality": 78,
+          "player_demand": 64,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.8341,
+        "generated_at_utc": "2026-12-20T12:07:10+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-e7ead574bf7af0c7",
         "title": "Cyberpunk Restaurant",
         "player_action": "Explore the Cyberpunk Restaurant and uncover its mysteries",
