@@ -400,6 +400,198 @@
     ],
     "Obby & Platformer": [
       {
+        "id": "idea-0b649f11365bba82",
+        "title": "The Dark Caverns",
+        "player_action": "Find and escape from the dark caverns",
+        "design_focus": "The caverns glow dimly",
+        "design": {
+          "kind": "progression",
+          "opening": "Enter the shadowed depths",
+          "systems": "Use light sources to guide you Unlock new abilities to escape Chat with an NPC for advice",
+          "return_hook": "Visibility changes due to lighting",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Enter the shadowed depths",
+              "expected": "The caverns glow dimly"
+            },
+            {
+              "id": "core-loop",
+              "action": "Find and escape from the dark caverns",
+              "expected": "Use light sources to guide you"
+            },
+            {
+              "id": "location-1",
+              "location": "The Dark Entrance",
+              "action": "Travel from spawn to The Dark Entrance and try the main activity.",
+              "expected": "The Dark Entrance is reachable. The caverns glow dimly"
+            },
+            {
+              "id": "location-2",
+              "location": "The Glowing Cave",
+              "action": "Travel from spawn to The Glowing Cave and try the main activity.",
+              "expected": "The Glowing Cave is reachable. The caverns glow dimly"
+            },
+            {
+              "id": "location-3",
+              "location": "The Echo Chamber",
+              "action": "Travel from spawn to The Echo Chamber and try the main activity.",
+              "expected": "The Echo Chamber is reachable. The caverns glow dimly"
+            }
+          ],
+          "locations": [
+            "The Dark Entrance",
+            "The Glowing Cave",
+            "The Echo Chamber"
+          ],
+          "world_shape": {
+            "shape": "depot",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A vast, shadowy cave with narrow paths"
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Enter the shadowed depths",
+            "systems": "Use light sources to guide you Unlock new abilities to escape Chat with an NPC for advice",
+            "return_hook": "Visibility changes due to lighting",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Enter the shadowed depths",
+                "expected": "The caverns glow dimly"
+              },
+              {
+                "id": "core-loop",
+                "action": "Find and escape from the dark caverns",
+                "expected": "Use light sources to guide you"
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "The Dark Entrance",
+              "The Glowing Cave",
+              "The Echo Chamber"
+            ],
+            "world_shape": {
+              "shape": "depot",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A vast, shadowy cave with narrow paths"
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "The Dark Entrance",
+                "action": "Travel from spawn to The Dark Entrance and try the main activity.",
+                "expected": "The Dark Entrance is reachable. The caverns glow dimly"
+              },
+              {
+                "id": "location-2",
+                "location": "The Glowing Cave",
+                "action": "Travel from spawn to The Glowing Cave and try the main activity.",
+                "expected": "The Glowing Cave is reachable. The caverns glow dimly"
+              },
+              {
+                "id": "location-3",
+                "location": "The Echo Chamber",
+                "action": "Travel from spawn to The Echo Chamber and try the main activity.",
+                "expected": "The Echo Chamber is reachable. The caverns glow dimly"
+              }
+            ]
+          },
+          "release_content": "The Dark Entrance, The Glowing Cave, The Echo Chamber. A vast, shadowy cave with narrow paths",
+          "playtest": "Enter the shadowed depths Find and escape from the dark caverns The caverns glow dimly Visibility changes due to lighting"
+        },
+        "buildability": "shared",
+        "build_note": "Use the depot preset and three locations.",
+        "source_universe_ids": [
+          2781888563,
+          3310460039,
+          3502524667
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.6497,
+          "avg_visits_per_day": 1123662.88,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "2781888563": "2026-12-20T13:54:17+00:00",
+          "3310460039": "2026-12-20T13:54:17+00:00",
+          "3502524667": "2026-12-20T13:54:20+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 2,
+          "watchlist_sources": 0,
+          "visual": {
+            "indoor": 1,
+            "living room": 1,
+            "fireplace": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "indoor": 1,
+              "living room": 1
+            },
+            "layout": {
+              "central": 1,
+              "focal point": 1
+            },
+            "buildings": {
+              "fireplace": 1
+            },
+            "characters": {
+              "old man": 1
+            },
+            "ui": {
+              "play button": 1
+            },
+            "text": {
+              "play": 1
+            },
+            "art_style": {
+              "cartoon": 1
+            },
+            "colors": {
+              "brown": 1,
+              "orange": 1,
+              "purple": 1
+            },
+            "terrain": {
+              "floor": 1
+            },
+            "lighting": {
+              "cozy": 1,
+              "warm": 1
+            },
+            "architecture": {
+              "furnace": 1
+            },
+            "environmental_density": {
+              "moderate": 1
+            }
+          }
+        },
+        "primary_mechanic": "survival",
+        "crossover": null,
+        "cosmetic_option": "Cavern exploration pack",
+        "scores": {
+          "originality": 71,
+          "player_demand": 59,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 20,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7177,
+        "generated_at_utc": "2026-12-20T13:54:50+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-4e8ea7eca5f08272",
         "title": "Crystal Speedway",
         "player_action": "Race in a looped track filled with precious crystals.",
