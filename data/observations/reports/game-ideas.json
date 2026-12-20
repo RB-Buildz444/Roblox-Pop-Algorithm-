@@ -4899,111 +4899,111 @@
     ],
     "Entertainment": [
       {
-        "id": "idea-629f0ed6b975aea7",
-        "title": "Basketball Bats Arena",
-        "player_action": "Choose how many rounds you want to play",
-        "design_focus": "A glowing basketball hoop lights up when you make a goal.",
+        "id": "idea-134d051885751264",
+        "title": "Mega Bounce Arena",
+        "player_action": "Launch balls through beams",
+        "design_focus": "Ball bounces on beams, beams glow with color",
         "design": {
           "kind": "rounds",
-          "opening": "Start in the spacious, well-lit arena with an polished basketball court.",
-          "systems": "Each round is a turn where you dribble, shoot, and score. The round ends when you make a goal or time runs. Unlock new players and upgrade your skills. Compete in basketball challenges against friends or strangers. Reset scores, player state and timers before the next round.",
-          "return_hook": "Try different shooting styles and defensive strategies.",
+          "opening": "Choose ball colors, set launch points",
+          "systems": "Round timer triggers action, beams change height, ball impact resets Increase height, build more beams, select harder balls Team up for higher beams, share colored balls Reset scores, player state and timers before the next round.",
+          "return_hook": "Change in beam's height, different balls available",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Start in the spacious, well-lit arena with an polished basketball court.",
-              "expected": "A glowing basketball hoop lights up when you make a goal."
+              "action": "Choose ball colors, set launch points",
+              "expected": "Ball bounces on beams, beams glow with color"
             },
             {
               "id": "core-loop",
-              "action": "Choose how many rounds you want to play",
-              "expected": "Each round is a turn where you dribble, shoot, and score. The round ends when you make a goal or time runs."
+              "action": "Launch balls through beams",
+              "expected": "Round timer triggers action, beams change height, ball impact resets"
             },
             {
               "id": "location-1",
-              "location": "The Slam Dunk Arena",
-              "action": "Travel from spawn to The Slam Dunk Arena and try the main activity.",
-              "expected": "The Slam Dunk Arena is reachable. A glowing basketball hoop lights up when you make a goal."
+              "location": "Skytop Arena",
+              "action": "Travel from spawn to Skytop Arena and try the main activity.",
+              "expected": "Skytop Arena is reachable. Ball bounces on beams, beams glow with color"
             },
             {
               "id": "location-2",
-              "location": "The Basketball Brawl",
-              "action": "Travel from spawn to The Basketball Brawl and try the main activity.",
-              "expected": "The Basketball Brawl is reachable. A glowing basketball hoop lights up when you make a goal."
+              "location": "MegaBounce Tower",
+              "action": "Travel from spawn to MegaBounce Tower and try the main activity.",
+              "expected": "MegaBounce Tower is reachable. Ball bounces on beams, beams glow with color"
             },
             {
               "id": "location-3",
-              "location": "The Slam Dunk Stunt",
-              "action": "Travel from spawn to The Slam Dunk Stunt and try the main activity.",
-              "expected": "The Slam Dunk Stunt is reachable. A glowing basketball hoop lights up when you make a goal."
+              "location": "MegaBounce Plaza",
+              "action": "Travel from spawn to MegaBounce Plaza and try the main activity.",
+              "expected": "MegaBounce Plaza is reachable. Ball bounces on beams, beams glow with color"
             }
           ],
           "locations": [
-            "The Slam Dunk Arena",
-            "The Basketball Brawl",
-            "The Slam Dunk Stunt"
+            "Skytop Arena",
+            "MegaBounce Tower",
+            "MegaBounce Plaza"
           ],
           "world_shape": {
             "shape": "arena",
             "size_x": 128,
             "size_z": 128,
             "max_height_studs": 16,
-            "terrain": "The arena has a polished hardwood court and large windows."
+            "terrain": "High platforms with paths, colored beams, floating platforms"
           },
           "mechanics": {
             "kind": "rounds",
-            "opening": "Start in the spacious, well-lit arena with an polished basketball court.",
-            "systems": "Each round is a turn where you dribble, shoot, and score. The round ends when you make a goal or time runs. Unlock new players and upgrade your skills. Compete in basketball challenges against friends or strangers. Reset scores, player state and timers before the next round.",
-            "return_hook": "Try different shooting styles and defensive strategies.",
+            "opening": "Choose ball colors, set launch points",
+            "systems": "Round timer triggers action, beams change height, ball impact resets Increase height, build more beams, select harder balls Team up for higher beams, share colored balls Reset scores, player state and timers before the next round.",
+            "return_hook": "Change in beam's height, different balls available",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Start in the spacious, well-lit arena with an polished basketball court.",
-                "expected": "A glowing basketball hoop lights up when you make a goal."
+                "action": "Choose ball colors, set launch points",
+                "expected": "Ball bounces on beams, beams glow with color"
               },
               {
                 "id": "core-loop",
-                "action": "Choose how many rounds you want to play",
-                "expected": "Each round is a turn where you dribble, shoot, and score. The round ends when you make a goal or time runs."
+                "action": "Launch balls through beams",
+                "expected": "Round timer triggers action, beams change height, ball impact resets"
               }
             ]
           },
           "terrain": {
             "locations": [
-              "The Slam Dunk Arena",
-              "The Basketball Brawl",
-              "The Slam Dunk Stunt"
+              "Skytop Arena",
+              "MegaBounce Tower",
+              "MegaBounce Plaza"
             ],
             "world_shape": {
               "shape": "arena",
               "size_x": 128,
               "size_z": 128,
               "max_height_studs": 16,
-              "terrain": "The arena has a polished hardwood court and large windows."
+              "terrain": "High platforms with paths, colored beams, floating platforms"
             },
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "The Slam Dunk Arena",
-                "action": "Travel from spawn to The Slam Dunk Arena and try the main activity.",
-                "expected": "The Slam Dunk Arena is reachable. A glowing basketball hoop lights up when you make a goal."
+                "location": "Skytop Arena",
+                "action": "Travel from spawn to Skytop Arena and try the main activity.",
+                "expected": "Skytop Arena is reachable. Ball bounces on beams, beams glow with color"
               },
               {
                 "id": "location-2",
-                "location": "The Basketball Brawl",
-                "action": "Travel from spawn to The Basketball Brawl and try the main activity.",
-                "expected": "The Basketball Brawl is reachable. A glowing basketball hoop lights up when you make a goal."
+                "location": "MegaBounce Tower",
+                "action": "Travel from spawn to MegaBounce Tower and try the main activity.",
+                "expected": "MegaBounce Tower is reachable. Ball bounces on beams, beams glow with color"
               },
               {
                 "id": "location-3",
-                "location": "The Slam Dunk Stunt",
-                "action": "Travel from spawn to The Slam Dunk Stunt and try the main activity.",
-                "expected": "The Slam Dunk Stunt is reachable. A glowing basketball hoop lights up when you make a goal."
+                "location": "MegaBounce Plaza",
+                "action": "Travel from spawn to MegaBounce Plaza and try the main activity.",
+                "expected": "MegaBounce Plaza is reachable. Ball bounces on beams, beams glow with color"
               }
             ]
           },
-          "release_content": "The Slam Dunk Arena, The Basketball Brawl, The Slam Dunk Stunt. The arena has a polished hardwood court and large windows.",
-          "playtest": "Start in the spacious, well-lit arena with an polished basketball court. Choose how many rounds you want to play A glowing basketball hoop lights up when you make a goal. Try different shooting styles and defensive strategies."
+          "release_content": "Skytop Arena, MegaBounce Tower, MegaBounce Plaza. High platforms with paths, colored beams, floating platforms",
+          "playtest": "Choose ball colors, set launch points Launch balls through beams Ball bounces on beams, beams glow with color Change in beam's height, different balls available"
         },
         "buildability": "shared",
         "build_note": "Use the arena preset and three locations.",
@@ -5012,11 +5012,11 @@
         ],
         "source_health": {
           "avg_like_ratio": 0.7485,
-          "avg_visits_per_day": 36474.52,
+          "avg_visits_per_day": 36537.08,
           "sources_with_rates": 1
         },
         "evidence": {
-          "10778905805": "2026-12-19T22:01:16+00:00"
+          "10778905805": "2026-12-20T21:48:12+00:00"
         },
         "research_signals": {
           "growing_sources": 0,
@@ -5024,9 +5024,9 @@
         },
         "primary_mechanic": "rounds",
         "crossover": null,
-        "cosmetic_option": "Unlock exclusive basketball gear and accessories.",
+        "cosmetic_option": "Enhanced ball effects, new beam designs",
         "scores": {
-          "originality": 74,
+          "originality": 80,
           "player_demand": 42,
           "replayability": 90,
           "progression": 90,
@@ -5034,8 +5034,8 @@
           "monetization": 15,
           "buildability": 100
         },
-        "rank_score": 0.7463,
-        "generated_at_utc": "2026-12-19T22:01:20+00:00",
+        "rank_score": 0.7595,
+        "generated_at_utc": "2026-12-20T21:48:16+00:00",
         "generator": "qwen2.5vl:3b"
       },
       {
@@ -5182,6 +5182,146 @@
         },
         "rank_score": 0.8013,
         "generated_at_utc": "2026-12-17T01:21:17+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
+        "id": "idea-629f0ed6b975aea7",
+        "title": "Basketball Bats Arena",
+        "player_action": "Choose how many rounds you want to play",
+        "design_focus": "A glowing basketball hoop lights up when you make a goal.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Start in the spacious, well-lit arena with an polished basketball court.",
+          "systems": "Each round is a turn where you dribble, shoot, and score. The round ends when you make a goal or time runs. Unlock new players and upgrade your skills. Compete in basketball challenges against friends or strangers. Reset scores, player state and timers before the next round.",
+          "return_hook": "Try different shooting styles and defensive strategies.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Start in the spacious, well-lit arena with an polished basketball court.",
+              "expected": "A glowing basketball hoop lights up when you make a goal."
+            },
+            {
+              "id": "core-loop",
+              "action": "Choose how many rounds you want to play",
+              "expected": "Each round is a turn where you dribble, shoot, and score. The round ends when you make a goal or time runs."
+            },
+            {
+              "id": "location-1",
+              "location": "The Slam Dunk Arena",
+              "action": "Travel from spawn to The Slam Dunk Arena and try the main activity.",
+              "expected": "The Slam Dunk Arena is reachable. A glowing basketball hoop lights up when you make a goal."
+            },
+            {
+              "id": "location-2",
+              "location": "The Basketball Brawl",
+              "action": "Travel from spawn to The Basketball Brawl and try the main activity.",
+              "expected": "The Basketball Brawl is reachable. A glowing basketball hoop lights up when you make a goal."
+            },
+            {
+              "id": "location-3",
+              "location": "The Slam Dunk Stunt",
+              "action": "Travel from spawn to The Slam Dunk Stunt and try the main activity.",
+              "expected": "The Slam Dunk Stunt is reachable. A glowing basketball hoop lights up when you make a goal."
+            }
+          ],
+          "locations": [
+            "The Slam Dunk Arena",
+            "The Basketball Brawl",
+            "The Slam Dunk Stunt"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 128,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "The arena has a polished hardwood court and large windows."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Start in the spacious, well-lit arena with an polished basketball court.",
+            "systems": "Each round is a turn where you dribble, shoot, and score. The round ends when you make a goal or time runs. Unlock new players and upgrade your skills. Compete in basketball challenges against friends or strangers. Reset scores, player state and timers before the next round.",
+            "return_hook": "Try different shooting styles and defensive strategies.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Start in the spacious, well-lit arena with an polished basketball court.",
+                "expected": "A glowing basketball hoop lights up when you make a goal."
+              },
+              {
+                "id": "core-loop",
+                "action": "Choose how many rounds you want to play",
+                "expected": "Each round is a turn where you dribble, shoot, and score. The round ends when you make a goal or time runs."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "The Slam Dunk Arena",
+              "The Basketball Brawl",
+              "The Slam Dunk Stunt"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 128,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "The arena has a polished hardwood court and large windows."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "The Slam Dunk Arena",
+                "action": "Travel from spawn to The Slam Dunk Arena and try the main activity.",
+                "expected": "The Slam Dunk Arena is reachable. A glowing basketball hoop lights up when you make a goal."
+              },
+              {
+                "id": "location-2",
+                "location": "The Basketball Brawl",
+                "action": "Travel from spawn to The Basketball Brawl and try the main activity.",
+                "expected": "The Basketball Brawl is reachable. A glowing basketball hoop lights up when you make a goal."
+              },
+              {
+                "id": "location-3",
+                "location": "The Slam Dunk Stunt",
+                "action": "Travel from spawn to The Slam Dunk Stunt and try the main activity.",
+                "expected": "The Slam Dunk Stunt is reachable. A glowing basketball hoop lights up when you make a goal."
+              }
+            ]
+          },
+          "release_content": "The Slam Dunk Arena, The Basketball Brawl, The Slam Dunk Stunt. The arena has a polished hardwood court and large windows.",
+          "playtest": "Start in the spacious, well-lit arena with an polished basketball court. Choose how many rounds you want to play A glowing basketball hoop lights up when you make a goal. Try different shooting styles and defensive strategies."
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          10778905805
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.7485,
+          "avg_visits_per_day": 36474.52,
+          "sources_with_rates": 1
+        },
+        "evidence": {
+          "10778905805": "2026-12-19T22:01:16+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "rounds",
+        "crossover": null,
+        "cosmetic_option": "Unlock exclusive basketball gear and accessories.",
+        "scores": {
+          "originality": 74,
+          "player_demand": 42,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7463,
+        "generated_at_utc": "2026-12-19T22:01:20+00:00",
         "generator": "qwen2.5vl:3b"
       }
     ],
