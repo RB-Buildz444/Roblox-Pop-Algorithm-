@@ -400,195 +400,151 @@
     ],
     "Obby & Platformer": [
       {
-        "id": "idea-0b649f11365bba82",
-        "title": "The Dark Caverns",
-        "player_action": "Find and escape from the dark caverns",
-        "design_focus": "The caverns glow dimly",
+        "id": "idea-025cfd2f0bee21c6",
+        "title": "Dynamic Obstacle Arena",
+        "player_action": "Navigate through rapidly changing obstacles.",
+        "design_focus": "Obstacles glow brighter when approached.",
         "design": {
           "kind": "progression",
-          "opening": "Enter the shadowed depths",
-          "systems": "Use light sources to guide you Unlock new abilities to escape Chat with an NPC for advice",
-          "return_hook": "Visibility changes due to lighting",
+          "opening": "Enter the arena and begin your journey.",
+          "systems": "Obstacles shift and change based on player's proximity and actions. Unlock special abilities and faster obstacle clearing. Compete with friends in a split-screen multiplayer mode.",
+          "return_hook": "Watch how the obstacles reposition to challenge you differently.",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Enter the shadowed depths",
-              "expected": "The caverns glow dimly"
+              "action": "Enter the arena and begin your journey.",
+              "expected": "Obstacles glow brighter when approached."
             },
             {
               "id": "core-loop",
-              "action": "Find and escape from the dark caverns",
-              "expected": "Use light sources to guide you"
+              "action": "Navigate through rapidly changing obstacles.",
+              "expected": "Obstacles shift and change based on player's proximity and actions."
             },
             {
               "id": "location-1",
-              "location": "The Dark Entrance",
-              "action": "Travel from spawn to The Dark Entrance and try the main activity.",
-              "expected": "The Dark Entrance is reachable. The caverns glow dimly"
+              "location": "The Start Zone",
+              "action": "Travel from spawn to The Start Zone and try the main activity.",
+              "expected": "The Start Zone is reachable. Obstacles glow brighter when approached."
             },
             {
               "id": "location-2",
-              "location": "The Glowing Cave",
-              "action": "Travel from spawn to The Glowing Cave and try the main activity.",
-              "expected": "The Glowing Cave is reachable. The caverns glow dimly"
+              "location": "The Convergence Point",
+              "action": "Travel from spawn to The Convergence Point and try the main activity.",
+              "expected": "The Convergence Point is reachable. Obstacles glow brighter when approached."
             },
             {
               "id": "location-3",
-              "location": "The Echo Chamber",
-              "action": "Travel from spawn to The Echo Chamber and try the main activity.",
-              "expected": "The Echo Chamber is reachable. The caverns glow dimly"
+              "location": "The Exit Zone",
+              "action": "Travel from spawn to The Exit Zone and try the main activity.",
+              "expected": "The Exit Zone is reachable. Obstacles glow brighter when approached."
             }
           ],
           "locations": [
-            "The Dark Entrance",
-            "The Glowing Cave",
-            "The Echo Chamber"
+            "The Start Zone",
+            "The Convergence Point",
+            "The Exit Zone"
           ],
           "world_shape": {
-            "shape": "depot",
-            "size_x": 384,
-            "size_z": 384,
+            "shape": "linear_course",
+            "size_x": 480,
+            "size_z": 64,
             "max_height_studs": 48,
-            "terrain": "A vast, shadowy cave with narrow paths"
+            "terrain": "An expansive stadium with dynamic lighting."
           },
           "mechanics": {
             "kind": "progression",
-            "opening": "Enter the shadowed depths",
-            "systems": "Use light sources to guide you Unlock new abilities to escape Chat with an NPC for advice",
-            "return_hook": "Visibility changes due to lighting",
+            "opening": "Enter the arena and begin your journey.",
+            "systems": "Obstacles shift and change based on player's proximity and actions. Unlock special abilities and faster obstacle clearing. Compete with friends in a split-screen multiplayer mode.",
+            "return_hook": "Watch how the obstacles reposition to challenge you differently.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Enter the shadowed depths",
-                "expected": "The caverns glow dimly"
+                "action": "Enter the arena and begin your journey.",
+                "expected": "Obstacles glow brighter when approached."
               },
               {
                 "id": "core-loop",
-                "action": "Find and escape from the dark caverns",
-                "expected": "Use light sources to guide you"
+                "action": "Navigate through rapidly changing obstacles.",
+                "expected": "Obstacles shift and change based on player's proximity and actions."
               }
             ]
           },
           "terrain": {
             "locations": [
-              "The Dark Entrance",
-              "The Glowing Cave",
-              "The Echo Chamber"
+              "The Start Zone",
+              "The Convergence Point",
+              "The Exit Zone"
             ],
             "world_shape": {
-              "shape": "depot",
-              "size_x": 384,
-              "size_z": 384,
+              "shape": "linear_course",
+              "size_x": 480,
+              "size_z": 64,
               "max_height_studs": 48,
-              "terrain": "A vast, shadowy cave with narrow paths"
+              "terrain": "An expansive stadium with dynamic lighting."
             },
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "The Dark Entrance",
-                "action": "Travel from spawn to The Dark Entrance and try the main activity.",
-                "expected": "The Dark Entrance is reachable. The caverns glow dimly"
+                "location": "The Start Zone",
+                "action": "Travel from spawn to The Start Zone and try the main activity.",
+                "expected": "The Start Zone is reachable. Obstacles glow brighter when approached."
               },
               {
                 "id": "location-2",
-                "location": "The Glowing Cave",
-                "action": "Travel from spawn to The Glowing Cave and try the main activity.",
-                "expected": "The Glowing Cave is reachable. The caverns glow dimly"
+                "location": "The Convergence Point",
+                "action": "Travel from spawn to The Convergence Point and try the main activity.",
+                "expected": "The Convergence Point is reachable. Obstacles glow brighter when approached."
               },
               {
                 "id": "location-3",
-                "location": "The Echo Chamber",
-                "action": "Travel from spawn to The Echo Chamber and try the main activity.",
-                "expected": "The Echo Chamber is reachable. The caverns glow dimly"
+                "location": "The Exit Zone",
+                "action": "Travel from spawn to The Exit Zone and try the main activity.",
+                "expected": "The Exit Zone is reachable. Obstacles glow brighter when approached."
               }
             ]
           },
-          "release_content": "The Dark Entrance, The Glowing Cave, The Echo Chamber. A vast, shadowy cave with narrow paths",
-          "playtest": "Enter the shadowed depths Find and escape from the dark caverns The caverns glow dimly Visibility changes due to lighting"
+          "release_content": "The Start Zone, The Convergence Point, The Exit Zone. An expansive stadium with dynamic lighting.",
+          "playtest": "Enter the arena and begin your journey. Navigate through rapidly changing obstacles. Obstacles glow brighter when approached. Watch how the obstacles reposition to challenge you differently."
         },
         "buildability": "shared",
-        "build_note": "Use the depot preset and three locations.",
+        "build_note": "Use the linear_course preset and three locations.",
         "source_universe_ids": [
+          703124385,
           2781888563,
-          3310460039,
-          3502524667
+          4227209361,
+          10308844888,
+          10743152171
         ],
         "source_health": {
-          "avg_like_ratio": 0.6497,
-          "avg_visits_per_day": 1123662.88,
-          "sources_with_rates": 3
+          "avg_like_ratio": 0.7541,
+          "avg_visits_per_day": 2029455.58,
+          "sources_with_rates": 5
         },
         "evidence": {
-          "2781888563": "2026-12-20T13:54:17+00:00",
-          "3310460039": "2026-12-20T13:54:17+00:00",
-          "3502524667": "2026-12-20T13:54:20+00:00"
+          "703124385": "2026-12-21T20:41:28+00:00",
+          "2781888563": "2026-12-21T20:41:32+00:00",
+          "4227209361": "2026-12-21T20:41:35+00:00",
+          "10308844888": "2026-12-21T20:41:45+00:00",
+          "10743152171": "2026-12-21T20:41:48+00:00"
         },
         "research_signals": {
           "growing_sources": 2,
-          "watchlist_sources": 0,
-          "visual": {
-            "indoor": 1,
-            "living room": 1,
-            "fireplace": 1
-          },
-          "visual_categories": {
-            "setting": {
-              "indoor": 1,
-              "living room": 1
-            },
-            "layout": {
-              "central": 1,
-              "focal point": 1
-            },
-            "buildings": {
-              "fireplace": 1
-            },
-            "characters": {
-              "old man": 1
-            },
-            "ui": {
-              "play button": 1
-            },
-            "text": {
-              "play": 1
-            },
-            "art_style": {
-              "cartoon": 1
-            },
-            "colors": {
-              "brown": 1,
-              "orange": 1,
-              "purple": 1
-            },
-            "terrain": {
-              "floor": 1
-            },
-            "lighting": {
-              "cozy": 1,
-              "warm": 1
-            },
-            "architecture": {
-              "furnace": 1
-            },
-            "environmental_density": {
-              "moderate": 1
-            }
-          }
+          "watchlist_sources": 0
         },
-        "primary_mechanic": "survival",
+        "primary_mechanic": "obstacles",
         "crossover": null,
-        "cosmetic_option": "Cavern exploration pack",
+        "cosmetic_option": "Customize your character with new obstacle-clearing skins.",
         "scores": {
-          "originality": 71,
-          "player_demand": 59,
+          "originality": 62,
+          "player_demand": 65,
           "replayability": 90,
           "progression": 90,
-          "social_interaction": 20,
-          "monetization": 15,
+          "social_interaction": 90,
+          "monetization": 85,
           "buildability": 100
         },
-        "rank_score": 0.7177,
-        "generated_at_utc": "2026-12-20T13:54:50+00:00",
+        "rank_score": 0.8009,
+        "generated_at_utc": "2026-12-21T20:42:08+00:00",
         "generator": "qwen2.5vl:3b"
       },
       {
@@ -875,6 +831,198 @@
         },
         "rank_score": 0.7597,
         "generated_at_utc": "2026-12-16T04:00:00+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
+        "id": "idea-0b649f11365bba82",
+        "title": "The Dark Caverns",
+        "player_action": "Find and escape from the dark caverns",
+        "design_focus": "The caverns glow dimly",
+        "design": {
+          "kind": "progression",
+          "opening": "Enter the shadowed depths",
+          "systems": "Use light sources to guide you Unlock new abilities to escape Chat with an NPC for advice",
+          "return_hook": "Visibility changes due to lighting",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Enter the shadowed depths",
+              "expected": "The caverns glow dimly"
+            },
+            {
+              "id": "core-loop",
+              "action": "Find and escape from the dark caverns",
+              "expected": "Use light sources to guide you"
+            },
+            {
+              "id": "location-1",
+              "location": "The Dark Entrance",
+              "action": "Travel from spawn to The Dark Entrance and try the main activity.",
+              "expected": "The Dark Entrance is reachable. The caverns glow dimly"
+            },
+            {
+              "id": "location-2",
+              "location": "The Glowing Cave",
+              "action": "Travel from spawn to The Glowing Cave and try the main activity.",
+              "expected": "The Glowing Cave is reachable. The caverns glow dimly"
+            },
+            {
+              "id": "location-3",
+              "location": "The Echo Chamber",
+              "action": "Travel from spawn to The Echo Chamber and try the main activity.",
+              "expected": "The Echo Chamber is reachable. The caverns glow dimly"
+            }
+          ],
+          "locations": [
+            "The Dark Entrance",
+            "The Glowing Cave",
+            "The Echo Chamber"
+          ],
+          "world_shape": {
+            "shape": "depot",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "A vast, shadowy cave with narrow paths"
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Enter the shadowed depths",
+            "systems": "Use light sources to guide you Unlock new abilities to escape Chat with an NPC for advice",
+            "return_hook": "Visibility changes due to lighting",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Enter the shadowed depths",
+                "expected": "The caverns glow dimly"
+              },
+              {
+                "id": "core-loop",
+                "action": "Find and escape from the dark caverns",
+                "expected": "Use light sources to guide you"
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "The Dark Entrance",
+              "The Glowing Cave",
+              "The Echo Chamber"
+            ],
+            "world_shape": {
+              "shape": "depot",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "A vast, shadowy cave with narrow paths"
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "The Dark Entrance",
+                "action": "Travel from spawn to The Dark Entrance and try the main activity.",
+                "expected": "The Dark Entrance is reachable. The caverns glow dimly"
+              },
+              {
+                "id": "location-2",
+                "location": "The Glowing Cave",
+                "action": "Travel from spawn to The Glowing Cave and try the main activity.",
+                "expected": "The Glowing Cave is reachable. The caverns glow dimly"
+              },
+              {
+                "id": "location-3",
+                "location": "The Echo Chamber",
+                "action": "Travel from spawn to The Echo Chamber and try the main activity.",
+                "expected": "The Echo Chamber is reachable. The caverns glow dimly"
+              }
+            ]
+          },
+          "release_content": "The Dark Entrance, The Glowing Cave, The Echo Chamber. A vast, shadowy cave with narrow paths",
+          "playtest": "Enter the shadowed depths Find and escape from the dark caverns The caverns glow dimly Visibility changes due to lighting"
+        },
+        "buildability": "shared",
+        "build_note": "Use the depot preset and three locations.",
+        "source_universe_ids": [
+          2781888563,
+          3310460039,
+          3502524667
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.6497,
+          "avg_visits_per_day": 1123662.88,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "2781888563": "2026-12-20T13:54:17+00:00",
+          "3310460039": "2026-12-20T13:54:17+00:00",
+          "3502524667": "2026-12-20T13:54:20+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 2,
+          "watchlist_sources": 0,
+          "visual": {
+            "indoor": 1,
+            "living room": 1,
+            "fireplace": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "indoor": 1,
+              "living room": 1
+            },
+            "layout": {
+              "central": 1,
+              "focal point": 1
+            },
+            "buildings": {
+              "fireplace": 1
+            },
+            "characters": {
+              "old man": 1
+            },
+            "ui": {
+              "play button": 1
+            },
+            "text": {
+              "play": 1
+            },
+            "art_style": {
+              "cartoon": 1
+            },
+            "colors": {
+              "brown": 1,
+              "orange": 1,
+              "purple": 1
+            },
+            "terrain": {
+              "floor": 1
+            },
+            "lighting": {
+              "cozy": 1,
+              "warm": 1
+            },
+            "architecture": {
+              "furnace": 1
+            },
+            "environmental_density": {
+              "moderate": 1
+            }
+          }
+        },
+        "primary_mechanic": "survival",
+        "crossover": null,
+        "cosmetic_option": "Cavern exploration pack",
+        "scores": {
+          "originality": 71,
+          "player_demand": 59,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 20,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7177,
+        "generated_at_utc": "2026-12-20T13:54:50+00:00",
         "generator": "qwen2.5vl:3b"
       }
     ],
