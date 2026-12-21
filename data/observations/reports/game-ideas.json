@@ -3357,140 +3357,136 @@
     ],
     "Simulation": [
       {
-        "id": "idea-7d443cefdef4e290",
-        "title": "Dinosaur Park Construction",
-        "player_action": "Collect dinosaur eggs, build dinosaur habitats, expand park",
-        "design_focus": "Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color.",
+        "id": "idea-8c58897aabd79bd7",
+        "title": "The Egg Collector",
+        "player_action": "Collect the secret eggs hidden throughout the city",
+        "design_focus": "As you collect eggs, the machine displays glowing symbols that appear in the sky, marking successful locations.",
         "design": {
           "kind": "progression",
-          "opening": "Start with a dinosaur egg, collect more eggs, build dinosaur habitats, expand park.",
-          "systems": "Collect dinosaur eggs from the environment. Build dinosaur habitats to protect dinosaurs. Expand park to include more dinosaur species. Gather more dinosaur eggs to unlock new dinosaurs, build more dinosaur habitats to protect dinosaurs. Collaborate with friends to gather dinosaur eggs and build habitats.",
-          "return_hook": "Replay features include a different dinosaur species and different habitats.",
+          "opening": "Find the first egg at the central square, where players interact with a large, egg-shaped machine.",
+          "systems": "Collecting eggs rewards points that increase the player's collection efficiency and unlock upgrades. Unlocking special machines and advanced egg collecting skills based on the number of eggs collected. Players share their achievements with the city's egg-hunters through a social map.",
+          "return_hook": "Each egg discovery is unique, revealing different symbols and increasing the difficulty based on the collected eggs.",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Start with a dinosaur egg, collect more eggs, build dinosaur habitats, expand park.",
-              "expected": "Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+              "action": "Find the first egg at the central square, where players interact with a large, egg-shaped machine.",
+              "expected": "As you collect eggs, the machine displays glowing symbols that appear in the sky, marking successful locations."
             },
             {
               "id": "core-loop",
-              "action": "Collect dinosaur eggs, build dinosaur habitats, expand park",
-              "expected": "Collect dinosaur eggs from the environment. Build dinosaur habitats to protect dinosaurs. Expand park to include more dinosaur species."
+              "action": "Collect the secret eggs hidden throughout the city",
+              "expected": "Collecting eggs rewards points that increase the player's collection efficiency and unlock upgrades."
             },
             {
               "id": "location-1",
-              "location": "Dino Park",
-              "action": "Travel from spawn to Dino Park and try the main activity.",
-              "expected": "Dino Park is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+              "location": "Central Plaza",
+              "action": "Travel from spawn to Central Plaza and try the main activity.",
+              "expected": "Central Plaza is reachable. As you collect eggs, the machine displays glowing symbols that appear in the sky, marking successful locations."
             },
             {
               "id": "location-2",
-              "location": "Prehistoric Plains",
-              "action": "Travel from spawn to Prehistoric Plains and try the main activity.",
-              "expected": "Prehistoric Plains is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+              "location": "Tall Skyscrapers",
+              "action": "Travel from spawn to Tall Skyscrapers and try the main activity.",
+              "expected": "Tall Skyscrapers is reachable. As you collect eggs, the machine displays glowing symbols that appear in the sky, marking successful locations."
             },
             {
               "id": "location-3",
-              "location": "Garden of Dinosaurs",
-              "action": "Travel from spawn to Garden of Dinosaurs and try the main activity.",
-              "expected": "Garden of Dinosaurs is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+              "location": "Busy Streets",
+              "action": "Travel from spawn to Busy Streets and try the main activity.",
+              "expected": "Busy Streets is reachable. As you collect eggs, the machine displays glowing symbols that appear in the sky, marking successful locations."
             }
           ],
           "locations": [
-            "Dino Park",
-            "Prehistoric Plains",
-            "Garden of Dinosaurs"
+            "Central Plaza",
+            "Tall Skyscrapers",
+            "Busy Streets"
           ],
           "world_shape": {
-            "shape": "open_field",
-            "size_x": 320,
-            "size_z": 320,
-            "max_height_studs": 32,
-            "terrain": "Open field, grassy, connected by pathways."
+            "shape": "drift_basin",
+            "size_x": 384,
+            "size_z": 384,
+            "max_height_studs": 48,
+            "terrain": "The city is a sprawling metropolis with tall skyscrapers, open plazas, and busy streets."
           },
           "mechanics": {
             "kind": "progression",
-            "opening": "Start with a dinosaur egg, collect more eggs, build dinosaur habitats, expand park.",
-            "systems": "Collect dinosaur eggs from the environment. Build dinosaur habitats to protect dinosaurs. Expand park to include more dinosaur species. Gather more dinosaur eggs to unlock new dinosaurs, build more dinosaur habitats to protect dinosaurs. Collaborate with friends to gather dinosaur eggs and build habitats.",
-            "return_hook": "Replay features include a different dinosaur species and different habitats.",
+            "opening": "Find the first egg at the central square, where players interact with a large, egg-shaped machine.",
+            "systems": "Collecting eggs rewards points that increase the player's collection efficiency and unlock upgrades. Unlocking special machines and advanced egg collecting skills based on the number of eggs collected. Players share their achievements with the city's egg-hunters through a social map.",
+            "return_hook": "Each egg discovery is unique, revealing different symbols and increasing the difficulty based on the collected eggs.",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Start with a dinosaur egg, collect more eggs, build dinosaur habitats, expand park.",
-                "expected": "Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+                "action": "Find the first egg at the central square, where players interact with a large, egg-shaped machine.",
+                "expected": "As you collect eggs, the machine displays glowing symbols that appear in the sky, marking successful locations."
               },
               {
                 "id": "core-loop",
-                "action": "Collect dinosaur eggs, build dinosaur habitats, expand park",
-                "expected": "Collect dinosaur eggs from the environment. Build dinosaur habitats to protect dinosaurs. Expand park to include more dinosaur species."
+                "action": "Collect the secret eggs hidden throughout the city",
+                "expected": "Collecting eggs rewards points that increase the player's collection efficiency and unlock upgrades."
               }
             ]
           },
           "terrain": {
             "locations": [
-              "Dino Park",
-              "Prehistoric Plains",
-              "Garden of Dinosaurs"
+              "Central Plaza",
+              "Tall Skyscrapers",
+              "Busy Streets"
             ],
             "world_shape": {
-              "shape": "open_field",
-              "size_x": 320,
-              "size_z": 320,
-              "max_height_studs": 32,
-              "terrain": "Open field, grassy, connected by pathways."
+              "shape": "drift_basin",
+              "size_x": 384,
+              "size_z": 384,
+              "max_height_studs": 48,
+              "terrain": "The city is a sprawling metropolis with tall skyscrapers, open plazas, and busy streets."
             },
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Dino Park",
-                "action": "Travel from spawn to Dino Park and try the main activity.",
-                "expected": "Dino Park is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+                "location": "Central Plaza",
+                "action": "Travel from spawn to Central Plaza and try the main activity.",
+                "expected": "Central Plaza is reachable. As you collect eggs, the machine displays glowing symbols that appear in the sky, marking successful locations."
               },
               {
                 "id": "location-2",
-                "location": "Prehistoric Plains",
-                "action": "Travel from spawn to Prehistoric Plains and try the main activity.",
-                "expected": "Prehistoric Plains is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+                "location": "Tall Skyscrapers",
+                "action": "Travel from spawn to Tall Skyscrapers and try the main activity.",
+                "expected": "Tall Skyscrapers is reachable. As you collect eggs, the machine displays glowing symbols that appear in the sky, marking successful locations."
               },
               {
                 "id": "location-3",
-                "location": "Garden of Dinosaurs",
-                "action": "Travel from spawn to Garden of Dinosaurs and try the main activity.",
-                "expected": "Garden of Dinosaurs is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+                "location": "Busy Streets",
+                "action": "Travel from spawn to Busy Streets and try the main activity.",
+                "expected": "Busy Streets is reachable. As you collect eggs, the machine displays glowing symbols that appear in the sky, marking successful locations."
               }
             ]
           },
-          "release_content": "Dino Park, Prehistoric Plains, Garden of Dinosaurs. Open field, grassy, connected by pathways.",
-          "playtest": "Start with a dinosaur egg, collect more eggs, build dinosaur habitats, expand park. Collect dinosaur eggs, build dinosaur habitats, expand park Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color. Replay features include a different dinosaur species and different habitats."
+          "release_content": "Central Plaza, Tall Skyscrapers, Busy Streets. The city is a sprawling metropolis with tall skyscrapers, open plazas, and busy streets.",
+          "playtest": "Find the first egg at the central square, where players interact with a large, egg-shaped machine. Collect the secret eggs hidden throughout the city As you collect eggs, the machine displays glowing symbols that appear in the sky, marking successful locations. Each egg discovery is unique, revealing different symbols and increasing the difficulty based on the collected eggs."
         },
         "buildability": "shared",
-        "build_note": "Use the open_field preset and three locations.",
+        "build_note": "Use the drift_basin preset and three locations.",
         "source_universe_ids": [
-          3281670400,
-          9063922112,
           10563114921,
           10765197069,
-          10773435967,
-          10776349250,
-          10777948861
+          10774649708,
+          10774784939,
+          10779227412
         ],
         "source_health": {
-          "avg_like_ratio": 0.8401,
-          "avg_visits_per_day": 13219633.64,
-          "sources_with_rates": 7
+          "avg_like_ratio": 0.7952,
+          "avg_visits_per_day": 18867372.28,
+          "sources_with_rates": 5
         },
         "evidence": {
-          "3281670400": "2026-12-19T06:10:09+00:00",
-          "9063922112": "2026-12-19T06:10:19+00:00",
-          "10563114921": "2026-12-19T06:10:22+00:00",
-          "10765197069": "2026-12-19T06:10:26+00:00",
-          "10773435967": "2026-12-19T06:10:29+00:00",
-          "10776349250": "2026-12-19T06:10:33+00:00",
-          "10777948861": "2026-12-19T06:10:36+00:00"
+          "10563114921": "2026-12-21T21:41:58+00:00",
+          "10765197069": "2026-12-21T21:42:01+00:00",
+          "10774649708": "2026-12-21T21:42:09+00:00",
+          "10774784939": "2026-12-21T21:42:09+00:00",
+          "10779227412": "2026-12-21T21:42:19+00:00"
         },
         "research_signals": {
-          "growing_sources": 4,
-          "watchlist_sources": 0,
+          "growing_sources": 0,
+          "watchlist_sources": 2,
           "video": {
             "upgrade": 1
           },
@@ -3499,100 +3495,98 @@
           },
           "visual": {
             "city": 2,
-            "industrial": 1,
-            "reactor": 1,
-            "towers": 1
+            "sandbox": 2,
+            "bridge": 1,
+            "metro station": 1
           },
           "visual_categories": {
             "setting": {
               "city": 2,
-              "dinosaur": 1,
-              "frosty": 1,
-              "grass": 1
+              "sandbox": 2,
+              "blocky": 1,
+              "blue sky": 1
             },
             "layout": {
-              "central": 2,
-              "symmetrical": 2,
+              "central": 3,
+              "action": 2,
               "centered": 1,
-              "character": 1
+              "crowded": 1
             },
             "buildings": {
-              "pillars": 1,
-              "power plant": 1,
-              "reactor": 1,
-              "skyscrapers": 1
+              "bridge": 1,
+              "metro station": 1,
+              "none": 1,
+              "tall": 1
             },
             "characters": {
-              "assistant": 1,
-              "construction workers": 1,
-              "dinosaur": 1,
-              "hero": 1
+              "person": 2,
+              "cartoon": 1,
+              "character holding egg": 1,
+              "dinosaur": 1
             },
             "ui": {
+              "currency": 2,
+              "price": 2,
               "arrow": 1,
-              "currency": 1,
-              "exclamation mark": 1,
-              "health": 1
+              "none": 1
             },
             "text": {
-              "cl": 1,
-              "critical": 1,
-              "legends": 1,
+              "egg secret": 1,
+              "giant apple": 1,
+              "none": 1,
               "trex egg": 1
             },
             "art_style": {
               "cartoon": 3,
+              "black and white": 1,
               "blocky": 1,
-              "digital": 1,
-              "lineart": 1
+              "pixel art": 1
             },
             "colors": {
-              "blue": 3,
-              "green": 2,
-              "orange": 2,
-              "purple": 2
+              "brown": 3,
+              "black": 2,
+              "blue": 2,
+              "green": 2
             },
             "terrain": {
+              "sand": 3,
               "grass": 2,
               "ground": 2,
-              "flat": 1,
-              "ice": 1
+              "blue sky": 1
             },
             "lighting": {
-              "daytime": 2,
+              "clear": 3,
+              "daytime": 3,
               "bright": 1,
-              "clear": 1,
-              "cold": 1
+              "daylight": 1
             },
             "architecture": {
-              "abstract": 1,
-              "cylindrical": 1,
-              "industrial": 1,
+              "blocky": 1,
+              "bridge": 1,
+              "metro station": 1,
               "modern": 1
             },
             "environmental_density": {
               "moderate": 3,
+              "dense": 1,
               "sparse": 1
             }
           }
         },
-        "primary_mechanic": "building",
-        "crossover": {
-          "genre": "RPG",
-          "mechanic": "collecting"
-        },
-        "cosmetic_option": "Collect dinosaur toys to collect more dinosaur eggs.",
+        "primary_mechanic": "collecting",
+        "crossover": null,
+        "cosmetic_option": "Egg collecting progress is displayed on a large digital scoreboard, with egg colors varying based on the collection count.",
         "scores": {
-          "originality": 65,
-          "player_demand": 69,
+          "originality": 68,
+          "player_demand": 60,
           "replayability": 90,
           "progression": 90,
           "social_interaction": 90,
-          "monetization": 15,
-          "buildability": 75
+          "monetization": 85,
+          "buildability": 100
         },
-        "rank_score": 0.743,
-        "generated_at_utc": "2026-12-19T06:10:43+00:00",
+        "rank_score": 0.8041,
+        "generated_at_utc": "2026-12-21T21:42:23+00:00",
         "generator": "qwen2.5vl:3b"
       },
       {
@@ -4019,6 +4013,245 @@
         },
         "rank_score": 0.7589,
         "generated_at_utc": "2026-12-18T04:49:42+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
+        "id": "idea-7d443cefdef4e290",
+        "title": "Dinosaur Park Construction",
+        "player_action": "Collect dinosaur eggs, build dinosaur habitats, expand park",
+        "design_focus": "Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color.",
+        "design": {
+          "kind": "progression",
+          "opening": "Start with a dinosaur egg, collect more eggs, build dinosaur habitats, expand park.",
+          "systems": "Collect dinosaur eggs from the environment. Build dinosaur habitats to protect dinosaurs. Expand park to include more dinosaur species. Gather more dinosaur eggs to unlock new dinosaurs, build more dinosaur habitats to protect dinosaurs. Collaborate with friends to gather dinosaur eggs and build habitats.",
+          "return_hook": "Replay features include a different dinosaur species and different habitats.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Start with a dinosaur egg, collect more eggs, build dinosaur habitats, expand park.",
+              "expected": "Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+            },
+            {
+              "id": "core-loop",
+              "action": "Collect dinosaur eggs, build dinosaur habitats, expand park",
+              "expected": "Collect dinosaur eggs from the environment. Build dinosaur habitats to protect dinosaurs. Expand park to include more dinosaur species."
+            },
+            {
+              "id": "location-1",
+              "location": "Dino Park",
+              "action": "Travel from spawn to Dino Park and try the main activity.",
+              "expected": "Dino Park is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+            },
+            {
+              "id": "location-2",
+              "location": "Prehistoric Plains",
+              "action": "Travel from spawn to Prehistoric Plains and try the main activity.",
+              "expected": "Prehistoric Plains is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+            },
+            {
+              "id": "location-3",
+              "location": "Garden of Dinosaurs",
+              "action": "Travel from spawn to Garden of Dinosaurs and try the main activity.",
+              "expected": "Garden of Dinosaurs is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+            }
+          ],
+          "locations": [
+            "Dino Park",
+            "Prehistoric Plains",
+            "Garden of Dinosaurs"
+          ],
+          "world_shape": {
+            "shape": "open_field",
+            "size_x": 320,
+            "size_z": 320,
+            "max_height_studs": 32,
+            "terrain": "Open field, grassy, connected by pathways."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Start with a dinosaur egg, collect more eggs, build dinosaur habitats, expand park.",
+            "systems": "Collect dinosaur eggs from the environment. Build dinosaur habitats to protect dinosaurs. Expand park to include more dinosaur species. Gather more dinosaur eggs to unlock new dinosaurs, build more dinosaur habitats to protect dinosaurs. Collaborate with friends to gather dinosaur eggs and build habitats.",
+            "return_hook": "Replay features include a different dinosaur species and different habitats.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Start with a dinosaur egg, collect more eggs, build dinosaur habitats, expand park.",
+                "expected": "Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+              },
+              {
+                "id": "core-loop",
+                "action": "Collect dinosaur eggs, build dinosaur habitats, expand park",
+                "expected": "Collect dinosaur eggs from the environment. Build dinosaur habitats to protect dinosaurs. Expand park to include more dinosaur species."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Dino Park",
+              "Prehistoric Plains",
+              "Garden of Dinosaurs"
+            ],
+            "world_shape": {
+              "shape": "open_field",
+              "size_x": 320,
+              "size_z": 320,
+              "max_height_studs": 32,
+              "terrain": "Open field, grassy, connected by pathways."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Dino Park",
+                "action": "Travel from spawn to Dino Park and try the main activity.",
+                "expected": "Dino Park is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+              },
+              {
+                "id": "location-2",
+                "location": "Prehistoric Plains",
+                "action": "Travel from spawn to Prehistoric Plains and try the main activity.",
+                "expected": "Prehistoric Plains is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+              },
+              {
+                "id": "location-3",
+                "location": "Garden of Dinosaurs",
+                "action": "Travel from spawn to Garden of Dinosaurs and try the main activity.",
+                "expected": "Garden of Dinosaurs is reachable. Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color."
+              }
+            ]
+          },
+          "release_content": "Dino Park, Prehistoric Plains, Garden of Dinosaurs. Open field, grassy, connected by pathways.",
+          "playtest": "Start with a dinosaur egg, collect more eggs, build dinosaur habitats, expand park. Collect dinosaur eggs, build dinosaur habitats, expand park Collecting dinosaur eggs visually changes the egg's color and glow. Building a dinosaur habitat visibly changes the habitat's appearance and color. Replay features include a different dinosaur species and different habitats."
+        },
+        "buildability": "shared",
+        "build_note": "Use the open_field preset and three locations.",
+        "source_universe_ids": [
+          3281670400,
+          9063922112,
+          10563114921,
+          10765197069,
+          10773435967,
+          10776349250,
+          10777948861
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.8401,
+          "avg_visits_per_day": 13219633.64,
+          "sources_with_rates": 7
+        },
+        "evidence": {
+          "3281670400": "2026-12-19T06:10:09+00:00",
+          "9063922112": "2026-12-19T06:10:19+00:00",
+          "10563114921": "2026-12-19T06:10:22+00:00",
+          "10765197069": "2026-12-19T06:10:26+00:00",
+          "10773435967": "2026-12-19T06:10:29+00:00",
+          "10776349250": "2026-12-19T06:10:33+00:00",
+          "10777948861": "2026-12-19T06:10:36+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 4,
+          "watchlist_sources": 0,
+          "video": {
+            "upgrade": 1
+          },
+          "video_avoid": {
+            "dead": 1
+          },
+          "visual": {
+            "city": 2,
+            "industrial": 1,
+            "reactor": 1,
+            "towers": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "city": 2,
+              "dinosaur": 1,
+              "frosty": 1,
+              "grass": 1
+            },
+            "layout": {
+              "central": 2,
+              "symmetrical": 2,
+              "centered": 1,
+              "character": 1
+            },
+            "buildings": {
+              "pillars": 1,
+              "power plant": 1,
+              "reactor": 1,
+              "skyscrapers": 1
+            },
+            "characters": {
+              "assistant": 1,
+              "construction workers": 1,
+              "dinosaur": 1,
+              "hero": 1
+            },
+            "ui": {
+              "arrow": 1,
+              "currency": 1,
+              "exclamation mark": 1,
+              "health": 1
+            },
+            "text": {
+              "cl": 1,
+              "critical": 1,
+              "legends": 1,
+              "trex egg": 1
+            },
+            "art_style": {
+              "cartoon": 3,
+              "blocky": 1,
+              "digital": 1,
+              "lineart": 1
+            },
+            "colors": {
+              "blue": 3,
+              "green": 2,
+              "orange": 2,
+              "purple": 2
+            },
+            "terrain": {
+              "grass": 2,
+              "ground": 2,
+              "flat": 1,
+              "ice": 1
+            },
+            "lighting": {
+              "daytime": 2,
+              "bright": 1,
+              "clear": 1,
+              "cold": 1
+            },
+            "architecture": {
+              "abstract": 1,
+              "cylindrical": 1,
+              "industrial": 1,
+              "modern": 1
+            },
+            "environmental_density": {
+              "moderate": 3,
+              "sparse": 1
+            }
+          }
+        },
+        "primary_mechanic": "building",
+        "crossover": {
+          "genre": "RPG",
+          "mechanic": "collecting"
+        },
+        "cosmetic_option": "Collect dinosaur toys to collect more dinosaur eggs.",
+        "scores": {
+          "originality": 65,
+          "player_demand": 69,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 75
+        },
+        "rank_score": 0.743,
+        "generated_at_utc": "2026-12-19T06:10:43+00:00",
         "generator": "qwen2.5vl:3b"
       }
     ],
