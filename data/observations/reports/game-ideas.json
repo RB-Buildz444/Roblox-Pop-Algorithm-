@@ -880,6 +880,150 @@
     ],
     "Party & Casual": [
       {
+        "id": "idea-67057832ab2eb704",
+        "title": "Round of Roundtable",
+        "player_action": "Choose your role (host, participant, or moderator) for the roundtable discussion.",
+        "design_focus": "The room lights change based on the role selected.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Select your role and begin the discussion.",
+          "systems": "Choose your role type, which affects the dynamics of the discussion. Unlock new discussion topics as you moderate more rounds. Moderate with friends to manage the discussion efficiently. Reset scores, player state and timers before the next round.",
+          "return_hook": "Switch roles to test different discussion styles.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Select your role and begin the discussion.",
+              "expected": "The room lights change based on the role selected."
+            },
+            {
+              "id": "core-loop",
+              "action": "Choose your role (host, participant, or moderator) for the roundtable discussion.",
+              "expected": "Choose your role type, which affects the dynamics of the discussion."
+            },
+            {
+              "id": "location-1",
+              "location": "Conference Center",
+              "action": "Travel from spawn to Conference Center and try the main activity.",
+              "expected": "Conference Center is reachable. The room lights change based on the role selected."
+            },
+            {
+              "id": "location-2",
+              "location": "Virtual Seminar Room",
+              "action": "Travel from spawn to Virtual Seminar Room and try the main activity.",
+              "expected": "Virtual Seminar Room is reachable. The room lights change based on the role selected."
+            },
+            {
+              "id": "location-3",
+              "location": "Banquet Hall",
+              "action": "Travel from spawn to Banquet Hall and try the main activity.",
+              "expected": "Banquet Hall is reachable. The room lights change based on the role selected."
+            }
+          ],
+          "locations": [
+            "Conference Center",
+            "Virtual Seminar Room",
+            "Banquet Hall"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 128,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "A formal conference room with a round table and comfortable seating."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Select your role and begin the discussion.",
+            "systems": "Choose your role type, which affects the dynamics of the discussion. Unlock new discussion topics as you moderate more rounds. Moderate with friends to manage the discussion efficiently. Reset scores, player state and timers before the next round.",
+            "return_hook": "Switch roles to test different discussion styles.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Select your role and begin the discussion.",
+                "expected": "The room lights change based on the role selected."
+              },
+              {
+                "id": "core-loop",
+                "action": "Choose your role (host, participant, or moderator) for the roundtable discussion.",
+                "expected": "Choose your role type, which affects the dynamics of the discussion."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Conference Center",
+              "Virtual Seminar Room",
+              "Banquet Hall"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 128,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "A formal conference room with a round table and comfortable seating."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Conference Center",
+                "action": "Travel from spawn to Conference Center and try the main activity.",
+                "expected": "Conference Center is reachable. The room lights change based on the role selected."
+              },
+              {
+                "id": "location-2",
+                "location": "Virtual Seminar Room",
+                "action": "Travel from spawn to Virtual Seminar Room and try the main activity.",
+                "expected": "Virtual Seminar Room is reachable. The room lights change based on the role selected."
+              },
+              {
+                "id": "location-3",
+                "location": "Banquet Hall",
+                "action": "Travel from spawn to Banquet Hall and try the main activity.",
+                "expected": "Banquet Hall is reachable. The room lights change based on the role selected."
+              }
+            ]
+          },
+          "release_content": "Conference Center, Virtual Seminar Room, Banquet Hall. A formal conference room with a round table and comfortable seating.",
+          "playtest": "Select your role and begin the discussion. Choose your role (host, participant, or moderator) for the roundtable discussion. The room lights change based on the role selected. Switch roles to test different discussion styles."
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          2936053166,
+          10772349425,
+          10775800555
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.9052,
+          "avg_visits_per_day": 466018.28,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "2936053166": "2026-12-21T11:47:57+00:00",
+          "10772349425": "2026-12-21T11:48:18+00:00",
+          "10775800555": "2026-12-21T11:48:26+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "rounds",
+        "crossover": null,
+        "cosmetic_option": "Collect talkative tokens to unlock new discussion modes.",
+        "scores": {
+          "originality": 75,
+          "player_demand": 72,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.8085,
+        "generated_at_utc": "2026-12-21T11:48:36+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-13451ef21ce13003",
         "title": "Round Robin Rumble",
         "player_action": "Choose an opponent for a round of competitive gameplay",
