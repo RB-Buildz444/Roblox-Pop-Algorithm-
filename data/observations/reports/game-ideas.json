@@ -2781,145 +2781,214 @@
     ],
     "Shooter": [
       {
-        "id": "idea-eddd3857388d29cd",
-        "title": "MegaTower Conquest",
-        "player_action": "Defend the top floors of the megaplace's tower",
-        "design_focus": "As enemies are defeated, visible scores and glow indicate successful defenses.",
+        "id": "idea-7301e3cd6a17b3f3",
+        "title": "Urban Siege",
+        "player_action": "Select the most strategic target",
+        "design_focus": "Glowing urban icons appear, indicating your aim",
         "design": {
           "kind": "rounds",
-          "opening": "Start with a strategic defense of the top floors of the megaplace's high-rise tower.",
-          "systems": "Fight against aerial enemies in the megaplace's high-rise tower, use the tower's structures for cover. Unlock new defensive weapon skins and tower positions. Compete with friends in aerial defense matches. Reset scores, player state and timers before the next round.",
-          "return_hook": "Switch between different aerial and ground combat strategies.",
+          "opening": "Start in the city square",
+          "systems": "Aim at urban landmarks to score Unlock urban combat tactics Compete in public arenas Reset scores, player state and timers before the next round.",
+          "return_hook": "Change the city layout to reveal new targets",
           "playtest_checks": [
             {
               "id": "opening",
-              "action": "Start with a strategic defense of the top floors of the megaplace's high-rise tower.",
-              "expected": "As enemies are defeated, visible scores and glow indicate successful defenses."
+              "action": "Start in the city square",
+              "expected": "Glowing urban icons appear, indicating your aim"
             },
             {
               "id": "core-loop",
-              "action": "Defend the top floors of the megaplace's tower",
-              "expected": "Fight against aerial enemies in the megaplace's high-rise tower, use the tower's structures for cover."
+              "action": "Select the most strategic target",
+              "expected": "Aim at urban landmarks to score"
             },
             {
               "id": "location-1",
-              "location": "Tower Platform",
-              "action": "Travel from spawn to Tower Platform and try the main activity.",
-              "expected": "Tower Platform is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+              "location": "The Old Square",
+              "action": "Travel from spawn to The Old Square and try the main activity.",
+              "expected": "The Old Square is reachable. Glowing urban icons appear, indicating your aim"
             },
             {
               "id": "location-2",
-              "location": "Surrounding Area",
-              "action": "Travel from spawn to Surrounding Area and try the main activity.",
-              "expected": "Surrounding Area is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+              "location": "The Market District",
+              "action": "Travel from spawn to The Market District and try the main activity.",
+              "expected": "The Market District is reachable. Glowing urban icons appear, indicating your aim"
             },
             {
               "id": "location-3",
-              "location": "Connecting Paths",
-              "action": "Travel from spawn to Connecting Paths and try the main activity.",
-              "expected": "Connecting Paths is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+              "location": "The City Hall",
+              "action": "Travel from spawn to The City Hall and try the main activity.",
+              "expected": "The City Hall is reachable. Glowing urban icons appear, indicating your aim"
             }
           ],
           "locations": [
-            "Tower Platform",
-            "Surrounding Area",
-            "Connecting Paths"
+            "The Old Square",
+            "The Market District",
+            "The City Hall"
           ],
           "world_shape": {
             "shape": "arena",
             "size_x": 192,
-            "size_z": 192,
+            "size_z": 128,
             "max_height_studs": 16,
-            "terrain": "Visible ground includes the tower's platform, surrounding area, and connecting paths."
+            "terrain": "Rustic urban arena with cobblestone paths"
           },
           "mechanics": {
             "kind": "rounds",
-            "opening": "Start with a strategic defense of the top floors of the megaplace's high-rise tower.",
-            "systems": "Fight against aerial enemies in the megaplace's high-rise tower, use the tower's structures for cover. Unlock new defensive weapon skins and tower positions. Compete with friends in aerial defense matches. Reset scores, player state and timers before the next round.",
-            "return_hook": "Switch between different aerial and ground combat strategies.",
+            "opening": "Start in the city square",
+            "systems": "Aim at urban landmarks to score Unlock urban combat tactics Compete in public arenas Reset scores, player state and timers before the next round.",
+            "return_hook": "Change the city layout to reveal new targets",
             "playtest_checks": [
               {
                 "id": "opening",
-                "action": "Start with a strategic defense of the top floors of the megaplace's high-rise tower.",
-                "expected": "As enemies are defeated, visible scores and glow indicate successful defenses."
+                "action": "Start in the city square",
+                "expected": "Glowing urban icons appear, indicating your aim"
               },
               {
                 "id": "core-loop",
-                "action": "Defend the top floors of the megaplace's tower",
-                "expected": "Fight against aerial enemies in the megaplace's high-rise tower, use the tower's structures for cover."
+                "action": "Select the most strategic target",
+                "expected": "Aim at urban landmarks to score"
               }
             ]
           },
           "terrain": {
             "locations": [
-              "Tower Platform",
-              "Surrounding Area",
-              "Connecting Paths"
+              "The Old Square",
+              "The Market District",
+              "The City Hall"
             ],
             "world_shape": {
               "shape": "arena",
               "size_x": 192,
-              "size_z": 192,
+              "size_z": 128,
               "max_height_studs": 16,
-              "terrain": "Visible ground includes the tower's platform, surrounding area, and connecting paths."
+              "terrain": "Rustic urban arena with cobblestone paths"
             },
             "playtest_checks": [
               {
                 "id": "location-1",
-                "location": "Tower Platform",
-                "action": "Travel from spawn to Tower Platform and try the main activity.",
-                "expected": "Tower Platform is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+                "location": "The Old Square",
+                "action": "Travel from spawn to The Old Square and try the main activity.",
+                "expected": "The Old Square is reachable. Glowing urban icons appear, indicating your aim"
               },
               {
                 "id": "location-2",
-                "location": "Surrounding Area",
-                "action": "Travel from spawn to Surrounding Area and try the main activity.",
-                "expected": "Surrounding Area is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+                "location": "The Market District",
+                "action": "Travel from spawn to The Market District and try the main activity.",
+                "expected": "The Market District is reachable. Glowing urban icons appear, indicating your aim"
               },
               {
                 "id": "location-3",
-                "location": "Connecting Paths",
-                "action": "Travel from spawn to Connecting Paths and try the main activity.",
-                "expected": "Connecting Paths is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+                "location": "The City Hall",
+                "action": "Travel from spawn to The City Hall and try the main activity.",
+                "expected": "The City Hall is reachable. Glowing urban icons appear, indicating your aim"
               }
             ]
           },
-          "release_content": "Tower Platform, Surrounding Area, Connecting Paths. Visible ground includes the tower's platform, surrounding area, and connecting paths.",
-          "playtest": "Start with a strategic defense of the top floors of the megaplace's high-rise tower. Defend the top floors of the megaplace's tower As enemies are defeated, visible scores and glow indicate successful defenses. Switch between different aerial and ground combat strategies."
+          "release_content": "The Old Square, The Market District, The City Hall. Rustic urban arena with cobblestone paths",
+          "playtest": "Start in the city square Select the most strategic target Glowing urban icons appear, indicating your aim Change the city layout to reveal new targets"
         },
         "buildability": "shared",
         "build_note": "Use the arena preset and three locations.",
         "source_universe_ids": [
+          5003459211,
+          6035872082,
+          7872343282,
           8535088052,
-          10773416193
+          10775238060
         ],
         "source_health": {
-          "avg_like_ratio": 0.7833,
-          "avg_visits_per_day": 832920.89,
-          "sources_with_rates": 2
+          "avg_like_ratio": 0.8906,
+          "avg_visits_per_day": 4297647.42,
+          "sources_with_rates": 5
         },
         "evidence": {
-          "8535088052": "2026-12-21T22:41:18+00:00",
-          "10773416193": "2026-12-21T22:41:28+00:00"
+          "5003459211": "2026-12-22T07:00:49+00:00",
+          "6035872082": "2026-12-22T07:00:52+00:00",
+          "7872343282": "2026-12-22T07:00:56+00:00",
+          "8535088052": "2026-12-22T07:00:56+00:00",
+          "10775238060": "2026-12-22T07:01:09+00:00"
         },
         "research_signals": {
-          "growing_sources": 1,
-          "watchlist_sources": 0
+          "growing_sources": 4,
+          "watchlist_sources": 0,
+          "visual": {
+            "cyberpunk": 1,
+            "urban": 1,
+            "futuristic": 1,
+            "none": 1
+          },
+          "visual_categories": {
+            "setting": {
+              "cyberpunk": 1,
+              "futuristic": 1,
+              "urban": 1
+            },
+            "layout": {
+              "central": 1,
+              "left": 1,
+              "right": 1,
+              "symmetrical": 1
+            },
+            "buildings": {
+              "glass": 1,
+              "none": 1,
+              "transparent": 1
+            },
+            "characters": {
+              "abstract": 1,
+              "red": 1,
+              "robot": 1
+            },
+            "ui": {
+              "gun": 1,
+              "interface": 1,
+              "none": 1
+            },
+            "art_style": {
+              "blocky": 1,
+              "cartoon": 1
+            },
+            "colors": {
+              "blue": 1,
+              "gray": 1,
+              "green": 1,
+              "red": 1
+            },
+            "terrain": {
+              "ceiling": 1,
+              "flat": 1,
+              "floor": 1
+            },
+            "lighting": {
+              "bright": 1,
+              "glowing": 1,
+              "neutral": 1
+            },
+            "architecture": {
+              "cube": 1,
+              "glass": 1,
+              "none": 1
+            },
+            "environmental_density": {
+              "moderate": 1,
+              "sparse": 1
+            }
+          }
         },
-        "primary_mechanic": "combat",
+        "primary_mechanic": "aiming",
         "crossover": null,
-        "cosmetic_option": "Unlock tower and sky-themed skins for the megaplace and its towers.",
+        "cosmetic_option": "Urban aiming reticle",
         "scores": {
-          "originality": 60,
-          "player_demand": 61,
+          "originality": 57,
+          "player_demand": 72,
           "replayability": 90,
           "progression": 90,
-          "social_interaction": 90,
-          "monetization": 85,
+          "social_interaction": 20,
+          "monetization": 15,
           "buildability": 100
         },
-        "rank_score": 0.7885,
-        "generated_at_utc": "2026-12-21T22:41:45+00:00",
+        "rank_score": 0.7129,
+        "generated_at_utc": "2026-12-22T07:01:22+00:00",
         "generator": "qwen2.5vl:3b"
       },
       {
@@ -3284,6 +3353,148 @@
         },
         "rank_score": 0.8211,
         "generated_at_utc": "2026-12-16T15:57:04+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
+        "id": "idea-eddd3857388d29cd",
+        "title": "MegaTower Conquest",
+        "player_action": "Defend the top floors of the megaplace's tower",
+        "design_focus": "As enemies are defeated, visible scores and glow indicate successful defenses.",
+        "design": {
+          "kind": "rounds",
+          "opening": "Start with a strategic defense of the top floors of the megaplace's high-rise tower.",
+          "systems": "Fight against aerial enemies in the megaplace's high-rise tower, use the tower's structures for cover. Unlock new defensive weapon skins and tower positions. Compete with friends in aerial defense matches. Reset scores, player state and timers before the next round.",
+          "return_hook": "Switch between different aerial and ground combat strategies.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Start with a strategic defense of the top floors of the megaplace's high-rise tower.",
+              "expected": "As enemies are defeated, visible scores and glow indicate successful defenses."
+            },
+            {
+              "id": "core-loop",
+              "action": "Defend the top floors of the megaplace's tower",
+              "expected": "Fight against aerial enemies in the megaplace's high-rise tower, use the tower's structures for cover."
+            },
+            {
+              "id": "location-1",
+              "location": "Tower Platform",
+              "action": "Travel from spawn to Tower Platform and try the main activity.",
+              "expected": "Tower Platform is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+            },
+            {
+              "id": "location-2",
+              "location": "Surrounding Area",
+              "action": "Travel from spawn to Surrounding Area and try the main activity.",
+              "expected": "Surrounding Area is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+            },
+            {
+              "id": "location-3",
+              "location": "Connecting Paths",
+              "action": "Travel from spawn to Connecting Paths and try the main activity.",
+              "expected": "Connecting Paths is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+            }
+          ],
+          "locations": [
+            "Tower Platform",
+            "Surrounding Area",
+            "Connecting Paths"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 192,
+            "size_z": 192,
+            "max_height_studs": 16,
+            "terrain": "Visible ground includes the tower's platform, surrounding area, and connecting paths."
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Start with a strategic defense of the top floors of the megaplace's high-rise tower.",
+            "systems": "Fight against aerial enemies in the megaplace's high-rise tower, use the tower's structures for cover. Unlock new defensive weapon skins and tower positions. Compete with friends in aerial defense matches. Reset scores, player state and timers before the next round.",
+            "return_hook": "Switch between different aerial and ground combat strategies.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Start with a strategic defense of the top floors of the megaplace's high-rise tower.",
+                "expected": "As enemies are defeated, visible scores and glow indicate successful defenses."
+              },
+              {
+                "id": "core-loop",
+                "action": "Defend the top floors of the megaplace's tower",
+                "expected": "Fight against aerial enemies in the megaplace's high-rise tower, use the tower's structures for cover."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Tower Platform",
+              "Surrounding Area",
+              "Connecting Paths"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 192,
+              "size_z": 192,
+              "max_height_studs": 16,
+              "terrain": "Visible ground includes the tower's platform, surrounding area, and connecting paths."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Tower Platform",
+                "action": "Travel from spawn to Tower Platform and try the main activity.",
+                "expected": "Tower Platform is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+              },
+              {
+                "id": "location-2",
+                "location": "Surrounding Area",
+                "action": "Travel from spawn to Surrounding Area and try the main activity.",
+                "expected": "Surrounding Area is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+              },
+              {
+                "id": "location-3",
+                "location": "Connecting Paths",
+                "action": "Travel from spawn to Connecting Paths and try the main activity.",
+                "expected": "Connecting Paths is reachable. As enemies are defeated, visible scores and glow indicate successful defenses."
+              }
+            ]
+          },
+          "release_content": "Tower Platform, Surrounding Area, Connecting Paths. Visible ground includes the tower's platform, surrounding area, and connecting paths.",
+          "playtest": "Start with a strategic defense of the top floors of the megaplace's high-rise tower. Defend the top floors of the megaplace's tower As enemies are defeated, visible scores and glow indicate successful defenses. Switch between different aerial and ground combat strategies."
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          8535088052,
+          10773416193
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.7833,
+          "avg_visits_per_day": 832920.89,
+          "sources_with_rates": 2
+        },
+        "evidence": {
+          "8535088052": "2026-12-21T22:41:18+00:00",
+          "10773416193": "2026-12-21T22:41:28+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "combat",
+        "crossover": null,
+        "cosmetic_option": "Unlock tower and sky-themed skins for the megaplace and its towers.",
+        "scores": {
+          "originality": 60,
+          "player_demand": 61,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 85,
+          "buildability": 100
+        },
+        "rank_score": 0.7885,
+        "generated_at_utc": "2026-12-21T22:41:45+00:00",
         "generator": "qwen2.5vl:3b"
       },
       {
