@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-22T00:11:47+00:00",
+  "updated_at_utc": "2026-12-22T01:44:56+00:00",
   "status": "visual_evidence",
   "games_evaluated": 602,
   "genres": {
@@ -8,16 +8,16 @@
       "popular": {
         "sample_games": 5,
         "sample_universe_ids": [
-          "3508322461",
           "3808081382",
+          "3508322461",
           "7219654364",
           "10773149360",
           "10764627709"
         ],
         "visual_games": 4,
         "visual_source_universe_ids": [
-          "3508322461",
           "3808081382",
+          "3508322461",
           "7219654364",
           "10773149360"
         ],
@@ -228,12 +228,12 @@
           ],
           "environmental_density": [
             {
-              "tag": "moderate",
+              "tag": "sparse",
               "games": 3
             },
             {
-              "tag": "sparse",
-              "games": 3
+              "tag": "moderate",
+              "games": 2
             }
           ]
         },
@@ -523,7 +523,7 @@
           "environmental_density": [
             {
               "tag": "moderate",
-              "popular_games": 3,
+              "popular_games": 2,
               "growing_games": 1
             },
             {
@@ -792,70 +792,6 @@
         "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
       }
     },
-    "Fighting": {
-      "popular": {
-        "sample_games": 1,
-        "sample_universe_ids": [
-          "1271135580"
-        ],
-        "visual_games": 0,
-        "visual_source_universe_ids": [],
-        "categories": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "video_source_universe_ids": [],
-        "video_signals": {
-          "praise": [],
-          "avoid": [],
-          "layout": []
-        }
-      },
-      "growing_or_watchlist": {
-        "sample_games": 0,
-        "sample_universe_ids": [],
-        "visual_games": 0,
-        "visual_source_universe_ids": [],
-        "categories": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "video_source_universe_ids": [],
-        "video_signals": {
-          "praise": [],
-          "avoid": [],
-          "layout": []
-        }
-      },
-      "design_brief": {
-        "shared_visual_patterns": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
-      }
-    },
     "Obby & Platformer": {
       "popular": {
         "sample_games": 5,
@@ -887,10 +823,9 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 2,
+        "sample_games": 1,
         "sample_universe_ids": [
-          "10743152171",
-          "2781888563"
+          "10743152171"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -960,8 +895,8 @@
       "growing_or_watchlist": {
         "sample_games": 2,
         "sample_universe_ids": [
-          "10464347732",
-          "10772349425"
+          "10772349425",
+          "10464347732"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -1004,9 +939,9 @@
         "sample_universe_ids": [
           "10769420234",
           "10783202440",
-          "10765585677",
           "10421901778",
-          "10778659040"
+          "10778659040",
+          "10765585677"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -1622,16 +1557,20 @@
           ],
           "art_style": [
             {
-              "tag": "3d",
-              "games": 4
-            },
-            {
               "tag": "cartoon",
               "games": 4
             },
             {
+              "tag": "3d",
+              "games": 3
+            },
+            {
               "tag": "digital",
               "games": 2
+            },
+            {
+              "tag": "3d animation",
+              "games": 1
             }
           ],
           "colors": [
@@ -1718,11 +1657,11 @@
               "games": 1
             },
             {
-              "tag": "child's crib",
+              "tag": "christmas",
               "games": 1
             },
             {
-              "tag": "christmas",
+              "tag": "crib",
               "games": 1
             },
             {
@@ -1756,8 +1695,8 @@
         "sample_games": 5,
         "sample_universe_ids": [
           "9169166771",
-          "5599532653",
           "123956318",
+          "5599532653",
           "9881334755",
           "3602256716"
         ],
@@ -1977,7 +1916,7 @@
           "art_style": [
             {
               "tag": "3d",
-              "popular_games": 4,
+              "popular_games": 3,
               "growing_games": 2
             },
             {
@@ -2035,9 +1974,9 @@
         "sample_universe_ids": [
           "6035872082",
           "10773416193",
-          "5995470825",
           "9294074907",
-          "10776916779"
+          "5995470825",
+          "10777924598"
         ],
         "visual_games": 1,
         "visual_source_universe_ids": [
@@ -2046,15 +1985,11 @@
         "categories": {
           "setting": [
             {
-              "tag": "corridor",
-              "games": 1
-            },
-            {
               "tag": "cyberpunk",
               "games": 1
             },
             {
-              "tag": "ice",
+              "tag": "futuristic",
               "games": 1
             },
             {
@@ -2082,11 +2017,11 @@
           ],
           "buildings": [
             {
-              "tag": "ice floor",
+              "tag": "glass",
               "games": 1
             },
             {
-              "tag": "ice wall",
+              "tag": "transparent",
               "games": 1
             }
           ],
@@ -2128,7 +2063,7 @@
           ],
           "terrain": [
             {
-              "tag": "blue ground",
+              "tag": "ceiling",
               "games": 1
             },
             {
@@ -2136,17 +2071,17 @@
               "games": 1
             },
             {
-              "tag": "ice",
+              "tag": "floor",
               "games": 1
             }
           ],
           "lighting": [
             {
-              "tag": "cold",
+              "tag": "bright",
               "games": 1
             },
             {
-              "tag": "frosty",
+              "tag": "glowing",
               "games": 1
             },
             {
@@ -2156,11 +2091,11 @@
           ],
           "architecture": [
             {
-              "tag": "corridor",
+              "tag": "cube",
               "games": 1
             },
             {
-              "tag": "icy",
+              "tag": "glass",
               "games": 1
             }
           ],
@@ -2183,9 +2118,10 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 1,
+        "sample_games": 2,
         "sample_universe_ids": [
-          "10775238060"
+          "10775238060",
+          "7872343282"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -2304,11 +2240,11 @@
           ],
           "lighting": [
             {
-              "tag": "clear",
+              "tag": "bright",
               "games": 1
             },
             {
-              "tag": "daylight",
+              "tag": "clear",
               "games": 1
             },
             {
@@ -2438,7 +2374,7 @@
               "games": 2
             },
             {
-              "tag": "fishing dock",
+              "tag": "character",
               "games": 1
             }
           ],
@@ -2518,6 +2454,10 @@
           ],
           "terrain": [
             {
+              "tag": "flat",
+              "games": 3
+            },
+            {
               "tag": "ground",
               "games": 3
             },
@@ -2528,10 +2468,6 @@
             {
               "tag": "water",
               "games": 3
-            },
-            {
-              "tag": "flat",
-              "games": 2
             },
             {
               "tag": "grass",
@@ -2601,7 +2537,7 @@
             },
             {
               "tag": "sparse",
-              "games": 1
+              "games": 2
             }
           ]
         },
@@ -2656,6 +2592,10 @@
             },
             {
               "tag": "action",
+              "games": 1
+            },
+            {
+              "tag": "centered",
               "games": 1
             },
             {
@@ -2844,6 +2784,11 @@
               "tag": "action",
               "popular_games": 2,
               "growing_games": 1
+            },
+            {
+              "tag": "centered",
+              "popular_games": 2,
+              "growing_games": 1
             }
           ],
           "buildings": [],
@@ -2894,7 +2839,7 @@
             },
             {
               "tag": "flat",
-              "popular_games": 2,
+              "popular_games": 3,
               "growing_games": 1
             },
             {
@@ -3011,7 +2956,7 @@
           "6931042565",
           "10770730129",
           "10155360168",
-          "10767012496"
+          "184199275"
         ],
         "visual_games": 2,
         "visual_source_universe_ids": [
@@ -3113,15 +3058,15 @@
               "games": 2
             },
             {
-              "tag": "yellow",
-              "games": 2
-            },
-            {
               "tag": "orange",
               "games": 1
             },
             {
               "tag": "purple",
+              "games": 1
+            },
+            {
+              "tag": "red",
               "games": 1
             }
           ],
@@ -3135,11 +3080,11 @@
               "games": 1
             },
             {
-              "tag": "ice",
+              "tag": "grass",
               "games": 1
             },
             {
-              "tag": "open sky",
+              "tag": "ice",
               "games": 1
             },
             {
@@ -3202,9 +3147,10 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 1,
+        "sample_games": 2,
         "sample_universe_ids": [
-          "10763804431"
+          "10763804431",
+          "10104229716"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -3689,10 +3635,6 @@
               "games": 4
             },
             {
-              "tag": "grouped",
-              "games": 2
-            },
-            {
               "tag": "vertical",
               "games": 2
             },
@@ -3706,6 +3648,10 @@
             },
             {
               "tag": "characters",
+              "games": 1
+            },
+            {
+              "tag": "close",
               "games": 1
             }
           ],
@@ -3747,28 +3693,28 @@
           ],
           "colors": [
             {
-              "tag": "green",
-              "games": 5
-            },
-            {
               "tag": "black",
               "games": 4
             },
             {
-              "tag": "white",
-              "games": 3
+              "tag": "green",
+              "games": 4
             },
             {
               "tag": "blue",
               "games": 2
             },
             {
-              "tag": "brown",
+              "tag": "red",
               "games": 2
             },
             {
-              "tag": "red",
+              "tag": "white",
               "games": 2
+            },
+            {
+              "tag": "brown",
+              "games": 1
             }
           ],
           "terrain": [
@@ -3785,15 +3731,15 @@
               "games": 2
             },
             {
-              "tag": "christmas tree",
-              "games": 1
-            },
-            {
               "tag": "dirt",
               "games": 1
             },
             {
               "tag": "flat",
+              "games": 1
+            },
+            {
+              "tag": "floor",
               "games": 1
             }
           ],
@@ -3811,15 +3757,15 @@
               "games": 1
             },
             {
-              "tag": "christmas lights",
-              "games": 1
-            },
-            {
               "tag": "clear",
               "games": 1
             },
             {
               "tag": "daytime",
+              "games": 1
+            },
+            {
+              "tag": "firelight",
               "games": 1
             }
           ],
@@ -3829,7 +3775,7 @@
               "games": 1
             },
             {
-              "tag": "christmas tree",
+              "tag": "christmas",
               "games": 1
             },
             {
