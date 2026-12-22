@@ -93,11 +93,6 @@ Up to three per genre with a starting count of 1–999 and at least two consecut
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **Princess House Tycoon 🎁⏰ \[GIFTS\]** (5124429546): 1 → 6 (+5, +500%); 2 daily gains.
-  - Action wording: ✨ Build Your World ✨.
-  - Reward wording: Unknown.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
 
 ### Shooter
 
@@ -114,16 +109,6 @@ Up to three per genre with a starting count of 1–999 and at least two consecut
   - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **Don't Miss The Rocket!🚀** (10767388661): 2 → 6 (+4, +200%); 2 daily gains.
-  - Action wording: Unknown.
-  - Reward wording: Unknown.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-- **\[🦴\] Ride & Break Bones** (10774504689): 47 → 50 (+3, +6%); 4 daily gains.
-  - Action wording: • Hit GAS and launch off the ramp - or jump off the side early!.
-  - Reward wording: 🛒 Unlock 10 rides: shopping cart, bathtub, go-kart, flying couch, the TOILET ROCKET and more!.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
 
 ### Sports & Racing
 
@@ -132,29 +117,11 @@ Up to three per genre with a starting count of 1–999 and at least two consecut
   - Reward wording: 💎 ROBLOX Premium players earn 20% more XP, coins and daily rewards.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
-- **RB Battles x Twitch Hub \[BLOXFEST\]** (9711957189): 7 → 13 (+6, +86%); 2 daily gains.
-  - Action wording: …, fans, and everyone in between can earn and collect all four badges from participating games to unlock the Glitch Helmet UGC item!.
-  - Reward wording: 👑 Viewers, fans, and everyone in between can earn and collect all four badges from participating games to unlock the Glitch Helmet UGC item!.
-  - Goal wording: …ect all four badges from participating games to unlock the Glitch Helmet UGC item!.
-  - Comparable flat or declining game: none observed.
 
 ### Strategy
 
 - **\[🎃\] Drone Defense 2!** (9031167776): 85 → 97 (+12, +14%); 2 daily gains.
   - Action wording: Unknown.
   - Reward wording: ♾️ Obtain 18 Drones all with unique abilities!.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-
-### Survival
-
-- **Bennys Backrooms ☢️** (6896987700): 6 → 10 (+4, +67%); 2 daily gains.
-  - Action wording: …e contains loud sounds, flashing lights, and jump scares!.
-  - Reward wording: Unknown.
-  - Goal wording: Unknown.
-  - Comparable flat or declining game: none observed.
-- **Survive FREAKY Sukuna \[CHP 3 SOON\]** (6451471889): 2 → 3 (+1, +50%); 2 daily gains.
-  - Action wording: Unknown.
-  - Reward wording: Unknown.
   - Goal wording: Unknown.
   - Comparable flat or declining game: none observed.
