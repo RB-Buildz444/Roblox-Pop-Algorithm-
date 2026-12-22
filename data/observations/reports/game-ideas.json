@@ -1028,6 +1028,150 @@
     ],
     "Party & Casual": [
       {
+        "id": "idea-5baf5bbd81a8d7ca",
+        "title": "Round and Round",
+        "player_action": "Choose a round or continue playing",
+        "design_focus": "Receive special rewards and score",
+        "design": {
+          "kind": "rounds",
+          "opening": "Select a round for your turn",
+          "systems": "Each round has a unique reward system Earn additional points and rewards Challenge friends to different rounds Reset scores, player state and timers before the next round.",
+          "return_hook": "Play different rounds in the arena",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Select a round for your turn",
+              "expected": "Receive special rewards and score"
+            },
+            {
+              "id": "core-loop",
+              "action": "Choose a round or continue playing",
+              "expected": "Each round has a unique reward system"
+            },
+            {
+              "id": "location-1",
+              "location": "Round Arena",
+              "action": "Travel from spawn to Round Arena and try the main activity.",
+              "expected": "Round Arena is reachable. Receive special rewards and score"
+            },
+            {
+              "id": "location-2",
+              "location": "Classic Arena",
+              "action": "Travel from spawn to Classic Arena and try the main activity.",
+              "expected": "Classic Arena is reachable. Receive special rewards and score"
+            },
+            {
+              "id": "location-3",
+              "location": "Special Arena",
+              "action": "Travel from spawn to Special Arena and try the main activity.",
+              "expected": "Special Arena is reachable. Receive special rewards and score"
+            }
+          ],
+          "locations": [
+            "Round Arena",
+            "Classic Arena",
+            "Special Arena"
+          ],
+          "world_shape": {
+            "shape": "arena",
+            "size_x": 128,
+            "size_z": 128,
+            "max_height_studs": 16,
+            "terrain": "An arena with varying rounds and lighting effects"
+          },
+          "mechanics": {
+            "kind": "rounds",
+            "opening": "Select a round for your turn",
+            "systems": "Each round has a unique reward system Earn additional points and rewards Challenge friends to different rounds Reset scores, player state and timers before the next round.",
+            "return_hook": "Play different rounds in the arena",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Select a round for your turn",
+                "expected": "Receive special rewards and score"
+              },
+              {
+                "id": "core-loop",
+                "action": "Choose a round or continue playing",
+                "expected": "Each round has a unique reward system"
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Round Arena",
+              "Classic Arena",
+              "Special Arena"
+            ],
+            "world_shape": {
+              "shape": "arena",
+              "size_x": 128,
+              "size_z": 128,
+              "max_height_studs": 16,
+              "terrain": "An arena with varying rounds and lighting effects"
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Round Arena",
+                "action": "Travel from spawn to Round Arena and try the main activity.",
+                "expected": "Round Arena is reachable. Receive special rewards and score"
+              },
+              {
+                "id": "location-2",
+                "location": "Classic Arena",
+                "action": "Travel from spawn to Classic Arena and try the main activity.",
+                "expected": "Classic Arena is reachable. Receive special rewards and score"
+              },
+              {
+                "id": "location-3",
+                "location": "Special Arena",
+                "action": "Travel from spawn to Special Arena and try the main activity.",
+                "expected": "Special Arena is reachable. Receive special rewards and score"
+              }
+            ]
+          },
+          "release_content": "Round Arena, Classic Arena, Special Arena. An arena with varying rounds and lighting effects",
+          "playtest": "Select a round for your turn Choose a round or continue playing Receive special rewards and score Play different rounds in the arena"
+        },
+        "buildability": "shared",
+        "build_note": "Use the arena preset and three locations.",
+        "source_universe_ids": [
+          2936053166,
+          10772349425,
+          10774657974
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.9035,
+          "avg_visits_per_day": 697635.88,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "2936053166": "2026-12-22T16:51:39+00:00",
+          "10772349425": "2026-12-22T16:52:00+00:00",
+          "10774657974": "2026-12-22T16:52:03+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 1,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "rounds",
+        "crossover": null,
+        "cosmetic_option": "Unlock round-themed item",
+        "scores": {
+          "originality": 54,
+          "player_demand": 72,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7623,
+        "generated_at_utc": "2026-12-22T16:52:17+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-67057832ab2eb704",
         "title": "Round of Roundtable",
         "player_action": "Choose your role (host, participant, or moderator) for the roundtable discussion.",
