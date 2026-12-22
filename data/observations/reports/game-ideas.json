@@ -5267,6 +5267,150 @@
     ],
     "Strategy": [
       {
+        "id": "idea-5836c5dee502fd63",
+        "title": "Rookwood Arsenal",
+        "player_action": "Construct an industrial hub",
+        "design_focus": "A glowing industrial zone marks the hub as operational.",
+        "design": {
+          "kind": "progression",
+          "opening": "Choose a location in the outskirts for the first factory.",
+          "systems": "System: Select a location, gather materials, and upgrade with resources. Earn points for developing the factory and improving its production capabilities. Collaborate with players from different regions to help build larger factories.",
+          "return_hook": "Replay the construction process to test different materials or production methods.",
+          "playtest_checks": [
+            {
+              "id": "opening",
+              "action": "Choose a location in the outskirts for the first factory.",
+              "expected": "A glowing industrial zone marks the hub as operational."
+            },
+            {
+              "id": "core-loop",
+              "action": "Construct an industrial hub",
+              "expected": "System: Select a location, gather materials, and upgrade with resources."
+            },
+            {
+              "id": "location-1",
+              "location": "Rookwood Field",
+              "action": "Travel from spawn to Rookwood Field and try the main activity.",
+              "expected": "Rookwood Field is reachable. A glowing industrial zone marks the hub as operational."
+            },
+            {
+              "id": "location-2",
+              "location": "Industrial Plains",
+              "action": "Travel from spawn to Industrial Plains and try the main activity.",
+              "expected": "Industrial Plains is reachable. A glowing industrial zone marks the hub as operational."
+            },
+            {
+              "id": "location-3",
+              "location": "Waste Ground",
+              "action": "Travel from spawn to Waste Ground and try the main activity.",
+              "expected": "Waste Ground is reachable. A glowing industrial zone marks the hub as operational."
+            }
+          ],
+          "locations": [
+            "Rookwood Field",
+            "Industrial Plains",
+            "Waste Ground"
+          ],
+          "world_shape": {
+            "shape": "rooftops",
+            "size_x": 256,
+            "size_z": 256,
+            "max_height_studs": 64,
+            "terrain": "A large, open field with distant hills and sparse trees."
+          },
+          "mechanics": {
+            "kind": "progression",
+            "opening": "Choose a location in the outskirts for the first factory.",
+            "systems": "System: Select a location, gather materials, and upgrade with resources. Earn points for developing the factory and improving its production capabilities. Collaborate with players from different regions to help build larger factories.",
+            "return_hook": "Replay the construction process to test different materials or production methods.",
+            "playtest_checks": [
+              {
+                "id": "opening",
+                "action": "Choose a location in the outskirts for the first factory.",
+                "expected": "A glowing industrial zone marks the hub as operational."
+              },
+              {
+                "id": "core-loop",
+                "action": "Construct an industrial hub",
+                "expected": "System: Select a location, gather materials, and upgrade with resources."
+              }
+            ]
+          },
+          "terrain": {
+            "locations": [
+              "Rookwood Field",
+              "Industrial Plains",
+              "Waste Ground"
+            ],
+            "world_shape": {
+              "shape": "rooftops",
+              "size_x": 256,
+              "size_z": 256,
+              "max_height_studs": 64,
+              "terrain": "A large, open field with distant hills and sparse trees."
+            },
+            "playtest_checks": [
+              {
+                "id": "location-1",
+                "location": "Rookwood Field",
+                "action": "Travel from spawn to Rookwood Field and try the main activity.",
+                "expected": "Rookwood Field is reachable. A glowing industrial zone marks the hub as operational."
+              },
+              {
+                "id": "location-2",
+                "location": "Industrial Plains",
+                "action": "Travel from spawn to Industrial Plains and try the main activity.",
+                "expected": "Industrial Plains is reachable. A glowing industrial zone marks the hub as operational."
+              },
+              {
+                "id": "location-3",
+                "location": "Waste Ground",
+                "action": "Travel from spawn to Waste Ground and try the main activity.",
+                "expected": "Waste Ground is reachable. A glowing industrial zone marks the hub as operational."
+              }
+            ]
+          },
+          "release_content": "Rookwood Field, Industrial Plains, Waste Ground. A large, open field with distant hills and sparse trees.",
+          "playtest": "Choose a location in the outskirts for the first factory. Construct an industrial hub A glowing industrial zone marks the hub as operational. Replay the construction process to test different materials or production methods."
+        },
+        "buildability": "shared",
+        "build_note": "Use the rooftops preset and three locations.",
+        "source_universe_ids": [
+          7660436108,
+          10776693015,
+          10780237328
+        ],
+        "source_health": {
+          "avg_like_ratio": 0.9624,
+          "avg_visits_per_day": 534768.05,
+          "sources_with_rates": 3
+        },
+        "evidence": {
+          "7660436108": "2026-12-22T08:06:57+00:00",
+          "10776693015": "2026-12-22T08:07:15+00:00",
+          "10780237328": "2026-12-22T08:07:22+00:00"
+        },
+        "research_signals": {
+          "growing_sources": 0,
+          "watchlist_sources": 0
+        },
+        "primary_mechanic": "building",
+        "crossover": null,
+        "cosmetic_option": "Upgrade the factory with advanced machinery and production upgrades.",
+        "scores": {
+          "originality": 68,
+          "player_demand": 63,
+          "replayability": 90,
+          "progression": 90,
+          "social_interaction": 90,
+          "monetization": 15,
+          "buildability": 100
+        },
+        "rank_score": 0.7751,
+        "generated_at_utc": "2026-12-22T08:07:25+00:00",
+        "generator": "qwen2.5vl:3b"
+      },
+      {
         "id": "idea-a44060c342ccb7e5",
         "title": "Ice Fort",
         "player_action": "Set up a base to fend off enemies",
