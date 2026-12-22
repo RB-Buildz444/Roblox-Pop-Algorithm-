@@ -887,3 +887,23 @@ class TranscriptsOnlyTests(unittest.TestCase):
             if suggestion["exploration"]:
                 self.assertNotIn("snowman", suggestion["exploration"])
                 self.assertNotIn("desert", suggestion["exploration"])
+
+    def test_density_districts_evidence_and_placeholder_filtering(self):
+        analysis = vl.analyse_transcript([
+            (10, "The island is very crowded and compact"),
+            (25, "I love the collect loop"),
+        ])
+        self.assertEqual(analysis["density"], ["crowded", "compact"])
+        self.assertEqual(analysis["districts"], ["island"])
+        self.assertEqual(analysis["evidence"]["love"], 25)
+        self.assertEqual(analysis["evidence"]["collect"], 25)
+        recipe = vl.build_recipe(
+            {"uid": "1", "name": "Demo", "genre": "Sim", "role": "breakout"},
+            [{"video_id": "v1", "kind": "gameplay", "url": "u", "transcript": analysis}],
+        )
+        self.assertEqual(recipe["density"], "crowded")
+        self.assertEqual(recipe["districts"], ["island"])
+        recipe["building_scale"] = ["none", "small"]
+        patterns = vl.recipe_patterns(recipe)
+        self.assertNotIn("building_scale:none", patterns)
+        self.assertIn("building_scale:small", patterns)

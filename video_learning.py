@@ -100,8 +100,9 @@ REPORT_NAME = "video-learning.md"
 FEEDBACK_NAME = "video-feedback.json"
 REVIEW_WORDS = ("review", "worth", "should you play", "opinion",
                 "honest", "is it good", "explained", "beginner guide",
-                "impressions", "better than", "unique", "insane",
-                "not what you think", "tier list", "is it worth")
+                "impressions", "first impression", "better than", "unique",
+                "insane", "not what you think", "tier list", "is it worth",
+                "worth it", "rating", "my thoughts", "trying", "testing")
 JUNK_WORDS = ("codes", "code", "script", "hack", "executor",
               "free robux", "giveaway")
 GAMEPLAY_WORDS = ("gameplay", "playthrough", "full game", "playing",
@@ -829,13 +830,15 @@ def analyse_transcript(segments):
     world_hits = {group: hits(terms) for group, terms in WORLD_TERMS.items()}
     analysis["layout"] = world_hits["hub"] + world_hits["paths"]
     analysis["places"] = world_hits["landmarks"] + world_hits["buildings"]
+    analysis["density"] = world_hits["density"]
+    analysis["districts"] = world_hits["districts"]
     analysis["praise"] = hits(PRAISE_TERMS)
     analysis["complaints"] = hits(COMPLAINT_TERMS)
     analysis["gathering"] = world_hits.get("gathering") or []
     analysis["mechanics"] = hits(MECHANIC_TERMS)
     analysis["evidence"] = evidence_for(
         [t for group in world_hits.values() for t in group]
-        + analysis["complaints"])
+        + analysis["complaints"] + analysis["praise"] + analysis["mechanics"])
     return analysis
 
 # ----------------------------------------------------------------- recipe
@@ -866,12 +869,14 @@ def build_recipe(pick, video_analyses, thumbnail_tags=None):
     if thumbnail_tags:
         setting = list(thumbnail_tags.get("setting") or [])
         buildings = list(thumbnail_tags.get("buildings") or [])
+    districts = setting[:4] if setting else merged("districts", 4)
     hub = next((w for w in layout_words
                 if w in ("hub", "lobby", "spawn", "plaza", "town square",
                          "main area")), None)
-    density = next((w for w in merged("layout", 20) + complaints
+    density = next((w for w in merged("density", 10) + merged("layout", 20) + complaints
                     if w in ("crowded", "busy", "empty", "compact",
-                             "spread out")), None)
+                             "spread out", "huge", "massive", "small map",
+                             "big map")), None)
     evidence = []
     for video in video_analyses:
         stamps = sorted(set((video.get("transcript") or {})
@@ -885,7 +890,7 @@ def build_recipe(pick, video_analyses, thumbnail_tags=None):
         transcript = video.get("transcript") or {}
         return any(transcript.get(key) for key in
                    ("places", "layout", "praise", "complaints",
-                    "gathering", "mechanics"))
+                    "gathering", "mechanics", "density", "districts"))
 
     backed = sum(1 for v in video_analyses if _backed(v))
     recipe = {
@@ -893,7 +898,7 @@ def build_recipe(pick, video_analyses, thumbnail_tags=None):
         "role": pick["role"],
         "layout_type": layout_words[:3],
         "hub": hub,
-        "districts": setting[:4],
+        "districts": districts,
         "named_places": places[:6],
         "road_path_style": [w for w in layout_words
                             if w in ("road", "street", "path", "bridge",
@@ -917,6 +922,9 @@ def build_recipe(pick, video_analyses, thumbnail_tags=None):
     }
     return recipe
 
+IGNORED_PATTERN_VALUES = frozenset({"none", "unknown", "n/a", "na", "null", "empty"})
+
+
 def recipe_patterns(recipe):
     """Recipe -> pattern keys like 'layout_type:central hub'."""
     patterns = []
@@ -924,8 +932,9 @@ def recipe_patterns(recipe):
         value = recipe.get(field)
         values = value if isinstance(value, list) else [value]
         for item in values:
-            if item:
-                patterns.append(f"{field}:{str(item).lower()}")
+            text = str(item).strip().lower() if item else ""
+            if text and text not in IGNORED_PATTERN_VALUES:
+                patterns.append(f"{field}:{text}")
     return patterns
 
 
@@ -1538,9 +1547,13 @@ def refresh(directory, today=None, search=None, fetch_transcript_fn=None,
             all_analyses, tools, today, games_picked=len(picks),
             caption_availability=caption_totals)
         reports.mkdir(parents=True, exist_ok=True)
-        (reports / STATE_NAME).write_text(
-            json.dumps(state, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-        (reports / REPORT_NAME).write_text(report(state), encoding="utf-8")
+        for target, content in (
+            (reports / STATE_NAME, json.dumps(state, indent=1, sort_keys=True) + "\n"),
+            (reports / REPORT_NAME, report(state)),
+        ):
+            tmp = target.with_suffix(".tmp")
+            tmp.write_text(content, encoding="utf-8")
+            tmp.replace(target)
         status = state["last_run_status"]
         log = (logging.warning if status["health"] != "healthy"
                else logging.info)

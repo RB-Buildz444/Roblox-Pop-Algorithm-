@@ -72,7 +72,15 @@ def _load_json(path):
         return None
 
 
-def _is_stale(path, stale_days):
+def _is_stale(path, stale_days, generated_at=None):
+    if generated_at:
+        try:
+            stamp = datetime.fromisoformat(str(generated_at).replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=timezone.utc)
+            return (datetime.now(timezone.utc) - stamp).days > stale_days
+        except (TypeError, ValueError):
+            pass
     try:
         mtime = datetime.fromtimestamp(Path(path).stat().st_mtime, tz=timezone.utc)
     except OSError:
@@ -104,7 +112,8 @@ def pick_brief_by_genre(ideas_path, genre, stale_days=DEFAULT_STALE_DAYS):
     if match is None or not genres[match]:
         return dict(FALLBACK_BRIEF), "fallback-missing"
     brief = dict(genres[match][0])
-    if _is_stale(ideas_path, stale_days):
+    generated_at = brief.get("generated_at_utc") or data.get("generated_at_utc")
+    if _is_stale(ideas_path, stale_days, generated_at=generated_at):
         brief["stale"] = True
         return brief, "fallback-stale"
     return brief, "ok"

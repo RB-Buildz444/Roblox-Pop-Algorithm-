@@ -111,6 +111,15 @@ class VisionTests(unittest.TestCase):
         )
         self.assertEqual(len(calls), 2)
 
+    def test_placeholder_tags_stripped_and_dynamic_ollama_host(self):
+        tags = vision.parse_tags(json.dumps({"text": ["none", "SUMMON"], "setting": ["n/a", "unknown"]}))
+        self.assertEqual(tags["text"], ["summon"])
+        self.assertEqual(tags["setting"], [])
+        self.assertIsNone(vision.parse_tags(json.dumps({"text": ["none", "empty"]})))
+        import unittest.mock
+        with unittest.mock.patch.dict("os.environ", {"OLLAMA_HOST": "127.0.0.1:12345"}):
+            self.assertEqual(vision._ollama_url(), "http://127.0.0.1:12345")
+
 
 if __name__ == "__main__":
     unittest.main()

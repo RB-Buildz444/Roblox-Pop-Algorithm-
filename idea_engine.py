@@ -249,14 +249,24 @@ def concept_words(text):
     return words
 
 
+KNOWN_LABELS = {digest(name): name for name in (*THEMES, *PLACES)}
+
+
+def _overlap_hint(hashes):
+    labels = sorted(KNOWN_LABELS[h] for h in hashes if h in KNOWN_LABELS)
+    return f" ({', '.join(labels[:3])})" if labels else ""
+
+
 def concept_overlap(a, b):
     """Require corroboration. A shared layout or one broad theme is insufficient."""
     themes = set(a.get("themes", ())) & set(b.get("themes", ()))
     places = set(a.get("places", ())) & set(b.get("places", ()))
     if len(themes & TOPICS) >= 2 or (themes & TOPICS and len(themes) >= 3):
-        return "Repeated theme combination. Choose a new subject and goal"
+        hint = _overlap_hint(themes & TOPICS)
+        return f"Repeated theme combination{hint}. Choose a new subject and goal"
     if (themes & TOPICS or len(themes) >= 2) and (places & SETTINGS or len(places) >= 2):
-        return "Repeated theme and setting. Change the subject or environment"
+        hint = _overlap_hint((themes & TOPICS) | (places & SETTINGS))
+        return f"Repeated theme and setting{hint}. Change the subject or environment"
     return None
 
 
@@ -355,7 +365,7 @@ def score(c, distance, health, evidence, shape):
         "replayability": 35 + 55 * matches("replay", r"new|differ|random|rotat|daily|vary|varie|shift|alternate|record|best|remix|chang|shuffle|weekly|unique"),
         "progression": 35 + 55 * matches("progression", r"unlock|earn|master|collect|upgrad|level|expand|gain|improve|discover|learn|build|save"),
         "social_interaction": 20 + 70 * matches("social", r"friend|other|partner|team|together|group|share|player|cooperat|visit|invite|trade"),
-        "monetization": 15 + 70 * matches("cosmetic", r"\b(?:skin|paint|color|colour|costume|hat|trail|outfit|badge|decal|dye|emote|print|pattern|banner|cosmetic|style)"),
+        "monetization": 15 + 70 * matches("cosmetic", r"\b(?:skin|paint|color|colour|costume|hat|trail|outfit|badge|decal|dye|emote|print|pattern|banner|cosmetic|style|accessor(?:y|ies)|aura|sticker|themed)\b"),
         "buildability": 50 * viable + 25 * clear_result + 25 * (not c["hybrid"]),
     }
     total = sum(WEIGHTS[k] * scores[k] for k in WEIGHTS) / 100

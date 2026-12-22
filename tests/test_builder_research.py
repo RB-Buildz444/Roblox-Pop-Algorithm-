@@ -88,3 +88,14 @@ class BuilderResearchTests(unittest.TestCase):
             result = json.loads((root / "reports" / "builder-research.json").read_text())
         self.assertEqual(result["games_excluded_abandoned"], 1)
         self.assertEqual(result["games_evaluated"], 0)
+
+    def test_recent_window_skips_close_duplicate_runs(self):
+        base = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+        rows = [
+            {"_time": base, "_count": 100},
+            {"_time": base + timedelta(minutes=30), "_count": 110},
+            {"_time": base + timedelta(minutes=60), "_count": 120},
+            {"_time": base + timedelta(minutes=65), "_count": 125},
+        ]
+        window = builder_research.recent_window(rows, len(rows) - 1)
+        self.assertEqual([r["_count"] for r in window], [100, 110, 125])

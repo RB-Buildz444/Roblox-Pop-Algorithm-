@@ -217,16 +217,21 @@ def _breakout_forecasts(game, totals, warmup):
     previous, baseline = _previous_breakout_predict(game, totals)
     # Distance drives the estimate. Shrink a sparse sub-band towards
     # its wider band, and keep a quarter of the previous feature model.
+    # Only fall back to warmup for a band that has no mature rows yet,
+    # so fine distance bands (e.g. 750-899 vs 900-999) still separate
+    # once the coarse proximity band matures.
     warmup = warmup or {}
     band = proximity_band(game)
     coarse = key("breakout-proximity", band)
     fine = _distance_group(game)
     if totals.get(coarse, (0, 0))[1]:
-        estimate = probability(totals, coarse, baseline)
-        estimate = probability(totals, fine, estimate)
+        coarse_estimate = probability(totals, coarse, baseline)
     else:
-        estimate = probability(warmup, band, baseline)
-        estimate = probability(warmup, fine, estimate)
+        coarse_estimate = probability(warmup, band, baseline)
+    if totals.get(fine, (0, 0))[1]:
+        estimate = probability(totals, fine, coarse_estimate)
+    else:
+        estimate = probability(warmup, fine, coarse_estimate)
     return (3 * estimate + previous) / 4, previous, baseline
 
 

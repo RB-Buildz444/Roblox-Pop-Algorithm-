@@ -376,7 +376,8 @@ def keyword_search(keywords, post=None, limit=10, get=None):
         except Exception as err:  # noqa: BLE001 - optional source, never fatal
             logging.warning("Optional keyword search %r unavailable: %s", keyword, err)
             continue
-        for uid in _collect_universe_ids(payload)[:limit]:
+        seen_in_response = list(dict.fromkeys(_collect_universe_ids(payload)))
+        for uid in seen_in_response[:limit]:
             sources.setdefault(uid, f"keyword/{keyword}")
     return sources
 
@@ -557,11 +558,15 @@ def _png_pixels(data):
     palette, idat = None, b""
     while pos + 8 <= len(data):
         length = struct.unpack(">I", data[pos:pos + 4])[0]
+        if pos + 12 + length > len(data):
+            return None
         chunk = data[pos + 4:pos + 8]
         body = data[pos + 8:pos + 8 + length]
         if chunk == b"IHDR":
-            width, height, bit_depth, color_type = struct.unpack(">IIBB", body[:10])
-            if bit_depth != 8 or color_type not in (0, 2, 3, 6):
+            if len(body) < 13:
+                return None
+            width, height, bit_depth, color_type, _comp, _filt, interlace = struct.unpack(">IIBBBBB", body[:13])
+            if bit_depth != 8 or color_type not in (0, 2, 3, 6) or interlace != 0:
                 return None
         elif chunk == b"PLTE":
             palette = [tuple(body[i:i + 3]) for i in range(0, len(body) - 2, 3)]
@@ -574,8 +579,14 @@ def _png_pixels(data):
         return None
     channels = {0: 1, 2: 3, 3: 1, 6: 4}[color_type]
     stride = width * channels
+    expected_size = height * (1 + stride)
+    if expected_size > 16_000_000:
+        return None
     try:
-        raw = zlib.decompress(idat)
+        decompressor = zlib.decompressobj()
+        raw = decompressor.decompress(idat, expected_size + 1)
+        if len(raw) > expected_size or not decompressor.eof:
+            return None
     except zlib.error:
         return None
     pixels, prev = [], bytearray(stride)
@@ -617,17 +628,28 @@ def _jpeg_dimensions(data):
     if len(data) < 4 or data[:2] != b"\xff\xd8":
         return None
     pos = 2
-    while pos + 9 <= len(data):
+    while pos + 2 <= len(data):
         if data[pos] != 0xFF:
             pos += 1
             continue
+        while pos + 1 < len(data) and data[pos + 1] == 0xFF:
+            pos += 1
+        if pos + 1 >= len(data):
+            return None
         marker = data[pos + 1]
+        if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
+            pos += 2
+            continue
         if marker in (0xC0, 0xC1, 0xC2):
+            if pos + 9 > len(data):
+                return None
             height, width = struct.unpack(">HH", data[pos + 5:pos + 9])
             return width, height
         if pos + 4 > len(data):
             return None
         length = struct.unpack(">H", data[pos + 2:pos + 4])[0]
+        if length < 2:
+            return None
         pos += 2 + length
     return None
 
@@ -723,8 +745,8 @@ def observed_changes(previous, game):
         if previous.get(field) and game.get(field) and previous[field] != game[field]:
             changes.append(field)
     if previous.get("name") and game.get("name"):
-        before = set(feature_tags(previous["name"], previous["description"]).split("|")) - {""}
-        after = set(game["advertised_features"].split("|")) - {""}
+        before = set(feature_tags(previous.get("name"), previous.get("description") or "").split("|")) - {""}
+        after = set((game.get("advertised_features") or "").split("|")) - {""}
         changes.extend("advertised +" + tag for tag in sorted(after - before))
         changes.extend("advertised -" + tag for tag in sorted(before - after))
     return "|".join(changes)

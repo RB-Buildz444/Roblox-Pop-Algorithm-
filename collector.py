@@ -533,15 +533,18 @@ def collect_snapshot(directory, run_id, tracked, previous, state):
                          len(newly_retired), newly_retired)
     rows = []
     for universe_id, selection in sorted(tracked.items()):
-        game = {**previous.get(universe_id, {}), **details.get(universe_id, {})}
+        current = details.get(universe_id, {})
+        game = {**previous.get(universe_id, {}), **current}
+        if current.get("player_count") is None:
+            game["player_count"] = None
         # Item 2/10/13: derived rates, quality cohort and schema version.
         rates = research.derived_rates(game, research.moment(started_at))
         row = {
             "run_id": pending["run_id"], "universe_id": universe_id,
-            "observed_at_utc": started_at, **details.get(universe_id, {}), **selection,
+            "observed_at_utc": started_at, **current, **selection,
             "chart_positions": (json.dumps(positions.get(universe_id, {}), sort_keys=True) if discover
                                 else previous.get(universe_id, {}).get("chart_positions") or "{}"),
-            "changes_observed": research.observed_changes(previous.get(universe_id), details.get(universe_id)),
+            "changes_observed": research.observed_changes(previous.get(universe_id), current),
             "schema_version": research.SCHEMA_VERSION,
             "quality_cohort": research.quality_cohort(game, research.moment(started_at)),
         }

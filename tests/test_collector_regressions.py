@@ -201,3 +201,27 @@ class CollectorRegressions(unittest.TestCase):
         with patch("collector.read_rows", side_effect=counting_read):
             collector.update_reports(self.root, research.moment(f"{day}T18:21:00Z"))
         self.assertEqual(calls.count(f"{day}.csv"), 1)
+
+    @patch("collector.utc_now", return_value="2026-12-15T18:20:00Z")
+    def test_missing_details_do_not_leak_stale_player_count(self, clock):
+        base = {
+            "run_id": "prev", "genre": "RPG", "observed_at_utc": "2026-12-14T18:20:00Z",
+            "selection_group": "popular", "selection_chart": "top-playing-now",
+            "selected_at_utc": "2026-12-14T18:20:00Z", "selection_genre": "RPG",
+        }
+        collector.write_rows(self.root / "2026-12-14.csv", [
+            {**base, "universe_id": "1", "name": "Old Game", "player_count": "0",
+             "created_utc": "2020-01-01T00:00:00Z", "updated_utc": "2020-01-01T00:00:00Z",
+             "selection_rank": "1", "selection_player_count": "0"},
+            {**base, "universe_id": "2", "name": "Healthy", "player_count": "50",
+             "selection_rank": "2", "selection_player_count": "50"},
+        ])
+        state = {"last_discovery": "2026-12-15", "recent_runs": ["prev"]}
+        (self.root / "collection-state.json").write_text(json.dumps(state))
+        with patch("collector.get_json", return_value={"data": [
+            {"id": 2, "name": "Healthy", "playing": 55, "genre": "RPG"}
+        ]}):
+            rows = collector.collect(self.root, "omit-run")
+        omitted = next(r for r in rows if r["universe_id"] == 1)
+        self.assertNotIn("player_count", omitted)
+        self.assertNotEqual(omitted["quality_cohort"], "abandoned")

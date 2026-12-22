@@ -396,3 +396,28 @@ class CrossGenreTests(unittest.TestCase):
         summary = research.peer_context({"1": [target, target_later], "2": [peer_start, peer_end]},
                                         target, target_later)
         self.assertIn("1 matched peers: +25 players", summary)
+
+    def test_image_parser_bounds_keyword_dedupe_and_observed_changes_safe(self):
+        import struct
+        import zlib
+
+        def chunk(kind, body):
+            return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xFFFFFFFF)
+
+        # Interlaced PNG (interlace=1) must be rejected.
+        interlaced = (b"\x89PNG\r\n\x1a\n"
+                      + chunk(b"IHDR", struct.pack(">IIBBBBB", 2, 1, 8, 2, 0, 0, 1))
+                      + chunk(b"IDAT", zlib.compress(b"\x00" * 7))
+                      + chunk(b"IEND", b""))
+        self.assertIsNone(research._png_pixels(interlaced))
+        # Truncated chunk length must be rejected cleanly.
+        self.assertIsNone(research._png_pixels(b"\x89PNG\r\n\x1a\n\x00\x00\x01\x00IHDR"))
+        # JPEG with standalone RST0 marker (0xD0) before SOF0 must still parse.
+        jpeg = b"\xff\xd8\xff\xd0\xff\xc0\x00\x11\x08\x00\x20\x00\x40\x03\x01\x11\x00\x02\x11\x00\x03\x11\x00"
+        self.assertEqual(research._jpeg_dimensions(jpeg), (64, 32))
+        # Duplicate universe IDs in one response must not shrink the unique limit.
+        payload = {"searchResults": [{"universeId": 1}, {"universeId": 1}, {"universeId": 2}]}
+        self.assertEqual(research.keyword_search(["sim"], get=lambda u, **p: payload, limit=2),
+                         {1: "keyword/sim", 2: "keyword/sim"})
+        # Missing advertised_features / description keys must not raise.
+        self.assertEqual(research.observed_changes({"name": "A"}, {"name": "A"}), "")

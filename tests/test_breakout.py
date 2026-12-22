@@ -58,3 +58,13 @@ class ForecastTests(unittest.TestCase):
         self.assertAlmostEqual(scores["previous"], (1 - old["previous_prediction"])**2)
         self.assertAlmostEqual(scores["baseline"], (1 - old["baseline"])**2)
         self.assertEqual(b["crossed"], 1)
+
+    def test_fine_band_uses_warmup_after_coarse_matures(self):
+        totals = {learning.key("breakout-proximity", "near"): [62, 141]}
+        warmup = {
+            learning._distance_group(game(990)): [8.0, 10.0],
+            learning._distance_group(game(810)): [1.0, 10.0],
+        }
+        high, _ = learning.breakout_predict(game(990), totals, warmup)
+        low, _ = learning.breakout_predict(game(810), totals, warmup)
+        self.assertGreater(high, low)

@@ -63,6 +63,14 @@ class BuilderBridgeTests(unittest.TestCase):
         self.assertEqual(status, "fallback-stale")
         self.assertTrue(brief["stale"])
 
+    def test_pick_brief_uses_generated_at_utc_over_mtime(self):
+        payload = json.loads(self.ideas.read_text(encoding="utf-8"))
+        payload["genres"]["Simulation"][0]["generated_at_utc"] = "2020-01-01T00:00:00+00:00"
+        self.ideas.write_text(json.dumps(payload), encoding="utf-8")
+        brief, status = builder_bridge.pick_brief_by_genre(self.ideas, "Simulation", stale_days=14)
+        self.assertEqual(status, "fallback-stale")
+        self.assertTrue(brief["stale"])
+
     def test_split_brief_hands_each_builder_its_half(self):
         brief, _ = builder_bridge.pick_brief_by_genre(self.ideas, "Simulation")
         mechanics, terrain = builder_bridge.split_brief(brief)

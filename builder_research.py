@@ -68,11 +68,28 @@ def baseline(days, when):
 def recent_window(rows, index):
     if index < 2:
         return []
-    window = rows[index - 2:index + 1]
-    first, middle, last = (row["_time"] for row in window)
-    if (last - first >= MIN_SPAN and MIN_GAP <= middle - first <= MAX_GAP
-            and MIN_GAP <= last - middle <= MAX_GAP):
-        return window
+    last = rows[index]
+    last_time = last["_time"]
+    middle = None
+    for mid_idx in range(index - 1, -1, -1):
+        candidate = rows[mid_idx]
+        gap = last_time - candidate["_time"]
+        if gap > MAX_GAP:
+            return []
+        if gap >= MIN_GAP:
+            middle = candidate
+            mid_idx_found = mid_idx
+            break
+    if middle is None:
+        return []
+    mid_time = middle["_time"]
+    for first_idx in range(mid_idx_found - 1, -1, -1):
+        first = rows[first_idx]
+        gap = mid_time - first["_time"]
+        if gap > MAX_GAP:
+            return []
+        if gap >= MIN_GAP and last_time - first["_time"] >= MIN_SPAN:
+            return [first, middle, last]
     return []
 
 

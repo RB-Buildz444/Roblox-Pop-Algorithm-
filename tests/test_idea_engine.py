@@ -333,3 +333,14 @@ class CompetitionTests(unittest.TestCase):
         self.assertIn(winner_key, saved["protected_history"])
         self.assertIn(winner_key, saved["history"])
 
+    def test_overlap_hint_and_themed_cosmetic_score(self):
+        history = engine.initial_memory({})["history"]
+        weather, clouds = history[engine.digest("Pocket Weather")], history[engine.digest("Cloudcatcher Roofs")]
+        reason = engine.concept_overlap(weather, clouds)
+        self.assertIn("weather", reason)
+        item = proposal(cosmetic="Equip unique ice-themed items for the fort.", sources=[1])
+        rating, _ = engine.score(item, 0.8, {"source_health": {"avg_like_ratio": 0.9}},
+                                 {"growing_sources": 1, "watchlist_sources": 0},
+                                 engine.WORLD_SHAPES["building"])
+        self.assertEqual(rating[0]["monetization"], 85)
+

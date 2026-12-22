@@ -62,6 +62,16 @@ def _download(url):
         return response.read(2_000_001)
 
 
+PLACEHOLDER_TAGS = frozenset({"none", "unknown", "n/a", "na", "empty", "nothing", "null"})
+
+
+def _ollama_url():
+    host = (os.environ.get("OLLAMA_HOST") or OLLAMA_URL).strip()
+    if "://" not in host:
+        host = "http://" + host
+    return host.rstrip("/")
+
+
 def ollama_generate(prompt, model=DEFAULT_MODEL, timeout=180, images=None, *, schema=None, options=None):
     """One prompt (optionally with pictures) -> raw model text.
 
@@ -77,7 +87,7 @@ def ollama_generate(prompt, model=DEFAULT_MODEL, timeout=180, images=None, *, sc
     if images:
         body["images"] = [base64.b64encode(data).decode() for data in images]
     request = urllib.request.Request(
-        OLLAMA_URL.rstrip("/") + "/api/generate",
+        _ollama_url() + "/api/generate",
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -107,7 +117,7 @@ def parse_tags(text, checklist=CHECKLIST):
         cleaned = []
         for value in values if isinstance(values, list) else []:
             tag = " ".join(str(value).lower().split())[:40].strip(" .")
-            if tag and tag not in cleaned:
+            if tag and tag not in PLACEHOLDER_TAGS and tag not in cleaned:
                 cleaned.append(tag)
         tags[key] = cleaned[:4]
     return tags if any(tags.values()) else None
