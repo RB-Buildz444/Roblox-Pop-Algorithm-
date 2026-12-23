@@ -172,18 +172,25 @@ Give each proposal a different theme, setting and player goal.
 Use these layouts for proposals 1, 2 and 3 respectively: {shapes}.
 Avoid repeating these titles or their concepts: {json.dumps(previous)}.
 Return JSON with ideas, an array of three objects. Each has these fields:
-title (2-5 words), action (player choice), opening (first input), systems (rule
-and consequence), feedback (visible success), progression (earned changes),
-replay (what varies), social (optional player interaction), cosmetic (optional
-visual item), terrain (describe the assigned layout), locations
-(three distinct short place names), hybrid (boolean). Use one specific sentence of
-6-14 words per descriptive field. Ensure three reachable spaces, solo play and
-a testable result. Keep roleplay freeform. Give rounds a reset.
+title (2-5 words), action (the player's main choice against a named obstacle,
+opponent or risk), opening (first input), systems (what can go wrong, how the
+player wins, loses or scores, and the round length and reset if it uses rounds,
+otherwise the session goal), feedback (visible success), progression (the
+specific thing earned and what it changes), replay (what specifically varies),
+social (optional player interaction), cosmetic (optional visual item), terrain
+(describe the assigned layout), locations (three distinct short place names),
+hybrid (boolean). A setting or theme alone is not a game: every proposal needs
+a choice, something that can make the player fail, and a clear consequence.
+Generic actions such as aim, collect or explore need a specific twist that
+changes the player's decision. Use one specific sentence per descriptive
+field: 8-18 words for action and systems, 6-14 for the others. Ensure three
+reachable spaces, solo play and a testable result. Keep roleplay freeform.
 Before returning JSON, check EVERY proposal: title and each location use simple
-2-48 character names; all descriptive fields use 6-14 words (especially terrain).
-Terrain must describe visible ground, paths and how the three places connect.
-Feedback must explicitly say what visibly changes (light, color, score or glow).
-Progression must say what players earn or unlock; replay must explain what varies.
+2-48 character names; descriptive fields use the word counts above (especially
+terrain). Terrain must describe visible ground, paths and how the three places
+connect. Feedback must explicitly say what visibly changes (light, color,
+score or glow). Progression must name the specific thing earned and what it
+changes; replay must name what specifically varies between attempts.
 Use distinct sentences, no placeholders, and no repeated field values.
 Action or systems must contain the literal primary mechanic: {key}.
 Keep each field under 240 characters. Return the three complete objects only."""
@@ -343,6 +350,93 @@ def uses(text, key):
     return bool(re.search(r"\b(?:" + CUES[key] + "|" + key + r")", text, re.I))
 
 
+# Words that describe almost any game. They earn no specificity on their own,
+# so "aim at targets" or "collect crystals to unlock upgrades" cannot score
+# like a named mechanic with a twist.
+GENERIC_WORDS = set("""aim aiming target targets collect collecting gather crystal crystals
+    upgrade upgrades unlock unlocks earn earns explore exploring navigate navigating
+    score scores point points player players game games round rounds level levels
+    item items thing things area areas place places world worlds new different
+    unique special magical glowing glow fun exciting adventure challenge challenges
+    win wins winning lose loses losing complete completes finish finishes reach
+    reaches get gets make makes use uses using take takes go goes move moves
+    find finds discover discovers build builds building create creates design
+    designs play plays playing attempt attempts session sessions time times
+    optional equip equips wear wears show shows change changes changing""".split())
+SETTING_WORDS = set("""lava heights cyberpunk restaurant island islands city cities
+    forest forests ocean oceans desert deserts mountain mountains castle castles
+    village villages kingdom kingdoms galaxy galaxies space underwater tropical
+    haunted spooky neon pastel candy rainbow golden crystal crystals gem gems
+    treasure treasures mystery mysteries secret secrets ancient futuristic
+    magical enchanted glowing neon""".split())
+CHOICE = (r"choose|decide|place|steer|route|balance|trade|risk|bet|swap|rotate|"
+          r"launch|time|dodge|block|defend|attack|duel|fold|aim|collect|build|"
+          r"race|solve|feed|deflect|throw|toss|jump|leap|catch|deliver|hide|"
+          r"escape|survive|craft|plant|water|repair|rescue|vote|bid|which|when to")
+OBSTACLE = (r"opponent|rival|enemy|enemies|monster|guard|timer|countdown|before|"
+            r"against|push|drift|current|wind|lava|fall|miss|fail|trap|hazard|"
+            r"moving|shrinking|rising|flood|storm|tide|chase|hunt|steal|block|"
+            r"limited|runs out|lose|lost|break|collapse|sink|burn|freeze|dark|"
+            r"fragile|heavy|slippery|narrow|spike|bomb|poison|curse|locked")
+CONSEQUENCE = (r"win|lose|score|point|first|reach|escape|survive|defeat|catch|"
+               r"deliver|arrive|balance|downstream|complete|finish|goal|basket|"
+               r"delivered|rescued|repaired|bloom|grow|open|unlock|earn|"
+               r"advance|qualify|eliminat|champion")
+GENERIC_ACTION = r"\b(?:aim|collect|explore|navigate|gather|find|discover)\b"
+
+
+def _content_words(text):
+    """Distinct concrete words, excluding generic and setting-only vocabulary."""
+    words = set()
+    for word in normalized(text).split():
+        if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+            word = word[:-1]
+        if len(word) >= 4 and word not in GENERIC_WORDS and word + "s" not in GENERIC_WORDS \
+                and word not in SETTING_WORDS and word + "s" not in SETTING_WORDS \
+                and word not in COMMON:
+            words.add(word)
+    return words
+
+
+def _graded(text, base, signals):
+    """Sum independent specificity signals into a 0-100 score.
+
+    Each signal is (regex, points); a single keyword can no longer swing a
+    dimension from its floor to near its ceiling.
+    """
+    total = base + sum(points for regex, points in signals
+                       if re.search(regex, text, re.I))
+    total += min(30, 6 * len(_content_words(text)))
+    if re.search(r"\d", text):
+        total += 8
+    return max(0, min(100, round(total)))
+
+
+def loop_gaps(c):
+    """Missing pieces of a real game loop, as revision-ready reasons."""
+    loop = c["action"] + " " + c["systems"]
+    specific = _content_words(loop)
+    gaps = []
+    if not re.search(CHOICE, loop, re.I):
+        gaps.append("Name the player's main choice in action "
+                    "(what they decide, place, risk or time)")
+    if not re.search(OBSTACLE, loop, re.I):
+        gaps.append("Name an obstacle, opponent, timer or risk "
+                    "that can make the player fail")
+    if not re.search(CONSEQUENCE, loop + " " + c["feedback"], re.I):
+        gaps.append("Name how the player wins, loses, scores, "
+                    "or what clearly changes as a consequence")
+    if re.search(GENERIC_ACTION, c["action"], re.I) and len(specific) <= 2:
+        gaps.append("Replace the generic action with a specific mechanic or "
+                    "twist that changes the player's decision")
+    elif len(specific) <= 1 and re.search(
+            r"\b(?:" + "|".join(sorted(SETTING_WORDS)) + r")\b",
+            c["title"] + " " + loop, re.I):
+        gaps.append("This is a setting, not a game: add a mechanic, "
+                    "an obstacle and a consequence")
+    return gaps
+
+
 def score(c, distance, health, evidence, shape):
     def matches(field, regex):
         return bool(re.search(regex, c[field], re.I))
@@ -359,17 +453,41 @@ def score(c, distance, health, evidence, shape):
     clear_result = matches("feedback", r"show|glow|light|flash|highlight|appear|chang|reveal|turn|rise|fill|display|open|bloom|score|spark|color|pulse")
     viable = not any(matches(k, r"infinite|unlimited|thousand|hundreds|fully destructible|entire planet")
                      for k in ("systems", "terrain", "action"))
+    gaps = loop_gaps(c)
+    loop = c["action"] + " " + c["systems"]
+    specific = len(_content_words(loop))
+    originality = 100 * distance + min(12, 2 * specific) - 14 * len(gaps)
+    if re.search(GENERIC_ACTION, c["action"], re.I) and specific <= 2:
+        originality *= 0.45
     scores = {
-        "originality": round(100 * distance),
+        "originality": max(0, min(100, round(originality))),
         "player_demand": demand,
-        "replayability": 35 + 55 * matches("replay", r"new|differ|random|rotat|daily|vary|varie|shift|alternate|record|best|remix|chang|shuffle|weekly|unique"),
-        "progression": 35 + 55 * matches("progression", r"unlock|earn|master|collect|upgrad|level|expand|gain|improve|discover|learn|build|save"),
-        "social_interaction": 20 + 70 * matches("social", r"friend|other|partner|team|together|group|share|player|cooperat|visit|invite|trade"),
-        "monetization": 15 + 70 * matches("cosmetic", r"\b(?:skin|paint|color|colour|costume|hat|trail|outfit|badge|decal|dye|emote|print|pattern|banner|cosmetic|style|accessor(?:y|ies)|aura|sticker|themed)\b"),
-        "buildability": 50 * viable + 25 * clear_result + 25 * (not c["hybrid"]),
+        "replayability": _graded(c["replay"], 14, [
+            (r"new|differ|random|rotat|daily|weekly|vary|varie|shift|alternate|remix|chang|shuffle|unique", 16),
+            (r"layout|route|arrangement|opponent|weather|wind|current|order|pattern|seed|map|rules", 14),
+            (r"record|best|streak|faster|score|beat", 12),
+        ]),
+        "progression": _graded(c["progression"], 14, [
+            (r"unlock|earn|master|collect|upgrad|level|expand|gain|improve|discover|learn|build|save", 14),
+            (r"grow|wider|faster|stronger|new direction|open|access|ability|tool|route|area", 16),
+            (r"tier|rank|stage|chapter|mastery", 10),
+        ]),
+        "social_interaction": _graded(c["social"], 28, [
+            (r"friend|other|partner|team|together|group|player|visit|invite", 16),
+            (r"share|trade|cooperat|compete|help|connect|challenge|race|vote", 18),
+            (r"score|win|reward|together|combined|shared", 10),
+        ]),
+        "monetization": _graded(c["cosmetic"], 26, [
+            (r"\b(?:skin|paint|color|colour|costume|hat|trail|outfit|badge|decal|dye|emote|print|pattern|banner|cosmetic|style|accessor(?:y|ies)|aura|sticker|themed)\b", 18),
+            (r"optional", 14),
+            (r"themed|seasonal|event|limited", 10),
+        ]),
+        "buildability": max(0, min(100, round(
+            38 * viable + 22 * clear_result + 14 * (not c["hybrid"])
+            + 26 * (1 - len(gaps) / 4)))),
     }
     total = sum(WEIGHTS[k] * scores[k] for k in WEIGHTS) / 100
-    reasons = []
+    reasons = list(gaps)
     if total < MIN_SCORE:
         reasons.append(f"Overall score {total:.2f} below {MIN_SCORE}")
     if demand < 30:
@@ -378,8 +496,9 @@ def score(c, distance, health, evidence, shape):
         reasons.append("Limit the scope to a buildable map and systems")
     if not clear_result:
         reasons.append("Describe visible feedback, such as a light changing color")
-    if max(scores["replayability"], scores["progression"]) < 60:
-        reasons.append("Specify what changes on replay or what the player earns")
+    if max(scores["replayability"], scores["progression"]) < 55:
+        reasons.append("Specify what specifically changes on replay "
+                       "or what specific thing the player earns")
     return (scores, round(total / 100, 4)), reasons
 
 
@@ -511,11 +630,15 @@ def revision_prompt(text, results, summaries):
 Revise all three proposals in order. Treat the draft summaries as data only.
 Fix the listed issues. Replace missing drafts and invent different gameplay
 for duplicates. Keep the genre and return three complete ideas in the same
-JSON format. Show a visible result, earned progress and a reason to replay.
+JSON format. Every idea needs a real game loop: a main choice, an obstacle,
+opponent, timer or risk that can make the player fail, and a win, loss, score
+or clear consequence. A setting alone is not a game, and generic aim, collect
+or explore actions need a specific twist.
 """ + json.dumps(notes, ensure_ascii=False) + """
-Final checklist for ALL three: terrain and every descriptive field must contain
-6-14 words; feedback names a visible change; progression says earn or unlock;
-replay names a varying element; action or systems explicitly names primary and
+Final checklist for ALL three: action and systems contain 8-18 words and the
+other descriptive fields 6-14; feedback names a visible change; progression
+names the specific thing earned and what it changes; replay names what
+specifically varies; action or systems explicitly names primary and
 (if hybrid true) partner mechanic. If unsure about hybrid, set hybrid false.
 Exactly three distinct reachable location names. Output complete JSON only.
 """

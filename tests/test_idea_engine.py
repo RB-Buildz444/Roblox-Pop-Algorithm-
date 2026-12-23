@@ -89,7 +89,9 @@ class CompetitionTests(unittest.TestCase):
         self.assertEqual(winner["title"], "Orchard Exchange")
         batch = json.loads(self.memory.read_text())["last_batch"]
         self.assertEqual(batch["qualified"], 1)
-        self.assertIn("Repeated theme", str(batch["attempts"][0]["proposals"][0]["reasons"]))
+        # The weaker duplicate now fails the game-loop check first: its
+        # action names no obstacle, opponent, timer or risk.
+        self.assertIn("obstacle", str(batch["attempts"][0]["proposals"][0]["reasons"]))
 
     def test_catalog_concepts_with_different_mechanics_and_shared_setting_control(self):
         history = engine.initial_memory({})["history"]
@@ -342,5 +344,81 @@ class CompetitionTests(unittest.TestCase):
         rating, _ = engine.score(item, 0.8, {"source_health": {"avg_like_ratio": 0.9}},
                                  {"growing_sources": 1, "watchlist_sources": 0},
                                  engine.WORLD_SHAPES["building"])
-        self.assertEqual(rating[0]["monetization"], 85)
+        # Graded, not the old binary 15/85 keyword jump.
+        self.assertGreater(rating[0]["monetization"], 60)
+        self.assertLess(rating[0]["monetization"], 85)
+        generic = proposal(cosmetic="A skin.", sources=[1])
+        generic_rating, _ = engine.score(
+            generic, 0.8, {"source_health": {"avg_like_ratio": 0.9}},
+            {"growing_sources": 1, "watchlist_sources": 0},
+            engine.WORLD_SHAPES["building"])
+        self.assertLess(generic_rating[0]["monetization"],
+                        rating[0]["monetization"])
+
+
+class GameLoopScoringTests(unittest.TestCase):
+    def rate(self, candidate):
+        candidate = dict(candidate, sources=[1, 2])
+        return engine.score(candidate, 0.9,
+                            {"source_health": {"avg_like_ratio": 0.95}},
+                            {"growing_sources": 1, "watchlist_sources": 0},
+                            engine.WORLD_SHAPES["building"])
+
+    def test_generic_actions_are_rejected(self):
+        for updates in [
+            {"action": "Aim at targets to score points.",
+             "systems": "Hit every target to win the round."},
+            {"action": "Collect crystals to unlock upgrades.",
+             "systems": "Collect more crystals to earn more upgrades."},
+        ]:
+            rating, reasons = self.rate(proposal(**updates))
+            self.assertTrue(any("generic action" in r or "obstacle" in r
+                                for r in reasons), reasons)
+            self.assertLess(rating[0]["originality"], 40)
+
+    def test_setting_only_idea_is_penalized(self):
+        rating, reasons = self.rate(proposal(
+            title="Glowing Lava Heights",
+            action="Explore the glowing lava heights.",
+            systems="Navigate the fiery landscape to discover secrets."))
+        self.assertTrue(reasons)
+        self.assertLess(rating[1], 0.70)
+
+    def test_specific_loop_outscores_generic(self):
+        fold = proposal(
+            title="Fold Frenzy",
+            action="Duel a paper rival by folding floor tiles into moving ramps.",
+            systems="Fold tiles under your rival before the timer ends; "
+                    "first to three points wins the round.",
+            feedback="The folded corner turns gold and an origami bird marks your point.",
+            progression="Earn thicker paper folds that launch rivals farther.",
+            replay="Tile layouts and rival tactics change every round.",
+            social="Friends duel in pairs and trade paper patterns.",
+            cosmetic="Optional origami bird trails and patterned paper skins.")
+        generic = proposal(
+            title="Target Practice",
+            action="Aim at targets to score points.",
+            systems="Hit every target to win the round.",
+            progression="Unlock upgrades by collecting crystals.",
+            replay="New targets appear each round.")
+        fold_rating, fold_reasons = self.rate(fold)
+        generic_rating, generic_reasons = self.rate(generic)
+        self.assertEqual(fold_reasons, [])
+        self.assertTrue(generic_reasons)
+        self.assertGreater(fold_rating[1], generic_rating[1] + 0.15)
+        self.assertGreater(fold_rating[0]["originality"],
+                           generic_rating[0]["originality"] + 30)
+
+    def test_scores_are_graded_not_binary(self):
+        variants = [
+            "Come back tomorrow.",
+            "New layouts appear.",
+            "Daily winds rotate the tile layout and rival order; "
+            "beat your best streak of 5.",
+        ]
+        scores = [self.rate(proposal(replay=text))[0][0]["replayability"]
+                  for text in variants]
+        self.assertEqual(scores, sorted(scores))
+        self.assertEqual(len(set(scores)), 3)
+        self.assertNotIn(90, scores[:2])
 
