@@ -162,6 +162,8 @@ def brief(identity, design, sources, health=None):
 
 
 def publish(directory, now, read_rows, *, generate=None):
+    if not generate and os.getenv("COLLECTOR_IDEAS") == "0":
+        return  # Explicitly disabled or running in a separate workflow step.
     cutoff = now - timedelta(days=7)
     latest = {}
     for path in sorted(directory.glob("????-??-??.csv")):

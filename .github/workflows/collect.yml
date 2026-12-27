@@ -16,7 +16,11 @@ jobs:
   collect:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Bound the two installs and the separate idea step without losing the
+    # existing collection budget or the time needed to publish checkpoints.
+    timeout-minutes: 45
+    env:
+      OLLAMA_HOST: "127.0.0.1:11435"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,40 +39,38 @@ jobs:
           else
             echo "run_ai=false" >> "$GITHUB_OUTPUT"
           fi
-      # Thumbnail vision and idea generation are opt-in and gated to
-      # 6-hourly slots (plus manual dispatches) so 30-minute snapshot
-      # runs stay fast. Every AI step is continue-on-error and fail-soft.
-      - name: Cache Ollama binaries and vision model
+      - name: Cache model weights only
         if: steps.ai_gate.outputs.run_ai == 'true'
         continue-on-error: true
         uses: actions/cache@v4
         with:
-          path: |
-            ~/.ollama/models
-            /usr/local/bin/ollama
-            /usr/local/lib/ollama
-          key: ollama-qwen2.5vl-3b-v2
-      - name: Install Ollama and vision model
+          path: ~/.ollama/models
+          key: ollama-models-${{ runner.os }}-${{ runner.arch }}-qwen2.5vl-3b-v3
+      - name: Install Ollama and verify structured generation
+        id: model
         if: steps.ai_gate.outputs.run_ai == 'true'
         continue-on-error: true
         run: |
-          if ! command -v ollama >/dev/null 2>&1; then
-            curl -fsSL https://ollama.com/install.sh | sh
-          fi
-          ollama serve > /tmp/ollama.log 2>&1 &
-          for i in $(seq 1 30); do curl -fs http://127.0.0.1:11434/api/version && break || sleep 2; done
-          if ! ollama list 2>/dev/null | grep -q '^qwen2\.5vl:3b'; then
-            ollama pull qwen2.5vl:3b
+          if ! timeout -k 10s 4m bash tools/prepare-ollama.sh; then
+            echo "::warning::Ollama setup or inference failed. Reinstalling once."
+            timeout -k 10s 4m bash tools/prepare-ollama.sh
           fi
       - name: Collect observations
         env:
-          COLLECTOR_VISION: ${{ steps.ai_gate.outputs.run_ai == 'true' && '1' || '0' }}
-          COLLECTOR_IDEAS: ${{ steps.ai_gate.outputs.run_ai == 'true' && '1' || '0' }}
-          # Item 12: enable the opt-in omni-search keyword discovery for
-          # genres the charts under-serve. It stays off in unit tests.
+          COLLECTOR_VISION: ${{ steps.model.outcome == 'success' && '1' || '0' }}
+          # Run the competition separately so an AI error cannot hide inside this step.
+          COLLECTOR_IDEAS: "0"
           COLLECTOR_KEYWORD_SEARCH: "1"
         run: python3 collector.py --run-id "github-${GITHUB_RUN_ID}"
+      - name: Generate and evaluate game ideas by genre
+        id: ideas
+        if: steps.model.outcome == 'success'
+        continue-on-error: true
+        env:
+          COLLECTOR_IDEAS: "1"
+        run: timeout -k 10s 10m python3 idea_report.py --generate
       - name: Commit and push observations and checkpoints
+        id: save
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
@@ -82,10 +84,21 @@ jobs:
           git commit -m "Collect Roblox observations (run ${GITHUB_RUN_ID})"
           bash tools/publish-observations.sh
       - name: Preserve the unpublished snapshot if saving failed
-        if: failure()
+        if: failure() && steps.save.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: observations-recovery-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/observations.patch
           if-no-files-found: ignore
           retention-days: 7
+      - name: Report idea generation failures after saving observations
+        if: always() && steps.ai_gate.outputs.run_ai == 'true'
+        env:
+          MODEL_STATUS: ${{ steps.model.outcome }}
+          IDEA_STATUS: ${{ steps.ideas.outcome }}
+        run: |
+          echo "Model check: $MODEL_STATUS · Game ideas: $IDEA_STATUS" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$MODEL_STATUS" != success || "$IDEA_STATUS" != success ]]; then
+            echo "::error::Game ideas incomplete. Model check: $MODEL_STATUS. Competition: $IDEA_STATUS."
+            exit 1
+          fi

@@ -5,9 +5,11 @@ import json
 import logging
 import os
 import re
+import time
 from collections import Counter, defaultdict
 from datetime import timedelta
 from http.client import HTTPException
+from urllib.error import HTTPError, URLError
 
 import vision
 from game_designs import DESIGNS, RELEASE_LOCATIONS, WORLD_LIMITS, WORLD_SHAPES
@@ -197,9 +199,19 @@ Keep each field under 240 characters. Return the three complete objects only."""
 
 
 def generate_batch(text):
-    return vision.ollama_generate(text, model=os.getenv(vision.MODEL_ENV) or vision.DEFAULT_MODEL,
-                                  timeout=135, schema=SCHEMA,
-                                  options={"temperature": 0.85, "num_ctx": 8192, "num_predict": 2200})
+    def request():
+        return vision.ollama_generate(text, model=os.getenv(vision.MODEL_ENV) or vision.DEFAULT_MODEL,
+                                      timeout=135, schema=SCHEMA,
+                                      options={"temperature": 0.85, "num_ctx": 8192, "num_predict": 2200})
+
+    try:
+        return request()
+    except (URLError, ConnectionError, HTTPException) as exc:
+        if isinstance(exc, HTTPError) and exc.code < 500:
+            raise
+        logging.warning("Ollama request failed (%s). Retrying the same prompt once.", exc)
+        time.sleep(3)
+        return request()
 
 
 def digest(value):
@@ -737,7 +749,11 @@ def compete(folder, now, grouped, latest, generate=None):
                      now - moment(idea["generated_at_utc"]) < timedelta(days=14)]
         # Lead with a fresh winner. Older winners remain ranked alternatives.
         pool["genres"][genre] = [winner] + sorted(remaining, key=lambda x: -x["rank_score"])[:4]
-        pool["reserves"].pop(genre, None)
+        # Keep expired and displaced briefs outside the Builder's active five.
+        retained = {item["id"] for item in pool["genres"][genre]}
+        displaced = [item for item in prior if item["id"] not in retained]
+        if displaced:
+            pool.setdefault("reserves", {}).setdefault(genre, []).extend(displaced)
         replace_text(path, json.dumps(pool, ensure_ascii=False, indent=2) + "\n")
     replace_text(memory_path, json.dumps(state, sort_keys=True, separators=(",", ":")) + "\n")
     logging.info("Idea competition for %s: %d qualified, %s", genre, len(qualified),

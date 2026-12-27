@@ -5,11 +5,13 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 
 import builder_bridge
 import collector
 import game_ideas
 import idea_engine as engine
+import idea_report
 import vision
 
 
@@ -81,6 +83,75 @@ class CompetitionTests(unittest.TestCase):
         self.assertEqual(len(terrain["playtest_checks"]), 3)
         self.assertEqual(terrain["locations"], winner["design"]["locations"])
         self.assertEqual(len(json.loads(self.path.read_text())["genres"]["Simulation"]), 1)
+
+    def run_report(self, replies):
+        with patch.dict(os.environ, {"COLLECTOR_IDEAS": "1",
+                                     "GITHUB_STEP_SUMMARY": str(self.root / "summary")}), \
+                patch.object(collector, "read_rows", return_value=self.rows), \
+                patch.object(vision, "ollama_generate", side_effect=replies) as generate, \
+                patch.object(engine.time, "sleep"):
+            idea_report.run(self.root, self.now, generate=True)
+        return generate
+
+    def test_report_retries_500_and_never_replays_the_same_snapshot(self):
+        error = HTTPError("http://localhost", 500, "failed", {}, None)
+        generate = self.run_report([error, json.dumps({"ideas": self.drafts})])
+        self.assertEqual(generate.call_count, 2)
+        self.assertEqual(generate.call_args_list[0], generate.call_args_list[1])
+        report = (self.folder / "game-ideas.md").read_text()
+        self.assertIn("## Simulation", report)
+        self.assertIn("Orchard Exchange", report)
+        self.assertNotIn("Berry Barges", report)
+        self.assertIn("one published", (self.root / "summary").read_text())
+        self.assertEqual(self.run_report([]).call_count, 0)
+        self.assertIn("No new eligible evidence", (self.root / "summary").read_text())
+        self.assertEqual(report, (self.folder / "game-ideas.md").read_text())
+
+    def test_server_failure_surfaces_without_touching_the_pool_or_memory(self):
+        self.run_batch()
+        self.advance()
+        before = (self.path.read_bytes(), self.memory.read_bytes())
+        for status, calls in ((500, 2), (400, 1)):
+            error = HTTPError("http://localhost", status, "failed", {}, None)
+            with self.assertRaises(HTTPError):
+                self.run_report([error] * calls)
+            self.assertEqual(before, (self.path.read_bytes(), self.memory.read_bytes()))
+
+    def test_no_winner_is_success_but_revision_error_is_a_failure(self):
+        bad = json.dumps({"ideas": [self.drafts[-1]] * 3})
+        self.run_report([bad, bad])
+        self.assertIn("6 drafts reviewed · none qualified", (self.root / "summary").read_text())
+        self.advance()
+        with self.assertRaisesRegex(RuntimeError, "revision failed"):
+            self.run_report([bad, TimeoutError()])
+        self.assertIn("revision failed", (self.folder / "game-ideas.md").read_text())
+        self.assertFalse(self.path.exists())
+
+    def test_pool_preserves_displaced_and_expired_ideas_as_reserves(self):
+        old = game_ideas.brief("collecting", ("Catalog", "Search", "Find"), [])
+        old.update(id="old", generated_at_utc="2026-11-01T00:00:00Z")
+        prior = [dict(old, id=str(i), title=f"Existing {i}", rank_score=i / 10,
+                      generated_at_utc=self.now.isoformat()) for i in range(5)]
+        self.path.write_text(json.dumps({"schema_version": 4,
+                                        "genres": {"Simulation": [old] + prior},
+                                        "reserves": {"Simulation": [dict(old, id="saved")]}}))
+        winner = self.run_batch()
+        pool = json.loads(self.path.read_text())
+        self.assertEqual(pool["genres"]["Simulation"][0]["id"], winner["id"])
+        self.assertEqual(len(pool["genres"]["Simulation"]), 5)
+        self.assertEqual([x["id"] for x in pool["reserves"]["Simulation"]], ["saved", "old", "0"])
+
+    def test_offline_report_escapes_markdown_and_preserves_inputs(self):
+        self.run_batch()
+        pool = json.loads(self.path.read_text())
+        pool["genres"]["Simulation"][0]["player_action"] = "A | B\n<img src=x>"
+        self.path.write_text(json.dumps(pool))
+        before = (self.path.read_bytes(), self.memory.read_bytes())
+        with patch.dict(os.environ, {"COLLECTOR_IDEAS": "0"}):
+            game_ideas.publish(self.root, self.now, Mock(side_effect=AssertionError()))
+            idea_report.run(self.root, self.now)
+        self.assertIn(r"A \| B &lt;img src=x&gt;", (self.folder / "game-ideas.md").read_text())
+        self.assertEqual(before, (self.path.read_bytes(), self.memory.read_bytes()))
 
     def test_same_batch_keeps_strongest_duplicate_even_when_last(self):
         weaker = proposal(title="Dull Orchard", action="Collect berries to build a raft.",

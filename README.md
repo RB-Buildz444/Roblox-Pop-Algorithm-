@@ -11,7 +11,8 @@ scripts are private to each game's creator, and no public API exposes them.
 ## How it runs
 
 - GitHub Actions, `.github/workflows/collect.yml`: cron `7,37 * * * *`
-  (every 30 minutes, at :07 and :37 UTC; GitHub may delay or drop scheduled jobs), 30-minute job timeout. Manual
+  (every 30 minutes, at :07 and :37 UTC). GitHub can delay or drop scheduled
+  jobs. The 45-minute limit allows for model recovery and publishing. Manual
   `workflow_dispatch` also works. `python3 collector.py` with no
   dependencies beyond the standard library.
 - Each run fetches the explore-api charts, the top 25 of Top Playing Now,
@@ -123,7 +124,8 @@ readable — missing columns default to `""`).
 | `thumbnail-vision.json` | `vision.refresh` | Checklist tags (setting/layout/buildings/characters/ui/text plus art style, colors, terrain, lighting, architecture and environmental density) for top-game and breakout-riser thumbnails from a small CPU vision model in the collect job, cached by picture hash, fail-soft. |
 | `world-research.json` | `world_research.report` | Environment-only, per-genre evidence brief: separately ranked popular and growing visual samples, distinct-game support counts, source IDs, and available gameplay-video praise/avoid cues. These are visual references, not verified map geometry or causal findings. |
 | `video-learning.json`, `video-learning.md` | `video_learning.refresh` | Map ideas learned from gameplay/review video transcripts (see below). |
-| `game-ideas.json` (schema v4) | `game_ideas.publish` | Up to five briefs per genre. Each has source IDs, ratings, a bounded world shape, a gameplay and terrain split and playtest checks. |
+| [Game ideas by genre](data/observations/reports/game-ideas.md) | `idea_report.py` | Latest saved pitch, outcome of the last evaluated batch and the active choices by genre. |
+| `game-ideas.json` (schema v4) | `game_ideas.publish` | Up to five active briefs per genre, with older briefs in reserves. Each has source IDs, ratings, a bounded world shape, a gameplay and terrain split and playtest checks. |
 | `idea-memory.json` | `idea_engine.compete` | Genre rotation, last snapshot, batch outcome and gameplay fingerprints. Rejected drafts stay out of the public shortlist. |
 
 ### How the Collector chooses a new idea
@@ -189,13 +191,24 @@ each proposal number, rejection reasons and scores when available.
 A failed revision preserves the first pass diagnostics and the previous
 shortlist. Rejected draft text stays out of the reports.
 
-`COLLECTOR_IDEAS` defaults to `COLLECTOR_VISION` (1 on the scheduled job).
-Use `COLLECTOR_IDEAS=1` locally with Ollama running to enable the same
-path. Each call has a 135-second timeout. GitHub runs defer generation
-after 20 minutes of collection. Offline runs without an existing memory
-use the original catalog for compatibility. Once memory exists, disabling
-generation leaves the shortlist alone. A generator value of `provided`
-identifies a supplied batch, including the initial AI-assisted example.
+Manual runs request AI. Scheduled runs do so when the job starts in the
+first half hour of 00, 06, 12 or 18 UTC. Only model weights are cached.
+The runner installs Ollama and checks a real structured reply on a
+dedicated loopback port. Setup gets one fresh install and retry on failure.
+The collection step saves observations independently. A separate step
+runs the competition against saved CSVs. Each call has a 135-second limit.
+Connection errors and server errors get one retry with the same prompt.
+Malformed drafts and ordinary quality rejections still follow the original
+rules. A failed setup, model call or revision fails the workflow after
+the save step. The run summary distinguishes these failures from a
+completed competition with no winner or a snapshot with no new evidence.
+
+Run `python3 idea_report.py` to refresh the Markdown from saved data.
+To generate against local observations with Ollama running, use
+`COLLECTOR_IDEAS=1 python3 idea_report.py --generate`. A supplied batch
+uses generator `provided`. Setting `COLLECTOR_IDEAS=0` disables idea writes.
+With the flag unset and no memory file, the original offline catalog
+remains available.
 
 ### Transcript learning — `video_learning.py`
 
