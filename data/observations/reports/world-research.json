@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-27T18:03:32+00:00",
+  "updated_at_utc": "2026-12-27T18:42:01+00:00",
   "status": "visual_evidence",
   "games_evaluated": 656,
   "genres": {
@@ -12,7 +12,7 @@
           "3508322461",
           "7219654364",
           "10786821804",
-          "10781159079"
+          "10764627709"
         ],
         "visual_games": 3,
         "visual_source_universe_ids": [
@@ -741,8 +741,8 @@
         "sample_games": 5,
         "sample_universe_ids": [
           "4723764956",
-          "10787667405",
           "10779613180",
+          "10787667405",
           "6759945246",
           "10763724737"
         ],
@@ -1008,8 +1008,8 @@
         "sample_games": 5,
         "sample_universe_ids": [
           "10780276483",
-          "10779831424",
           "7008097940",
+          "10779831424",
           "2936053166",
           "10774963532"
         ],
@@ -1034,9 +1034,8 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 2,
+        "sample_games": 1,
         "sample_universe_ids": [
-          "10787400693",
           "10464347732"
         ],
         "visual_games": 0,
@@ -1578,21 +1577,27 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 4,
+        "sample_games": 5,
         "sample_universe_ids": [
           "10785910001",
           "7411615879",
           "10771125166",
+          "5926918873",
           "9881334755"
         ],
-        "visual_games": 1,
+        "visual_games": 2,
         "visual_source_universe_ids": [
-          "7411615879"
+          "7411615879",
+          "5926918873"
         ],
         "categories": {
           "setting": [
             {
               "tag": "3d",
+              "games": 1
+            },
+            {
+              "tag": "desert",
               "games": 1
             },
             {
@@ -1606,11 +1611,23 @@
             {
               "tag": "virtual",
               "games": 1
+            },
+            {
+              "tag": "war",
+              "games": 1
             }
           ],
           "layout": [
             {
+              "tag": "centered",
+              "games": 1
+            },
+            {
               "tag": "central",
+              "games": 1
+            },
+            {
+              "tag": "central focus",
               "games": 1
             },
             {
@@ -1628,6 +1645,14 @@
           ],
           "buildings": [
             {
+              "tag": "abandoned",
+              "games": 1
+            },
+            {
+              "tag": "destroyed",
+              "games": 1
+            },
+            {
               "tag": "playground structure",
               "games": 1
             }
@@ -1635,11 +1660,11 @@
           "art_style": [
             {
               "tag": "3d",
-              "games": 1
+              "games": 2
             },
             {
               "tag": "cartoon",
-              "games": 1
+              "games": 2
             },
             {
               "tag": "digital",
@@ -1656,33 +1681,37 @@
               "games": 1
             },
             {
+              "tag": "brown",
+              "games": 1
+            },
+            {
               "tag": "green",
+              "games": 1
+            },
+            {
+              "tag": "orange",
               "games": 1
             },
             {
               "tag": "red",
               "games": 1
-            },
-            {
-              "tag": "white",
-              "games": 1
             }
           ],
           "terrain": [
+            {
+              "tag": "grass",
+              "games": 2
+            },
+            {
+              "tag": "sand",
+              "games": 2
+            },
             {
               "tag": "flat",
               "games": 1
             },
             {
-              "tag": "grass",
-              "games": 1
-            },
-            {
               "tag": "ground",
-              "games": 1
-            },
-            {
-              "tag": "sand",
               "games": 1
             }
           ],
@@ -1696,7 +1725,15 @@
               "games": 1
             },
             {
+              "tag": "dramatic",
+              "games": 1
+            },
+            {
               "tag": "even",
+              "games": 1
+            },
+            {
+              "tag": "intense",
               "games": 1
             },
             {
@@ -1708,15 +1745,19 @@
             {
               "tag": "playground equipment",
               "games": 1
+            },
+            {
+              "tag": "war machines",
+              "games": 1
             }
           ],
           "environmental_density": [
             {
-              "tag": "moderate",
-              "games": 1
+              "tag": "sparse",
+              "games": 2
             },
             {
-              "tag": "sparse",
+              "tag": "moderate",
               "games": 1
             }
           ]
@@ -1733,6 +1774,11 @@
           "setting": [],
           "layout": [
             {
+              "tag": "centered",
+              "popular_games": 1,
+              "growing_games": 1
+            },
+            {
               "tag": "central",
               "popular_games": 2,
               "growing_games": 1
@@ -1743,12 +1789,12 @@
             {
               "tag": "3d",
               "popular_games": 3,
-              "growing_games": 1
+              "growing_games": 2
             },
             {
               "tag": "cartoon",
               "popular_games": 4,
-              "growing_games": 1
+              "growing_games": 2
             },
             {
               "tag": "digital",
@@ -1768,13 +1814,13 @@
               "growing_games": 1
             },
             {
-              "tag": "red",
-              "popular_games": 2,
+              "tag": "orange",
+              "popular_games": 3,
               "growing_games": 1
             },
             {
-              "tag": "white",
-              "popular_games": 3,
+              "tag": "red",
+              "popular_games": 2,
               "growing_games": 1
             }
           ],
@@ -2788,7 +2834,7 @@
           "10770730129",
           "7529591378",
           "10155360168",
-          "6325068386"
+          "10767012496"
         ],
         "visual_games": 2,
         "visual_source_universe_ids": [
