@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-29T15:28:42+00:00",
+  "updated_at_utc": "2026-12-29T15:52:49+00:00",
   "status": "visual_evidence",
   "games_evaluated": 680,
   "genres": {
@@ -224,12 +224,11 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 5,
+        "sample_games": 4,
         "sample_universe_ids": [
           "10777154054",
           "3421408084",
           "10779289759",
-          "839922895",
           "10778861035"
         ],
         "visual_games": 1,
@@ -939,9 +938,10 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 1,
+        "sample_games": 2,
         "sample_universe_ids": [
-          "10464347732"
+          "10464347732",
+          "1739980248"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -2056,16 +2056,17 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 3,
+        "sample_games": 4,
         "sample_universe_ids": [
           "10775229467",
+          "10776176370",
           "4791585001",
-          "10776176370"
+          "10779180824"
         ],
         "visual_games": 2,
         "visual_source_universe_ids": [
-          "4791585001",
-          "10776176370"
+          "10776176370",
+          "4791585001"
         ],
         "categories": {
           "setting": [
@@ -2690,12 +2691,13 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 4,
+        "sample_games": 5,
         "sample_universe_ids": [
           "10778986762",
           "10648820673",
           "7350402084",
-          "4186374809"
+          "4186374809",
+          "10766440903"
         ],
         "visual_games": 2,
         "visual_source_universe_ids": [
@@ -2984,8 +2986,8 @@
         "sample_games": 3,
         "sample_universe_ids": [
           "10781278365",
-          "3317679266",
-          "10371156562"
+          "10371156562",
+          "3317679266"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -3051,8 +3053,8 @@
         "sample_universe_ids": [
           "6931042565",
           "10770730129",
-          "10786038008",
           "10155360168",
+          "10786038008",
           "7529591378"
         ],
         "visual_games": 2,
@@ -3815,23 +3817,18 @@
           "7326934954",
           "5569032992",
           "10781882949",
-          "3647333358"
+          "10779111683"
         ],
-        "visual_games": 4,
+        "visual_games": 3,
         "visual_source_universe_ids": [
           "66654135",
           "7326934954",
-          "5569032992",
-          "3647333358"
+          "5569032992"
         ],
         "categories": {
           "setting": [
             {
               "tag": "dark",
-              "games": 2
-            },
-            {
-              "tag": "night",
               "games": 2
             },
             {
@@ -3843,29 +3840,25 @@
               "games": 1
             },
             {
-              "tag": "enchanted",
+              "tag": "forest",
               "games": 1
             },
             {
-              "tag": "fairyland",
+              "tag": "night",
+              "games": 1
+            },
+            {
+              "tag": "urban",
               "games": 1
             }
           ],
           "layout": [
             {
-              "tag": "central",
-              "games": 3
-            },
-            {
               "tag": "centered",
               "games": 2
             },
             {
-              "tag": "grouped",
-              "games": 2
-            },
-            {
-              "tag": "vertical",
+              "tag": "central",
               "games": 2
             },
             {
@@ -3873,7 +3866,15 @@
               "games": 1
             },
             {
-              "tag": "close",
+              "tag": "decoration",
+              "games": 1
+            },
+            {
+              "tag": "fence",
+              "games": 1
+            },
+            {
+              "tag": "fire",
               "games": 1
             }
           ],
@@ -3890,32 +3891,24 @@
           "art_style": [
             {
               "tag": "3d",
-              "games": 4
+              "games": 3
             },
             {
               "tag": "cartoon",
-              "games": 4
-            },
-            {
-              "tag": "blocky",
-              "games": 1
+              "games": 3
             }
           ],
           "colors": [
             {
               "tag": "green",
-              "games": 4
-            },
-            {
-              "tag": "white",
-              "games": 4
-            },
-            {
-              "tag": "black",
               "games": 3
             },
             {
-              "tag": "blue",
+              "tag": "white",
+              "games": 3
+            },
+            {
+              "tag": "black",
               "games": 2
             },
             {
@@ -3923,19 +3916,15 @@
               "games": 2
             },
             {
+              "tag": "blue",
+              "games": 1
+            },
+            {
               "tag": "christmas",
               "games": 1
             }
           ],
           "terrain": [
-            {
-              "tag": "grass",
-              "games": 2
-            },
-            {
-              "tag": "ground",
-              "games": 2
-            },
             {
               "tag": "christmas tree",
               "games": 1
@@ -3949,7 +3938,15 @@
               "games": 1
             },
             {
-              "tag": "flowers",
+              "tag": "grass",
+              "games": 1
+            },
+            {
+              "tag": "ground",
+              "games": 1
+            },
+            {
+              "tag": "solid",
               "games": 1
             }
           ],
@@ -3957,10 +3954,6 @@
             {
               "tag": "dark",
               "games": 2
-            },
-            {
-              "tag": "bright",
-              "games": 1
             },
             {
               "tag": "christmas",
@@ -3977,6 +3970,10 @@
             {
               "tag": "daytime",
               "games": 1
+            },
+            {
+              "tag": "firelight",
+              "games": 1
             }
           ],
           "architecture": [
@@ -3992,11 +3989,11 @@
           "environmental_density": [
             {
               "tag": "moderate",
-              "games": 3
+              "games": 2
             },
             {
               "tag": "sparse",
-              "games": 3
+              "games": 2
             }
           ]
         },
@@ -4197,7 +4194,7 @@
           "layout": [
             {
               "tag": "central",
-              "popular_games": 3,
+              "popular_games": 2,
               "growing_games": 2
             }
           ],
@@ -4205,24 +4202,24 @@
           "art_style": [
             {
               "tag": "cartoon",
-              "popular_games": 4,
+              "popular_games": 3,
               "growing_games": 1
             }
           ],
           "colors": [
             {
-              "tag": "blue",
-              "popular_games": 2,
-              "growing_games": 2
-            },
-            {
               "tag": "black",
-              "popular_games": 3,
+              "popular_games": 2,
               "growing_games": 1
             },
             {
+              "tag": "blue",
+              "popular_games": 1,
+              "growing_games": 2
+            },
+            {
               "tag": "green",
-              "popular_games": 4,
+              "popular_games": 3,
               "growing_games": 1
             }
           ],
@@ -4234,7 +4231,7 @@
             },
             {
               "tag": "ground",
-              "popular_games": 2,
+              "popular_games": 1,
               "growing_games": 1
             }
           ],
@@ -4249,12 +4246,12 @@
           "environmental_density": [
             {
               "tag": "moderate",
-              "popular_games": 3,
+              "popular_games": 2,
               "growing_games": 1
             },
             {
               "tag": "sparse",
-              "popular_games": 3,
+              "popular_games": 2,
               "growing_games": 1
             }
           ]
