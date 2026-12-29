@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-29T08:14:31+00:00",
+  "updated_at_utc": "2026-12-29T08:34:43+00:00",
   "status": "visual_evidence",
   "games_evaluated": 680,
   "genres": {
@@ -549,6 +549,70 @@
         "sample_universe_ids": [
           "6759945246"
         ],
+        "visual_games": 0,
+        "visual_source_universe_ids": [],
+        "categories": {
+          "setting": [],
+          "layout": [],
+          "buildings": [],
+          "art_style": [],
+          "colors": [],
+          "terrain": [],
+          "lighting": [],
+          "architecture": [],
+          "environmental_density": []
+        },
+        "video_source_universe_ids": [],
+        "video_signals": {
+          "praise": [],
+          "avoid": [],
+          "layout": []
+        }
+      },
+      "design_brief": {
+        "shared_visual_patterns": {
+          "setting": [],
+          "layout": [],
+          "buildings": [],
+          "art_style": [],
+          "colors": [],
+          "terrain": [],
+          "lighting": [],
+          "architecture": [],
+          "environmental_density": []
+        },
+        "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
+      }
+    },
+    "Fighting": {
+      "popular": {
+        "sample_games": 1,
+        "sample_universe_ids": [
+          "1271135580"
+        ],
+        "visual_games": 0,
+        "visual_source_universe_ids": [],
+        "categories": {
+          "setting": [],
+          "layout": [],
+          "buildings": [],
+          "art_style": [],
+          "colors": [],
+          "terrain": [],
+          "lighting": [],
+          "architecture": [],
+          "environmental_density": []
+        },
+        "video_source_universe_ids": [],
+        "video_signals": {
+          "praise": [],
+          "avoid": [],
+          "layout": []
+        }
+      },
+      "growing_or_watchlist": {
+        "sample_games": 0,
+        "sample_universe_ids": [],
         "visual_games": 0,
         "visual_source_universe_ids": [],
         "categories": {
@@ -1460,19 +1524,25 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 4,
+        "sample_games": 5,
         "sample_universe_ids": [
           "10785910001",
           "140733710",
-          "10771125166",
-          "6280758286"
+          "5926918873",
+          "6280758286",
+          "10771125166"
         ],
-        "visual_games": 1,
+        "visual_games": 2,
         "visual_source_universe_ids": [
-          "140733710"
+          "140733710",
+          "5926918873"
         ],
         "categories": {
           "setting": [
+            {
+              "tag": "desert",
+              "games": 1
+            },
             {
               "tag": "pizzeria",
               "games": 1
@@ -1480,11 +1550,19 @@
             {
               "tag": "restaurant",
               "games": 1
+            },
+            {
+              "tag": "war",
+              "games": 1
             }
           ],
           "layout": [
             {
               "tag": "centered",
+              "games": 2
+            },
+            {
+              "tag": "central focus",
               "games": 1
             },
             {
@@ -1494,6 +1572,14 @@
           ],
           "buildings": [
             {
+              "tag": "abandoned",
+              "games": 1
+            },
+            {
+              "tag": "destroyed",
+              "games": 1
+            },
+            {
               "tag": "pizza shop",
               "games": 1
             }
@@ -1501,16 +1587,24 @@
           "art_style": [
             {
               "tag": "3d",
-              "games": 1
+              "games": 2
             },
             {
               "tag": "cartoon",
-              "games": 1
+              "games": 2
             }
           ],
           "colors": [
             {
               "tag": "orange",
+              "games": 2
+            },
+            {
+              "tag": "yellow",
+              "games": 2
+            },
+            {
+              "tag": "brown",
               "games": 1
             },
             {
@@ -1524,10 +1618,6 @@
             {
               "tag": "red",
               "games": 1
-            },
-            {
-              "tag": "yellow",
-              "games": 1
             }
           ],
           "terrain": [
@@ -1536,7 +1626,15 @@
               "games": 1
             },
             {
+              "tag": "grass",
+              "games": 1
+            },
+            {
               "tag": "ground",
+              "games": 1
+            },
+            {
+              "tag": "sand",
               "games": 1
             }
           ],
@@ -1552,21 +1650,33 @@
             {
               "tag": "dark",
               "games": 1
+            },
+            {
+              "tag": "dramatic",
+              "games": 1
+            },
+            {
+              "tag": "intense",
+              "games": 1
             }
           ],
           "architecture": [
             {
               "tag": "pizza shop",
               "games": 1
+            },
+            {
+              "tag": "war machines",
+              "games": 1
             }
           ],
           "environmental_density": [
             {
-              "tag": "moderate",
-              "games": 1
+              "tag": "sparse",
+              "games": 2
             },
             {
-              "tag": "sparse",
+              "tag": "moderate",
               "games": 1
             }
           ]
@@ -1585,7 +1695,7 @@
             {
               "tag": "centered",
               "popular_games": 2,
-              "growing_games": 1
+              "growing_games": 2
             }
           ],
           "buildings": [],
@@ -1593,19 +1703,19 @@
             {
               "tag": "3d",
               "popular_games": 3,
-              "growing_games": 1
+              "growing_games": 2
             },
             {
               "tag": "cartoon",
               "popular_games": 5,
-              "growing_games": 1
+              "growing_games": 2
             }
           ],
           "colors": [
             {
               "tag": "orange",
               "popular_games": 3,
-              "growing_games": 1
+              "growing_games": 2
             },
             {
               "tag": "pastel",
@@ -1619,6 +1729,11 @@
             }
           ],
           "terrain": [
+            {
+              "tag": "grass",
+              "popular_games": 1,
+              "growing_games": 1
+            },
             {
               "tag": "ground",
               "popular_games": 1,
@@ -1642,7 +1757,7 @@
             {
               "tag": "sparse",
               "popular_games": 1,
-              "growing_games": 1
+              "growing_games": 2
             }
           ]
         },
@@ -2197,16 +2312,16 @@
         "sample_universe_ids": [
           "10563114921",
           "601130232",
-          "5750914919",
           "10774649708",
+          "5750914919",
           "6701277882"
         ],
         "visual_games": 5,
         "visual_source_universe_ids": [
           "10563114921",
           "601130232",
-          "5750914919",
           "10774649708",
+          "5750914919",
           "6701277882"
         ],
         "categories": {
@@ -2433,14 +2548,13 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 6,
+        "sample_games": 5,
         "sample_universe_ids": [
           "10648820673",
           "10777830035",
           "10778986762",
           "7350402084",
-          "4186374809",
-          "2033913602"
+          "4186374809"
         ],
         "visual_games": 3,
         "visual_source_universe_ids": [
