@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-30T20:46:52+00:00",
+  "updated_at_utc": "2026-12-30T21:19:11+00:00",
   "status": "visual_evidence",
   "games_evaluated": 697,
   "genres": {
@@ -9,16 +9,16 @@
         "sample_games": 5,
         "sample_universe_ids": [
           "3508322461",
-          "3808081382",
           "7219654364",
+          "3808081382",
           "10786821804",
           "10764627709"
         ],
         "visual_games": 3,
         "visual_source_universe_ids": [
           "3508322461",
-          "3808081382",
-          "7219654364"
+          "7219654364",
+          "3808081382"
         ],
         "categories": {
           "setting": [
@@ -716,7 +716,7 @@
           "10779613180",
           "10787667405",
           "6759945246",
-          "8292068736"
+          "10763724737"
         ],
         "visual_games": 1,
         "visual_source_universe_ids": [
@@ -841,76 +841,12 @@
         "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
       }
     },
-    "Fighting": {
-      "popular": {
-        "sample_games": 1,
-        "sample_universe_ids": [
-          "1271135580"
-        ],
-        "visual_games": 0,
-        "visual_source_universe_ids": [],
-        "categories": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "video_source_universe_ids": [],
-        "video_signals": {
-          "praise": [],
-          "avoid": [],
-          "layout": []
-        }
-      },
-      "growing_or_watchlist": {
-        "sample_games": 0,
-        "sample_universe_ids": [],
-        "visual_games": 0,
-        "visual_source_universe_ids": [],
-        "categories": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "video_source_universe_ids": [],
-        "video_signals": {
-          "praise": [],
-          "avoid": [],
-          "layout": []
-        }
-      },
-      "design_brief": {
-        "shared_visual_patterns": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
-      }
-    },
     "Obby & Platformer": {
       "popular": {
         "sample_games": 5,
         "sample_universe_ids": [
-          "703124385",
           "10782099613",
+          "703124385",
           "4227209361",
           "3310460039",
           "10308844888"
@@ -2492,16 +2428,16 @@
           "10563114921",
           "601130232",
           "10774649708",
-          "5750914919",
-          "7709344486"
+          "7709344486",
+          "5750914919"
         ],
         "visual_games": 5,
         "visual_source_universe_ids": [
           "10563114921",
           "601130232",
           "10774649708",
-          "5750914919",
-          "7709344486"
+          "7709344486",
+          "5750914919"
         ],
         "categories": {
           "setting": [
@@ -2719,13 +2655,14 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 5,
+        "sample_games": 6,
         "sample_universe_ids": [
           "10778986762",
           "9691177336",
           "10092619788",
           "7959448908",
-          "4186374809"
+          "4186374809",
+          "7886873133"
         ],
         "visual_games": 1,
         "visual_source_universe_ids": [
@@ -2981,8 +2918,8 @@
         "sample_universe_ids": [
           "6931042565",
           "7529591378",
-          "10791341545",
           "10770730129",
+          "10791341545",
           "10155360168"
         ],
         "visual_games": 2,
@@ -3814,11 +3751,10 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 3,
+        "sample_games": 2,
         "sample_universe_ids": [
           "7427644694",
-          "10771983802",
-          "4251805934"
+          "9994252654"
         ],
         "visual_games": 1,
         "visual_source_universe_ids": [
@@ -3999,6 +3935,70 @@
               "growing_games": 1
             }
           ]
+        },
+        "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
+      }
+    },
+    "Utility & Other": {
+      "popular": {
+        "sample_games": 1,
+        "sample_universe_ids": [
+          "9710075439"
+        ],
+        "visual_games": 0,
+        "visual_source_universe_ids": [],
+        "categories": {
+          "setting": [],
+          "layout": [],
+          "buildings": [],
+          "art_style": [],
+          "colors": [],
+          "terrain": [],
+          "lighting": [],
+          "architecture": [],
+          "environmental_density": []
+        },
+        "video_source_universe_ids": [],
+        "video_signals": {
+          "praise": [],
+          "avoid": [],
+          "layout": []
+        }
+      },
+      "growing_or_watchlist": {
+        "sample_games": 0,
+        "sample_universe_ids": [],
+        "visual_games": 0,
+        "visual_source_universe_ids": [],
+        "categories": {
+          "setting": [],
+          "layout": [],
+          "buildings": [],
+          "art_style": [],
+          "colors": [],
+          "terrain": [],
+          "lighting": [],
+          "architecture": [],
+          "environmental_density": []
+        },
+        "video_source_universe_ids": [],
+        "video_signals": {
+          "praise": [],
+          "avoid": [],
+          "layout": []
+        }
+      },
+      "design_brief": {
+        "shared_visual_patterns": {
+          "setting": [],
+          "layout": [],
+          "buildings": [],
+          "art_style": [],
+          "colors": [],
+          "terrain": [],
+          "lighting": [],
+          "architecture": [],
+          "environmental_density": []
         },
         "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
       }
