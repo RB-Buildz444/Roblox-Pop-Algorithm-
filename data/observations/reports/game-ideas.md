@@ -2,7 +2,7 @@
 
 **41 active pitches across 16 genres**
 
-Last evaluated snapshot (2026-12-31 12:53:58 UTC) · Shooter · 6 drafts reviewed · none qualified, previous picks retained.
+Last evaluated snapshot (2026-12-31 18:46:09 UTC) · Obby &amp; Platformer · 6 drafts reviewed · none qualified, previous picks retained.
 
 ## Latest saved pitch · Round and Round
 
