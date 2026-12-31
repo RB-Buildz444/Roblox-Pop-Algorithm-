@@ -2,7 +2,7 @@
 
 **41 active pitches across 16 genres**
 
-Last evaluated snapshot (2026-12-30 18:48:47 UTC) · FPS · 6 drafts reviewed · none qualified, previous picks retained.
+Last evaluated snapshot (2026-12-31 00:54:12 UTC) · Simulation · 6 drafts reviewed · none qualified, previous picks retained.
 
 ## Latest saved pitch · Round and Round
 
