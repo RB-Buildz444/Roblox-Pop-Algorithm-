@@ -9539,6 +9539,51 @@
     ]
    }
   },
+  "7bbee0556656edde3d48961457a2675e06c652a619aed5fcc1ef3fdb2586dcb4": {
+   "analyzed_at": "2026-12-31T12:53:58Z",
+   "first_seen": "2026-12-31T12:53:58Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [],
+    "art_style": [
+     "cartoon"
+    ],
+    "buildings": [],
+    "characters": [
+     "black silhouette",
+     "white unicorn"
+    ],
+    "colors": [
+     "black",
+     "white",
+     "teal",
+     "red"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
+    "layout": [
+     "split"
+    ],
+    "lighting": [
+     "bright"
+    ],
+    "setting": [
+     "city"
+    ],
+    "terrain": [],
+    "text": [
+     "you?",
+     "brilliant???",
+     "?!"
+    ],
+    "ui": [
+     "speech bubble",
+     "exclamation mark"
+    ]
+   }
+  },
   "7bf3a8c56961f63578296bdbb95325fe65a50cb41e4dddb5f6b9a035fd85958f": {
    "analyzed_at": "2026-12-21T01:24:57Z",
    "first_seen": "2026-12-21T01:24:57Z",
@@ -11255,6 +11300,42 @@
      "money",
      "sign"
     ]
+   }
+  },
+  "8cc9a8d239674bc6b651433a0f01154cfab9765df68c352aa8da42f007d2e139": {
+   "analyzed_at": "2026-12-31T12:53:58Z",
+   "first_seen": "2026-12-31T12:53:58Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [],
+    "art_style": [
+     "cartoon"
+    ],
+    "buildings": [],
+    "characters": [],
+    "colors": [
+     "red"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
+    "layout": [
+     "central"
+    ],
+    "lighting": [
+     "dramatic"
+    ],
+    "setting": [
+     "space"
+    ],
+    "terrain": [
+     "space"
+    ],
+    "text": [
+     "he sacrifices... the rook!!"
+    ],
+    "ui": []
    }
   },
   "8d81599361bfec229f319caaef53b959a63439b384f567d0b1028287d2592f4c": {
@@ -18220,6 +18301,46 @@
     "ui": []
    }
   },
+  "ea1263cfb827752b39686bc8b64cca5c0e54684be4996df77a55de2256871839": {
+   "analyzed_at": "2026-12-31T12:53:58Z",
+   "first_seen": "2026-12-31T12:53:58Z",
+   "model": "qwen2.5vl:3b",
+   "tag_version": 2,
+   "tags": {
+    "architecture": [
+     "abstract"
+    ],
+    "art_style": [
+     "blocky"
+    ],
+    "buildings": [
+     "abstract"
+    ],
+    "characters": [
+     "alien"
+    ],
+    "colors": [
+     "vibrant"
+    ],
+    "environmental_density": [
+     "moderate"
+    ],
+    "layout": [
+     "confused"
+    ],
+    "lighting": [
+     "darker"
+    ],
+    "setting": [
+     "megalopolis"
+    ],
+    "terrain": [
+     "abstract"
+    ],
+    "text": [],
+    "ui": []
+   }
+  },
   "ea7f45bee4e8f646f2aa763992502276ca1ac8e2adc1c18852138160246b12d2": {
    "analyzed_at": "2026-12-22T01:44:56Z",
    "first_seen": "2026-12-22T01:44:56Z",
@@ -22857,6 +22978,58 @@
     ]
    }
   },
+  "10786884968": {
+   "hashes": [
+    "7bbee0556656edde3d48961457a2675e06c652a619aed5fcc1ef3fdb2586dcb4",
+    "8cc9a8d239674bc6b651433a0f01154cfab9765df68c352aa8da42f007d2e139"
+   ],
+   "name": "Phonk Chess[New Pieces!]",
+   "tags": {
+    "architecture": [],
+    "art_style": [
+     "cartoon"
+    ],
+    "buildings": [],
+    "characters": [
+     "black silhouette",
+     "white unicorn"
+    ],
+    "colors": [
+     "black",
+     "white",
+     "teal",
+     "red"
+    ],
+    "environmental_density": [
+     "sparse"
+    ],
+    "layout": [
+     "split",
+     "central"
+    ],
+    "lighting": [
+     "bright",
+     "dramatic"
+    ],
+    "setting": [
+     "city",
+     "space"
+    ],
+    "terrain": [
+     "space"
+    ],
+    "text": [
+     "you?",
+     "brilliant???",
+     "?!",
+     "he sacrifices... the rook!!"
+    ],
+    "ui": [
+     "speech bubble",
+     "exclamation mark"
+    ]
+   }
+  },
   "10787667405": {
    "hashes": [
     "d55dc24206ca4dfbf7b45ac02ff281aed758c072e47686c4752edd8b55aec780"
@@ -23808,13 +23981,12 @@
   },
   "3508322461": {
    "hashes": [
-    "6fe06956f5b6ad63c118362e1d5d38b501c580249e30e1a619730d030ad5463d",
-    "28fbcd80477de9a4be72ef643c30017c2012ee2ab6092c5a73890a22ea87db35"
+    "8f34491d084f2e74c42d25ac191747a98d46a05f3faa4822a81f97b97f46318c",
+    "ea1263cfb827752b39686bc8b64cca5c0e54684be4996df77a55de2256871839"
    ],
    "name": "Jujutsu Shenanigans",
    "tags": {
     "architecture": [
-     "none",
      "abstract"
     ],
     "art_style": [
@@ -23823,7 +23995,6 @@
      "blocky"
     ],
     "buildings": [
-     "none",
      "abstract"
     ],
     "characters": [
@@ -23863,8 +24034,7 @@
      "the jujutsu-est"
     ],
     "ui": [
-     "circle with text",
-     "none"
+     "circle with text"
     ]
    }
   },
@@ -26304,10 +26474,6 @@
    "day": "2026-12-31",
    "hash": "367363e2e02337aa5700db49408db981d794c52c504aaf0c1ae4f51342342bb0"
   },
-  "https://tr.rbxcdn.com/180DAY-22c1dc925ae96a79a1b1e242c6b0d0fe/768/432/Image/Png/noFilter": {
-   "day": "2026-12-31",
-   "hash": "3b253827f6f3c3b0d5e4b735b87c4815e845a190fb193f1e1f27b6e00d3b6b06"
-  },
   "https://tr.rbxcdn.com/180DAY-239b1c8d09d02e8a9fa7865678d8076d/768/432/Image/Png/noFilter": {
    "day": "2026-12-31",
    "hash": "6b31d325f72ec824371d0ffdb1708f6d58841501fd0655c69495ffb7d87f7489"
@@ -26368,10 +26534,6 @@
    "day": "2026-12-31",
    "hash": "6c0bf7cded28d4f8dc9c3b9f816f5bedbad6f26edab7d562ec32e9d8de8d8563"
   },
-  "https://tr.rbxcdn.com/180DAY-55fb9f666897e36369d4f95722ac5167/768/432/Image/Png/noFilter": {
-   "day": "2026-12-31",
-   "hash": "35b9d615ca08d2280fa5ad9e678ab8fe1e021b5ea902bc1b7c3ce76392b2101d"
-  },
   "https://tr.rbxcdn.com/180DAY-5953eee717785d76000281d077e3e49f/768/432/Image/Png/noFilter": {
    "day": "2026-12-31",
    "hash": "8fad07ab0716b0801fa8564faf0b92ef94a9b94e6a17210af7bd630efe633d73"
@@ -26412,10 +26574,6 @@
    "day": "2026-12-31",
    "hash": "3f7e54a1d1b661ac4659da21739c16ff998f92d6e58adf57c5a3507fed9f8b21"
   },
-  "https://tr.rbxcdn.com/180DAY-8d08dbe3a71fbb222c8f7ad9e7b2f98e/768/432/Image/Png/noFilter": {
-   "day": "2026-12-31",
-   "hash": "9c03df836b78fc8fa45479e14f2d018543322c52d75106eda980ca9c078127e8"
-  },
   "https://tr.rbxcdn.com/180DAY-98ca633fec72018c55e2cce08cb4598b/768/432/Image/Png/noFilter": {
    "day": "2026-12-31",
    "hash": "e64090499ae7f70a991284e1c747b6d2d7040c0d4d3b63b8810245af729bbab8"
@@ -26424,17 +26582,21 @@
    "day": "2026-12-31",
    "hash": "57a85affd1c7a2465ecfd90baa80280ff331e3c039b7905a880a55cb4b8b4ce3"
   },
+  "https://tr.rbxcdn.com/180DAY-a178607f37f81c9ffc263e1632f88952/768/432/Image/Png/noFilter": {
+   "day": "2026-12-31",
+   "hash": "ea1263cfb827752b39686bc8b64cca5c0e54684be4996df77a55de2256871839"
+  },
   "https://tr.rbxcdn.com/180DAY-a65199acc4245274be48753c7872dd2b/768/432/Image/Png/noFilter": {
    "day": "2026-12-31",
    "hash": "c09ec9cbc7b15e7343cb6356ce4aee767cddbe5c5286c8ffb9b0652c8bddebca"
   },
-  "https://tr.rbxcdn.com/180DAY-aa673652369ab4a53bb4fde26202d3a1/768/432/Image/Png/noFilter": {
-   "day": "2026-12-31",
-   "hash": "b34086965475518b547a5c6d4ec525e05a2abde86a63a00de97bb4bc77801429"
-  },
   "https://tr.rbxcdn.com/180DAY-ae3d28fddbec9c4347a89c59895b2d52/768/432/Image/Png/noFilter": {
    "day": "2026-12-31",
    "hash": "2fd5dd2dc1c966556643f2e09bff0ebd9f6dfe980c9a3b19a05f14738976dd46"
+  },
+  "https://tr.rbxcdn.com/180DAY-b256cadd1f3dc72f6d1203dba5dcb235/768/432/Image/Png/noFilter": {
+   "day": "2026-12-31",
+   "hash": "8cc9a8d239674bc6b651433a0f01154cfab9765df68c352aa8da42f007d2e139"
   },
   "https://tr.rbxcdn.com/180DAY-ba85ec0c00ba80a23a8f5895e77003ab/768/432/Image/Png/noFilter": {
    "day": "2026-12-31",
@@ -26451,6 +26613,10 @@
   "https://tr.rbxcdn.com/180DAY-c31c4ac3f4d3cdef6b11ac22145f1eff/768/432/Image/Png/noFilter": {
    "day": "2026-12-31",
    "hash": "e34e20e3e0ce2780a00170a6513e2ad0a0507760d09c5a5a9b28ef025270b470"
+  },
+  "https://tr.rbxcdn.com/180DAY-c3a19cd9f2a37a97d25c96dc0b01a2df/768/432/Image/Png/noFilter": {
+   "day": "2026-12-31",
+   "hash": "7bbee0556656edde3d48961457a2675e06c652a619aed5fcc1ef3fdb2586dcb4"
   },
   "https://tr.rbxcdn.com/180DAY-c43d732e24431865f0e6de03dd2b5102/768/432/Image/Png/noFilter": {
    "day": "2026-12-31",
@@ -26471,6 +26637,10 @@
   "https://tr.rbxcdn.com/180DAY-dde89434b3a9c389de91c013f1288b25/768/432/Image/Png/noFilter": {
    "day": "2026-12-31",
    "hash": "ac8b0403d8b88d5a1565a02ddadf48380094eb57f26bd1abcfc3bfbf6d7b61a6"
+  },
+  "https://tr.rbxcdn.com/180DAY-decec85a41b80e4ac0beca8bc2952a7f/768/432/Image/Png/noFilter": {
+   "day": "2026-12-31",
+   "hash": "8f34491d084f2e74c42d25ac191747a98d46a05f3faa4822a81f97b97f46318c"
   },
   "https://tr.rbxcdn.com/180DAY-df711b987b76e6a3880b943d1a286e07/768/432/Image/Png/noFilter": {
    "day": "2026-12-31",
