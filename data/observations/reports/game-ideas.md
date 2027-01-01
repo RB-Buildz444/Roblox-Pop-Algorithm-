@@ -2,7 +2,7 @@
 
 **41 active pitches across 16 genres**
 
-Last evaluated snapshot (2027-01-01 07:08:29 UTC) · Entertainment · 6 drafts reviewed · none qualified, previous picks retained.
+Last evaluated snapshot (2027-01-01 12:52:35 UTC) · Party &amp; Casual · 6 drafts reviewed · none qualified, previous picks retained.
 
 ## Latest saved pitch · Round and Round
 
