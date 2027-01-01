@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2027-01-01T06:31:37+00:00",
+  "updated_at_utc": "2027-01-01T07:08:29+00:00",
   "status": "visual_evidence",
   "games_evaluated": 719,
   "genres": {
@@ -230,8 +230,8 @@
           "4096039463",
           "10779289759",
           "4260784961",
-          "10778861035",
-          "580765040"
+          "580765040",
+          "10778861035"
         ],
         "visual_games": 2,
         "visual_source_universe_ids": [
@@ -846,79 +846,15 @@
         "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
       }
     },
-    "Fighting": {
-      "popular": {
-        "sample_games": 1,
-        "sample_universe_ids": [
-          "1271135580"
-        ],
-        "visual_games": 0,
-        "visual_source_universe_ids": [],
-        "categories": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "video_source_universe_ids": [],
-        "video_signals": {
-          "praise": [],
-          "avoid": [],
-          "layout": []
-        }
-      },
-      "growing_or_watchlist": {
-        "sample_games": 0,
-        "sample_universe_ids": [],
-        "visual_games": 0,
-        "visual_source_universe_ids": [],
-        "categories": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "video_source_universe_ids": [],
-        "video_signals": {
-          "praise": [],
-          "avoid": [],
-          "layout": []
-        }
-      },
-      "design_brief": {
-        "shared_visual_patterns": {
-          "setting": [],
-          "layout": [],
-          "buildings": [],
-          "art_style": [],
-          "colors": [],
-          "terrain": [],
-          "lighting": [],
-          "architecture": [],
-          "environmental_density": []
-        },
-        "guidance": "Use supported environment tags as inspiration only. Verify geometry, scale, access, interiors and performance independently. Do not copy existing maps."
-      }
-    },
     "Obby & Platformer": {
       "popular": {
         "sample_games": 5,
         "sample_universe_ids": [
           "3310460039",
           "4227209361",
+          "703124385",
           "10782099613",
-          "10308844888",
-          "703124385"
+          "10308844888"
         ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
@@ -1012,8 +948,10 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 0,
-        "sample_universe_ids": [],
+        "sample_games": 1,
+        "sample_universe_ids": [
+          "1739980248"
+        ],
         "visual_games": 0,
         "visual_source_universe_ids": [],
         "categories": {
@@ -1523,6 +1461,10 @@
               "games": 2
             },
             {
+              "tag": "adult standing near crib",
+              "games": 1
+            },
+            {
               "tag": "center",
               "games": 1
             },
@@ -1531,25 +1473,17 @@
               "games": 1
             },
             {
-              "tag": "child playing",
+              "tag": "child sitting on floor",
               "games": 1
             },
             {
               "tag": "child's table",
-              "games": 1
-            },
-            {
-              "tag": "clothing store",
               "games": 1
             }
           ],
           "buildings": [
             {
               "tag": "arch",
-              "games": 1
-            },
-            {
-              "tag": "crib",
               "games": 1
             },
             {
@@ -1566,6 +1500,10 @@
             },
             {
               "tag": "residential",
+              "games": 1
+            },
+            {
+              "tag": "retail shops",
               "games": 1
             }
           ],
@@ -1590,7 +1528,7 @@
           "colors": [
             {
               "tag": "blue",
-              "games": 5
+              "games": 4
             },
             {
               "tag": "green",
@@ -1675,10 +1613,6 @@
               "games": 1
             },
             {
-              "tag": "crib",
-              "games": 1
-            },
-            {
               "tag": "fence",
               "games": 1
             },
@@ -1688,6 +1622,10 @@
             },
             {
               "tag": "metal",
+              "games": 1
+            },
+            {
+              "tag": "modern",
               "games": 1
             }
           ],
@@ -1712,8 +1650,8 @@
       "growing_or_watchlist": {
         "sample_games": 7,
         "sample_universe_ids": [
-          "9169166771",
           "6280758286",
+          "9169166771",
           "10785910001",
           "10771125166",
           "7411615879",
@@ -1961,7 +1899,7 @@
           "colors": [
             {
               "tag": "blue",
-              "popular_games": 5,
+              "popular_games": 4,
               "growing_games": 2
             },
             {
@@ -1994,7 +1932,13 @@
               "growing_games": 1
             }
           ],
-          "architecture": [],
+          "architecture": [
+            {
+              "tag": "modern",
+              "popular_games": 1,
+              "growing_games": 1
+            }
+          ],
           "environmental_density": [
             {
               "tag": "moderate",
@@ -2705,11 +2649,12 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 3,
+        "sample_games": 4,
         "sample_universe_ids": [
           "10648820673",
           "10092619788",
-          "9691177336"
+          "9691177336",
+          "4186374809"
         ],
         "visual_games": 2,
         "visual_source_universe_ids": [
@@ -3247,10 +3192,9 @@
         }
       },
       "growing_or_watchlist": {
-        "sample_games": 2,
+        "sample_games": 1,
         "sample_universe_ids": [
-          "7076793942",
-          "5449948450"
+          "7076793942"
         ],
         "visual_games": 1,
         "visual_source_universe_ids": [
@@ -3904,15 +3848,15 @@
               "games": 2
             },
             {
-              "tag": "vertical",
-              "games": 2
+              "tag": "central focus",
+              "games": 1
             },
             {
               "tag": "character",
               "games": 1
             },
             {
-              "tag": "close",
+              "tag": "character in spotlight",
               "games": 1
             }
           ],
@@ -3988,10 +3932,6 @@
               "games": 2
             },
             {
-              "tag": "sky",
-              "games": 2
-            },
-            {
               "tag": "christmas tree",
               "games": 1
             },
@@ -4001,6 +3941,10 @@
             },
             {
               "tag": "flat",
+              "games": 1
+            },
+            {
+              "tag": "floor",
               "games": 1
             }
           ],
