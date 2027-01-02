@@ -2,7 +2,7 @@
 
 **41 active pitches across 16 genres**
 
-Last evaluated snapshot (2027-01-01 18:45:48 UTC) · Sports &amp; Racing · 6 drafts reviewed · none qualified, previous picks retained.
+Last evaluated snapshot (2027-01-02 00:55:13 UTC) · FPS · 6 drafts reviewed · none qualified, previous picks retained.
 
 ## Latest saved pitch · Round and Round
 
